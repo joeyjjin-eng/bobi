@@ -15,65 +15,13 @@
   /* ===== 페이지 레이아웃 오버라이드 — GNB 좌측 고정, 콘텐츠 화면 센터 정렬 (다른 페이지와 통일) ===== */
   .layout { width: 100%; min-width: 1100px; }
   .cE { width: 100%; }
-  .cE .emain { display: flex; flex-direction: column; align-items: center; background: var(--canvas); }
+  .cE .emain { display: flex; flex-direction: column; align-items: center; background: #fff; }
   .cE .emain > * { width: 100%; max-width: 1192px; margin-left: 0; margin-right: 0; }
   .ft { padding-left: calc(248px + 36px); padding-right: 36px; }
   .ft-inner { max-width: 1192px; margin: 0 auto; }
 
   /* 홈은 공용 화면 — 주조색을 그대로 쓴다. 기능 그룹 색은 해당 카드 안에서만 */
   .cE .emain { --brand: var(--bobi-brand, #42BAFF); }
-
-  /* ===== 인사 줄 ===== */
-  .cE .etop { margin-bottom: 20px; }
-  .cE .etop h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.4; }
-
-  /* ===== 히어로 ===== */
-  .cE .home-hero {
-    position: relative; overflow: hidden;
-    display: flex; align-items: center; gap: 24px;
-    padding: 26px 30px; border-radius: var(--r-lg);
-    background: linear-gradient(118deg, #EAF7FF 0%, #F4FBFF 52%, #FFF6EC 100%);
-    border: 1px solid #DCEFFB;
-  }
-  .cE .hh-main { flex: 1; min-width: 0; }
-  .cE .hh-date { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-option); font-weight: 700; color: var(--bobi-brand-deep, #1C50A1); background: rgba(255,255,255,.72); border-radius: var(--r-pill); padding: 5px 11px; line-height: 1.4; }
-  .cE .hh-title { font-size: var(--fs-h1); font-weight: 800; line-height: 1.4; margin: 12px 0 0; color: var(--ink); }
-  .cE .hh-desc { font-size: var(--fs-body); color: var(--ink-2); line-height: 1.4; margin: 6px 0 0; }
-  .cE .hh-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-  .cE .hh-cta {
-    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-    background: var(--bobi-brand-grad, linear-gradient(135deg,#66E1FF 0%,#42BAFF 45%,#1C50A1 100%));
-    color: #fff; font-size: var(--fs-body); font-weight: 700; line-height: 1.4;
-    padding: 11px 20px; border-radius: var(--r-pill);
-    box-shadow: 0 8px 24px rgba(66,186,255,.32);
-  }
-  .cE .hh-cta:hover { filter: brightness(1.05); }
-  .cE .hh-sub {
-    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-    background: rgba(255,255,255,.9); border: 1px solid #CFE7F7; color: var(--bobi-brand-deep, #1C50A1);
-    font-size: var(--fs-body); font-weight: 700; line-height: 1.4; padding: 11px 18px; border-radius: var(--r-pill);
-  }
-  .cE .hh-sub:hover { background: #fff; }
-  /* 마스코트 SVG는 fill=currentColor 라 <img> 로 쓰면 검정 실루엣이 된다.
-     기존 피처 타일과 같이 흰색으로 빼고, 브랜드 원 위에 올린다. */
-  .cE .hh-mascot-wrap { width: 148px; height: 148px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--bobi-brand-grad, linear-gradient(135deg,#66E1FF 0%,#42BAFF 45%,#1C50A1 100%)); box-shadow: 0 10px 26px rgba(66,186,255,.28); }
-  .cE .hh-mascot { width: 104px; height: 90px; object-fit: contain; filter: brightness(0) invert(1); opacity: .95; }
-
-  /* ===== 업무 현황 — 그룹 틴트 KPI ===== */
-  .cE .hstats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 20px; }
-  .cE .hstat {
-    display: flex; align-items: center; gap: 14px;
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--r-md); padding: 16px 18px; text-decoration: none; color: inherit;
-    transition: box-shadow .2s ease, border-color .2s ease, transform .15s ease;
-  }
-  .cE .hstat:hover { border-color: var(--gs); box-shadow: var(--sh-2); transform: translateY(-2px); }
-  .cE .hstat .hs-ic { width: 42px; height: 42px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--gp); color: var(--gc); }
-  .cE .hstat .hs-txt { display: flex; flex-direction: column; min-width: 0; }
-  .cE .hstat .hs-l { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; line-height: 1.4; }
-  .cE .hstat .hs-v { font-size: var(--fs-h2); font-weight: 800; line-height: 1.4; margin-top: 3px; }
-  .cE .hstat .hs-v small { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; margin-left: 2px; }
-  .cE .hstat .hs-d { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; line-height: 1.4; margin-top: 3px; }
 
   /* 그룹 색 — themes.css 의 팔레트를 카드 단위로 끌어 쓴다 */
   .cE [data-g="report"]    { --gc: var(--g-report);    --gd: var(--g-report-deep);    --gs: var(--g-report-soft);    --gp: var(--g-report-pale); }
@@ -85,12 +33,53 @@
   .cE [data-g="consult"]   { --gc: var(--g-consult);   --gd: var(--g-consult-deep);   --gs: var(--g-consult-soft);   --gp: var(--g-consult-pale); }
   .cE [data-g="library"]   { --gc: var(--g-library);   --gd: var(--g-library-deep);   --gs: var(--g-library-soft);   --gp: var(--g-library-pale); }
 
+  /* ===== 인사 줄 ===== */
+  .cE .etop { margin-bottom: 20px; }
+  .cE .etop h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.4; }
+
+  /* ===== 히어로 — 연한 바탕 위에 선 일러스트(네이비 선 + 파란 포인트). 글과 그림은 가운데로 모은다 ===== */
+  .cE .home-hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: flex; align-items: center; gap: 24px; min-height: 212px;
+    padding: 30px 36px 30px 64px; border-radius: var(--r-md);
+    background: linear-gradient(180deg, #D9F0FF 0%, #EAF7FF 58%, #F4FBF3 100%);
+  }
+  /* 구름 — 흰 원 몇 개를 겹친다 */
+  .cE .hh-cloud { position: absolute; z-index: 0; pointer-events: none; color: #fff; opacity: .9; }
+  .cE .hh-cloud.c1 { left: 120px; top: 14px; width: 200px; opacity: .8; }
+  .cE .hh-cloud.c2 { right: 420px; top: -10px; width: 170px; opacity: .7; }
+  .cE .hh-cloud.c3 { left: 40%; bottom: 40px; width: 130px; opacity: .55; }
+  /* 언덕 — 아래쪽에 연두 타원 두 개 */
+  .cE .hh-hill { position: absolute; z-index: 0; pointer-events: none; border-radius: 50%; }
+  .cE .hh-hill.h1 { left: -12%; right: 30%; bottom: -150px; height: 200px; background: #CDEFC6; }
+  .cE .hh-hill.h2 { left: 40%; right: -16%; bottom: -162px; height: 210px; background: #BCE8B5; }
+  /* 일러스트 — 오른쪽, 하지만 가장자리에서 띄운다 */
+  .cE .hh-illust { position: absolute; z-index: 1; right: 90px; bottom: -36px; height: 290px; width: auto; pointer-events: none; }
+  .cE .hh-main { position: relative; z-index: 2; flex: 1; min-width: 0; padding-right: 440px; }
+  .cE .hh-date { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-option); font-weight: 700; color: var(--bobi-brand-deep, #1C50A1); background: #fff; border-radius: var(--r-pill); padding: 5px 11px; line-height: 1.4; }
+  .cE .hh-title { font-size: var(--fs-h1); font-weight: 800; line-height: 1.4; margin: 12px 0 0; color: var(--ink); }
+  .cE .hh-desc { font-size: var(--fs-body); color: var(--ink-2); line-height: 1.4; margin: 6px 0 0; word-break: keep-all; }
+
+  /* ===== 오늘의 업무 현황 — 흰 바탕 바, 항목마다 컬러 맨 아이콘 ===== */
+  .cE .today-bar { display: flex; align-items: center; gap: 18px; margin-top: 16px; padding: 14px 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .cE .tb-l { display: inline-flex; align-items: center; gap: 8px; flex: none; font-size: var(--fs-body); font-weight: 700; color: var(--ink); line-height: 1.4; }
+  .cE .tb-l svg { color: var(--bobi-brand, #42BAFF); }
+  .cE .tb-items { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); flex: 1; min-width: 0; }
+  .cE .tb-item { display: flex; align-items: center; gap: 12px; padding: 4px 18px; border-left: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .cE .tb-item .ti-ic { flex: none; display: grid; place-items: center; color: var(--gc); }
+  .cE .tb-item .ti-ic svg { stroke-width: 1.6; }
+  .cE .tb-item .ti-txt { display: flex; flex-direction: column; min-width: 0; }
+  .cE .tb-item .ti-l { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; line-height: 1.4; white-space: nowrap; }
+  .cE .tb-item .ti-v { font-size: var(--fs-h2); font-weight: 800; line-height: 1.4; color: var(--ink); }
+  .cE .tb-item .ti-v small { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; margin-left: 2px; }
+  .cE .tb-item:hover .ti-v { color: var(--gd); }
+
   /* ===== 플랜 잔여 사용량 스트립 (컴팩트) ===== */
-  .cE .plan-strip { background: var(--bobi-brand-pale, #EEF9FF); border: 1px solid #CFE7F7; border-radius: var(--r-md); padding: 10px 14px; margin-top: 16px; display: flex; align-items: center; gap: 14px; }
-  .cE .ps-l { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--bobi-brand-deep, #1C50A1); border-radius: var(--r-pill); padding: 4px 10px; font-size: var(--fs-option); font-weight: 700; line-height: 1.4; flex: none; }
+  .cE .plan-strip { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 14px; margin-top: 12px; display: flex; align-items: center; gap: 14px; }
+  .cE .ps-l { display: inline-flex; align-items: center; gap: 6px; background: var(--bobi-brand-pale, #EEF9FF); color: var(--bobi-brand-deep, #1C50A1); border-radius: var(--r-pill); padding: 4px 10px; font-size: var(--fs-option); font-weight: 700; line-height: 1.4; flex: none; }
   .cE .ps-l svg { color: var(--bobi-brand, #42BAFF); }
   .cE .ps-quotas { display: flex; flex: 1; min-width: 0; gap: 0; }
-  .cE .ps-q { flex: 1; padding: 4px 14px; min-width: 0; display: flex; align-items: baseline; gap: 6px; border-right: 1px solid rgba(102,178,255,.25); }
+  .cE .ps-q { flex: 1; padding: 4px 14px; min-width: 0; display: flex; align-items: baseline; gap: 6px; border-right: 1px solid var(--line); }
   .cE .ps-q:last-child { border-right: none; }
   .cE .ps-q .psq-l { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; line-height: 1.4; white-space: nowrap; }
   .cE .ps-q .psq-v { font-size: var(--fs-body); font-weight: 800; color: var(--ink); line-height: 1.4; margin-left: auto; }
@@ -100,70 +89,90 @@
   .cE .ps-q.gone .psq-l,
   .cE .ps-q.gone .psq-v { color: var(--ink-4); }
   .cE .ps-cta { display: inline-flex; align-items: center; gap: 4px; color: var(--bobi-brand-deep, #1C50A1); text-decoration: none; font-size: var(--fs-option); font-weight: 700; line-height: 1.4; padding: 6px 10px; border-radius: var(--r-pill); flex: none; white-space: nowrap; transition: background-color .15s ease; }
-  .cE .ps-cta:hover { background: #fff; }
+  .cE .ps-cta:hover { background: var(--bg-soft); }
 
-  /* ===== 카드 공통 ===== */
-  .cE .hcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px 22px; display: flex; flex-direction: column; }
-  .cE .hcard-head { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
-  .cE .hcard-head h2 { font-size: var(--fs-h2); font-weight: 700; line-height: 1.4; margin: 0; }
+  /* ===== 핵심 기능 타일 4개 — 그룹 파스텔 바탕, 큰 맨 아이콘 ===== */
+  .cE .feat-tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 40px; }
+  .cE .ftile {
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0;
+    padding: 28px 20px 26px; border-radius: var(--r-md); background: var(--gp);
+    text-decoration: none; color: inherit;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .cE .ftile:hover { transform: translateY(-3px); filter: brightness(.98); }
+  .cE .ftile .ft-ic { display: grid; place-items: center; color: var(--gc); }
+  .cE .ftile .ft-ic svg { stroke-width: 1.5; }
+  .cE .ftile .ft-t { display: inline-flex; align-items: center; gap: 2px; margin-top: 16px; font-size: var(--fs-h2); font-weight: 700; line-height: 1.4; color: var(--gd); }
+  .cE .ftile .ft-t svg { color: var(--gc); }
+  .cE .ftile .ft-d { margin: 8px 0 0; font-size: var(--fs-body); color: var(--ink-2); line-height: 1.4; word-break: keep-all; }
+
+  /* ===== 2단: 메뉴 그룹 목록 · 공지/최근 ===== */
+  .cE .hgrid2 { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; margin-top: 20px; align-items: start; }
+
+  /* 메뉴 그룹 — 흰 가로 카드. 누르면 하위 메뉴가 펼쳐진다 */
+  .cE .grp-list { display: flex; flex-direction: column; gap: 12px; }
+  .cE .grp { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+  .cE .grp-head {
+    display: flex; align-items: center; gap: 16px; width: 100%; padding: 18px 22px;
+    background: #fff; border: none; font-family: inherit; text-align: left; cursor: pointer; color: inherit;
+    transition: background-color .15s ease;
+  }
+  .cE .grp-head:hover { background: var(--gp); }
+  /* 그룹 아이콘 — 그룹 파스텔의 둥근 네모 위에 */
+  .cE .grp-head .gh-ic { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--gp); color: var(--gc); }
+  .cE .grp-head .gh-ic svg { stroke-width: 1.7; }
+  .cE .grp-head .gh-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .cE .grp-head h3 { margin: 0; font-size: var(--fs-h2); font-weight: 700; line-height: 1.4; color: var(--ink); }
+  .cE .grp-head .gh-d { font-size: var(--fs-body); color: var(--ink-2); line-height: 1.4; }
+  .cE .grp-head .gh-go { flex: none; color: var(--ink-4); transition: transform .2s ease, color .15s ease; }
+  .cE .grp-head[aria-expanded="true"] .gh-go { transform: rotate(180deg); color: var(--gc); }
+  .cE .grp-links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 22px 18px; }
+  .cE .grp-links[hidden] { display: none; }
+  .cE .grp-links a {
+    display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; border-radius: var(--r-pill);
+    background: var(--gp); color: var(--gd); text-decoration: none;
+    font-size: var(--fs-body); font-weight: 600; line-height: 1.4;
+    transition: filter .15s ease;
+  }
+  .cE .grp-links a:hover { filter: brightness(.96); }
+  .cE .grp-links a svg { color: var(--gc); }
+
+  /* ===== 카드 공통 (공지사항 · 최근 업무) ===== */
+  .cE .hside { display: flex; flex-direction: column; gap: 16px; }
+  .cE .hcard { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 22px 24px; display: flex; flex-direction: column; }
+  .cE .hcard-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .cE .hcard-head h2 { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-h2); font-weight: 700; line-height: 1.4; margin: 0; }
+  .cE .hcard-head h2 svg { color: var(--bobi-brand, #42BAFF); }
   .cE .hcard-head .more { margin-left: auto; font-size: var(--fs-option); font-weight: 600; line-height: 1.4; color: var(--ink-3); text-decoration: none; display: inline-flex; align-items: center; gap: 2px; }
   .cE .hcard-head .more:hover { color: var(--ink); }
 
-  /* ===== 2단: 최근 작업 · 즐겨찾는 기능 ===== */
-  .cE .hgrid2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; margin-top: 48px; align-items: stretch; }
-
   .cE .rec-list { display: flex; flex-direction: column; }
-  .cE .rec-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .cE .rec-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
   .cE .rec-row:first-child { border-top: none; padding-top: 0; }
-  .cE .rec-row .rc-ic { width: 32px; height: 32px; flex: none; border-radius: 9px; display: grid; place-items: center; background: var(--gp); color: var(--gc); }
+  .cE .rec-row:last-child { padding-bottom: 0; }
+  .cE .rec-row .rc-ic { width: 24px; flex: none; display: grid; place-items: center; color: var(--gc); }
+  .cE .rec-row .rc-ic svg { stroke-width: 1.6; }
   .cE .rec-row .rc-t { flex: 1; min-width: 0; font-size: var(--fs-body); font-weight: 600; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cE .rec-row .rc-d { flex: none; font-size: var(--fs-option); color: var(--ink-4); font-weight: 600; line-height: 1.4; }
   .cE .rec-row:hover .rc-t { color: var(--gd); }
 
-  .cE .fav-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
-  .cE .fav {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-    padding: 16px 8px; border-radius: var(--r-md); border: 1px solid var(--line);
-    text-decoration: none; color: var(--ink-2); text-align: center;
-    transition: border-color .15s ease, background-color .15s ease, transform .15s ease;
-  }
-  .cE .fav:hover { border-color: var(--gs); background: var(--gp); color: var(--gd); transform: translateY(-2px); }
-  .cE .fav .fv-ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--gp); color: var(--gc); }
-  .cE .fav .fv-l { font-size: var(--fs-option); font-weight: 700; line-height: 1.4; }
-
-  /* ===== 3열: 기능 그룹 카드 ===== */
-  .cE .hgrid3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; margin-top: 48px; align-items: start; }
-  .cE .gcard { background: var(--gp); border: 1px solid var(--gs); border-radius: var(--r-lg); padding: 18px 20px; }
-  .cE .gcard-head { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-  .cE .gcard-head .gh-ic { width: 34px; height: 34px; flex: none; border-radius: 10px; display: grid; place-items: center; background: #fff; color: var(--gc); }
-  .cE .gcard-head h3 { font-size: var(--fs-h2); font-weight: 700; line-height: 1.4; margin: 0; color: var(--gd); }
-  .cE .gcard-head .gh-go { margin-left: auto; color: var(--gc); }
-  .cE .gcard-links { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
-  .cE .gcard-links a {
-    display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: var(--r-sm);
-    background: rgba(255,255,255,.72); text-decoration: none; color: var(--ink-2);
-    font-size: var(--fs-body); font-weight: 600; line-height: 1.4;
-    transition: background-color .15s ease, color .15s ease;
-  }
-  .cE .gcard-links a:hover { background: #fff; color: var(--gd); }
-  .cE .gcard-links a .gl-go { margin-left: auto; color: var(--ink-4); }
-  .cE .gcard-links a:hover .gl-go { color: var(--gc); }
-
-  /* 공지사항 — 그룹 색을 쓰지 않는 공용 카드 */
   .cE .nlist { display: flex; flex-direction: column; }
-  .cE .nrow { display: flex; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); text-decoration: none; color: inherit; align-items: flex-start; }
+  .cE .nrow { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); text-decoration: none; color: inherit; align-items: flex-start; }
   .cE .nrow:first-child { border-top: none; padding-top: 0; }
+  .cE .nrow:last-child { padding-bottom: 0; }
   .cE .nrow:hover .nt { color: var(--bobi-brand-deep, #1C50A1); }
   .cE .ninfo { min-width: 0; flex: 1; display: flex; flex-direction: column; }
   .cE .nt { font-size: var(--fs-body); font-weight: 600; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cE .nd { font-size: var(--fs-option); color: var(--ink-4); line-height: 1.4; margin-top: 3px; }
   .cE .ntag { flex: none; font-size: var(--fs-option); font-weight: 700; line-height: 1.4; padding: 3px 9px; border-radius: var(--r-pill); background: var(--st-idle-bg); color: var(--st-idle); }
   .cE .ntag.imp { background: var(--bobi-brand-pale, #EEF9FF); color: var(--bobi-brand-deep, #1C50A1); }
+  .cE .ntag.upd { background: var(--st-ok-bg); color: var(--st-ok); }
   .cE .ntag.edu { background: var(--g-library-pale); color: var(--g-library-deep); }
 
   /* ===== 반응형 ===== */
   @media (max-width: 1320px) {
-    .cE .hstats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .cE .hgrid2 { grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; }
+    .cE .tb-item { padding: 4px 12px; gap: 8px; }
   }
   @media (max-width: 960px) {
     .cE .plan-strip { display: none; }
@@ -171,14 +180,31 @@
     .cE .etop h1 { white-space: normal; }
     .cE .etop .smart-cta { align-self: flex-start; }
 
-    .cE .home-hero { flex-direction: column; align-items: stretch; gap: 16px; padding: 20px; }
-    .cE .hh-mascot-wrap { width: 104px; height: 104px; align-self: flex-end; margin-top: -84px; }
-    .cE .hh-mascot { width: 74px; height: 64px; }
-    .cE .hh-acts { margin-top: 16px; }
+    /* 일러스트는 오른쪽 아래에 작게 — 본문은 위로 올려 겹치지 않게 */
+    .cE .home-hero { flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding: 20px 20px 124px; }
+    .cE .hh-main { padding-right: 0; }
+    .cE .hh-illust { right: 8px; bottom: -14px; height: 150px; }
+    .cE .hh-cloud.c2, .cE .hh-cloud.c3 { display: none; }
+    .cE .hh-cloud.c1 { left: -20px; width: 150px; top: 8px; }
+    .cE .hh-hill.h1 { bottom: -120px; height: 160px; right: 20%; }
+    .cE .hh-hill.h2 { bottom: -130px; height: 170px; left: 30%; }
 
-    .cE .hstats { grid-template-columns: minmax(0,1fr); gap: 10px; margin-top: 16px; }
-    .cE .hgrid2, .cE .hgrid3 { grid-template-columns: minmax(0,1fr); gap: 14px; margin-top: 28px; }
-    .cE .fav-grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+    .cE .today-bar { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 16px; }
+    .cE .tb-items { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px 0; }
+    .cE .tb-item { padding: 6px 10px; border-left: none; }
+    .cE .tb-item .ti-v { font-size: var(--fs-body); }
+
+    .cE .feat-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 28px; }
+    .cE .ftile { padding: 20px 14px 18px; }
+    .cE .ftile .ft-t { font-size: var(--fs-body); margin-top: 12px; }
+    .cE .ftile .ft-d { font-size: var(--fs-option); margin-top: 6px; }
+
+    .cE .hgrid2 { grid-template-columns: minmax(0,1fr); gap: 14px; margin-top: 28px; }
+    .cE .grp-head { padding: 14px 16px; gap: 12px; }
+    .cE .grp-head h3 { font-size: var(--fs-body); }
+    .cE .grp-head .gh-d { font-size: var(--fs-option); }
+    .cE .grp-links { padding: 0 16px 14px; }
+    .cE .hcard { padding: 18px 16px; }
   }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
@@ -187,6 +213,28 @@
 <body>
 
 <div id="icons-host"></div>
+<!-- 핵심 기능 타일용 솔리드 아이콘 — 면은 그룹색(currentColor), 안쪽 기호는 흰색. 이 페이지에서만 쓴다 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="is-report" viewBox="0 0 48 48">
+    <path d="M12 6h17l9 9v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="currentColor"/>
+    <path d="M29 6v9h9z" fill="#fff" opacity=".55"/>
+    <path d="M15 23h18M15 29h18M15 35h11" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="is-shield" viewBox="0 0 48 48">
+    <path d="M24 4 41 10.5V23c0 10.5-7.3 18.5-17 21-9.7-2.5-17-10.5-17-21V10.5z" fill="currentColor"/>
+    <path d="m16.5 24 5.5 5.5L32 19" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  <symbol id="is-search" viewBox="0 0 48 48">
+    <circle cx="21" cy="21" r="15" fill="currentColor"/>
+    <path d="M32.5 32.5 42 42" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <path d="m14.5 21.5 4.5 4.5 8.5-9" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  <symbol id="is-won" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="20" fill="currentColor"/>
+    <path d="m13.5 17 3.6 13 4.4-10.5L25.9 30l3.6-13" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(2.5 0)"/>
+    <path d="M14 24.5h20" stroke="#fff" stroke-width="2.6" stroke-linecap="round" transform="translate(0 0)"/>
+  </symbol>
+</svg>
 
 <div class="layout">
 <div class="cA cE bobi">
@@ -202,59 +250,41 @@
 
     <!-- ===== 히어로 ===== -->
     <section class="home-hero">
+      <svg class="hh-cloud c1" viewBox="0 0 220 90" aria-hidden="true"><circle cx="60" cy="58" r="32" fill="currentColor"/><circle cx="104" cy="44" r="40" fill="currentColor"/><circle cx="154" cy="58" r="32" fill="currentColor"/><rect x="40" y="58" width="140" height="32" rx="16" fill="currentColor"/></svg>
+      <svg class="hh-cloud c2" viewBox="0 0 220 90" aria-hidden="true"><circle cx="60" cy="58" r="32" fill="currentColor"/><circle cx="104" cy="44" r="40" fill="currentColor"/><circle cx="154" cy="58" r="32" fill="currentColor"/><rect x="40" y="58" width="140" height="32" rx="16" fill="currentColor"/></svg>
+      <svg class="hh-cloud c3" viewBox="0 0 220 90" aria-hidden="true"><circle cx="60" cy="58" r="32" fill="currentColor"/><circle cx="104" cy="44" r="40" fill="currentColor"/><circle cx="154" cy="58" r="32" fill="currentColor"/><rect x="40" y="58" width="140" height="32" rx="16" fill="currentColor"/></svg>
+      <span class="hh-hill h1"></span>
+      <span class="hh-hill h2"></span>
+      <img class="hh-illust" src="assets/bobi-hero-desk.svg" alt="" />
       <div class="hh-main">
         <span class="hh-date"><svg class="ic-svg" width="13" height="13"><use href="#i-calendar"/></svg><span id="hh-date-txt">—</span></span>
-        <h2 class="hh-title">오늘 할 일을 바로 시작하세요</h2>
-        <p class="hh-desc">진료기록 리포트, 보장분석, 보험금청구를 한 곳에서 처리합니다.</p>
-        <div class="hh-acts">
-          <a class="hh-cta" href="pages/report/new.html" data-quota="report">
-            <svg class="ic-svg" width="17" height="17"><use href="#i-file-text"/></svg>
-            새 리포트 만들기
-          </a>
-          <a class="hh-sub" href="pages/coverage/new.html">
-            <svg class="ic-svg" width="17" height="17"><use href="#i-shield"/></svg>
-            보장분석 실행
-          </a>
-        </div>
+        <h2 class="hh-title">오늘도 보비와 함께!</h2>
+        <p class="hh-desc">보험 업무가 더 쉽고 똑똑해지는 하루, 지금 할 일을 확인하고 바로 시작해요.</p>
       </div>
-      <span class="hh-mascot-wrap"><img class="hh-mascot" src="assets/bobi-mascot.svg" alt="" /></span>
     </section>
 
-    <!-- ===== 업무 현황 ===== -->
-    <div class="hstats">
-      <a class="hstat" data-g="customer" href="pages/customer/list.html">
-        <span class="hs-ic"><svg class="ic-svg" width="21" height="21"><use href="#i-users"/></svg></span>
-        <span class="hs-txt">
-          <span class="hs-l">관리 고객</span>
-          <span class="hs-v">3,045<small>명</small></span>
-          <span class="hs-d">이번 주 신규 24명</span>
-        </span>
-      </a>
-      <a class="hstat" data-g="report" href="pages/report/history.html">
-        <span class="hs-ic"><svg class="ic-svg" width="21" height="21"><use href="#i-file-text"/></svg></span>
-        <span class="hs-txt">
-          <span class="hs-l">이번 달 리포트</span>
-          <span class="hs-v">12<small>건</small></span>
-          <span class="hs-d">전월 대비 +3건</span>
-        </span>
-      </a>
-      <a class="hstat" data-g="unclaimed" href="pages/unclaimed/history.html">
-        <span class="hs-ic"><svg class="ic-svg" width="21" height="21"><use href="#i-search-check"/></svg></span>
-        <span class="hs-txt">
-          <span class="hs-l">미청구 탐색</span>
-          <span class="hs-v">7<small>건</small></span>
-          <span class="hs-d">확인 대기</span>
-        </span>
-      </a>
-      <a class="hstat" data-g="ai" href="pages/jjaepity/index.html">
-        <span class="hs-ic"><svg class="ic-svg" width="21" height="21"><use href="#i-wing"/></svg></span>
-        <span class="hs-txt">
-          <span class="hs-l">째피티 사용</span>
-          <span class="hs-v">18<small>회</small></span>
-          <span class="hs-d">이번 주 +5회</span>
-        </span>
-      </a>
-    </div>
+    <!-- ===== 오늘의 업무 현황 ===== -->
+    <section class="today-bar" aria-label="오늘의 업무 현황">
+      <span class="tb-l"><svg class="ic-svg" width="18" height="18"><use href="#i-trending-up"/></svg>오늘의 업무 현황</span>
+      <div class="tb-items">
+        <a class="tb-item" data-g="customer" href="pages/customer/list.html">
+          <span class="ti-ic"><svg class="ic-svg" width="28" height="28"><use href="#i-users"/></svg></span>
+          <span class="ti-txt"><span class="ti-l">관리 고객</span><span class="ti-v">3,045<small>명</small></span></span>
+        </a>
+        <a class="tb-item" data-g="report" href="pages/report/history.html">
+          <span class="ti-ic"><svg class="ic-svg" width="28" height="28"><use href="#i-file-text"/></svg></span>
+          <span class="ti-txt"><span class="ti-l">이번 달 리포트</span><span class="ti-v">12<small>건</small></span></span>
+        </a>
+        <a class="tb-item" data-g="unclaimed" href="pages/unclaimed/history.html">
+          <span class="ti-ic"><svg class="ic-svg" width="28" height="28"><use href="#i-search-check"/></svg></span>
+          <span class="ti-txt"><span class="ti-l">미청구 확인 대기</span><span class="ti-v">7<small>건</small></span></span>
+        </a>
+        <a class="tb-item" data-g="claim" href="pages/claim/list.html">
+          <span class="ti-ic"><svg class="ic-svg" width="28" height="28"><use href="#i-won"/></svg></span>
+          <span class="ti-txt"><span class="ti-l">청구 진행 중</span><span class="ti-v">3<small>건</small></span></span>
+        </a>
+      </div>
+    </section>
 
     <!-- ===== 플랜 잔여 사용량 스트립 ===== -->
     <section class="plan-strip" id="plan-strip">
@@ -269,174 +299,159 @@
       </a>
     </section>
 
-    <!-- ===== 최근 작업 · 즐겨찾는 기능 ===== -->
-    <div class="hgrid2">
-      <section class="hcard">
-        <div class="hcard-head">
-          <h2>최근 작업</h2>
-          <a class="more" href="pages/report/history.html">전체보기 <svg class="ic-svg" width="12" height="12"><use href="#i-chevron-right"/></svg></a>
-        </div>
-        <div class="rec-list">
-          <a class="rec-row" data-g="coverage" href="pages/coverage/result.html">
-            <span class="rc-ic"><svg class="ic-svg" width="16" height="16"><use href="#i-shield"/></svg></span>
-            <span class="rc-t">홍길동님 보장분석 리포트 생성</span>
-            <span class="rc-d">1시간 전</span>
-          </a>
-          <a class="rec-row" data-g="claim" href="pages/claim/list.html">
-            <span class="rc-ic"><svg class="ic-svg" width="16" height="16"><use href="#i-won"/></svg></span>
-            <span class="rc-t">보험금청구 접수 3건</span>
-            <span class="rc-d">2시간 전</span>
-          </a>
-          <a class="rec-row" data-g="unclaimed" href="pages/unclaimed/history.html">
-            <span class="rc-ic"><svg class="ic-svg" width="16" height="16"><use href="#i-search-check"/></svg></span>
-            <span class="rc-t">미청구보험금 조회 — 김미래님</span>
-            <span class="rc-d">3시간 전</span>
-          </a>
-          <a class="rec-row" data-g="report" href="pages/report/main.html">
-            <span class="rc-ic"><svg class="ic-svg" width="16" height="16"><use href="#i-file-text"/></svg></span>
-            <span class="rc-t">진료기록 리포트 발급 — 이보험님</span>
-            <span class="rc-d">4시간 전</span>
-          </a>
-          <a class="rec-row" data-g="customer" href="pages/customer/detail.html">
-            <span class="rc-ic"><svg class="ic-svg" width="16" height="16"><use href="#i-note"/></svg></span>
-            <span class="rc-t">고객 상담 메모 등록 — 정미연님</span>
-            <span class="rc-d">어제</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="hcard">
-        <div class="hcard-head">
-          <h2>자주 쓰는 기능</h2>
-        </div>
-        <div class="fav-grid">
-          <a class="fav" data-g="coverage" href="pages/coverage/new.html">
-            <span class="fv-ic"><svg class="ic-svg" width="19" height="19"><use href="#i-shield"/></svg></span>
-            <span class="fv-l">보장분석</span>
-          </a>
-          <a class="fav" data-g="report" href="pages/report/new.html" data-quota="report">
-            <span class="fv-ic"><svg class="ic-svg" width="19" height="19"><use href="#i-file-text"/></svg></span>
-            <span class="fv-l">리포트 생성</span>
-          </a>
-          <a class="fav" data-g="unclaimed" href="pages/unclaimed/new.html" data-quota="unclaimed">
-            <span class="fv-ic"><svg class="ic-svg" width="19" height="19"><use href="#i-search-check"/></svg></span>
-            <span class="fv-l">미청구 찾기</span>
-          </a>
-          <a class="fav" data-g="claim" href="pages/claim/new.html">
-            <span class="fv-ic"><svg class="ic-svg" width="19" height="19"><use href="#i-won"/></svg></span>
-            <span class="fv-l">보험금청구</span>
-          </a>
-          <a class="fav" data-g="customer" href="pages/customer/list.html">
-            <span class="fv-ic"><svg class="ic-svg" width="19" height="19"><use href="#i-users"/></svg></span>
-            <span class="fv-l">고객 리스트</span>
-          </a>
-          <a class="fav" data-g="customer" href="pages/customer/new.html">
-            <span class="fv-ic"><svg class="ic-svg" width="19" height="19"><use href="#i-plus"/></svg></span>
-            <span class="fv-l">고객 등록</span>
-          </a>
-          <a class="fav" data-g="consult" href="pages/consult/index.html">
-            <span class="fv-ic"><svg class="ic-svg" width="19" height="19"><use href="#i-trending-up"/></svg></span>
-            <span class="fv-l">재무상담</span>
-          </a>
-          <a class="fav" data-g="library" href="pages/library/index.html">
-            <span class="fv-ic"><svg class="ic-svg" width="19" height="19"><use href="#i-folder"/></svg></span>
-            <span class="fv-l">자료실</span>
-          </a>
-        </div>
-      </section>
+    <!-- ===== 핵심 기능 타일 ===== -->
+    <div class="feat-tiles">
+      <a class="ftile" data-g="report" href="pages/report/new.html" data-quota="report">
+        <span class="ft-ic"><svg width="52" height="52" viewBox="0 0 48 48"><use href="#is-report"/></svg></span>
+        <span class="ft-t">진료기록 리포트<svg class="ic-svg" width="18" height="18"><use href="#i-chevron-right"/></svg></span>
+        <p class="ft-d">진료내역을 분석해 보장 이슈를 확인해요.</p>
+      </a>
+      <a class="ftile" data-g="coverage" href="pages/coverage/new.html">
+        <span class="ft-ic"><svg width="52" height="52" viewBox="0 0 48 48"><use href="#is-shield"/></svg></span>
+        <span class="ft-t">보장분석<svg class="ic-svg" width="18" height="18"><use href="#i-chevron-right"/></svg></span>
+        <p class="ft-d">보장 현황을 진단하고 보완 포인트를 찾아요.</p>
+      </a>
+      <a class="ftile" data-g="unclaimed" href="pages/unclaimed/new.html" data-quota="unclaimed">
+        <span class="ft-ic"><svg width="52" height="52" viewBox="0 0 48 48"><use href="#is-search"/></svg></span>
+        <span class="ft-t">미청구보험금<svg class="ic-svg" width="18" height="18"><use href="#i-chevron-right"/></svg></span>
+        <p class="ft-d">놓친 보험금을 간편하게 찾아요.</p>
+      </a>
+      <a class="ftile" data-g="claim" href="pages/claim/new.html">
+        <span class="ft-ic"><svg width="52" height="52" viewBox="0 0 48 48"><use href="#is-won"/></svg></span>
+        <span class="ft-t">보험금청구<svg class="ic-svg" width="18" height="18"><use href="#i-chevron-right"/></svg></span>
+        <p class="ft-d">필요한 서류와 함께 보험금을 청구해요.</p>
+      </a>
     </div>
 
-    <!-- ===== 기능 그룹 ===== -->
-    <div class="hgrid3">
-      <section class="gcard" data-g="customer">
-        <a class="gcard-head" href="pages/customer/list.html">
-          <span class="gh-ic"><svg class="ic-svg" width="18" height="18"><use href="#i-users"/></svg></span>
-          <h3>고객관리</h3>
-          <svg class="ic-svg gh-go" width="18" height="18"><use href="#i-chevron-right"/></svg>
-        </a>
-        <div class="gcard-links">
-          <a href="pages/customer/list.html">고객 리스트 조회<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-          <a href="pages/customer/new.html">고객 등록<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-          <a href="pages/customer/detail.html">상담·접촉 이력<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-        </div>
-      </section>
+    <!-- ===== 메뉴 그룹 · 공지/최근 ===== -->
+    <div class="hgrid2">
+      <div class="grp-list" id="grp-list">
+        <section class="grp" data-g="customer">
+          <button class="grp-head" type="button" aria-expanded="false" aria-controls="grp-customer">
+            <span class="gh-ic"><svg class="ic-svg" width="26" height="26"><use href="#i-users"/></svg></span>
+            <span class="gh-txt"><h3>고객관리</h3><span class="gh-d">고객 정보, 계약, 일정, 메모를 한 곳에서 관리해요.</span></span>
+            <svg class="ic-svg gh-go" width="20" height="20"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="grp-links" id="grp-customer" hidden>
+            <a href="pages/customer/list.html">고객 리스트 조회<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+            <a href="pages/customer/new.html">고객 등록<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+            <a href="pages/customer/detail.html">상담·접촉 이력<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+          </div>
+        </section>
 
-      <section class="gcard" data-g="coverage">
-        <a class="gcard-head" href="pages/coverage/history.html">
-          <span class="gh-ic"><svg class="ic-svg" width="18" height="18"><use href="#i-shield"/></svg></span>
-          <h3>분석·상담</h3>
-          <svg class="ic-svg gh-go" width="18" height="18"><use href="#i-chevron-right"/></svg>
-        </a>
-        <div class="gcard-links">
-          <a href="pages/coverage/history.html">보장분석<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-          <a href="pages/report/history.html">진료기록 리포트<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-          <a href="pages/consult/index.html">재무상담<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-        </div>
-      </section>
+        <section class="grp" data-g="coverage">
+          <button class="grp-head" type="button" aria-expanded="false" aria-controls="grp-coverage">
+            <span class="gh-ic"><svg class="ic-svg" width="26" height="26"><use href="#i-shield"/></svg></span>
+            <span class="gh-txt"><h3>분석·상담</h3><span class="gh-d">보장분석, 리포트, 상담자료로 설계와 상담을 더 쉽게!</span></span>
+            <svg class="ic-svg gh-go" width="20" height="20"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="grp-links" id="grp-coverage" hidden>
+            <a href="pages/coverage/history.html">보장분석<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+            <a href="pages/report/history.html">진료기록 리포트<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+            <a href="pages/consult/index.html">재무상담<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+          </div>
+        </section>
 
-      <section class="gcard" data-g="claim">
-        <a class="gcard-head" href="pages/claim/list.html">
-          <span class="gh-ic"><svg class="ic-svg" width="18" height="18"><use href="#i-won"/></svg></span>
-          <h3>계약·보험금</h3>
-          <svg class="ic-svg gh-go" width="18" height="18"><use href="#i-chevron-right"/></svg>
-        </a>
-        <div class="gcard-links">
-          <a href="pages/unclaimed/history.html">미청구보험금 찾기<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-          <a href="pages/claim/new.html">보험금청구 접수<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-          <a href="pages/claim/list.html">청구 진행 현황<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-        </div>
-      </section>
+        <section class="grp" data-g="claim">
+          <button class="grp-head" type="button" aria-expanded="false" aria-controls="grp-claim">
+            <span class="gh-ic"><svg class="ic-svg" width="26" height="26"><use href="#i-won"/></svg></span>
+            <span class="gh-txt"><h3>보험금 관리</h3><span class="gh-d">미청구보험금 조회부터 보험금 청구까지 한 번에!</span></span>
+            <svg class="ic-svg gh-go" width="20" height="20"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="grp-links" id="grp-claim" hidden>
+            <a href="pages/unclaimed/history.html">미청구보험금 찾기<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+            <a href="pages/claim/new.html">보험금청구 접수<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+            <a href="pages/claim/list.html">청구 진행 현황<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+          </div>
+        </section>
 
-      <section class="gcard" data-g="ai">
-        <a class="gcard-head" href="pages/jjaepity/index.html">
-          <span class="gh-ic"><svg class="ic-svg" width="18" height="18"><use href="#i-wing"/></svg></span>
-          <h3>AI 업무지원</h3>
-          <svg class="ic-svg gh-go" width="18" height="18"><use href="#i-chevron-right"/></svg>
-        </a>
-        <div class="gcard-links">
-          <a href="pages/jjaepity/index.html">째피티에게 묻기<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-          <a href="pages/jjaepity/index.html">상담 내용 요약<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-          <a href="pages/jjaepity/index.html">안내문구 만들기<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-        </div>
-      </section>
+        <section class="grp" data-g="ai">
+          <button class="grp-head" type="button" aria-expanded="false" aria-controls="grp-ai">
+            <span class="gh-ic"><svg class="ic-svg" width="26" height="26"><use href="#i-wing"/></svg></span>
+            <span class="gh-txt"><h3>AI 업무지원</h3><span class="gh-d">상담 요약, 제안서, 안내문까지 AI로 더 빠르고 똑똑하게!</span></span>
+            <svg class="ic-svg gh-go" width="20" height="20"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="grp-links" id="grp-ai" hidden>
+            <a href="pages/jjaepity/index.html">째피티에게 묻기<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+            <a href="pages/jjaepity/index.html">상담 내용 요약<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+            <a href="pages/jjaepity/index.html">안내문구 만들기<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+          </div>
+        </section>
 
-      <section class="gcard" data-g="library">
-        <a class="gcard-head" href="pages/library/index.html">
-          <span class="gh-ic"><svg class="ic-svg" width="18" height="18"><use href="#i-folder"/></svg></span>
-          <h3>자료·교육</h3>
-          <svg class="ic-svg gh-go" width="18" height="18"><use href="#i-chevron-right"/></svg>
-        </a>
-        <div class="gcard-links">
-          <a href="pages/library/index.html">상품·영업 자료실<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-          <a href="pages/news/index.html">보험인사이트<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-          <a href="pages/news/cases.html">판례노트<svg class="ic-svg gl-go" width="15" height="15"><use href="#i-chevron-right"/></svg></a>
-        </div>
-      </section>
+        <section class="grp" data-g="library">
+          <button class="grp-head" type="button" aria-expanded="false" aria-controls="grp-library">
+            <span class="gh-ic"><svg class="ic-svg" width="26" height="26"><use href="#i-folder"/></svg></span>
+            <span class="gh-txt"><h3>자료·교육</h3><span class="gh-d">상품자료, 영업자료, 실무 교육까지 필요한 정보를 바로!</span></span>
+            <svg class="ic-svg gh-go" width="20" height="20"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="grp-links" id="grp-library" hidden>
+            <a href="pages/library/index.html">상품·영업 자료실<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+            <a href="pages/news/index.html">보험인사이트<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+            <a href="pages/news/cases.html">판례노트<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>
+          </div>
+        </section>
+      </div>
 
-      <section class="hcard">
-        <div class="hcard-head">
-          <h2>공지사항</h2>
-          <a class="more" href="#">전체보기 <svg class="ic-svg" width="12" height="12"><use href="#i-chevron-right"/></svg></a>
-        </div>
-        <div class="nlist">
-          <a class="nrow" href="#">
-            <span class="ntag imp">공지</span>
-            <span class="ninfo"><span class="nt">서비스 점검 안내 (9/10 새벽 2시~5시)</span><span class="nd">2025.07.21</span></span>
-          </a>
-          <a class="nrow" href="#">
-            <span class="ntag imp">업데이트</span>
-            <span class="ninfo"><span class="nt">스마트보비 기능이 열렸습니다</span><span class="nd">2025.07.19</span></span>
-          </a>
-          <a class="nrow" href="#">
-            <span class="ntag">필독</span>
-            <span class="ninfo"><span class="nt">개인정보 처리방침 변경 안내 (시행 10/1)</span><span class="nd">2025.07.05</span></span>
-          </a>
-          <a class="nrow" href="#">
-            <span class="ntag edu">교육</span>
-            <span class="ninfo"><span class="nt">암 보장 설계 실무 온라인 교육 (2/5)</span><span class="nd">2025.06.29</span></span>
-          </a>
-        </div>
-      </section>
+      <div class="hside">
+        <section class="hcard">
+          <div class="hcard-head">
+            <h2><svg class="ic-svg" width="18" height="18"><use href="#i-bell"/></svg>공지사항</h2>
+            <a class="more" href="#">전체보기 <svg class="ic-svg" width="12" height="12"><use href="#i-chevron-right"/></svg></a>
+          </div>
+          <div class="nlist">
+            <a class="nrow" href="#">
+              <span class="ntag imp">공지</span>
+              <span class="ninfo"><span class="nt">서비스 점검 안내 (9/10 새벽 2시~5시)</span><span class="nd">2025.07.21</span></span>
+            </a>
+            <a class="nrow" href="#">
+              <span class="ntag upd">업데이트</span>
+              <span class="ninfo"><span class="nt">스마트보비 기능이 열렸습니다</span><span class="nd">2025.07.19</span></span>
+            </a>
+            <a class="nrow" href="#">
+              <span class="ntag">필독</span>
+              <span class="ninfo"><span class="nt">개인정보 처리방침 변경 안내 (시행 10/1)</span><span class="nd">2025.07.05</span></span>
+            </a>
+            <a class="nrow" href="#">
+              <span class="ntag edu">교육</span>
+              <span class="ninfo"><span class="nt">암 보장 설계 실무 온라인 교육 (2/5)</span><span class="nd">2025.06.29</span></span>
+            </a>
+          </div>
+        </section>
+
+        <section class="hcard">
+          <div class="hcard-head">
+            <h2><svg class="ic-svg" width="18" height="18"><use href="#i-clock"/></svg>최근 업무</h2>
+            <a class="more" href="pages/report/history.html">전체보기 <svg class="ic-svg" width="12" height="12"><use href="#i-chevron-right"/></svg></a>
+          </div>
+          <div class="rec-list">
+            <a class="rec-row" data-g="coverage" href="pages/coverage/result.html">
+              <span class="rc-ic"><svg class="ic-svg" width="20" height="20"><use href="#i-shield"/></svg></span>
+              <span class="rc-t">홍길동님 보장분석 리포트 생성</span>
+              <span class="rc-d">1시간 전</span>
+            </a>
+            <a class="rec-row" data-g="claim" href="pages/claim/list.html">
+              <span class="rc-ic"><svg class="ic-svg" width="20" height="20"><use href="#i-won"/></svg></span>
+              <span class="rc-t">보험금청구 접수 3건</span>
+              <span class="rc-d">2시간 전</span>
+            </a>
+            <a class="rec-row" data-g="unclaimed" href="pages/unclaimed/history.html">
+              <span class="rc-ic"><svg class="ic-svg" width="20" height="20"><use href="#i-search-check"/></svg></span>
+              <span class="rc-t">미청구보험금 조회 — 김미래님</span>
+              <span class="rc-d">3시간 전</span>
+            </a>
+            <a class="rec-row" data-g="report" href="pages/report/main.html">
+              <span class="rc-ic"><svg class="ic-svg" width="20" height="20"><use href="#i-file-text"/></svg></span>
+              <span class="rc-t">진료기록 리포트 발급 — 이보험님</span>
+              <span class="rc-d">4시간 전</span>
+            </a>
+            <a class="rec-row" data-g="customer" href="pages/customer/detail.html">
+              <span class="rc-ic"><svg class="ic-svg" width="20" height="20"><use href="#i-note"/></svg></span>
+              <span class="rc-t">고객 상담 메모 등록 — 정미연님</span>
+              <span class="rc-d">어제</span>
+            </a>
+          </div>
+        </section>
+      </div>
     </div>
 
   </main>
@@ -478,6 +493,15 @@
         + '</div>';
     }).join('');
   })();
+
+  // 메뉴 그룹 — 머리를 누르면 하위 메뉴를 펼치고 접는다
+  document.getElementById('grp-list').addEventListener('click', function (e) {
+    var head = e.target.closest('.grp-head');
+    if (!head) return;
+    var open = head.getAttribute('aria-expanded') === 'true';
+    head.setAttribute('aria-expanded', open ? 'false' : 'true');
+    document.getElementById(head.getAttribute('aria-controls')).hidden = open;
+  });
 
   // 잔여 체크 — data-quota 붙은 링크는 잔여 없을 때 모달 열고 이동 차단
   document.querySelectorAll('[data-quota]').forEach(function (el) {

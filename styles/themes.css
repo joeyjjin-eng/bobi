@@ -28,19 +28,19 @@
   --g-report-soft:    #C2F3FF;
   --g-report-pale:    #EEF9FF;
 
-  /* 보장분석 — 코발트 */
-  --g-coverage:        #4263EB;
-  --g-coverage-bright: #8CA0F5;
-  --g-coverage-deep:   #22399E;
-  --g-coverage-soft:   #C8D2FA;
-  --g-coverage-pale:   #EDF0FE;
+  /* 보장분석 — 오렌지 */
+  --g-coverage:        #FF8E5C;
+  --g-coverage-bright: #FFC299;
+  --g-coverage-deep:   #B5522A;
+  --g-coverage-soft:   #FFD4BD;
+  --g-coverage-pale:   #FFF2EB;
 
-  /* 내고객 — 오렌지 (기존 고객 화면 색) */
-  --g-customer:        #FF8E5C;
-  --g-customer-bright: #FFC299;
-  --g-customer-deep:   #B5522A;
-  --g-customer-soft:   #FFD4BD;
-  --g-customer-pale:   #FFF2EB;
+  /* 내고객 — 코발트 */
+  --g-customer:        #4263EB;
+  --g-customer-bright: #8CA0F5;
+  --g-customer-deep:   #22399E;
+  --g-customer-soft:   #C8D2FA;
+  --g-customer-pale:   #EDF0FE;
 
   /* 미청구보험금 — 틸 (기존 미청구 화면 색) */
   --g-unclaimed:        #12D5CF;
@@ -114,14 +114,14 @@ html[data-menu="report"] {
   --theme-glow:rgba(66,186,255,.30);
 }
 html[data-menu="coverage"] {
-  --theme:var(--g-coverage); --theme-bright:var(--g-coverage-bright); --theme-hover:#2F4ED6;
+  --theme:var(--g-coverage); --theme-bright:var(--g-coverage-bright); --theme-hover:#EE7843;
   --theme-deep:var(--g-coverage-deep); --theme-soft:var(--g-coverage-soft); --theme-pale:var(--g-coverage-pale);
-  --theme-glow:rgba(66,99,235,.26);
+  --theme-glow:rgba(255,142,92,.28);
 }
 html[data-menu="customer"] {
-  --theme:var(--g-customer); --theme-bright:var(--g-customer-bright); --theme-hover:#EE7843;
+  --theme:var(--g-customer); --theme-bright:var(--g-customer-bright); --theme-hover:#2F4ED6;
   --theme-deep:var(--g-customer-deep); --theme-soft:var(--g-customer-soft); --theme-pale:var(--g-customer-pale);
-  --theme-glow:rgba(255,142,92,.28);
+  --theme-glow:rgba(66,99,235,.26);
 }
 html[data-menu="unclaimed"] {
   --theme:var(--g-unclaimed); --theme-bright:var(--g-unclaimed-bright); --theme-hover:#0BB8B3;
