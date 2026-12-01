@@ -56,12 +56,17 @@
   /* 일러스트 — 오른쪽, 하지만 가장자리에서 띄운다 */
   .cE .hh-illust { position: absolute; z-index: 1; right: 90px; bottom: -36px; height: 290px; width: auto; pointer-events: none; }
   .cE .hh-main { position: relative; z-index: 2; flex: 1; min-width: 0; padding-right: 440px; }
-  .cE .hh-date { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-option); font-weight: 700; color: var(--bobi-brand-deep, #1C50A1); background: #fff; border-radius: var(--r-pill); padding: 5px 11px; line-height: 1.4; }
-  .cE .hh-title { font-size: var(--fs-h1); font-weight: 800; line-height: 1.4; margin: 12px 0 0; color: var(--ink); }
+  .cE .hh-date { display: block; font-size: var(--fs-body); font-weight: 700; color: var(--bobi-brand-deep, #1C50A1); line-height: 1.4; }
+  .cE .hh-title { font-size: 30px; font-weight: 800; line-height: 1.4; margin: 6px 0 0; color: var(--ink); }  /* 배너 제목 — 제목1(24)보다 한 단계 크게 */
   .cE .hh-desc { font-size: var(--fs-body); color: var(--ink-2); line-height: 1.4; margin: 6px 0 0; word-break: keep-all; }
 
+  /* ===== 세로 간격 규칙 =====
+     블록은 카드 테두리·틴트로 이미 구분되므로 블록 사이 간격은 20px 하나로 일정하게 둔다.
+     한 덩어리로 읽혀야 하는 메뉴 그룹 카드 5장만 8px로 붙인다. */
+  .cE .sp-block { margin-top: 20px; }
+
   /* ===== 오늘의 업무 현황 — 흰 바탕 바, 항목마다 컬러 맨 아이콘 ===== */
-  .cE .today-bar { display: flex; align-items: center; gap: 18px; margin-top: 16px; padding: 14px 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .cE .today-bar { display: flex; align-items: center; gap: 18px; padding: 14px 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); }
   .cE .tb-l { display: inline-flex; align-items: center; gap: 8px; flex: none; font-size: var(--fs-body); font-weight: 700; color: var(--ink); line-height: 1.4; }
   .cE .tb-l svg { color: var(--bobi-brand, #42BAFF); }
   .cE .tb-items { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); flex: 1; min-width: 0; }
@@ -75,7 +80,7 @@
   .cE .tb-item:hover .ti-v { color: var(--gd); }
 
   /* ===== 플랜 잔여 사용량 스트립 (컴팩트) ===== */
-  .cE .plan-strip { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 14px; margin-top: 12px; display: flex; align-items: center; gap: 14px; }
+  .cE .plan-strip { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 14px; margin-top: 20px; display: flex; align-items: center; gap: 14px; }
   .cE .ps-l { display: inline-flex; align-items: center; gap: 6px; background: var(--bobi-brand-pale, #EEF9FF); color: var(--bobi-brand-deep, #1C50A1); border-radius: var(--r-pill); padding: 4px 10px; font-size: var(--fs-option); font-weight: 700; line-height: 1.4; flex: none; }
   .cE .ps-l svg { color: var(--bobi-brand, #42BAFF); }
   .cE .ps-quotas { display: flex; flex: 1; min-width: 0; gap: 0; }
@@ -92,7 +97,7 @@
   .cE .ps-cta:hover { background: var(--bg-soft); }
 
   /* ===== 핵심 기능 타일 4개 — 그룹 파스텔 바탕, 큰 맨 아이콘 ===== */
-  .cE .feat-tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 40px; }
+  .cE .feat-tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
   .cE .ftile {
     display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0;
     padding: 28px 20px 26px; border-radius: var(--r-md); background: var(--gp);
@@ -107,10 +112,10 @@
   .cE .ftile .ft-d { margin: 8px 0 0; font-size: var(--fs-body); color: var(--ink-2); line-height: 1.4; word-break: keep-all; }
 
   /* ===== 2단: 메뉴 그룹 목록 · 공지/최근 ===== */
-  .cE .hgrid2 { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; margin-top: 20px; align-items: start; }
+  .cE .hgrid2 { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
 
   /* 메뉴 그룹 — 흰 가로 카드. 누르면 하위 메뉴가 펼쳐진다 */
-  .cE .grp-list { display: flex; flex-direction: column; gap: 12px; }
+  .cE .grp-list { display: flex; flex-direction: column; gap: 8px; }
   .cE .grp { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
   .cE .grp-head {
     display: flex; align-items: center; gap: 16px; width: 100%; padding: 18px 22px;
@@ -138,7 +143,7 @@
   .cE .grp-links a svg { color: var(--gc); }
 
   /* ===== 카드 공통 (공지사항 · 최근 업무) ===== */
-  .cE .hside { display: flex; flex-direction: column; gap: 16px; }
+  .cE .hside { display: flex; flex-direction: column; gap: 20px; }
   .cE .hcard { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 22px 24px; display: flex; flex-direction: column; }
   .cE .hcard-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
   .cE .hcard-head h2 { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-h2); font-weight: 700; line-height: 1.4; margin: 0; }
@@ -176,6 +181,8 @@
   }
   @media (max-width: 960px) {
     .cE .plan-strip { display: none; }
+    .cE .sp-block { margin-top: 16px; }
+    .cE .hside { gap: 16px; }
     .cE .etop { flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 16px; }
     .cE .etop h1 { white-space: normal; }
     .cE .etop .smart-cta { align-self: flex-start; }
@@ -183,6 +190,7 @@
     /* 일러스트는 오른쪽 아래에 작게 — 본문은 위로 올려 겹치지 않게 */
     .cE .home-hero { flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding: 20px 20px 124px; }
     .cE .hh-main { padding-right: 0; }
+    .cE .hh-title { font-size: var(--fs-h1); }
     .cE .hh-illust { right: 8px; bottom: -14px; height: 150px; }
     .cE .hh-cloud.c2, .cE .hh-cloud.c3 { display: none; }
     .cE .hh-cloud.c1 { left: -20px; width: 150px; top: 8px; }
@@ -194,12 +202,12 @@
     .cE .tb-item { padding: 6px 10px; border-left: none; }
     .cE .tb-item .ti-v { font-size: var(--fs-body); }
 
-    .cE .feat-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 28px; }
+    .cE .feat-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
     .cE .ftile { padding: 20px 14px 18px; }
     .cE .ftile .ft-t { font-size: var(--fs-body); margin-top: 12px; }
     .cE .ftile .ft-d { font-size: var(--fs-option); margin-top: 6px; }
 
-    .cE .hgrid2 { grid-template-columns: minmax(0,1fr); gap: 14px; margin-top: 28px; }
+    .cE .hgrid2 { grid-template-columns: minmax(0,1fr); gap: 14px; }
     .cE .grp-head { padding: 14px 16px; gap: 12px; }
     .cE .grp-head h3 { font-size: var(--fs-body); }
     .cE .grp-head .gh-d { font-size: var(--fs-option); }
@@ -257,14 +265,14 @@
       <span class="hh-hill h2"></span>
       <img class="hh-illust" src="assets/bobi-hero-desk.svg" alt="" />
       <div class="hh-main">
-        <span class="hh-date"><svg class="ic-svg" width="13" height="13"><use href="#i-calendar"/></svg><span id="hh-date-txt">—</span></span>
+        <span class="hh-date" id="hh-date-txt">—</span>
         <h2 class="hh-title">오늘도 보비와 함께!</h2>
         <p class="hh-desc">보험 업무가 더 쉽고 똑똑해지는 하루, 지금 할 일을 확인하고 바로 시작해요.</p>
       </div>
     </section>
 
     <!-- ===== 오늘의 업무 현황 ===== -->
-    <section class="today-bar" aria-label="오늘의 업무 현황">
+    <section class="today-bar sp-block" aria-label="오늘의 업무 현황">
       <span class="tb-l"><svg class="ic-svg" width="18" height="18"><use href="#i-trending-up"/></svg>오늘의 업무 현황</span>
       <div class="tb-items">
         <a class="tb-item" data-g="customer" href="pages/customer/list.html">
@@ -300,7 +308,7 @@
     </section>
 
     <!-- ===== 핵심 기능 타일 ===== -->
-    <div class="feat-tiles">
+    <div class="feat-tiles sp-block">
       <a class="ftile" data-g="report" href="pages/report/new.html" data-quota="report">
         <span class="ft-ic"><svg width="52" height="52" viewBox="0 0 48 48"><use href="#is-report"/></svg></span>
         <span class="ft-t">진료기록 리포트<svg class="ic-svg" width="18" height="18"><use href="#i-chevron-right"/></svg></span>
@@ -324,7 +332,7 @@
     </div>
 
     <!-- ===== 메뉴 그룹 · 공지/최근 ===== -->
-    <div class="hgrid2">
+    <div class="hgrid2 sp-block">
       <div class="grp-list" id="grp-list">
         <section class="grp" data-g="customer">
           <button class="grp-head" type="button" aria-expanded="false" aria-controls="grp-customer">
@@ -471,9 +479,9 @@
     document.getElementById('ps-plan-label').textContent = plan.label + ' 플랜';
 
     var d = window.getToday ? window.getToday() : new Date();
-    var DAY = ['일', '월', '화', '수', '목', '금', '토'];
+    var DAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
     document.getElementById('hh-date-txt').textContent =
-      (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DAY[d.getDay()] + ')';
+      (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAY[d.getDay()];
 
     var features = ['report', 'unclaimed', 'jjaepity'];
     var host = document.getElementById('ps-quotas');
