@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-menu="coverage">
+<html lang="ko">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,7 +9,6 @@
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 </script>
 <link rel="stylesheet" href="../../styles/tokens.css" />
-<link rel="stylesheet" href="../../styles/themes.css" />
 <link rel="stylesheet" href="../../styles/concept-a.css" />
 <link rel="stylesheet" href="../../styles/concept-e.css" />
 <style>
@@ -44,25 +43,27 @@
   .cE .report-viewseg-btn.on { color: var(--brand-deep); }
   .cE .report-viewseg-btn.on::after { background: var(--brand); }
 
-  /* ===== 본문 1단 — 카드 대시보드 ===== */
-  .cE .cov-layout { display: block; }
+  /* ===== 네비게이터 패널 + 본문 2단 ===== */
+  /* 창을 줄이면 2단을 접지 않고 왼쪽 네비게이터만 좁아진다 (셸 최소폭 1100px 구간 대응) */
+  .cE .cov-layout { display: grid; grid-template-columns: clamp(140px, 13.5vw, 196px) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  .cE .cov-nav { position: sticky; top: 72px; align-self: start; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--sh-1); padding: 12px 10px; }
+  .cE .cov-nav-group { display: flex; flex-direction: column; gap: 2px; }
+  .cE .cov-nav-group[hidden] { display: none; }
+  .cE .cov-nav-item { display: block; padding: 10px; border-radius: var(--r-sm); font-size: var(--fs-body); font-weight: 500; line-height: 1.4; color: var(--ink-2); text-decoration: none; transition: background-color .15s ease, color .15s ease; }
+  .cE .cov-nav-item:hover { background: var(--bg-soft); color: var(--ink); }
+  .cE .cov-nav-item.on { background: var(--brand-pale); color: var(--brand-deep); font-weight: 700; }
+  .cE .cov-nav-note { margin: 12px 0 2px; padding: 12px 10px 0; border-top: 1px solid var(--line); font-size: var(--fs-option); color: var(--ink-3); line-height: 1.4; }
   .cE .cov-sec { scroll-margin-top: 86px; }
-  .cE .cov-sec + .cov-sec { margin-top: 48px; }
-  .cE #sec-summary + #sec-score { margin-top: 28px; }   /* KPI 타일 바로 아래 도넛 — 조금 붙인다 */
+  .cE [role="tabpanel"] > .cov-sec:first-child > .card-pad,
+  .cE .cov-preview-head + .cov-sec > .card-pad { margin-top: 0; }
 
-  /* 표 + 옆 패널 2단 */
-  .cE .cov-split { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 24vw, 310px); gap: 32px; align-items: start; margin-top: 48px; }
-
-  /* ===== 화면 전체 화이트 · 카드는 테두리도 그림자도 없다 =====
-     구분은 여백과 틴트(파스텔 KPI·상태 칩·표 헤더)로만 한다. */
-  .cE .card-pad { background: transparent; border: none; box-shadow: none; border-radius: 0; padding: 0; }
-  .cE .cov-sec > .card-pad,
-  .cE .cov-split > .card-pad { margin-top: 0; }
-  .cE .cov-sec > .card-pad + .card-pad { margin-top: 48px; }
+  /* ===== 섹션 헤더 공통 ===== */
+  .cE .card-pad { box-shadow: var(--sh-1); }
   @media screen {
-    .cE .emain, .cE .report-viewseg { background-color: var(--white); }
+    .cE .emain, .cE .report-viewseg { background-color: var(--bg-soft); }
+    .cE .card-pad { background-color: var(--white); }
   }
-  .cE .card-pad h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+  .cE .card-pad h2 { display: flex; align-items: center; gap: 8px; }
   .cE .card-pad h2 svg { color: var(--brand-deep); }
   .cE .card-pad h2 .h-sub { margin-left: auto; font-size: var(--fs-option); font-weight: 500; color: var(--ink-3); }
   .cE .card-pad h2 .h-sub b { color: var(--ink); font-weight: 600; }
@@ -87,96 +88,31 @@
   .cE .cov-legend > span { white-space: nowrap; }
   .cE .cov-legend b { color: var(--brand-deep); }
 
-  /* ===== 요약 KPI 카드 =====
-     넓은 면은 파스텔 틴트, 아이콘과 테두리만 채도를 쓴다.
-     k-* 는 뜻이 고정된 틴트(중립·충족·보완)라 화면 테마를 타지 않는다. */
-  .cE .cov-kpis { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
-  .cE .cov-kpi { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border-radius: var(--r-md); background: var(--kp); }
-  /* 아이콘은 원·박스 없이 맨 아이콘만 크게 — 색은 영역색 */
-  .cE .cov-kpi .ck-ic { flex: none; display: grid; place-items: center; width: 44px; color: var(--kc); }
-  .cE .cov-kpi .ck-ic svg { stroke-width: 1.6; }
-  .cE .cov-kpi .ck-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-  .cE .cov-kpi .ck-l { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; line-height: 1.4; }
-  .cE .cov-kpi .ck-v { font-size: var(--fs-h1); font-weight: 800; line-height: 1.4; margin-top: 2px; color: var(--ink); }
-  .cE .cov-kpi .ck-v small { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; margin-left: 3px; }
-  .cE .cov-kpi .ck-d { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; line-height: 1.4; margin-top: 3px; }
-  .cE .cov-kpi .ck-bar { display: flex; width: 100%; height: 8px; margin-top: 8px; border-radius: var(--r-pill); overflow: hidden; background: #fff; }
-  .cE .cov-kpi .ck-bar i { display: block; height: 100%; background: var(--kc); }
-  .cE .k-neutral { --kc: var(--g-library);  --kb: var(--g-library-soft);  --kp: var(--g-library-pale); }
-  .cE .k-main    { --kc: var(--brand);      --kb: var(--brand-soft);      --kp: var(--brand-pale); }
-  .cE .k-ok      { --kc: var(--st-ok);      --kb: #BCE9DA;                --kp: var(--st-ok-bg); }
-  .cE .k-warn    { --kc: var(--st-warn);    --kb: #F7DFAE;                --kp: var(--st-warn-bg); }
+  /* 계약 요약은 바깥 카드가 그룹 역할을 하므로 내부는 구분선만 사용한다 */
+  .cE #cov-sum-tiles { gap: 0; }
+  .cE #cov-sum-tiles .cov-tile { border: 0; border-radius: 0; padding: 10px 24px; }
+  .cE #cov-sum-tiles .cov-tile:first-child { padding-left: 0; }
+  .cE #cov-sum-tiles .cov-tile:last-child { padding-right: 0; }
+  .cE #cov-sum-tiles .cov-tile + .cov-tile { border-left: 1px solid var(--line-strong); }
 
-  /* ===== 보장 점수 — 도넛 · 상태 · 영역별 충족률 ===== */
-  /* 시안을 따라 도넛·충족률 두 칸만 얇은 테두리 카드로 묶는다 */
-  .cE .cov-score-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; margin: 0; align-items: stretch; }
-  .cE .csh-card { display: flex; gap: 28px; align-items: center; padding: 26px 28px; border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; }
-  .cE .csh-card.col { flex-direction: column; align-items: stretch; justify-content: center; gap: 16px; }
-  .cE .csh-card h3 { margin: 0; font-size: var(--fs-h2); font-weight: 700; line-height: 1.4; color: var(--ink); }
 
-  .cE .csh-donut { position: relative; width: 184px; height: 184px; flex: none; }
-  .cE .csh-donut svg { transform: rotate(-90deg); display: block; }
-  .cE .csh-donut-txt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0 30px; text-align: center; }
-  .cE .csh-donut-l { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; line-height: 1.4; }
-  .cE .csh-donut-v { font-size: 34px; font-weight: 800; line-height: 1.3; color: var(--ink); }
-  .cE .csh-donut-v small { font-size: var(--fs-h2); font-weight: 700; margin-left: 1px; }
-  .cE .csh-donut-m { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; line-height: 1.4; }
-  .cE .csh-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-  .cE .csh-grade { margin: 0; font-size: var(--fs-h2); font-weight: 700; line-height: 1.4; color: var(--ink); }
-
-  /* 상태 줄 — 바탕은 연회색으로 통일하고, 상태색은 동그란 아이콘에만 */
-  .cE .csh-rows { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-  .cE .csh-row { display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 12px; border-radius: var(--r-sm); background: var(--bg-soft); }
-  /* 상태 아이콘 — 상태색 꽉 찬 원 안에 흰 기호 */
-  .cE .csh-row .cr-ic { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--sc); color: #fff; }
-  .cE .csh-row .cr-ic svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-  .cE .csh-row .cr-l { font-size: var(--fs-body); font-weight: 700; line-height: 1.4; color: var(--ink); }
-  .cE .csh-row .cr-v { margin-left: auto; font-size: var(--fs-h2); font-weight: 800; line-height: 1.4; color: var(--ink); }
-  .cE .csh-row .cr-p { font-size: var(--fs-option); font-weight: 600; line-height: 1.4; color: var(--ink-3); }
-  /* 꽉 찬 원은 글자용 상태색(st-*)보다 한 톤 밝게 — 어두운 색을 면으로 쓰면 칙칙해진다 */
-  .cE .csh-row.ok   { --sc: #2ED28F; }
-  .cE .csh-row.warn { --sc: #FFA63A; }
-  .cE .csh-row.idle { --sc: #B4BFCB; }
-
-  /* 보장영역 칩 — 영역색 맨 아이콘 + 이름. 원·박스 없음. 영역색은 JS의 CAT_META 에서 --cc/--cp 로 꽂는다 */
-  .cE .cat-ic { flex: none; display: grid; place-items: center; color: var(--cc); }
-  .cE .cat-ic svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .cE .cat-chip { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
-  .cE .cat-chip .cat-l { font-size: var(--fs-body); font-weight: 700; color: var(--ink); line-height: 1.4; word-break: keep-all; }
-  /* 보장분석표의 대분류 띠 — 영역색 틴트를 가로로 꽉 채운 라운드 박스 */
-  .cE .cat-chip.pill { width: 100%; box-sizing: border-box; padding: 11px 18px; border-radius: var(--r-sm); background: var(--cp); }
-
-  .cE .csh-rates { display: flex; flex-direction: column; gap: 12px; }
-  .cE .crate { display: grid; grid-template-columns: 150px minmax(0,1fr) 48px; align-items: center; gap: 14px; }
-  .cE .crate-bar { height: 12px; border-radius: var(--r-pill); background: var(--st-idle-bg); overflow: hidden; }
-  .cE .crate-bar i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--brand); }
-  .cE .crate-v { font-size: var(--fs-body); font-weight: 700; color: var(--ink); text-align: right; line-height: 1.4; font-variant-numeric: tabular-nums; }
-
-  /* 상태 칩 — 충족 / 부족 / 미가입 (themes.css 의 .st-badge 와 같은 색) */
-  .cE .st-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px 3px 8px; border-radius: var(--r-pill); font-size: var(--fs-option); font-weight: 700; line-height: 1.4; white-space: nowrap; background: var(--sb); color: var(--sc); }
-  .cE .st-chip svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .cE .st-chip.ok   { --sc: var(--st-ok);   --sb: var(--st-ok-bg); }
-  .cE .st-chip.warn { --sc: var(--st-warn); --sb: var(--st-warn-bg); }
-  .cE .st-chip.idle { --sc: var(--st-idle); --sb: var(--st-idle-bg); }
-  .cE .st-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-
+  /* ===== 보장 점수 ===== */
+  .cE #cov-score-tiles { margin-bottom: var(--s6); gap: 0; }
+  .cE #cov-score-tiles .cov-tile { border: 0; border-radius: 0; padding: 10px 22px; }
+  .cE #cov-score-tiles .cov-tile:first-child { padding-left: 0; }
+  .cE #cov-score-tiles .cov-tile:last-child { padding-right: 0; }
+  .cE #cov-score-tiles .cov-tile + .cov-tile { border-left: 1px solid var(--line-strong); }
   .cE .cov-tile-v.score { color: var(--brand-deep); }
-  .cE .cov-score-card { border-radius: var(--r-md); overflow: hidden; }
-  .cE .cov-score-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .cE .cov-score-card { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
   .cE .cov-score-table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
-  .cE .cov-score-table th { text-align: left; font-weight: 600; color: var(--ink-2); background: var(--bg-soft); padding: 13px 18px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .cE .cov-score-table th { text-align: left; font-weight: 600; color: var(--ink-2); background: var(--bg-soft); padding: 12px 16px; border-bottom: 1px solid var(--line); }
   .cE .cov-score-table th.amt { text-align: right; }
-  .cE .cov-score-table td { padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: var(--fs-body); vertical-align: middle; }
+  .cE .cov-score-table td { padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: var(--fs-body); vertical-align: middle; }
   .cE .cov-score-table tbody tr:last-child td { border-bottom: none; }
   .cE .cov-score-table td.amt { text-align: right; font-weight: 600; }
-  .cE .cov-score-table td.rate { white-space: nowrap; }
-  .cE .cov-score-table .rate-cell { display: flex; align-items: center; gap: 12px; }
-  .cE .cov-score-table .tbar { display: block; flex: 1; min-width: 90px; max-width: 150px; height: 12px; border-radius: var(--r-pill); background: var(--st-idle-bg); overflow: hidden; }
-  .cE .cov-score-table .tbar i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--cc, var(--brand)); }
-  .cE .cov-score-table .rate-v { flex: none; width: 44px; text-align: right; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .cE .cov-score-table td.name { padding-top: 9px; padding-bottom: 9px; }
-  .cE .cov-score-table td.note { white-space: nowrap; }
-  .cE .cov-score-table tfoot td { padding: 13px 18px; font-weight: 700; color: var(--ink); background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: none; }
+  .cE .cov-score-table td.name { font-weight: 600; color: var(--ink-2); }
+  .cE .cov-score-table td.note { color: var(--ink-2); white-space: normal; }
+  .cE .cov-score-table tfoot td { padding: 13px 16px; font-weight: 700; color: var(--ink); background: var(--bg-soft); border-bottom: none; }
   .cE .cov-score-table tfoot td.amt { text-align: right; color: var(--brand-deep); font-size: var(--fs-h2); }
 
   /* 점수 칸은 평소엔 숫자처럼 보이고, 손을 올리거나 커서를 두면 입력칸으로 바뀐다 */
@@ -185,33 +121,27 @@
   .cE .score-input:hover { background: var(--bg-soft); border-color: var(--line-strong); cursor: text; }
   .cE .score-input:focus { outline: none; background: #fff; border-color: var(--brand); }
 
-  /* ===== 분석 의견 패널 — AI 요약을 읽기만 한다 ===== */
-  .cE .card-pad.cov-tip { background: var(--brand-pale); border: 1px solid var(--brand-soft); border-radius: var(--r-md); padding: 22px 24px; }
-  .cE .cov-tip-head { display: flex; align-items: center; gap: 8px; font-size: var(--fs-h2); font-weight: 700; line-height: 1.4; color: var(--ink); }
-  .cE .cov-tip-head .cat-ic { color: var(--brand); }
-  .cE .cov-tip-note { margin: 6px 0 0; font-size: var(--fs-option); color: var(--ink-3); font-weight: 500; line-height: 1.4; }
-  .cE .edt-opinions { display: flex; flex-direction: column; margin-top: var(--s4); }
-  .cE .edt-opinion-row { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; row-gap: 4px; align-items: start; }
-  .cE .edt-opinion-row + .edt-opinion-row { margin-top: 18px; }
-  /* 항목 체크 — 도톰한 면 체크 (이 페이지의 il-check 심볼) */
-  .cE .edt-opinion-row .op-ic { width: 22px; height: 22px; display: grid; place-items: center; }
-  .cE .edt-opinion-row .op-ic svg { display: block; }
-  .cE .edt-opinion-label { grid-column: 2; font-size: var(--fs-option); font-weight: 700; color: var(--brand-deep); line-height: 1.4; }
-  .cE .edt-opinion-text { grid-column: 2; margin: 0; font-size: var(--fs-body); color: var(--ink); line-height: 1.4; word-break: keep-all; }
+  /* ===== 설계사 의견 ===== */
+  .cE .edt-opinions { display: flex; flex-direction: column; margin-top: var(--s5); }
+  .cE .edt-opinion-row { display: flex; gap: 10px; align-items: flex-start; }
+  .cE .edt-opinion-row + .edt-opinion-row { margin-top: 10px; }
+  .cE .edt-opinion-label { flex: none; width: 120px; padding-top: 10px; font-size: var(--fs-body); font-weight: 600; color: var(--ink-2); }
+  .cE .edt-opinion-text { flex: 1; min-height: 44px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--bg-soft); font-family: inherit; font-size: var(--fs-body); color: var(--ink); line-height: 1.4; resize: none; overflow: hidden; }
+  .cE .edt-opinion-text:focus { outline: none; background: #fff; border-color: var(--brand); }
+  .cE .edt-opinion-del { flex: none; width: 36px; height: 36px; margin-top: 4px; border: 1px solid var(--line-strong); background: #fff; border-radius: 50%; color: var(--ink-3); cursor: pointer; display: grid; place-items: center; }
+  .cE .edt-opinion-del:hover { background: #FFF0F1; color: #C92238; }
 
   /* ===== 보험금 카드 ===== */
   .cE .cov-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s4); }
   .cE .cov-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 22px 24px; display: flex; flex-direction: column; gap: var(--s4); }
   .cE .cov-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .cE .cov-card-l { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-body); font-weight: 600; color: var(--ink-2); }
+  .cE .cov-card-l { font-size: var(--fs-body); font-weight: 600; color: var(--ink-2); }
   .cE .cov-amt { font-size: 32px; font-weight: 800; margin: 8px 0 0; }
   .cE .cov-sub { font-size: var(--fs-body); color: var(--ink-2); margin: 8px 0 0; }
-  .cE .cov-badge { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-option); font-weight: 700; padding: 3px 10px 3px 8px; border-radius: var(--r-pill); white-space: nowrap; flex: none; line-height: 1.4; }
-  .cE .cov-badge svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .cE .cov-badge.ok { background: var(--st-ok-bg); color: var(--st-ok); }
+  .cE .cov-badge { display: inline-flex; align-items: center; font-size: var(--fs-option); font-weight: 600; padding: 3px 9px; border-radius: 6px; white-space: nowrap; flex: none; }
+  .cE .cov-badge.ok { background: #E7FAF6; color: #15967F; }
   .cE .cov-badge.over { background: var(--brand-pale); color: var(--brand-deep); }
-  .cE .cov-badge.low { background: var(--st-warn-bg); color: var(--st-warn); }
-  .cE .cov-badge.idle { background: var(--st-idle-bg); color: var(--st-idle); }
+  .cE .cov-badge.low { background: #FFF0F1; color: #C92238; }
   .cE .cov-src { display: flex; flex-direction: column; font-size: var(--fs-body); padding-top: var(--s2); border-top: 1px solid var(--line); }
   .cE .cov-src[hidden] { display: none; }
   /* 담보 한 건 = 한 줄. 이름이 길어도 음절 중간에서 끊기지 않게 어절 단위로만 줄바꿈한다 */
@@ -226,14 +156,7 @@
   .cE .cov-tag { display: inline-flex; align-items: center; font-size: var(--fs-option); font-weight: 600; padding: 2px 7px; border-radius: 5px; background: var(--bg-soft); color: var(--ink-2); }
 
   /* ===== 요약 보장분석표 (담보별 카드 — 회사·상품·세부담보명) ===== */
-  /* 섹션 제목(h2) > 대분류 띠 > 담보명 순으로 읽히게 — 띠 글자는 본문 크기, 제목과는 넉넉히 띄운다 */
-  .cE .cov-cat-label { display: flex; margin: var(--s9) 0 0; }
-  .cE .cov-cat-label .cat-l { font-size: var(--fs-h2); }
-  .cE .cov-cat-label .cat-chip.pill { padding: 13px 20px; }
-  .cE #sec-cov .card-pad h2 { font-size: var(--fs-h1); margin-bottom: 20px; }
-  /* 표 전체를 다른 표들과 같은 둥근 테두리 박스로 */
-  .cE #cov-groups { border: 1px solid var(--line); border-radius: var(--r-md); padding: 24px 28px 28px; }
-  .cE #cov-groups .cov-cat-label:first-child { margin-top: 0; }
+  .cE .cov-cat-label { font-size: var(--fs-body); font-weight: 700; color: var(--brand-deep); margin: var(--s9) 0 0; }
   .cE .cov-group { margin-top: var(--s9); }
   .cE .cov-cat-label + .cov-group { margin-top: var(--s6); }
   .cE .cov-group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
@@ -260,18 +183,13 @@
   .cE #cov-co-filter .sort-chip.on .cov-co-logo { opacity: 1; }
 
   /* ===== 상세 보장분석표 (담보 × 상품 매트릭스) ===== */
-  /* 보험사 칩 + 표를 하나의 둥근 테두리 박스로 묶는다. 표 자체는 선 없이 박스 안에서 가로 스크롤 */
-  .cE #cov-view-matrix { border: 1px solid var(--line); border-radius: var(--r-md); padding: 24px 28px 28px; }
-  .cE .cov-matrix-wrap { width: 100%; overflow-x: auto; cursor: grab; border-radius: var(--r-sm); }
+  .cE .cov-matrix-wrap { width: calc(100% + 56px); margin-left: -28px; margin-right: -28px; overflow-x: auto; cursor: grab; }
   .cE .cov-matrix-wrap.dragging { cursor: grabbing; user-select: none; }
   .cE .cov-matrix { border-collapse: collapse; width: 100%; table-layout: fixed; }
-  .cE .cov-matrix th, .cE .cov-matrix td { padding: 6px 14px; white-space: nowrap; border-right: 1px solid var(--line); }
+  .cE .cov-matrix th, .cE .cov-matrix td { padding: 3px 12px; white-space: nowrap; border-right: 1px solid var(--line); }
   .cE .cov-matrix th:last-child, .cE .cov-matrix td:last-child { border-right: none; }
-  .cE .cov-matrix thead th { background: var(--bg-soft); border-bottom: 1px solid var(--line); text-align: center; vertical-align: top; font-size: var(--fs-body); font-weight: 600; color: var(--ink-2); padding-top: 14px; padding-bottom: 14px; white-space: normal; }
+  .cE .cov-matrix thead th { background: #fff; border-bottom: 2px solid var(--ink); text-align: center; vertical-align: top; font-size: var(--fs-body); font-weight: 600; color: var(--ink); padding-top: 16px; padding-bottom: 16px; white-space: normal; }
   .cE .cov-matrix thead th.hname { text-align: left; }
-  /* 담보 칸 — 이름 왼쪽, 충족 여부 칩 오른쪽 */
-  .cE .cov-matrix td.name .name-in { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .cE .cov-matrix td.name .name-in > span:first-child { min-width: 0; }
   .cE .cov-matrix thead th .pname { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: var(--fs-body); font-weight: 700; color: var(--ink); word-break: keep-all; line-height: 1.4; }
   .cE .cov-co-logo { width: 16px; height: 16px; object-fit: contain; flex: none; border-radius: 3px; }
   .cE .cov-matrix thead th .pprem { display: block; font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; margin-top: 6px; }
@@ -280,29 +198,29 @@
   .cE .cov-matrix tbody tr { border-bottom: 1px solid var(--line); }
   .cE .cov-matrix tbody tr:last-child { border-bottom: none; }
   .cE .cov-matrix td.name { text-align: left; color: var(--ink); font-size: var(--fs-body); font-weight: 500; white-space: normal; word-break: keep-all; }
-  .cE .cov-matrix td.name.none { color: var(--ink-3); }
+  .cE .cov-matrix td.name.none { color: #C0392B; font-weight: 600; }
   .cE .cov-matrix td.sum { text-align: right; font-size: var(--fs-body); font-weight: 700; color: var(--brand-deep); font-variant-numeric: tabular-nums; }
   .cE .cov-matrix td.sum.none { color: var(--ink-4); font-weight: 500; }
   .cE .cov-matrix td.amt { text-align: right; font-size: var(--fs-body); font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
   .cE .cov-matrix td.amt.dash { color: var(--ink-4); font-weight: 400; }
-  .cE .cov-matrix thead th.hsum, .cE .cov-matrix td.sum { background: var(--brand-pale); }
-  .cE .cov-matrix thead th.hsum { color: var(--brand-deep); }
+  .cE .cov-matrix th:nth-child(even), .cE .cov-matrix td:nth-child(even) { background: #F7F8FA; }
+  .cE .cov-matrix thead th.hsum, .cE .cov-matrix td.sum { background: #EAF4FB; }
+  .cE .cov-matrix thead th.hsum { color: #2D4F9F; }
   /* 해지로 표시한 계약의 칼럼 — 머리부터 끝까지 연한 분홍 */
   .cE .cov-matrix thead th.drop { background: #FFE9EC; }
   .cE .cov-matrix tbody td.drop { background: #FFF4F5; }
   .cE .cov-matrix thead th.drop .pname, .cE .cov-matrix thead th.drop .pprem { color: #C92238; }
   .cE .cov-matrix tbody td.drop.amt { color: #C92238; }
   .cE .cov-matrix tbody td.drop.amt.dash { color: #E6A9B1; }
-  /* 보장영역 띠 — 바탕색 없이 영역색 아이콘 + 이름만 */
-  .cE .cov-matrix tr.cat td { border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); padding: 10px 14px; background: #fff; }
+  .cE .cov-matrix tr.cat td { border-bottom: 1px solid var(--line); border-top: 2px solid var(--line-strong); padding: 11px 12px; font-size: var(--fs-body); font-weight: 700; color: var(--brand-deep); }
   .cE .cov-matrix tbody tr:first-child.cat td { border-top: none; }
-  .cE .cov-matrix tr.tip td { background: var(--bg-soft); border-bottom: 1px solid var(--line); padding: 11px 14px; white-space: normal; }
+  .cE .cov-matrix tr.tip td { background: var(--brand-pale); border-bottom: 1px solid var(--line); padding: 11px 12px; white-space: normal; }
   .cE .cov-matrix tr.tip .tip-ic { margin-right: 6px; }
   .cE .cov-matrix tr.tip .tip-txt { font-size: var(--fs-body); font-weight: 600; color: var(--ink); }
   .cE .cov-matrix tr.tip .tip-src { display: block; margin-top: 6px; font-size: var(--fs-option); color: var(--ink-2); }
 
   /* 상세 보장분석표 / 보험사별 상세 — 대분류 탭 */
-  .cE .card-pad:has(#cov-view-toggle) { padding: 0; }
+  .cE .card-pad:has(#cov-view-toggle) { border-color: transparent; box-shadow: none; padding: 28px; }
   .cE .cov-subtabs { display: flex; align-items: stretch; gap: 28px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
   .cE .cov-subtab { position: relative; padding: 2px 1px 16px; border: none; background: transparent; font-family: inherit; font-size: var(--fs-h2); font-weight: 700; color: var(--ink-3); cursor: pointer; transition: color .2s ease; margin-bottom: -1px; }
   .cE .cov-subtab::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; border-radius: 2px 2px 0 0; transition: background-color .2s ease; }
@@ -320,13 +238,13 @@
   .cE .cov-co-select-meta { font-size: var(--fs-option); color: var(--ink-2); font-weight: 600; }
   .cE .cov-co-product { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
   .cE .cov-co-product + .cov-co-product { margin-top: 20px; }
-  .cE .cov-co-product-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); background: #fff; }
+  .cE .cov-co-product-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--bg-soft); }
   .cE .cov-co-product-left { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
   .cE .cov-co-product-name { font-size: var(--fs-body); font-weight: 700; color: var(--ink); }
   .cE .cov-co-product-meta { font-size: var(--fs-option); color: var(--ink-3); font-weight: 500; white-space: nowrap; text-align: right; }
   .cE .cov-co-product-cnt { font-size: var(--fs-option); color: var(--ink-2); font-weight: 600; white-space: nowrap; }
   .cE .cov-detail-table { width: 100%; border-collapse: collapse; }
-  .cE .cov-detail-table th { text-align: left; font-size: var(--fs-body); font-weight: 600; color: var(--ink-2); background: var(--bg-soft); padding: 12px 20px; border-bottom: 1px solid var(--line); }
+  .cE .cov-detail-table th { text-align: left; font-size: var(--fs-body); font-weight: 600; color: var(--ink-2); background: #fff; padding: 12px 20px; border-bottom: 1px solid var(--line); }
   .cE .cov-detail-table th.amt { text-align: right; }
   .cE .cov-detail-table td { padding: 13px 20px; border-bottom: 1px solid var(--line); font-size: var(--fs-body); vertical-align: middle; }
   .cE .cov-detail-table tbody tr:last-child td { border-bottom: none; }
@@ -429,9 +347,9 @@
   .cE .ba-delta { margin: 16px 0 0; font-size: var(--fs-body); color: var(--ink); font-weight: 600; }
   .cE .ba-delta span { font-weight: 500; color: var(--ink-3); margin-left: 6px; }
 
-  .cE .ba-block { padding: 20px; border: 1px solid #CBD3DB; border-radius: var(--r-md); background: #F5F7F9; }
+  .cE .ba-block { padding: 20px; border: 1px solid #CBD3DB; border-left: 5px solid #657583; border-radius: var(--r-md); background: #F5F7F9; }
   .cE .ba-block + .ba-block { margin-top: 28px; }
-  .cE .ba-block.after { border-color: var(--brand-soft); background: var(--brand-pale); }
+  .cE .ba-block.after { border-color: #A9C5F1; border-left-color: var(--brand-deep); background: #F2F7FF; }
   .cE .ba-block .ba-tag { padding: 4px 10px; border-radius: var(--r-pill); background: #657583; color: #fff; line-height: 1.2; }
   .cE .ba-block.after .ba-tag { background: var(--brand-deep); color: #fff; }
   .cE .ba-block-head { display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #657583; padding-bottom: 12px; margin-bottom: 12px; }
@@ -515,35 +433,43 @@
   @keyframes nrPop { from { opacity: 0; transform: scale(0.96) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
   .nr-pop { animation: nrPop 0.22s cubic-bezier(0.16,1,0.3,1) both; }
 
-  /* ===== 중간 폭 — 2단을 접지 않고 옆 패널만 좁힌다 ===== */
+  /* ===== 중간 폭 — 2단을 접지 않고 계약 행만 좁힌다 (네비게이터 폭은 위 clamp로 유동) ===== */
   @media (max-width: 1320px) {
-    .cE .cov-split { gap: 12px; }
+    .cE .cov-layout { column-gap: 20px; }
+    .cE .cov-nav-item { padding: 8px 8px 8px 12px; }
     .cE .edt-contract-row { column-gap: 10px; grid-template-columns: 20px minmax(64px, 104px) minmax(0, 1fr) 88px minmax(104px, max-content) 60px; }
   }
 
   @media (max-width: 960px) {
     .layout { min-width: 0; }
 
+    /* 네비게이터 — 세로 목차를 가로 스크롤 칩 줄로 바꿔 탭 바로 아래에 붙인다 */
+    .cE .cov-layout { display: block; }
+    .cE .cov-nav { position: sticky; top: 44px; z-index: 5; background: #fff; margin: 0 -16px 14px; padding: 8px 16px 10px; border: none; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+    .cE .cov-nav-group { flex-direction: row; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .cE .cov-nav-group::-webkit-scrollbar { display: none; }
+    .cE .cov-nav-item { flex: none; border-left: none; border: 1px solid var(--line); border-radius: var(--r-pill); padding: 8px 14px; font-size: var(--fs-body); white-space: nowrap; }
+    .cE .cov-nav-item.on { border-color: var(--brand); background: var(--brand-pale); }
+    .cE .cov-nav-note { display: none; }
     .cE .cov-sec { scroll-margin-top: 104px; }
-    .cE .cov-sec + .cov-sec { margin-top: 32px; }
-    .cE .cov-split { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 16px; }
-    .cE .cov-score-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .cE .card-pad { padding: 0 !important; margin-top: 0 !important; border-radius: 0 !important; }
-    .cE .card-pad.cov-tip { padding: 18px !important; border-radius: var(--r-md) !important; }
 
     .cE .cov-tiles { gap: 8px; }
     .cE .cov-tile { flex: 1 1 100%; padding: 14px 16px; }
     .cE .cov-tile-v { font-size: var(--fs-h2); }
-    /* 요약 KPI — 1열로 쌓는다 */
-    .cE .cov-kpis { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .cE .cov-kpi { padding: 14px 16px; }
-    .cE .cov-kpi .ck-v { font-size: var(--fs-h2); }
-    /* 도넛 · 충족률 — 1열, 도넛은 가운데 */
-    .cE .cov-score-hero { grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 16px 0 20px; }
-    .cE .csh-card { flex-direction: column; align-items: stretch; gap: 16px; padding: 18px 16px; }
-    .cE .csh-donut { align-self: center; }
-    .cE .crate { grid-template-columns: 124px minmax(0, 1fr) 44px; gap: 10px; }
-    .cE .cov-score-table .tbar { min-width: 60px; }
+    .cE #cov-sum-tiles { gap: 0; }
+    .cE #cov-sum-tiles .cov-tile,
+    .cE #cov-sum-tiles .cov-tile:first-child,
+    .cE #cov-sum-tiles .cov-tile:last-child { padding: 16px 0; }
+    .cE #cov-sum-tiles .cov-tile:first-child { padding-top: 4px; }
+    .cE #cov-sum-tiles .cov-tile:last-child { padding-bottom: 4px; }
+    .cE #cov-sum-tiles .cov-tile + .cov-tile { border-left: 0; border-top: 1px solid var(--line-strong); }
+    .cE #cov-score-tiles { gap: 0; }
+    .cE #cov-score-tiles .cov-tile,
+    .cE #cov-score-tiles .cov-tile:first-child,
+    .cE #cov-score-tiles .cov-tile:last-child { padding: 16px 0; }
+    .cE #cov-score-tiles .cov-tile:first-child { padding-top: 4px; }
+    .cE #cov-score-tiles .cov-tile:last-child { padding-bottom: 4px; }
+    .cE #cov-score-tiles .cov-tile + .cov-tile { border-left: 0; border-top: 1px solid var(--line-strong); }
     .cE .cov-cards { grid-template-columns: minmax(0, 1fr); }
     .cE .cov-card { padding: 20px 0; }
     .cE .cov-card:not(:nth-child(3n + 1)) { border-left: 0; }
@@ -649,14 +575,14 @@
   }
 
   @media print {
-    .report-viewseg, .cov-rep-head, .cov-preview-head .menu-popover, .sec-actions,
+    .report-viewseg, .cov-rep-head, .cov-nav, .cov-preview-head .menu-popover, .sec-actions,
     .cE .edt-footer, .cE .edt-add-row-btn, .cE .edt-contract-toggle, .cE .cov-src-toggle,
-    .cE #cov-co-filter { display: none !important; }
+    .cE #cov-co-filter, .cE .edt-opinion-del { display: none !important; }
     .cE .cov-layout { display: block !important; }
 
     /* 화면에서 가로로 스크롤해 보던 표는 인쇄하면 오른쪽이 잘린다.
        폭 제한을 풀고 줄바꿈을 허용해 종이 폭 안에 전부 들어오게 한다. */
-    .cE .cov-matrix-wrap, .cE .ba-table-wrap, .cE .cov-score-card, .cE .cov-score-wrap, .cE [style*="overflow-x"] { overflow: visible !important; }
+    .cE .cov-matrix-wrap, .cE .ba-table-wrap, .cE .cov-score-card, .cE [style*="overflow-x"] { overflow: visible !important; }
     .cE .cov-matrix, .cE .ba-table, .cE .cov-score-table, .cE .cov-contract-table, .cE .edt-table {
       min-width: 0 !important; width: 100% !important; table-layout: auto !important; }
     .cE .cov-matrix col { width: auto !important; }
@@ -667,14 +593,14 @@
     .cE .edt-input { border: none !important; background: none !important; padding: 0 !important; height: auto !important; }
     .cE .edt-status { border: none !important; }
     .cE .edt-status-btn[aria-pressed="false"] { display: none !important; }
+    .cE .edt-opinion-text { border: none !important; background: none !important; padding: 0 !important; }
     .cE .edt-contract-item { page-break-inside: avoid; }
 
     /* 컬러 배경(해지 표시·AFTER 패널)이 인쇄에서 빠지지 않도록 */
     .cE .cov-matrix thead th.drop, .cE .cov-matrix tbody td.drop,
     .cE .edt-contract-item:has([data-v="join"][aria-pressed="true"]), .cE .ba-table tr:has(.ba-chip.join),
     .cE .edt-contract-item.is-drop, .cE .ba-col.after, .cE .cov-preview-head,
-    .cE .shr-tip, .cE .cov-matrix tr.tip td, .cE .cov-matrix tr.cat td,
-    .cE .cat-chip.pill, .cE .st-chip, .cE .cov-badge, .cE .csh-row, .cE .cr-ic, .cE .cov-kpi, .cE .ck-ic { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cE .shr-tip, .cE .cov-matrix tr.tip td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
@@ -683,13 +609,6 @@
 <body>
 
 <div id="icons-host"></div>
-<!-- 분석 의견용 체크 — 선 아이콘이 아니라 도톰하게 면으로 그린 초록 체크. 이 페이지에서만 쓴다 -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="il-check" viewBox="0 0 32 32">
-    <path d="M4.5 17.5c-1.6-1.6-1.6-4 0-5.4 1.5-1.4 3.8-1.3 5.3.2l3.6 3.8L23.1 5.5c1.4-1.6 3.8-1.8 5.4-.4 1.6 1.4 1.8 3.8.4 5.4L16.4 25.8c-1.5 1.7-4.1 1.8-5.7.2z" fill="#34C77B"/>
-    <path d="M8.6 13.8 13.4 19 24.9 6.4" stroke="#8FE6B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  </symbol>
-</svg>
 
 <div class="layout">
 <div class="cA cE bobi">
@@ -756,38 +675,52 @@
     <!-- ===== 네비게이터 + 본문 ===== -->
     <div class="cov-layout">
 
+      <nav class="cov-nav" aria-label="섹션 이동">
+        <div class="cov-nav-group" data-tab="A" id="cov-nav-A">
+          <a class="cov-nav-item on" href="#sec-summary">계약 요약</a>
+          <a class="cov-nav-item" href="#sec-score">보장 점수·의견</a>
+          <a class="cov-nav-item" href="#sec-claims">받을 수 있는 보험금</a>
+          <a class="cov-nav-item" href="#sec-cov">보장분석표</a>
+          <a class="cov-nav-item" href="#sec-matrix">담보별 상세</a>
+          <a class="cov-nav-item" href="#sec-contracts">계약 · 담보</a>
+          <p class="cov-nav-note">아래로 갈수록 원본 데이터에 가깝습니다. 계약과 담보는 맨 아래에서 직접 고칩니다.</p>
+        </div>
+        <div class="cov-nav-group" data-tab="B" id="cov-nav-B" hidden>
+          <a class="cov-nav-item on" href="#sec-r-premium">보험료</a>
+          <a class="cov-nav-item" href="#sec-r-cov">보장 내용</a>
+          <a class="cov-nav-item" href="#sec-r-contracts">계약 상세</a>
+          <p class="cov-nav-note">상담 후 기준으로 만든 고객용 리포트입니다. AFTER에는 유지 계약과 새로 가입할 계약이 포함됩니다.</p>
+        </div>
+      </nav>
+
       <div class="cov-content">
 
       <!-- ===== 패널 A: 분석 (요약 → 상세 → 원본) ===== -->
       <div id="cov-panelA" role="tabpanel" aria-labelledby="cov-tabA">
 
         <section class="cov-sec" id="sec-summary">
-          <div class="cov-kpis" id="cov-sum-tiles"></div>
+          <div class="card-pad">
+            <h2><svg class="ic-svg" width="18" height="18"><use href="#i-file-text"/></svg>계약 요약</h2>
+            <div class="cov-tiles" id="cov-sum-tiles"></div>
+          </div>
         </section>
 
         <section class="cov-sec" id="sec-score">
-          <div class="cov-score-hero" id="cov-score-hero"></div>
-          <div class="cov-split">
-            <div class="card-pad">
-              <h2><svg class="ic-svg" width="18" height="18"><use href="#i-layers"/></svg>보장영역별 상세<span class="h-sub">기본형 37담보 권장금액 기준 · 점수는 직접 고칠 수 있어요</span></h2>
-              <div class="cov-score-wrap">
-              <table class="cov-score-table" id="cov-score-table" style="min-width:640px">
+          <div class="card-pad">
+            <h2><svg class="ic-svg" width="18" height="18"><use href="#i-shield"/></svg>보장 점수·의견<span class="h-sub">기본형 37담보 권장금액 기준 · 점수는 설계사용이고 고객 리포트에는 넣지 않습니다</span></h2>
+
+            <div class="cov-tiles" id="cov-score-tiles"></div>
+            <div class="cov-score-card" style="overflow-x:auto">
+              <table class="cov-score-table" id="cov-score-table" style="min-width:680px">
                 <thead>
-                  <tr><th>보장영역</th><th class="amt">배점</th><th>충족률</th><th class="amt">점수</th><th>담보 현황</th></tr>
+                  <tr><th>항목</th><th class="amt">배점</th><th class="amt">충족률</th><th class="amt">점수</th><th>근거</th></tr>
                 </thead>
                 <tbody id="cov-score-tbody"></tbody>
                 <tfoot><tr><td>합계</td><td class="amt">100</td><td class="amt">—</td><td class="amt" id="cov-score-total">—</td><td></td></tr></tfoot>
               </table>
-              </div>
             </div>
-            <div class="card-pad cov-tip">
-              <div class="cov-tip-head">
-                <span class="cat-ic"><svg width="22" height="22"><use href="#i-sparkles"/></svg></span>
-                분석 의견
-              </div>
-              <p class="cov-tip-note">숫자에서 AI가 뽑은 요약이에요.</p>
-              <div class="edt-opinions" id="edt-opinions"></div>
-            </div>
+            <div class="edt-opinions" id="edt-opinions"></div>
+            <button type="button" class="edt-add-row-btn" id="edt-add-opinion-btn">+ 의견 추가</button>
           </div>
         </section>
 
@@ -1129,39 +1062,6 @@
     { label: '치매·간병', weight: 10, items: ['장기요양간병비', '경증치매진단', '간병인/간호간병상해일당', '간병인/간호간병질병일당'] },
     { label: '운전자/기타', weight: 5, items: ['벌금(대인/스쿨존/대물)', '교통사고처리지원금', '변호사선임비용', '자동차사고부상', '골절진단비', '보철치료비', '가족/일상/자녀배상', '화재벌금'] }
   ];
-  // 보장영역 아이콘·색 — 색은 themes.css 의 기능별 팔레트를 그대로 빌려 쓴다 (새 색 없음)
-  var CAT_META = {
-    '사망·후유장해': { icon: 'i-umbrella',    cc: 'var(--g-library)',  cp: 'var(--g-library-pale)' },
-    '암 진단':      { icon: 'i-ribbon',      cc: 'var(--g-ai)',       cp: 'var(--g-ai-pale)' },
-    '뇌/심장 진단':  { icon: 'i-heart-pulse', cc: 'var(--g-coverage)', cp: 'var(--g-coverage-pale)' },
-    '실손의료비':    { icon: 'i-shield',      cc: 'var(--g-customer)', cp: 'var(--g-customer-pale)' },
-    '수술/입원':    { icon: 'i-bed',         cc: 'var(--g-consult)',  cp: 'var(--g-consult-pale)' },
-    '치매·간병':    { icon: 'i-hand-heart',  cc: 'var(--g-unclaimed-deep)', cp: 'var(--g-unclaimed-pale)' },
-    '운전자/기타':   { icon: 'i-car',         cc: 'var(--g-admin)',    cp: 'var(--g-admin-pale)' }
-  };
-  function catStyle(label) {
-    var m = CAT_META[label] || { cc: 'var(--brand)', cp: 'var(--brand-pale)' };
-    return '--cc:' + m.cc + ';--cp:' + m.cp;
-  }
-  function catIcon(label, size) {
-    var m = CAT_META[label] || { icon: 'i-layers' };
-    var s = size || 28;
-    return '<span class="cat-ic"><svg width="' + s + '" height="' + s + '"><use href="#' + m.icon + '"/></svg></span>';
-  }
-  function catChip(label, pill) {
-    return '<span class="cat-chip' + (pill ? ' pill' : '') + '" style="' + catStyle(label) + '">' + catIcon(label) + '<span class="cat-l">' + esc(label) + '</span></span>';
-  }
-  // 충족 / 부족 / 미가입 칩
-  var ST_CHIP = {
-    ok:   { icon: 'i-check',        label: '충족' },
-    warn: { icon: 'i-arrow-down-circle', label: '부족' },
-    idle: { icon: 'i-minus-circle', label: '미가입' }
-  };
-  function stChip(kind, text) {
-    var m = ST_CHIP[kind];
-    return '<span class="st-chip ' + kind + '"><svg width="13" height="13"><use href="#' + m.icon + '"/></svg>' + (text || m.label) + '</span>';
-  }
-  function stKind(held, bench) { return held === 0 ? 'idle' : held >= bench ? 'ok' : 'warn'; }
 
   // ===== 수정 상태 =====
   var OPINIONS = [];
@@ -1197,30 +1097,30 @@
     SCORE_STAT = stat;
   }
 
-  // ===== 요약 KPI 카드 =====
-  // cls — k-main 은 화면 테마색, k-ok/k-warn 은 뜻이 고정된 상태 틴트, k-neutral 은 보조
-  function kpiCard(cls, icon, label, value, desc, extra) {
-    return '<div class="cov-kpi ' + cls + '">'
-      +   '<span class="ck-ic"><svg class="ic-svg" width="34" height="34"><use href="#' + icon + '"/></svg></span>'
-      +   '<span class="ck-txt">'
-      +     '<span class="ck-l">' + label + '</span>'
-      +     '<span class="ck-v">' + value + '</span>'
-      +     (desc ? '<span class="ck-d">' + desc + '</span>' : '')
-      +     (extra || '')
-      +   '</span>'
-      + '</div>';
-  }
-
-  // ===== 계약 요약 =====
+  // ===== 계약 요약 타일 =====
   function renderSummary() {
     var drop = countStatus('drop'), keep = countStatus('keep');
     var cum = paidSum(7), rest = paidSum(8);
     var pct = (cum + rest) ? Math.round(cum / (cum + rest) * 100) : 0;
     document.getElementById('cov-sum-tiles').innerHTML = ''
-      + kpiCard('k-main', 'i-file-text', '보유 계약', (keep + drop) + '<small>건</small>', '유지 ' + keep + '건 · 해지 ' + drop + '건')
-      + kpiCard('k-neutral', 'i-won', '월 보험료', comma(premTotal()) + '<small>원</small>', '완납 계약 제외')
-      + kpiCard('k-ok', 'i-check-circle', '보험료 납입', pct + '<small>%</small>', '누적 ' + comma(cum) + '원 · 잔여 ' + comma(rest) + '원',
-          '<span class="ck-bar" role="img" aria-label="누적 납입 ' + pct + '%"><i style="width:' + pct + '%"></i></span>');
+      + '<div class="cov-tile" style="flex:1 1 190px;">'
+      +   '<span class="cov-tile-l">보유 계약</span>'
+      +   '<span class="cov-tile-v">' + (keep + drop) + '건</span>'
+      +   '<span class="cov-tile-sub">유지 ' + keep + ' · 해지 ' + drop + '</span>'
+      + '</div>'
+      + '<div class="cov-tile" style="flex:1 1 190px;">'
+      +   '<span class="cov-tile-l">월 보험료</span>'
+      +   '<span class="cov-tile-v">' + comma(premTotal()) + '원</span>'
+      +   '<span class="cov-tile-sub">완납 계약 제외</span>'
+      + '</div>'
+      + '<div class="cov-tile" style="flex:2.2 1 300px;">'
+      +   '<div class="cov-tile-row"><span class="cov-tile-l">보험료 납입</span></div>'
+      +   '<span class="cov-bar" role="img" aria-label="누적 납입 ' + pct + '%, 잔여 납입 ' + (100 - pct) + '%">'
+      +     '<span style="flex:' + pct + ';background:var(--brand)">' + pct + '%</span>'
+      +     '<span style="flex:' + (100 - pct) + ';background:var(--line);justify-content:flex-end">' + (100 - pct) + '%</span>'
+      +   '</span>'
+      +   '<span class="cov-legend"><span><b>■</b> 누적 납입 ' + comma(cum) + '원</span><span>잔여 납입 ' + comma(rest) + '원</span></span>'
+      + '</div>';
   }
 
   // ===== 보장 점수 표 · 의견 =====
@@ -1231,24 +1131,30 @@
     var displayTotal = displayScores.reduce(function (a, s) { return a + s; }, 0);
     var top = SCORE_STAT.missing[0];
 
-    var covTotal = SCORE_STAT.full + SCORE_STAT.part + SCORE_STAT.none;
-
-    renderScoreHero(displayTotal, covTotal, top);
+    document.getElementById('cov-score-tiles').innerHTML = [
+      { l: '종합 보장점수', v: displayTotal + '점', cls: ' score', id: 'cov-score-tile-total' },
+      { l: '충족 담보', v: SCORE_STAT.full + '개' },
+      { l: '부족 담보', v: SCORE_STAT.part + '개' },
+      { l: '미가입 담보', v: SCORE_STAT.none + '개' },
+      { l: '최대 부족액', v: top ? esc(top.name) : '—', sub: top ? won(top.gap) + ' 부족' : '' }
+    ].map(function (t) {
+      return '<div class="cov-tile" style="flex:1 1 170px;">'
+        + '<span class="cov-tile-l">' + t.l + '</span>'
+        + '<span class="cov-tile-v' + (t.cls || '') + '"' + (t.id ? ' id="' + t.id + '"' : '') + '>' + t.v + '</span>'
+        + (t.sub ? '<span class="cov-tile-sub">' + t.sub + '</span>' : '')
+        + '</div>';
+    }).join('');
 
     document.getElementById('cov-score-tbody').innerHTML = SCORE_ROWS.map(function (r, idx) {
-      var pct = Math.round(r.fillRate * 100);
-      // 담보 현황 — 건수가 0인 상태는 칩을 그리지 않는다
-      var chips = '<span class="st-chips">'
-        + (r.full ? stChip('ok',   '충족 ' + r.full) : '')
-        + (r.part ? stChip('warn', '부족 ' + r.part) : '')
-        + (r.none ? stChip('idle', '미가입 ' + r.none) : '')
-        + '</span>';
-      return '<tr style="' + catStyle(r.label) + '">'
-        + '<td class="name">' + catChip(r.label) + '</td>'
+      var note = r.none === 0 && r.part === 0
+        ? '기본형 ' + r.total + '담보 전부 권장금액 이상 충족'
+        : '충족 ' + r.full + ' · 부족 ' + r.part + ' · 미가입 ' + r.none + ' (기본형 ' + r.total + '담보 중)';
+      return '<tr>'
+        + '<td class="name">' + esc(r.label) + '</td>'
         + '<td class="amt">' + r.weight + '</td>'
-        + '<td class="rate"><span class="rate-cell"><span class="tbar"><i style="width:' + pct + '%"></i></span><span class="rate-v">' + pct + '%</span></span></td>'
+        + '<td class="amt">' + Math.round(r.fillRate * 100) + '%</td>'
         + '<td class="amt"><input class="score-input" type="number" min="0" max="' + r.weight + '" value="' + displayScores[idx] + '" aria-label="' + esc(r.label) + ' 점수"></td>'
-        + '<td class="note">' + chips + '</td>'
+        + '<td class="note">' + note + '</td>'
         + '</tr>';
     }).join('');
     document.getElementById('cov-score-total').textContent = displayTotal + '점';
@@ -1268,120 +1174,67 @@
         scoreOverrides[SCORE_ROWS[idx].label] = parseInt(inp.value, 10) || 0;
       });
       document.getElementById('cov-score-total').textContent = total + '점';
-      updateDonut(total);
+      var tile = document.getElementById('cov-score-tile-total');
+      if (tile) tile.textContent = total + '점';
     };
 
     seedOpinions();
   }
 
-  // ===== 도넛 · 상태 · 영역별 충족률 =====
-  var DONUT_R = 74, DONUT_W = 18, DONUT_S = 184, DONUT_C = 2 * Math.PI * DONUT_R;   // 도넛 반지름 · 선 굵기 · 크기 · 원둘레
-  function gradeLabel(score) {
-    if (score >= 80) return '충분한 상태예요';
-    if (score >= 60) return '대체로 갖춰졌어요';
-    if (score >= 40) return '보완이 필요해요';
-    return '보장 강화가 필요해요';
-  }
-  function updateDonut(score) {
-    var arc = document.getElementById('cov-donut-arc');
-    var val = document.getElementById('cov-donut-v');
-    var grade = document.getElementById('cov-score-grade');
-    if (arc) arc.setAttribute('stroke-dashoffset', String(DONUT_C * (1 - Math.max(0, Math.min(100, score)) / 100)));
-    if (val) val.textContent = score;
-    if (grade) grade.textContent = gradeLabel(score);
-  }
-  function statRow(cls, icon, label, count, total) {
-    var pct = total ? (count / total * 100).toFixed(1) : '0.0';
-    return '<div class="csh-row ' + cls + '">'
-      +   '<span class="cr-ic"><svg width="15" height="15"><use href="#' + icon + '"/></svg></span>'
-      +   '<span class="cr-l">' + label + '</span>'
-      +   '<span class="cr-v">' + count + '개</span>'
-      +   '<span class="cr-p">(' + pct + '%)</span>'
-      + '</div>';
-  }
-  function renderScoreHero(total, covTotal, top) {
-    // 배점 큰 순으로 5개만 — 나머지 영역은 아래 상세 표에서 본다
-    var rates = SCORE_ROWS.slice().sort(function (a, b) { return b.weight - a.weight; }).slice(0, 5);
-    var c = DONUT_S / 2;
-    document.getElementById('cov-score-hero').innerHTML = ''
-      + '<div class="csh-card">'
-      +   '<div class="csh-donut">'
-      +     '<svg width="' + DONUT_S + '" height="' + DONUT_S + '" viewBox="0 0 ' + DONUT_S + ' ' + DONUT_S + '" aria-hidden="true">'
-      +       '<circle cx="' + c + '" cy="' + c + '" r="' + DONUT_R + '" fill="none" style="stroke:var(--st-idle-bg)" stroke-width="' + DONUT_W + '"/>'
-      +       '<circle id="cov-donut-arc" cx="' + c + '" cy="' + c + '" r="' + DONUT_R + '" fill="none" style="stroke:var(--brand)" stroke-width="' + DONUT_W + '" stroke-linecap="round"'
-      +         ' stroke-dasharray="' + DONUT_C.toFixed(2) + '" stroke-dashoffset="' + (DONUT_C * (1 - total / 100)).toFixed(2) + '"/>'
-      +     '</svg>'
-      +     '<div class="csh-donut-txt">'
-      +       '<span class="csh-donut-l">종합 보장점수</span>'
-      +       '<span class="csh-donut-v"><span id="cov-donut-v">' + total + '</span><small>점</small></span>'
-      +       '<span class="csh-donut-m">/ 100점</span>'
-      +     '</div>'
-      +   '</div>'
-      +   '<div class="csh-side">'
-      +     '<p class="csh-grade" id="cov-score-grade">' + gradeLabel(total) + '</p>'
-      +     '<div class="csh-rows">'
-      +       statRow('ok',   'i-check',   '충족',  SCORE_STAT.full, covTotal)
-      +       statRow('warn', 'i-exclaim', '부족',  SCORE_STAT.part, covTotal)
-      +       statRow('idle', 'i-minus',   '미가입', SCORE_STAT.none, covTotal)
-      +     '</div>'
-      +   '</div>'
-      + '</div>'
-      + '<div class="csh-card col">'
-      +   '<h3>보장영역별 충족률</h3>'
-      +   '<div class="csh-rates">'
-      +     rates.map(function (r) {
-            var pct = Math.round(r.fillRate * 100);
-            return '<div class="crate">'
-              +   catChip(r.label)
-              +   '<span class="crate-bar"><i style="width:' + pct + '%"></i></span>'
-              +   '<span class="crate-v">' + pct + '%</span>'
-              + '</div>';
-          }).join('')
-      +   '</div>'
-      +   (top ? '<p class="cov-tip-note">부족액이 가장 큰 담보는 ' + esc(top.name) + '이고, ' + won(top.gap) + ' 모자랍니다.</p>' : '')
-      + '</div>';
-  }
-
   // 의견 — 숫자에서 만든 초안을 처음 한 번만 채우고, 이후에는 손으로 고친 문장을 건드리지 않는다
-  // 긴 이름 목록은 앞쪽 몇 개만 보여주고 나머지는 "외 N건"으로 줄인다
-  function shortList(names, max) {
-    if (names.length <= max) return names.join(', ');
-    return names.slice(0, max).join(', ') + ' 외 ' + (names.length - max) + '건';
-  }
   function seedOpinions() {
     if (opinionsSeeded) return;
     var top3 = SCORE_STAT.missing.slice(0, 3);
     var zero = SCORE_STAT.missing.filter(function (m) { return m.held === 0; });
-    OPINIONS.push({ label: '보장 점수', text: SCORE_STAT.total + '점(100점 만점) · 충족 ' + SCORE_STAT.full + '건 · 부족 ' + SCORE_STAT.part + '건 · 미가입 ' + SCORE_STAT.none + '건' });
+    OPINIONS.push({ label: '보장 점수', text: '종합 보장점수는 ' + SCORE_STAT.total + '점(100점 만점)으로, 기본형 37담보 권장금액 대비 충족 ' + SCORE_STAT.full + '건 · 부족 ' + SCORE_STAT.part + '건 · 미가입 ' + SCORE_STAT.none + '건입니다.' });
     if (top3.length) {
-      OPINIONS.push({ label: '부족액이 큰 보장', text: top3.map(function (m) { return m.name + ' ' + won(m.gap) + ' 부족'; }).join(' · ') });
+      OPINIONS.push({ label: '부족액이 큰 보장', text: top3.map(function (m) { return m.name + ': 가입 ' + won(m.held) + ' / 권장 ' + won(m.bench) + ' (부족 ' + won(m.gap) + ')'; }).join(' · ') });
     }
     if (zero.length) {
-      OPINIONS.push({ label: '미가입 보장', text: zero.length + '건 미가입: ' + shortList(zero.map(function (m) { return m.name; }), 4) });
+      OPINIONS.push({ label: '미가입 보장', text: '가입금액이 없는 보장이 ' + zero.length + '건입니다: ' + zero.map(function (m) { return m.name; }).join(', ') });
     }
     opinionsSeeded = true;
     renderOpinions();
   }
 
+  var OPINIONS_INITIAL = null;
   var opinionsEl = document.getElementById('edt-opinions');
+  function autoGrow(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
   function renderOpinions() {
-    opinionsEl.innerHTML = OPINIONS.map(function (o) {
-      return '<div class="edt-opinion-row">'
-        + '<span class="op-ic"><svg width="22" height="22" viewBox="0 0 32 32"><use href="#il-check"/></svg></span>'
+    opinionsEl.innerHTML = OPINIONS.map(function (o, i) {
+      return '<div class="edt-opinion-row" data-i="' + i + '">'
         + '<span class="edt-opinion-label">' + esc(o.label) + '</span>'
-        + '<p class="edt-opinion-text">' + esc(o.text) + '</p>'
+        + '<textarea class="edt-opinion-text" rows="1">' + esc(o.text) + '</textarea>'
+        + '<button type="button" class="edt-opinion-del" aria-label="의견 삭제"><svg class="ic-svg" width="14" height="14"><use href="#i-x"/></svg></button>'
         + '</div>';
     }).join('');
+    opinionsEl.querySelectorAll('.edt-opinion-text').forEach(autoGrow);
+    if (!OPINIONS_INITIAL && OPINIONS.length) {
+      OPINIONS_INITIAL = OPINIONS.map(function (o) { return { label: o.label, text: o.text }; });
+    }
   }
+  opinionsEl.addEventListener('input', function (e) {
+    if (!e.target.classList.contains('edt-opinion-text')) return;
+    autoGrow(e.target);
+    var row = e.target.closest('.edt-opinion-row');
+    OPINIONS[Number(row.getAttribute('data-i'))].text = e.target.value;
+  });
+  opinionsEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('.edt-opinion-del');
+    if (!btn) return;
+    OPINIONS.splice(Number(btn.closest('.edt-opinion-row').getAttribute('data-i')), 1);
+    renderOpinions();
+  });
+  document.getElementById('edt-add-opinion-btn').addEventListener('click', function () {
+    OPINIONS.push({ label: '의견', text: '' });
+    renderOpinions();
+    var last = opinionsEl.querySelector('.edt-opinion-row:last-child .edt-opinion-text');
+    if (last) last.focus();
+  });
 
   // ===== 받을 수 있는 보험금 카드 =====
-  var CARD_CAT = { '사망': '사망·후유장해', '치매': '치매·간병', '암': '암 진단', '뇌/심장': '뇌/심장 진단', '실손': '실손의료비', '수술': '수술/입원', '운전자': '운전자/기타' };
-  var BC = { '적절': 'ok', '초과': 'over', '부족': 'low', '없음': 'idle' };
-  var BC_ICON = { ok: 'i-check', over: 'i-trending-up', low: 'i-arrow-down-circle', idle: 'i-minus-circle' };
-  function bdg(t) {
-    var cls = BC[t];
-    return '<span class="cov-badge ' + cls + '"><svg width="13" height="13"><use href="#' + BC_ICON[cls] + '"/></svg>' + t + '</span>';
-  }
+  var BC = { '적절': 'ok', '초과': 'over', '부족': 'low', '없음': 'low' };
+  function bdg(t) { return '<span class="cov-badge ' + BC[t] + '">' + t + '</span>'; }
   function pctOf(names) {
     var amt = 0, bench = 0;
     names.forEach(function (n) { amt += rowSum(n); bench += BENCH[n] || 0; });
@@ -1430,10 +1283,7 @@
           }).join('') + '</div>'
         + (collapsed ? '<button type="button" class="cov-src-toggle">더보기 (+' + (k.src.length - SRC_VISIBLE) + ')</button>' : '')
         : '<div hidden></div>';
-      // 카드 제목 앞에 보장영역 아이콘 — 영역 이름이 달라서 짧은 이름 → CAT_META 키로 잇는다
-      var catKey = CARD_CAT[k.label];
-      var icon = catKey ? catIcon(catKey, 26).replace('<span class="cat-ic">', '<span class="cat-ic" style="' + catStyle(catKey) + '">') : '';
-      return '<article class="cov-card"><div><div class="cov-card-top"><span class="cov-card-l">' + icon + k.label + '</span>' + badge + '</div>'
+      return '<article class="cov-card"><div><div class="cov-card-top"><span class="cov-card-l">' + k.label + '</span>' + badge + '</div>'
         + '<p class="cov-amt">' + won(k.amt) + '</p><p class="cov-sub">' + sub + '</p></div>' + srcHtml + '</article>';
     }).join('');
 
@@ -1483,7 +1333,7 @@
     }
     document.getElementById('cov-groups').innerHTML = CAT_ORDER.map(function (cat) {
       var gs = G.filter(function (g) { return g[1] === cat; });
-      return gs.length ? '<p class="cov-cat-label">' + catChip(cat, true) + '</p>' + gs.map(gcard).join('') : '';
+      return gs.length ? '<p class="cov-cat-label">' + esc(cat) + '</p>' + gs.map(gcard).join('') : '';
     }).join('');
   }
 
@@ -1496,7 +1346,7 @@
     '수술/입원': { text: '국내 평균 입원일수는 OECD 평균보다 길어, 입원일당 보장의 공백이 클수록 실제 부담으로 이어집니다.', src: 'OECD Health Statistics' },
     '운전자/기타': { text: '교통사고 발생 시 형사합의금·벌금 부담이 적지 않아, 운전자보험으로 별도 대비가 필요합니다.', src: '도로교통공단 교통사고분석시스템(TAAS)' }
   };
-  var COL_NAME = 236, COL_SUM = 140, COL_CO = 136;
+  var COL_NAME = 196, COL_SUM = 140, COL_CO = 136;
   function buildMatrix(activeCos) {
     var prods = PRODUCTS_LIST.filter(function (p) { return activeCos.indexOf(p[0]) !== -1; });
     function matrixCells(breakdown) {
@@ -1528,7 +1378,7 @@
     var body = '<tbody>' + CAT_ORDER.map(function (cat) {
       var gs = G.filter(function (g) { return g[1] === cat; });
       if (!gs.length) return '';
-      var catRow = '<tr class="cat" style="' + catStyle(cat) + '"><td colspan="' + (colCount + 2) + '">' + catChip(cat) + '</td></tr>';
+      var catRow = '<tr class="cat"><td colspan="' + (colCount + 2) + '">' + esc(cat) + '</td></tr>';
       var tip = CAT_TIPS[cat];
       var tipRow = tip
         ? '<tr class="tip"><td colspan="' + (colCount + 2) + '"><span class="tip-ic">💡</span><span class="tip-txt">' + esc(tip.text) + '</span><span class="tip-src">' + esc(tip.src) + '</span></td></tr>'
@@ -1542,9 +1392,7 @@
           var cls = 'amt' + (dropFlags[ci] ? ' drop' : '');
           return v === 0 ? '<td class="' + cls + ' dash">—</td>' : '<td class="' + cls + '">' + won(v) + '</td>';
         }).join('');
-        // 권장금액이 있는 담보는 충족 여부 칩을 이름 옆에 붙인다
-        var chip = BENCH[g[0]] ? stChip(stKind(sum, BENCH[g[0]])) : (none ? stChip('idle') : '');
-        return '<tr><td class="name' + (none ? ' none' : '') + '"><span class="name-in"><span>' + esc(g[0]) + '</span>' + chip + '</span></td>' + sumHtml + cellsHtml + '</tr>';
+        return '<tr><td class="name' + (none ? ' none' : '') + '">' + esc(g[0]) + '</td>' + sumHtml + cellsHtml + '</tr>';
       }).join('');
       return catRow + tipRow + dataRows;
     }).join('') + '</tbody>';
@@ -2075,7 +1923,7 @@
     });
     try {
       localStorage.setItem(storageKey(), JSON.stringify({ contracts: collected.C, groups: groups,
-        scores: scoreOverrides, history: saveHistory.concat(entry) }));
+        scores: scoreOverrides, opinions: OPINIONS, history: saveHistory.concat(entry) }));
     } catch (err) {
       toast('이 브라우저에 저장하지 못했어요. 브라우저 저장 공간과 설정을 확인해 주세요.');
       return;
@@ -2100,6 +1948,10 @@
     G = G_INITIAL;
     PRODUCTS_LIST = PRODUCTS_INITIAL;
     scoreOverrides = {};
+    if (OPINIONS_INITIAL) {
+      OPINIONS = OPINIONS_INITIAL.map(function (o) { return { label: o.label, text: o.text }; });
+      renderOpinions();
+    }
     renderAll();
     renderContractList();
     toast('수정 내용을 초기화했어요.');
@@ -2119,6 +1971,8 @@
       G = restoredGroups;
       PRODUCTS_LIST = products;
       scoreOverrides = saved.scores;
+      OPINIONS = saved.opinions;
+      renderOpinions();
       saveHistory = saved.history;
       saveHistory.forEach(showHistoryEntry);
     }
@@ -2167,23 +2021,56 @@
     });
   })();
 
-  // ===== 탭 전환 (분석 / 리포트) =====
+  // ===== 탭 전환 (분석 / 리포트) + 네비게이터 =====
   (function () {
     var tabs = [
-      { btn: document.getElementById('cov-tabA'), panel: document.getElementById('cov-panelA') },
-      { btn: document.getElementById('cov-tabB'), panel: document.getElementById('cov-panelB') }
+      { btn: document.getElementById('cov-tabA'), panel: document.getElementById('cov-panelA'), nav: document.getElementById('cov-nav-A') },
+      { btn: document.getElementById('cov-tabB'), panel: document.getElementById('cov-panelB'), nav: document.getElementById('cov-nav-B') }
     ];
+    var navEl = document.querySelector('.cov-nav');
+
     function tab(i) {
       tabs.forEach(function (t, idx) {
         var on = idx === i;
         t.btn.classList.toggle('on', on);
         t.btn.setAttribute('aria-selected', on ? 'true' : 'false');
         t.panel.hidden = !on;
+        t.nav.hidden = !on;
       });
+      syncNav();
     }
     tabs.forEach(function (t, idx) {
       t.btn.addEventListener('click', function () { tab(idx); window.scrollTo(0, 0); });
     });
+
+    // 네비게이터 클릭 — 상단 고정 탭 높이를 감안해 섹션 위로 맞춘다
+    navEl.addEventListener('click', function (e) {
+      var link = e.target.closest('.cov-nav-item');
+      if (!link) return;
+      e.preventDefault();
+      var el = document.querySelector(link.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // 스크롤 위치에 맞춰 현재 섹션 표시
+    function syncNav() {
+      var group = tabs.filter(function (t) { return !t.nav.hidden; })[0];
+      if (!group) return;
+      var links = Array.prototype.slice.call(group.nav.querySelectorAll('.cov-nav-item'));
+      var current = links[0];
+      links.forEach(function (link) {
+        var el = document.querySelector(link.getAttribute('href'));
+        if (el && el.getBoundingClientRect().top <= 120) current = link;
+      });
+      links.forEach(function (link) { link.classList.toggle('on', link === current); });
+    }
+    var raf = null;
+    window.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = null; syncNav(); });
+    });
+    syncNav();
+
   })();
 
   // ===== 인쇄 · PDF — 헤더 더보기(⋮)와 리포트 탭 "공유"가 같은 메뉴를 쓴다 =====
