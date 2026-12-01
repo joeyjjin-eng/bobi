@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-menu="unclaimed">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>BoBi · 미청구보험금 조회 결과</title>
 <link rel="stylesheet" href="../../styles/tokens.css" />
+<link rel="stylesheet" href="../../styles/themes.css" />
 <link rel="stylesheet" href="../../styles/concept-a.css" />
 <link rel="stylesheet" href="../../styles/concept-e.css" />
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -76,7 +77,7 @@
     display: flex; align-items: center; justify-content: space-between;
     gap: 20px;
     background: var(--brand-pale);
-    border: 1px solid #C8F2FE;
+    border: 1px solid var(--brand-soft);
     border-radius: var(--r-md);
     padding: 14px 22px;
     margin-top: 20px;
@@ -257,7 +258,7 @@
     .cE .uc-benefit-title .sub { display: block; margin-left: 0; margin-top: 2px; font-size: var(--fs-option); }
     .cE .uc-benefit-r {
       display: block; text-align: left;
-      padding-top: 12px; border-top: 1px solid #C8F2FE;
+      padding-top: 12px; border-top: 1px solid var(--brand-soft);
     }
     .cE .uc-benefit-amt { font-size: 20px; text-align: left; }
     .cE .uc-benefit-meta { margin-top: 4px; font-size: var(--fs-option); text-align: left; line-height: 1.4; }

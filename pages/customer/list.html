@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-menu="customer">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>BoBi · 내 고객</title>
 <link rel="stylesheet" href="../../styles/tokens.css" />
+<link rel="stylesheet" href="../../styles/themes.css" />
 <link rel="stylesheet" href="../../styles/concept-a.css" />
 <link rel="stylesheet" href="../../styles/concept-e.css" />
 <style>
@@ -28,7 +29,7 @@
   .cE .ht-sub { font-size: var(--fs-option); color: var(--ink-3); margin-top: 2px; }
   .cE .ht-sub b { color: var(--ink); font-weight: 800; }
   .cE .ht-sub .ok { color: #15967F; font-weight: 800; }
-  .cE .add-btn {display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #FFC299 0%, #FF8E5C 45%, #C9603A 100%); color: #fff; border: none; border-radius: var(--r-pill); padding: 12px 24px; font-family: inherit; font-size: var(--fs-body); font-weight: 700; cursor: pointer; box-shadow: 0 10px 30px rgba(255, 142, 92, 0.32); text-decoration: none; transition: filter .2s ease; }
+  .cE .add-btn {display: inline-flex; align-items: center; gap: 8px; background: var(--brand-grad); color: #fff; border: none; border-radius: var(--r-pill); padding: 12px 24px; font-family: inherit; font-size: var(--fs-body); font-weight: 700; cursor: pointer; box-shadow: var(--sh-brand); text-decoration: none; transition: filter .2s ease; }
   .cE .add-btn:hover { filter: brightness(1.05); }
 
   /* ===== 주간 실적 KPI 카드 (home.html .kpis 패턴 응용) ===== */

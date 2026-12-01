@@ -842,6 +842,10 @@
 
   // ===== 주입 함수 =====
   window.injectShell = function (active) {
+    // 메뉴별 테마색 — 각 페이지 <html data-menu> 가 기준. 빠진 페이지는 여기서 채운다
+    if (!document.documentElement.getAttribute('data-menu')) {
+      document.documentElement.setAttribute('data-menu', active);
+    }
     var iconsHost = document.getElementById('icons-host');
     if (iconsHost) {
       iconsHost.outerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + ICONS_SVG + '</svg>';

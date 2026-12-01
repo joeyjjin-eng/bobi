@@ -276,9 +276,8 @@
 /* B 리포트 — 흰 카드/소프트 배경 위 */
 .m-b .m-patient, .m-b .m-period, .m-b .m-card, .m-b .m-npanel { background: #fff; }
 .m-b .m-sumrow { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-.m-b .smt { background: #fff; border: 1px solid var(--line); border-left: 4px solid; border-radius: var(--r-md); padding: 14px 15px; }
-.m-b .smt.out { border-left-color: var(--c-out); } .m-b .smt.in { border-left-color: var(--c-in); }
-.m-b .smt.surg { border-left-color: var(--c-surg); } .m-b .smt.med { border-left-color: var(--c-med); }
+.m-b .smt { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 15px; }
+/* 카테고리 구분은 아이콘 칩 색으로만 — 한쪽 색띠는 쓰지 않는다 */
 .m-b .smt .h { display: flex; align-items: center; gap: 7px; font-size: var(--fs-label); color: var(--ink-2); font-weight: 700; }
 .m-b .smt .h .ic { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; }
 .m-b .smt .big { font-size: 22px; font-weight: 800; margin-top: 9px; }

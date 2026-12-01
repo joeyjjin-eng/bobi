@@ -186,7 +186,7 @@
 .cE .cs-tab.on::after { background: var(--brand); }
 
 /* ===== 판례 내용 — 세 마디 ===== */
-.cE .cs-warn { margin: 24px 0 0; padding: 14px 18px; border-left: 3px solid rgba(246, 166, 9, .6); border-radius: 0 var(--r-sm) var(--r-sm) 0; background: rgba(246, 166, 9, .07); color: var(--ink-2); font-size: var(--fs-body); line-height: 1.4; }
+.cE .cs-warn { margin: 24px 0 0; padding: 14px 18px; border: 1px solid #F7DFAE; border-radius: var(--r-sm); background: var(--st-warn-bg); color: var(--ink-2); font-size: var(--fs-body); line-height: 1.4; }
 .cE .cs-sec { margin-top: 40px; }
 .cE .cs-sec h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; color: var(--ink); font-size: var(--fs-h2); font-weight: 700; line-height: 1.4; }
 .cE .cs-no { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: var(--brand-deep); background: var(--brand-pale); font-size: var(--fs-body); font-weight: 800; line-height: 1; }
