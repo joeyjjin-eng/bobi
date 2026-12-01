@@ -875,6 +875,7 @@
     bindMobileShell();
     bindFab();
     bindFilterSheet();
+    bindFilterCollapse();
     bindSmartModal();
     bindQuotaModal();
     bindDevSwitcher();
@@ -940,6 +941,37 @@
   };
 
   // 하단 플로팅 버튼(.m-fab) — 푸터가 화면에 들어오면 비켜 준다
+  // 필터 접기 (모바일) — #policy-filter-toggle 로 .policy-filter 를 여닫는다.
+  // 보험인사이트(제도·판례)처럼 검색·분류 칸이 넷 이상인 화면에서 쓴다.
+  // 치수·모양은 styles/policies.css. 둘 다 있는 페이지에서만 동작한다.
+  function bindFilterCollapse() {
+    var trigger = document.getElementById('policy-filter-toggle');
+    var box     = document.getElementById('policy-filter');
+    if (!trigger || !box) return;
+
+    // 고른 값이 있으면 칩을 채워 둔다 — 접힌 채로도 필터가 걸린 걸 알 수 있게
+    function picked() {
+      var fields = box.querySelectorAll('input, select');
+      for (var i = 0; i < fields.length; i++) {
+        var f = fields[i];
+        if (f.type === 'checkbox') { if (f.checked) return true; }
+        else if (f.value) return true;
+      }
+      return false;
+    }
+    function paint() { trigger.classList.toggle('on', picked()); }
+
+    trigger.addEventListener('click', function () {
+      var open = box.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    box.addEventListener('input', paint);
+    box.addEventListener('change', paint);
+    // 초기화 버튼은 값을 코드로 지운다 — change 가 뜨지 않으니 클릭으로도 다시 칠한다
+    box.addEventListener('click', paint);
+    paint();
+  }
+
   function bindFab() {
     var fab = document.querySelector('.m-fab');
     var ft = document.querySelector('.ft');

@@ -90,7 +90,19 @@
     .cE .pl-title-ic { width: 38px; height: 38px; }
     .cE .pl-title-row h1 { font-size: var(--fs-h2); }
     .cE .pl-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .cE .pl-cmp-table { display: block; overflow-x: auto; white-space: nowrap; }
+
+    /* ===== 플랜별 이용 한도 — 네 칸을 화면 안에 =====
+       가로로 밀어 보게 두면 모바일에는 스크롤바가 보이지 않아
+       화면 밖에 있는 PRO 칸을 아예 못 보고 지나간다.
+       여백과 글자를 줄여 FREE·BASIC·PRO 를 한 화면에 넣는다. */
+    .cE .pl-cmp-head { padding: var(--m-pad) var(--m-pad) 12px; }
+    .cE .pl-cmp-table { table-layout: fixed; width: 100%; }
+    .cE .pl-cmp-table th,
+    .cE .pl-cmp-table td { padding: 12px 4px; font-size: var(--fs-option); }
+    .cE .pl-cmp-table th:first-child,
+    .cE .pl-cmp-table td:first-child { width: 36%; padding-left: var(--m-pad); }
+    .cE .pl-cmp-table th:last-child,
+    .cE .pl-cmp-table td:last-child { padding-right: var(--m-pad); }
   }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->

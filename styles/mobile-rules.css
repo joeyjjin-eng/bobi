@@ -15,6 +15,8 @@
    5. 리스트         — 표 머리 숨김, 행은 카드처럼 (별도 규칙)
    6. 카드 · 표
    7. 터치 타깃
+   8. 입력창        — iOS 자동 확대 방지(16px 하한)
+   9. 하단 플로팅 버튼이 가리는 자리
    ============================================================ */
 
 /* ============================================================
@@ -153,6 +155,17 @@
 
   /* 푸터 좌우를 본문 여백과 맞춘다 */
   .ft { padding: 24px var(--m-gut) calc(28px + env(safe-area-inset-bottom)) !important; }
+
+  /* 약관·처리방침 링크 — 글자 크기는 그대로, 누르는 칸만 44.
+     좌우 패딩을 준 만큼 칸 사이 간격(gap)을 줄여 보이는 간격을 지킨다. */
+  .ft-links { gap: 2px; margin-bottom: 10px; }
+  .ft-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--m-tap);
+    padding: 0 10px;
+  }
+  .ft-link:first-child { padding-left: 0; }
 
   /* 입력 요소는 내용이 길어도 칸을 밀어내지 않는다 (select 의 긴 option 등) */
   .cE input,
@@ -523,17 +536,15 @@
     text-align: right;
     font-size: var(--fs-option);
   }
+  /* 칩은 줄을 바꿔 전부 보여 준다. 가로로 밀면 모바일에서는 스크롤바가
+     보이지 않아 마지막 칩이 반쯤 잘린 채로 끝난다 — 있는 줄도 모른다. */
   .cE .sort-pills {
     flex: 1;
     min-width: 0;
     display: flex;
-    flex-wrap: nowrap !important;
+    flex-wrap: wrap !important;
     gap: 6px !important;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
   }
-  .cE .sort-pills::-webkit-scrollbar { display: none; }
   .cE .sort-pill { flex: none; min-height: var(--m-chip-h); padding: 0 12px !important; font-size: var(--fs-option) !important; }
 
   /* ---- 고객 상세 (모바일) ----
@@ -726,4 +737,50 @@
   .cE .ct-btn.solid { min-height: var(--m-tap); }
   .cE .m-iconbtn,
   .cE .menu-trigger { min-width: 40px; min-height: 40px; }
+
+  /* 글자만 있는 링크·버튼 — 보이는 크기는 그대로 두고 터치 칸만 44 로 넓힌다.
+     위아래 패딩만큼 음의 마진을 줘서 줄 간격은 지금 그대로 유지한다. */
+  .cE .dis-link,
+  .cE .cm-top .cm-resend {
+    display: inline-block;
+    padding: 12px 6px;
+    margin: -12px -6px;
+    line-height: 1.4;
+  }
+  .cE .cm-top .cm-resend { margin-left: 4px; }
+
+  /* 정렬 드롭다운 — 글자는 그대로, 누르는 칸만 44 */
+  .cE .sort-select,
+  .cE .search-bar .sort-select,
+  .cE .sort-select select,
+  .cE .search-bar .sort-select select,
+  .cE .sel-toggle { min-height: var(--m-tap); }
+
+  /* ============================================================
+     8. 입력창 — iOS 자동 확대 방지
+     ------------------------------------------------------------
+     iOS 사파리는 글자가 16px 보다 작은 입력칸을 누르면 화면을 확대한다.
+     한 번 확대되면 되돌아오지 않아 그 뒤 화면이 전부 틀어진다.
+     그래서 글자를 받는 칸은 16px 밑으로 내리지 않는다.
+     (select 는 피커를 띄워 확대되지 않지만, 같은 폼 안에서 크기를 맞춘다)
+     ============================================================ */
+  .cE input:not([type="checkbox"]):not([type="radio"]):not([type="date"]),
+  .cE textarea,
+  .cE .f-select,
+  .cE .form-card select { font-size: 16px; }
+
+  /* 날짜 칸(input[type=date])은 피커를 띄워 확대되지 않는다. 기간 칸이
+     좁아 지금 크기를 지켜야 하므로 위 목록에서 뺀다. */
+
+  /* 정렬 드롭다운은 입력칸이 아니라 글자 버튼이다 — 본문 크기를 지킨다 */
+  .cE .sort-select select,
+  .cE .search-bar .sort-select select { font-size: var(--fs-body); }
+
+  /* ============================================================
+     9. 하단 플로팅 버튼이 가리는 자리
+     ------------------------------------------------------------
+     FAB 은 화면에 떠 있으므로 마지막 행을 덮는다.
+     그 화면의 본문 끝에 FAB 높이만큼 비워 둔다.
+     ============================================================ */
+  .cE .emain:has(.m-fab) { padding-bottom: var(--m-fab-clear) !important; }
 }

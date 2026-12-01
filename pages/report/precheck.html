@@ -128,14 +128,16 @@
     .cE .pc-table tbody td.dt {
       color: var(--ink-3) !important;
       font-weight: 500 !important;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
-    /* (2) 병명 — 굵게 */
+    /* (2) 병명 — 굵게.
+       병명은 링크다. 누르는 칸을 44 로 넓히면(styles/mobile-rules.css 의 .dis-link)
+       위아래로 12 씩 번지므로 진료일자와의 간격을 그만큼 벌려 둔다. */
     .cE .pc-table tbody td:nth-child(2),
     .cE .pc-table tbody td.nm {
       font-weight: 700 !important;
       color: var(--ink) !important;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
       padding-right: 4px;
     }
     /* (3)(4)(5)(6) O/X 이력 — 라벨 텍스트 + O/X만 원형 배경 (PC와 동일) */

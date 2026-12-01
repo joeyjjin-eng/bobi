@@ -174,8 +174,14 @@
     .cE .cust-row .cust-av { grid-column: 1; grid-row: 1 / span 3; width: 42px !important; height: 42px !important; align-self: start; margin-top: 2px; }
     .cE .cust-row .cust-nm { grid-column: 2; grid-row: 1; font-size: var(--fs-body) !important; }
     .cE .cust-row .cust-cell-name > .gender-chip { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; }
-    .cE .cust-row > span.cust-text:nth-of-type(1) { grid-column: 2 / -1; grid-row: 2; font-size: var(--fs-option) !important; color: var(--ink-3) !important; }
-    .cE .cust-row > span.cust-meta { grid-column: 2 / -1; grid-row: 3; font-size: var(--fs-option) !important; color: var(--ink-3) !important; }
+    .cE .cust-row > span.cust-text { grid-column: 2 / -1; grid-row: 2; font-size: var(--fs-option) !important; color: var(--ink-3) !important; }
+    /* 계약 건수와 등록일은 서로 다른 칸이다. 둘 다 3행에 두면 한 자리에 겹쳐 그려진다.
+       건수는 왼쪽, 등록일은 오른쪽 끝에 둔다. */
+    .cE .cust-row > span.cust-meta { font-size: var(--fs-option) !important; color: var(--ink-3) !important; white-space: nowrap; }
+    .cE .cust-row > span.cust-meta:nth-of-type(2) { grid-column: 2; grid-row: 3; justify-self: start; }
+    .cE .cust-row > span.cust-meta:nth-of-type(3) { grid-column: 3; grid-row: 3; justify-self: end; }
+    /* '선택하기' 는 행 전체를 누르는 것으로 대신한다(오른쪽 꺾쇠가 그 표시다).
+       좁은 화면에서 버튼을 따로 두면 등록일과 자리를 다툰다. */
     .cE .cust-row .cust-action { display: none !important; }
 
     .cE .cust-foot { padding: 12px 16px; }

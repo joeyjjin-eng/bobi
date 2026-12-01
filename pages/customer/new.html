@@ -107,10 +107,17 @@
     .cE .form-field { margin-bottom: 16px; }
     .cE .form-row .form-field { margin-bottom: 16px; }
 
-    /* 액션 바 — 취소/등록을 같은 폭으로 꽉 채운다 */
-    .cE .form-actions { gap: 8px; padding-top: 16px; }
+    /* 액션 바 — 위아래로 쌓는다.
+       둘을 반반으로 나누면 '등록하고 링크 발송' 이 칸에 못 들어가 두 줄로 접힌다.
+       column-reverse 로 등록(주요 동작)이 위, 취소가 아래. */
+    .cE .form-actions { flex-direction: column-reverse; gap: 8px; padding-top: 16px; }
     .cE .btn-cancel,
-    .cE .btn-submit { flex: 1; justify-content: center; height: auto; min-height: 46px; padding: 10px 14px; line-height: 1.4; text-align: center; }
+    .cE .btn-submit {
+      flex: none; width: 100%;
+      justify-content: center;
+      height: 48px; padding: 0 16px;
+      line-height: 1.4; text-align: center; white-space: nowrap;
+    }
     .cE .btn-submit { box-shadow: 0 6px 16px rgba(255, 142, 92, 0.28); }
 
     /* 발송 확인 모달 */

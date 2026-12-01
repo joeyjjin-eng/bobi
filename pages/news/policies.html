@@ -52,7 +52,13 @@
           </div>
         </header>
 
-        <div class="policy-filter" aria-label="정책 자료 필터">
+        <button type="button" class="policy-filter-toggle" id="policy-filter-toggle"
+                aria-expanded="false" aria-controls="policy-filter">
+          <svg class="ic-svg" width="15" height="15" aria-hidden="true"><use href="#i-filter"/></svg>
+          <span class="pft-label">검색 · 필터</span>
+          <svg class="ic-svg pft-chev" width="13" height="13" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="policy-filter" id="policy-filter" aria-label="정책 자료 필터">
           <label class="policy-search">
             <span class="filter-label">검색</span>
             <span class="search-control">

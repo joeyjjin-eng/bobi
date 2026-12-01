@@ -245,6 +245,10 @@
   .cE .cs-field { padding: 18px 20px; }
 }
 @media (max-width: 640px) {
+  /* 제목·설명과 집계를 한 줄에 두면 설명 칸이 한두 단어 폭까지 눌려
+     "판결과 분쟁조정의 / 쟁점, 판단 요지," 처럼 세로로 쌓인다.
+     설명에 한 줄을 다 주고 집계는 그 아래로 내린다. */
+  .case-page .policy-intro { flex-direction: column; align-items: stretch; gap: 0; }
   .policy-intro .case-stat { margin-top: 10px; }
   .case-page .policy-filter { grid-template-columns: minmax(0, 1fr); }
   .case-reset { width: 100%; }

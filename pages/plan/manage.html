@@ -139,10 +139,28 @@
     .cE .mg-grid { column-gap: 20px; }
   }
   @media (max-width: 960px) {
-    .cE .mg-title-row { padding-bottom: 16px; margin-bottom: 16px; }
+    /* 제목과 '마이페이지로' 를 한 줄에 두면 제목 칸이 눌린다 — 버튼은 아랫줄 */
+    .cE .mg-title-row { flex-wrap: wrap; align-items: flex-start; gap: 12px; padding-bottom: 16px; margin-bottom: 16px; }
+    .cE .mg-title-l { flex: 1 1 100%; }
     .cE .mg-title-ic { width: 38px; height: 38px; }
     .cE .mg-title-l h1 { font-size: var(--fs-h2); }
+    .cE .mg-back { min-height: 40px; }
     .cE .mg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* ===== 최근 결제 — 4칸을 2×2 로 =====
+       날짜·상품명·금액·상태를 한 줄에 세우면 상품명 칸이 한 단어 폭까지 좁아지고
+       오른쪽 끝 상태 글자가 잘린다. 왼쪽에 날짜·상품명, 오른쪽에 상태·금액을 둔다. */
+    .cE .mg-sub { padding: 16px var(--m-pad) 12px; }
+    .cE .mg-payrow {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 4px var(--m-gap-x);
+      padding: var(--m-row-y) var(--m-pad);
+    }
+    .cE .mg-pay-d { grid-column: 1; grid-row: 1; }
+    .cE .mg-pay-s { grid-column: 2; grid-row: 1; }
+    .cE .mg-pay-l { grid-column: 1; grid-row: 2; }
+    .cE .mg-pay-a { grid-column: 2; grid-row: 2; }
   }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->

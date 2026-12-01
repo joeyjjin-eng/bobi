@@ -64,6 +64,15 @@
     .cE .ht-l h1 { font-size: var(--fs-h2); }
     .cE .ht-ic { width: 38px; height: 38px; border-radius: 10px; }
     .cE .lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* 카드 아래 '전체보기' — 글자 크기는 그대로, 누르는 칸만 44 */
+    .cE .lib-foot { min-height: var(--m-tap); padding: 0 var(--m-pad); }
+    .cE .lib-foot span { display: inline-flex; align-items: center; min-height: var(--m-tap); }
+    .cE .lib-more {
+      display: inline-flex; align-items: center;
+      min-height: var(--m-tap); padding-left: 12px;
+      font-size: var(--m-fs-btn-sm);
+    }
   }
 
   @media (max-width: 640px) {

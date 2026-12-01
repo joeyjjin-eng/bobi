@@ -92,7 +92,10 @@
 .cE .radial { display: flex; align-items: center; gap: 16px; }
 .cE .radial svg { flex: none; }
 .cE .radial .info .rv { font-size: var(--fs-sub); font-weight: 800; }
-.cE .radial .info .rl { font-size: var(--fs-label); color: var(--ink-3); }
+.cE .radial .info .rl { font-size: var(--fs-label); color: var(--ink-3); display: flex; flex-wrap: wrap; column-gap: 5px; line-height: 1.4; }
+/* 금액·일수는 각각 한 덩어리다 — 숫자 가운데에서 줄이 바뀌지 않게 */
+.cE .radial .info .rl > span { white-space: nowrap; }
+.cE .radial .info .rl .sep { color: var(--ink-4); }
 
 /* ===== 사전 확인 자료 (Depth 1) ===== */
 .cE .precheck { background: linear-gradient(135deg, #FFF6F7 0%, #fff 60%); border: 1px solid #FFD9DD; }

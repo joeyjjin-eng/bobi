@@ -31,6 +31,8 @@ html, body { margin: 0; background: var(--white); }
 .policy-total span { font-size: var(--fs-option); font-weight: 700; }
 
 .policy-filter { display: grid; grid-template-columns: minmax(240px, 1.4fr) minmax(150px, .8fr) minmax(140px, .7fr) minmax(190px, 1fr); gap: 16px; padding: 22px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-warm); }
+/* 필터 접기 버튼 — 좁은 화면에서만 쓴다 (아래 미디어쿼리에서 보인다) */
+.policy-filter-toggle { display: none; }
 .policy-search, .policy-field { display: flex; min-width: 0; flex-direction: column; gap: 8px; }
 .filter-label { color: var(--ink-3); font-size: var(--fs-option); font-weight: 700; line-height: 1.4; }
 .search-control { height: 44px; display: flex; align-items: center; gap: 9px; padding: 0 13px; color: var(--ink-4); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--white); }
@@ -93,7 +95,28 @@ html, body { margin: 0; background: var(--white); }
   .policy-title-row, .policy-tabs-row { width: calc(100% + 32px) !important; margin-left: -16px; margin-right: -16px; }
   .policy-title-inner, .policy-tabs { padding-left: 16px; padding-right: 16px; }
   .policy-content { padding-top: 32px; }
-  .policy-filter { grid-template-columns: 1fr 1fr; padding: 18px; }
+
+  /* ===== 필터 — 펼쳐 두면 첫 화면을 통째로 먹는다 =====
+     칩 하나만 남기고, 누를 때만 펼친다. 고른 값이 있으면 칩을 채워 표시한다
+     (동작은 components/layout.js 의 bindFilterCollapse). */
+  .policy-filter-toggle {
+    display: inline-flex; align-items: center; gap: 7px;
+    min-height: 40px; padding: 0 14px; margin-bottom: 16px;
+    border: 1px solid var(--line-strong); border-radius: var(--r-pill);
+    background: var(--white); color: var(--ink);
+    font-family: inherit; font-size: var(--fs-option); font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .policy-filter-toggle > svg:first-child { color: var(--ink-3); flex: none; }
+  .policy-filter-toggle .pft-chev { color: var(--ink-4); flex: none; transition: transform .18s ease; }
+  .policy-filter-toggle[aria-expanded="true"] .pft-chev { transform: rotate(180deg); }
+  .policy-filter-toggle.on { background: var(--brand); border-color: var(--brand); color: var(--white); }
+  .policy-filter-toggle.on > svg { color: currentColor; opacity: .9; }
+
+  .policy-filter { display: none; grid-template-columns: 1fr 1fr; padding: 18px; }
+  .policy-filter.open { display: grid; }
   .policy-search, .policy-org { grid-column: 1 / -1; }
   .policy-table-head { display: none; }
   .policy-row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px 20px; padding: 18px; }

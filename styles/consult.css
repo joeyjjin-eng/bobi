@@ -892,7 +892,7 @@
      최초 상담은 모바일에서 접는다(마지막·다음만 봐도 판단이 된다). */
   .cE .table-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto 24px;
+    grid-template-columns: minmax(0, 1fr) auto 44px;
     grid-template-areas:
       "name last go"
       "cnt  next go";
@@ -914,7 +914,15 @@
 
   .cE .table-row .tr-name .patient-avatar { width: 34px; height: 34px; font-size: var(--fs-body); }
   .cE .table-row .tr-cnt { font-size: var(--fs-option); color: var(--ink-2); }
-  .cE .table-row .tr-go { margin: 0; align-self: center; }
+  /* 펼치기(∨) — 꺾쇠는 그대로 두고 누르는 칸만 44×44 로.
+     오른쪽 여백(16) 안쪽까지 칸을 넓혀 꺾쇠 위치는 지금과 같게 둔다. */
+  .cE .table-row .tr-go {
+    margin: 0 -10px 0 0;
+    align-self: center;
+    justify-self: end;
+    width: 44px;
+    height: 44px;
+  }
 
   /* ===== 펼친 회차 — 회차·날짜 한 줄, 링크는 아래 줄 ===== */
   .cE .ct-srow { grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; padding: 12px 0; }

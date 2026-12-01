@@ -232,10 +232,14 @@
 
     /* 진료 구성 비중 라디얼 — 2 × 2 그리드로 변경 */
     .cE .radials { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
-    .cE .radial { gap: 10px; }
-    .cE .radial svg { width: 56px !important; height: 56px !important; }
+    .cE .radial { gap: 8px; }
+    .cE .radial svg { width: 58px !important; height: 58px !important; }
+    .cE .radial .info { min-width: 0; }
     .cE .radial .info .rv { font-size: var(--fs-body); }
     .cE .radial .info .rl { font-size: var(--fs-option); }
+    /* 금액과 일수는 줄을 나눠 적는다. 가운뎃점은 한 줄일 때만 쓴다 */
+    .cE .radial .info .rl { flex-direction: column; align-items: flex-start; row-gap: 2px; }
+    .cE .radial .info .rl .sep { display: none; }
 
     /* 주요정보 4카드 — 그리드 오버플로 방지 */
     .cE .card-pad.print-host { overflow: hidden; }
@@ -707,40 +711,40 @@
         <h2>진료 구성 비중</h2>
         <div class="radials">
           <div class="radial">
-            <svg width="76" height="76">
+            <svg width="76" height="76" viewBox="0 0 76 76">
               <circle cx="38" cy="38" r="30" fill="none" stroke="#EAEFF4" stroke-width="7" />
               <circle class="rfill" cx="38" cy="38" r="30" fill="none" stroke="#42BAFF" stroke-width="7" stroke-linecap="round"
                 stroke-dasharray="188.5" stroke-dashoffset="81" transform="rotate(-90 38 38)" style="animation-delay:200ms" />
               <text x="38" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#1C50A1">57%</text>
             </svg>
-            <div class="info"><div class="rv">통원</div><div class="rl">1,121,700원 · 39일</div></div>
+            <div class="info"><div class="rv">통원</div><div class="rl"><span>1,121,700원</span><span class="sep">·</span><span>39일</span></div></div>
           </div>
           <div class="radial">
-            <svg width="76" height="76">
+            <svg width="76" height="76" viewBox="0 0 76 76">
               <circle cx="38" cy="38" r="30" fill="none" stroke="#EAEFF4" stroke-width="7" />
               <circle class="rfill" cx="38" cy="38" r="30" fill="none" stroke="#42BAFF" stroke-width="7" stroke-linecap="round"
                 stroke-dasharray="188.5" stroke-dashoffset="107" transform="rotate(-90 38 38)" style="animation-delay:320ms" />
               <text x="38" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#1C50A1">43%</text>
             </svg>
-            <div class="info"><div class="rv">입원</div><div class="rl">837,280원 · 3일</div></div>
+            <div class="info"><div class="rv">입원</div><div class="rl"><span>837,280원</span><span class="sep">·</span><span>3일</span></div></div>
           </div>
           <div class="radial">
-            <svg width="76" height="76">
+            <svg width="76" height="76" viewBox="0 0 76 76">
               <circle cx="38" cy="38" r="30" fill="none" stroke="#EAEFF4" stroke-width="7" />
               <circle class="rfill" cx="38" cy="38" r="30" fill="none" stroke="#42BAFF" stroke-width="7" stroke-linecap="round"
                 stroke-dasharray="188.5" stroke-dashoffset="98" transform="rotate(-90 38 38)" style="animation-delay:440ms" />
               <text x="38" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#1C50A1">48%</text>
             </svg>
-            <div class="info"><div class="rv">수술</div><div class="rl">940,480원 · 4건</div></div>
+            <div class="info"><div class="rv">수술</div><div class="rl"><span>940,480원</span><span class="sep">·</span><span>4건</span></div></div>
           </div>
           <div class="radial">
-            <svg width="76" height="76">
+            <svg width="76" height="76" viewBox="0 0 76 76">
               <circle cx="38" cy="38" r="30" fill="none" stroke="#EAEFF4" stroke-width="7" />
               <circle class="rfill" cx="38" cy="38" r="30" fill="none" stroke="#42BAFF" stroke-width="7" stroke-linecap="round"
                 stroke-dasharray="188.5" stroke-dashoffset="175" transform="rotate(-90 38 38)" style="animation-delay:560ms" />
               <text x="38" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#1C50A1">7%</text>
             </svg>
-            <div class="info"><div class="rv">투약</div><div class="rl">138,900원 · 25회</div></div>
+            <div class="info"><div class="rv">투약</div><div class="rl"><span>138,900원</span><span class="sep">·</span><span>25회</span></div></div>
           </div>
         </div>
       </div>
@@ -1390,11 +1394,12 @@
 
       // 진료 구성 비중
       const radials = document.querySelectorAll('.radial');
+      // 금액과 일수는 따로 묶는다 — 칸이 좁아지면 값 사이에서 줄이 바뀌게
       const radInfo = [
-        { pct: st.composition.out,  txt: fmtKRW(st.outpatientCost) + ' · ' + st.outpatientDays + '일' },
-        { pct: st.composition.in,   txt: fmtKRW(st.inpatientCost) + ' · ' + st.inpatientDays + '일' },
-        { pct: st.composition.surg, txt: fmtKRW(st.surgeryCost) + ' · ' + st.surgeryCount + '건' },
-        { pct: st.composition.rx,   txt: fmtKRW(st.rxCost) + ' · ' + st.rxCount + '회' },
+        { pct: st.composition.out,  amt: fmtKRW(st.outpatientCost), cnt: st.outpatientDays + '일' },
+        { pct: st.composition.in,   amt: fmtKRW(st.inpatientCost),  cnt: st.inpatientDays + '일' },
+        { pct: st.composition.surg, amt: fmtKRW(st.surgeryCost),    cnt: st.surgeryCount + '건' },
+        { pct: st.composition.rx,   amt: fmtKRW(st.rxCost),         cnt: st.rxCount + '회' },
       ];
       radials.forEach((r, i) => {
         if (i >= radInfo.length) return;
@@ -1403,7 +1408,8 @@
         const offset = C * (1 - info.pct / 100);
         r.querySelector('.rfill').setAttribute('stroke-dashoffset', offset);
         r.querySelector('text').textContent = info.pct + '%';
-        r.querySelector('.rl').textContent = info.txt;
+        r.querySelector('.rl').innerHTML =
+          '<span>' + info.amt + '</span><span class="sep">·</span><span>' + info.cnt + '</span>';
       });
 
       // 사전 확인 자료
