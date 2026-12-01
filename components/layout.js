@@ -426,6 +426,18 @@
     + '<symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".8" fill="currentColor"/></symbol>'
     + '<symbol id="i-help-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 4 2c-.7 1-2 1.3-2 2.5"/><circle cx="12" cy="17" r=".8" fill="currentColor"/></symbol>'
     + '<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>'
+    + '<symbol id="i-minus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>'
+    + '<symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>'
+    + '<symbol id="i-exclaim" viewBox="0 0 24 24"><path d="M12 5v9"/><circle cx="12" cy="18.5" r="1" fill="currentColor" stroke="none"/></symbol>'
+    + '<symbol id="i-arrow-down-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8.5 12.5 12 16l3.5-3.5"/></symbol>'
+    + '<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>'
+    // 보장영역
+    + '<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4 4 0 0 1 12 8a4 4 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></symbol>'
+    + '<symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4 4 0 0 1 12 8a4 4 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/><path d="M5.5 13h3l1.5-2.5 2 5 1.5-3.5h5"/></symbol>'
+    + '<symbol id="i-ribbon" viewBox="0 0 24 24"><path d="M12 3c-2.5 0-4 1.8-4 4 0 3.5 4 7.5 4 7.5s4-4 4-7.5c0-2.2-1.5-4-4-4z"/><path d="m9.5 10.5-4 10.5h3l3.5-6.5"/><path d="m14.5 10.5 4 10.5h-3L12 14.5"/></symbol>'
+    + '<symbol id="i-cross-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>'
+    + '<symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5.5A1.5 1.5 0 0 1 7.4 5.5h9.2a1.5 1.5 0 0 1 1.4 1L20 12v4"/><path d="M4 12h16"/><rect x="3" y="12" width="18" height="5" rx="1.5"/><path d="M6 17v2M18 17v2"/><circle cx="7.5" cy="14.5" r=".8" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14.5" r=".8" fill="currentColor" stroke="none"/></symbol>'
+    + '<symbol id="i-hand-heart" viewBox="0 0 24 24"><path d="M12 12.5s-3.5-2.2-3.5-4.7A1.9 1.9 0 0 1 12 6.5a1.9 1.9 0 0 1 3.5 1.3c0 2.5-3.5 4.7-3.5 4.7z"/><path d="M4 15.5h3l3 1.5h4.5a1.3 1.3 0 0 1 0 2.6H11"/><path d="M4 20h3l6.5 1 5.5-3a1.4 1.4 0 0 0-1.6-2.3L14.5 17"/></symbol>'
     // 의료 / 진료 카테고리
     + '<symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M5 3H3.5M13 3h1.5"/><path d="M9 16v1a4 4 0 0 0 8 0v-1.5"/><circle cx="18" cy="13.5" r="2"/></symbol>'
     + '<symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></symbol>'
