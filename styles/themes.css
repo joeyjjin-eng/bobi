@@ -28,12 +28,12 @@
   --g-report-soft:    #C2F3FF;
   --g-report-pale:    #EEF9FF;
 
-  /* 보장분석 — 오렌지 */
-  --g-coverage:        #FF8E5C;
-  --g-coverage-bright: #FFC299;
-  --g-coverage-deep:   #B5522A;
-  --g-coverage-soft:   #FFD4BD;
-  --g-coverage-pale:   #FFF2EB;
+  /* 보장분석 — 연한 오렌지(피치). 채도를 낮춰 도넛·막대가 화면을 누르지 않게 */
+  --g-coverage:        #FFA87A;
+  --g-coverage-bright: #FFD0B3;
+  --g-coverage-deep:   #C2673F;
+  --g-coverage-soft:   #FFDDC9;
+  --g-coverage-pale:   #FFF5EE;
 
   /* 내고객 — 코발트 */
   --g-customer:        #4263EB;
@@ -114,9 +114,9 @@ html[data-menu="report"] {
   --theme-glow:rgba(66,186,255,.30);
 }
 html[data-menu="coverage"] {
-  --theme:var(--g-coverage); --theme-bright:var(--g-coverage-bright); --theme-hover:#EE7843;
+  --theme:var(--g-coverage); --theme-bright:var(--g-coverage-bright); --theme-hover:#F59A68;
   --theme-deep:var(--g-coverage-deep); --theme-soft:var(--g-coverage-soft); --theme-pale:var(--g-coverage-pale);
-  --theme-glow:rgba(255,142,92,.28);
+  --theme-glow:rgba(255,168,122,.26);
 }
 html[data-menu="customer"] {
   --theme:var(--g-customer); --theme-bright:var(--g-customer-bright); --theme-hover:#2F4ED6;

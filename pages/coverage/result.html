@@ -20,6 +20,16 @@
   .layout { width: 100%; min-width: 1100px; }
   .cE { width: 100%; }
   .cE .emain { display: flex; flex-direction: column; align-items: center; }
+  /* 이 화면에서만 — 테마색(오렌지) 외의 보조색은 채도를 조금 낮춘다. 전역 팔레트는 건드리지 않는다 */
+  .cE {
+    --g-library: #9A8CE8;  --g-library-deep: #5E4FB0;
+    --g-ai: #EC8DA0;       --g-ai-deep: #A8485C;
+    --g-customer: #6F89F0; --g-customer-deep: #3A4FA8;
+    --g-consult: #66C79E;  --g-consult-deep: #2E7C5A;
+    --g-unclaimed-deep: #3C9490;
+    --g-admin: #7F93AD;    --g-admin-deep: #4A5B74;
+    --st-ok: #3AAE84; --st-warn: #CF9A3C; --st-bad: #DB6A7A;
+  }
   /* 콘텐츠 폭 1192px — 전 화면 공통. 재무상담 2단과 같이, 왼쪽 네비게이터도 이 폭 안에서 나눠 쓴다 */
   .cE .emain > * { width: 100%; max-width: 1192px; margin-left: 0; margin-right: 0; }
   .ft { padding-left: calc(248px + 36px); padding-right: 36px; }
