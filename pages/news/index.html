@@ -162,6 +162,48 @@
     .cE .ns-title-inner { padding: 0 16px; }
     .cE .ns-tabs-row { width: calc(100% + 32px) !important; margin: 0 -16px; }
     .cE .ns-tabs { gap: 20px; padding: 0 16px; }
+
+    /* ===== 주제 칩 · 필터 — 모바일에서는 절제 =====
+       칩은 한 줄로 밀어 보고, 검색은 44 한 줄,
+       분류·보기 방식 두 개의 선택상자는 접어서 필요할 때만 편다. */
+    .cE .ns-chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: var(--m-sp-tight);
+      width: calc(100% + 32px);
+      margin: 0 -16px;
+      padding: 0 16px;
+    }
+    .cE .ns-chips::-webkit-scrollbar { display: none; }
+    .cE .ns-chip { flex: none; height: var(--m-chip-h); padding: 0 14px; font-size: var(--fs-option); }
+
+    /* 필터 상자 — 테두리를 벗고 검색 한 줄 + 선택상자 한 줄로 */
+    .cE .ns-filter {
+      flex-wrap: wrap;
+      gap: var(--m-sp-tight);
+      padding: 0;
+      margin-top: var(--m-sp-card);
+      background: transparent;
+      border: none;
+    }
+    .cE .ns-search {
+      flex: 1 1 100%;
+      min-width: 0;
+      height: var(--m-bar-h);
+      padding: 0 14px;
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-pill);
+    }
+    .cE .ns-search input { font-size: var(--m-fs-input); }
+    .cE .ns-filter .fb-divider { display: none; }
+    /* 라벨은 선택상자가 무엇인지 이미 보여 준다 — 글자를 하나 줄인다 */
+    .cE .ns-fg { flex: 1 1 0; min-width: 0; }
+    .cE .ns-fg .fg-l { display: none; }
+    .cE .ns-sel { width: 100%; max-width: none; height: var(--m-bar-h); font-size: var(--m-fs-input); }
+    .cE .ns-count { flex: 1 1 100%; margin-left: 0; text-align: right; }
     .cE .ns-today { width: calc(100% + 32px) !important; margin: 0 -16px; padding: 28px 0; }
     .cE .ns-today > * { padding-left: 16px; padding-right: 16px; }
     .cE .ns-prod { width: calc(100% + 32px) !important; margin: 48px -16px 0; }
@@ -199,9 +241,17 @@
   @media (max-width: 640px) {
     .layout { min-width: 0; }
     .cE .ns-grid { grid-template-columns: minmax(0, 1fr); }
-    .cE .ns-row { grid-template-columns: 1fr 88px 24px; }
+    /* 목록 한 줄 — 제목에 폭을 몰아 준다.
+       행 전체가 버튼이라 화살표는 뜻이 없고, 빈 이미지 자리는 회색 네모만 남는다.
+       둘 다 빼고 썸네일도 줄여서 제목이 두 줄 안에 들어오게 한다. */
+    .cE .ns-row { grid-template-columns: minmax(0, 1fr) 72px; column-gap: var(--m-sp-group); }
     .cE .ns-row .dt { grid-column: 1 / -1; padding-top: 0; }
-    .cE .ns-row .ns-thumb { width: 88px; }
+    .cE .ns-row .ns-thumb { width: 72px; }
+    .cE .ns-row .ns-thumb.none { display: none; }
+    .cE .ns-row:has(.ns-thumb.none) { grid-template-columns: minmax(0, 1fr); }
+    .cE .ns-row .go { display: none; }
+    .cE .ns-row .tt { font-size: var(--m-fs-item); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .cE .ns-row .ex { display: none; }
   }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->

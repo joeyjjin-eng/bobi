@@ -544,7 +544,12 @@
     row-gap: var(--m-gap-x) !important;
     margin-bottom: var(--m-gap-card) !important;
   }
-  .cE .sort-row .fg-l { flex: none; font-size: var(--fs-option); }
+  /* 칩이 두 줄이 되면 가운데 정렬된 라벨이 두 줄 사이에 뜬다 — 첫 줄에 붙인다 */
+  .cE .sort-row { align-items: flex-start !important; }
+  .cE .sort-row .fg-l {
+    flex: none; font-size: var(--fs-option);
+    display: inline-flex; align-items: center; min-height: var(--m-chip-h);
+  }
   /* 건수는 정렬 칩 위 한 줄 (오른쪽) */
   .cE .sort-row .fb-count {
     order: -1;

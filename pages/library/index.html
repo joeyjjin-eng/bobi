@@ -60,11 +60,12 @@
   .cE .lib-more:hover { color: var(--brand-deep); }
 
   @media (max-width: 960px) {
-    .cE .lib-title-row { width: calc(100% + 32px) !important; margin: 0 -16px 16px !important; padding: 0 0 18px !important; }
+    .cE .lib-title-row { width: calc(100% + 32px) !important; margin: 0 -16px var(--m-gap-card) !important; padding: 0 0 var(--m-gap-in) !important; }
     .cE .lib-title-inner { padding: 0 16px; flex-wrap: wrap; gap: 12px; }
     .cE .ht-l h1 { font-size: var(--fs-h2); }
     .cE .ht-ic { width: 38px; height: 38px; border-radius: 10px; }
-    .cE .lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* 제목줄이 이미 아래 여백을 준다 — 데스크탑의 margin-top 28 을 얹으면 빈 공간이 두 배가 된다 */
+    .cE .lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
 
     /* 카드 아래 '전체보기' — 글자 크기는 그대로, 누르는 칸만 44 */
     .cE .lib-foot { min-height: var(--m-tap); padding: 0 var(--m-pad); }

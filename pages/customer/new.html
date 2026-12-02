@@ -98,6 +98,8 @@
 
   /* ===== 반응형 (모바일) — 치수는 styles/mobile-rules.css ===== */
   @media (max-width: 960px) {
+    /* 상단바에 이미 "고객 추가"가 있다 — 본문 제목줄은 숨긴다 (다른 작성 화면과 동일) */
+    .cE .nr-title-row { display: none !important; }
     /* 뒤로 버튼과 제목을 한 줄에 두면 제목이 눌린다 — 버튼은 윗줄 */
     .cE .nr-title-inner { align-items: flex-start; }
     .cE .nr-title-info { flex: 1 1 100%; min-width: 0; }
