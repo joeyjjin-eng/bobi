@@ -101,6 +101,11 @@
   --st-bad:  #D4495C;  --st-bad-bg:  #FCEBEB;   /* 미가입 · 주의 · 오류 */
   --st-idle: #7C8B97;  --st-idle-bg: #F1F3F7;   /* 대기 · 해당없음 */
 
+  /* 통계·출처 팁 — 뜻이 고정된 정보색(하늘색). 화면 테마를 타지 않는다 */
+  --tip-bg:     #EAF6FF;
+  --tip-ink:    #16709F;
+  --tip-ink-2:  #4A86A8;
+
   /* 화면 배경 · 카드 */
   --canvas:  #F4F6FA;
   --surface: #FFFFFF;

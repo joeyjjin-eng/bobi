@@ -91,21 +91,35 @@
     --m-gut:      16px;  /* 화면 좌우 여백 (모든 화면 동일) */
     --m-pad:      16px;  /* 카드·리스트 행 내부 좌우 여백 */
     --m-pad-sm:   14px;  /* 검색·필터처럼 얕은 바의 내부 여백 */
-    --m-gap-in:   10px;  /* 한 묶음 안 요소 사이 */
+    --m-gap-in:   12px;  /* 한 묶음 안 요소 사이 */
     --m-gap-grp:  24px;  /* 묶음 사이 */
     --m-gap-card: 16px;  /* 카드·바 사이 (세로) */
     --m-gap-x:     8px;  /* 한 줄 안 가로 간격 */
-    --m-row-y:    14px;  /* 리스트 행 위아래 여백 */
+    --m-row-y:    12px;  /* 리스트 행 위아래 여백 */
     --m-row-h:    56px;  /* 리스트 행 최소 높이 */
     --m-bar-h:    44px;  /* 검색·입력·주요 버튼 높이 */
     --m-chip-h:   32px;  /* 칩·필터 버튼 높이 */
     --m-tap:      44px;  /* 최소 터치 높이 */
     --m-ic:       34px;  /* 제목 아이콘 */
 
-    /* 글자 단계 — docs/mobile-design-standard.md 1-1 */
-    --m-fs-sec:    17px;  /* 섹션 제목 */
-    --m-fs-item:   16px;  /* 목록 핵심 정보 · 값 */
-    --m-fs-btn-sm: 14px;  /* 보조 버튼 */
+    /* 글자 단계 — docs/mobile-design-standard.md 1-1 (전 단계를 여기서 연다) */
+    --m-fs-page:    20px;  /* 페이지 제목 */
+    --m-fs-sec:     17px;  /* 섹션 제목 */
+    --m-fs-item:    16px;  /* 목록 핵심 정보 · 값 */
+    --m-fs-body:    15px;  /* 본문 */
+    --m-fs-meta:    13px;  /* 보조 정보 */
+    --m-fs-caption: 12px;  /* 배지 · 캡션 (하한) */
+    --m-fs-kpi:     20px;  /* 강조 숫자 */
+    --m-fs-btn:     16px;  /* 주요 버튼 */
+    --m-fs-btn-sm:  14px;  /* 보조 버튼 */
+    --m-fs-input:   16px;  /* 입력창 — iOS 자동 확대 방지라 타이포 일관성보다 우선 */
+
+    /* 간격 사다리 — 기준 1-2. 전부 4px 배수. 이 다섯 단계 밖의 값은 쓰지 않는다 */
+    --m-sp-tight:   8px;   /* 줄 사이 (묶음 안 밀접) */
+    --m-sp-group:  12px;   /* 요소 사이 (묶음 안 일반) */
+    --m-sp-card:   16px;   /* 카드·항목 사이 */
+    --m-sp-block:  24px;   /* 묶음 사이 */
+    --m-sp-section: 40px;  /* 섹션 사이 */
 
     /* 하단 플로팅 버튼(FAB) — 주요 CTA */
     --m-fab-h:     48px;  /* 높이 */
@@ -151,6 +165,9 @@
   .layout,
   .cA,
   .cE { max-width: 100%; }
+  /* 셸 최소폭(1100px)은 데스크탑 전용이다. 모바일에서 풀지 않으면
+     화면이 1100px 로 벌어져 가로 스크롤이 생긴다. 페이지마다 쓰지 말고 여기서 한 번에 푼다. */
+  .layout { min-width: 0; }
   .cE .emain > * { max-width: 100%; }
 
   /* 푸터 좌우를 본문 여백과 맞춘다 */
@@ -718,8 +735,9 @@
     margin-top: var(--m-gap-card) !important;
     border-radius: var(--r-md) !important;
   }
+  /* 섹션 제목 — 기준 1-1 은 모바일에서 19 단계를 없애고 17 로 둔다 */
   .cE .card-pad h2,
-  .cA .card-pad h2 { font-size: var(--fs-h2) !important; margin: 0 0 var(--m-gap-in) !important; }
+  .cA .card-pad h2 { font-size: var(--m-fs-sec) !important; margin: 0 0 var(--m-gap-in) !important; }
 
   /* 표 — 글자는 옵션(13)까지만 줄이고 그 아래로는 안 내린다 */
   .cA thead th,
