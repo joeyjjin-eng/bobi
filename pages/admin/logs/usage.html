@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko" data-menu="log-usage">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BoBi · 사용 현황</title>
+<link rel="stylesheet" href="../../../styles/tokens.css" />
+<link rel="stylesheet" href="../../../styles/themes.css" />
+<link rel="stylesheet" href="../../../styles/concept-a.css" />
+<link rel="stylesheet" href="../../../styles/concept-e.css" />
+<link rel="stylesheet" href="../../../styles/board.css" />
+<link rel="stylesheet" href="../../../styles/mobile-rules.css" />
+</head>
+<body>
+
+<div id="icons-host"></div>
+
+<div class="layout">
+<div class="cA cE bobi">
+  <div id="gnb-host"></div>
+
+  <main class="emain">
+    <div class="bd-title">
+      <div class="bd-title-l">
+        <span class="bd-ic"><svg class="ic-svg" width="22" height="22"><use href="#i-trending-up"/></svg></span>
+        <div><h1>사용 현황</h1><div class="bd-sub"><span id="u-sub">2026년 12월 설계사별 기능 사용량과 요금제 한도</span></div></div>
+      </div>
+      
+    </div>
+
+    <div class="bd-filter">
+      <button class="bd-btn" type="button" id="u-prev" style="border-radius:10px;">이전 달</button>
+      <input type="month" id="u-month" value="2026-12" aria-label="조회 월" />
+      <button class="bd-btn" type="button" id="u-next" style="border-radius:10px;">다음 달</button>
+      <input class="bd-input" id="bd-q" placeholder="설계사 이름 · 아이디" />
+      <label class="chk"><input type="checkbox" id="u-zero" /> 사용 없는 설계사도 보기</label>
+      <button class="bd-btn navy" id="bd-go" type="button">조회</button>
+    </div>
+    <div class="bd-stats" id="u-stats"></div>
+    <div class="bd-table-wrap"><table class="bd-table">
+      <thead><tr><th>설계사</th><th>요금제</th><th>진료기록 리포트<div class="muted">사용 / 한도</div></th><th>미청구<div class="muted">사용 / 한도</div></th><th>보험금청구<div class="muted">사용 / 한도</div></th><th>째피티<div class="muted">사용 / 한도</div></th><th>합계</th></tr></thead>
+      <tbody id="bd-body"></tbody>
+    </table></div>
+    <ul class="bd-notes">
+      <li>세는 방법은 요금제 한도 판정과 같습니다. 지운 리포트·미청구·보험금청구도 만든 달의 사용으로 셉니다("지운 것").</li>
+      <li>한도는 지금 요금제 기준입니다. 지난 달을 볼 때도 현재 등급으로 표시됩니다. FREE·관리자는 지금 정책상 한도가 없어 "무제한"입니다.</li>
+      <li>숫자 색: 한도의 80% 이상 노랑, 한도에 닿았거나 넘으면 빨강. 추가 이용권은 그 달에 산 건수와 그중 쓴 건수입니다.</li>
+    </ul>
+
+  </main>
+</div>
+<div id="footer-host"></div>
+</div>
+
+<script src="../../../components/layout.js"></script>
+<script>injectShell('log-usage');</script>
+
+<script>
+/* 표 그리기 공통 — rows 를 필터해 PAGE 건씩 그린다 */
+function makeBoard(opt) {
+  var PAGE = opt.pageSize || 15, page = 1, rows = opt.rows;
+  var body = document.getElementById(opt.body), pager = document.getElementById('bd-pager'), count = document.getElementById('bd-count');
+  function filtered() { return rows.filter(opt.match); }
+  function draw() {
+    var list = filtered();
+    var pages = Math.max(1, Math.ceil(list.length / PAGE));
+    if (page > pages) page = pages;
+    var slice = list.slice((page - 1) * PAGE, page * PAGE);
+    body.innerHTML = slice.length ? slice.map(opt.row).join('')
+      : '<tr><td colspan="' + opt.cols + '"><div class="bd-empty">조건에 맞는 내역이 없어요.</div></td></tr>';
+    if (count && opt.count) count.innerHTML = opt.count(list);
+    if (pager) {
+      var h = '';
+      for (var i = 1; i <= pages; i++) h += '<button type="button" class="' + (i === page ? 'on' : '') + '" data-p="' + i + '">' + i + '</button>';
+      pager.innerHTML = h;
+    }
+  }
+  if (pager) pager.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; page = +b.dataset.p; draw(); });
+  var go = document.getElementById('bd-go');
+  if (go) go.addEventListener('click', function () { page = 1; draw(); });
+  var q = document.getElementById('bd-q');
+  if (q) q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { page = 1; draw(); } });
+  draw();
+  return { redraw: function () { page = 1; draw(); } };
+}
+function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function inRange(d) { var s = val('bd-from'), e = val('bd-to'); var day = d.slice(0, 10).replace(/\./g, '-'); return (!s || day >= s) && (!e || day <= e); }
+function has(text) { var q = val('bd-q'); return !q || text.indexOf(q) >= 0; }
+/* 데모 일시 만들기 — 기준일(12/4)에서 i 번째 건 */
+function demoTime(i, step) {
+  var t = new Date(2026, 11, 4, 17, 6).getTime() - i * (step || 47) * 60000;
+  var d = new Date(t);
+  return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0')
+    + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+var DEMO_PEOPLE = ['홍길동', '김영희', '이철수', '박민지', '정우성', '최지우', '한가람', '윤서연', '강도윤', '조하늘', '서지민', '장예린'];
+var DEMO_FC = ['김미래', '이보험', '박설계', '정상담', '최고관리자', '한보장'];
+function demoPhone(i) { return '010-' + String(1000 + (i * 379) % 9000) + '-' + String(1000 + (i * 733) % 9000); }
+function mask(name) { return name.charAt(0) + '*' + name.slice(2); }
+</script>
+
+<script>
+if (!window.__bobiDenied) {
+  var PL = window.getPlans();
+  // [이름, 아이디, 요금제, 리포트, 미청구, 청구, 째피티, 지운 리포트, 지운 청구]
+  var FCS = [
+    ['이보험', 'lee_pro', 'pro', 88, 40, 3, 20, 0, 0],
+    ['한보장', 'han_bj', 'pro', 4, 10, 0, 1, 0, 0],
+    ['최고관리자', 'admin', 'admin', 4, 0, 6, 0, 1, 6],
+    ['김미래', 'mirae01', 'basic', 42, 15, 9, 17, 0, 1],
+    ['박설계', 'park_fc', 'free', 0, 6, 0, 0, 0, 0],
+    ['정상담', 'jung_s', 'free', 2, 0, 0, 0, 0, 0],
+    ['윤서연', 'kakao_0000000001', 'free', 0, 1, 0, 0, 0, 0],
+    ['강도윤', 'kakao_0000000002', 'free', 1, 0, 0, 0, 0, 0],
+    ['조하늘', 'sky_fc', 'basic', 1, 0, 0, 0, 0, 0],
+    ['서지민', 'jimin_s', 'pro', 1, 0, 0, 0, 0, 0],
+    ['장예린', 'jang_yr', 'free', 0, 0, 1, 0, 0, 0],
+    ['한가람', 'garam_h', 'basic', 0, 0, 0, 0, 0, 0]
+  ];
+  function cell(used, plan, f, del) {
+    var lim = (plan === 'admin' || plan === 'free') ? null : PL[plan].limits[f];
+    var cls = 'num';
+    if (lim) { if (used >= lim) cls += ' over'; else if (used >= lim * 0.8) cls += ' warn'; }
+    return '<td class="' + cls + '"><b>' + used + '</b> / ' + (lim === null ? '무제한' : lim) + (del ? '<div class="muted">지운 것 ' + del + '</div>' : '') + '</td>';
+  }
+  var PTAG = { admin: '<span class="tag">관리자</span>', free: '<span class="tag">FREE</span>', basic: '<span class="tag blue">BASIC</span>', pro: '<span class="tag purple">PRO</span>' };
+  var board = makeBoard({
+    rows: FCS, body: 'bd-body', cols: 7, pageSize: 50,
+    match: function (r) { var sum = r[3] + r[4] + r[5] + r[6]; return (document.getElementById('u-zero').checked || sum > 0) && has(r[0] + r[1]); },
+    row: function (r) {
+      return '<tr><td><div class="strong">' + r[0] + '</div><div class="muted">' + r[1] + '</div></td>'
+        + '<td>' + PTAG[r[2]] + '</td>'
+        + cell(r[3], r[2], 'report', r[7]) + cell(r[4], r[2], 'unclaimed') + cell(r[5], r[2], 'claim', r[8]) + cell(r[6], r[2], 'jjaepity')
+        + '<td class="strong">' + (r[3] + r[4] + r[5] + r[6]) + '</td></tr>';
+    },
+    count: function (l) {
+      function s(i) { return l.reduce(function (a, r) { return a + r[i]; }, 0); }
+      var st = [['사용한 설계사', l.filter(function (r) { return r[3] + r[4] + r[5] + r[6] > 0; }).length, '명'], ['진료기록 리포트', s(3), '건'], ['미청구', s(4), '건'], ['보험금청구', s(5), '건'], ['째피티', s(6), '건'], ['추가 이용권 구매', 0, '건']];
+      document.getElementById('u-stats').innerHTML = st.map(function (x) { return '<div class="bd-stat"><div class="l">' + x[0] + '</div><div class="v">' + x[1] + '<small>' + x[2] + '</small></div></div>'; }).join('');
+      return '';
+    }
+  });
+  function setMonth(delta) {
+    var m = document.getElementById('u-month'); var p = m.value.split('-');
+    var d = new Date(+p[0], +p[1] - 1 + delta, 1);
+    m.value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    document.getElementById('u-sub').textContent = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 설계사별 기능 사용량과 요금제 한도';
+    board.redraw();
+  }
+  document.getElementById('u-prev').addEventListener('click', function () { setMonth(-1); });
+  document.getElementById('u-next').addEventListener('click', function () { setMonth(1); });
+  document.getElementById('u-month').addEventListener('change', function () { setMonth(0); });
+  document.getElementById('u-zero').addEventListener('change', function () { board.redraw(); });
+}
+</script>
+</body>
+</html>

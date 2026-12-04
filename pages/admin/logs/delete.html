@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko" data-menu="log-delete">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BoBi · 삭제 로그</title>
+<link rel="stylesheet" href="../../../styles/tokens.css" />
+<link rel="stylesheet" href="../../../styles/themes.css" />
+<link rel="stylesheet" href="../../../styles/concept-a.css" />
+<link rel="stylesheet" href="../../../styles/concept-e.css" />
+<link rel="stylesheet" href="../../../styles/board.css" />
+<link rel="stylesheet" href="../../../styles/mobile-rules.css" />
+</head>
+<body>
+
+<div id="icons-host"></div>
+
+<div class="layout">
+<div class="cA cE bobi">
+  <div id="gnb-host"></div>
+
+  <main class="emain">
+    <div class="bd-title">
+      <div class="bd-title-l">
+        <span class="bd-ic"><svg class="ic-svg" width="22" height="22"><use href="#i-trash"/></svg></span>
+        <div><h1>삭제 로그</h1><div class="bd-sub">누가 언제 무엇을 지웠는지 확인합니다</div></div>
+      </div>
+      
+    </div>
+
+    <div class="bd-filter">
+      <input type="date" id="bd-from" value="2026-11-27" aria-label="시작일" />
+      <span class="tilde">~</span>
+      <input type="date" id="bd-to" value="2026-12-04" aria-label="종료일" />
+      <select id="bd-kind"><option value="">구분 전체</option><option>진료기록 리포트</option><option>미청구 내역</option><option>보험금청구</option><option>고객</option><option>재무상담</option><option>공지</option><option>설계사 계정</option><option>문의</option><option>자료실</option></select>
+      <input class="bd-input" id="bd-q" placeholder="대상 · 담당 설계사 · 지운 사람" />
+      <button class="bd-btn navy" id="bd-go" type="button">조회</button>
+    </div>
+    <div class="bd-count" id="bd-count"></div>
+    <div class="bd-table-wrap"><table class="bd-table">
+      <thead><tr><th>삭제 일시</th><th>구분</th><th>대상</th><th>담당 설계사</th><th>만든 시각</th><th>지운 사람</th></tr></thead>
+      <tbody id="bd-body"></tbody>
+    </table></div>
+    <div class="bd-pager" id="bd-pager"></div>
+
+  </main>
+</div>
+<div id="footer-host"></div>
+</div>
+
+<script src="../../../components/layout.js"></script>
+<script>injectShell('log-delete');</script>
+
+<script>
+/* 표 그리기 공통 — rows 를 필터해 PAGE 건씩 그린다 */
+function makeBoard(opt) {
+  var PAGE = opt.pageSize || 15, page = 1, rows = opt.rows;
+  var body = document.getElementById(opt.body), pager = document.getElementById('bd-pager'), count = document.getElementById('bd-count');
+  function filtered() { return rows.filter(opt.match); }
+  function draw() {
+    var list = filtered();
+    var pages = Math.max(1, Math.ceil(list.length / PAGE));
+    if (page > pages) page = pages;
+    var slice = list.slice((page - 1) * PAGE, page * PAGE);
+    body.innerHTML = slice.length ? slice.map(opt.row).join('')
+      : '<tr><td colspan="' + opt.cols + '"><div class="bd-empty">조건에 맞는 내역이 없어요.</div></td></tr>';
+    if (count && opt.count) count.innerHTML = opt.count(list);
+    if (pager) {
+      var h = '';
+      for (var i = 1; i <= pages; i++) h += '<button type="button" class="' + (i === page ? 'on' : '') + '" data-p="' + i + '">' + i + '</button>';
+      pager.innerHTML = h;
+    }
+  }
+  if (pager) pager.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; page = +b.dataset.p; draw(); });
+  var go = document.getElementById('bd-go');
+  if (go) go.addEventListener('click', function () { page = 1; draw(); });
+  var q = document.getElementById('bd-q');
+  if (q) q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { page = 1; draw(); } });
+  draw();
+  return { redraw: function () { page = 1; draw(); } };
+}
+function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function inRange(d) { var s = val('bd-from'), e = val('bd-to'); var day = d.slice(0, 10).replace(/\./g, '-'); return (!s || day >= s) && (!e || day <= e); }
+function has(text) { var q = val('bd-q'); return !q || text.indexOf(q) >= 0; }
+/* 데모 일시 만들기 — 기준일(12/4)에서 i 번째 건 */
+function demoTime(i, step) {
+  var t = new Date(2026, 11, 4, 17, 6).getTime() - i * (step || 47) * 60000;
+  var d = new Date(t);
+  return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0')
+    + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+var DEMO_PEOPLE = ['홍길동', '김영희', '이철수', '박민지', '정우성', '최지우', '한가람', '윤서연', '강도윤', '조하늘', '서지민', '장예린'];
+var DEMO_FC = ['김미래', '이보험', '박설계', '정상담', '최고관리자', '한보장'];
+function demoPhone(i) { return '010-' + String(1000 + (i * 379) % 9000) + '-' + String(1000 + (i * 733) % 9000); }
+function mask(name) { return name.charAt(0) + '*' + name.slice(2); }
+</script>
+
+<script>
+if (!window.__bobiDenied) {
+  var KINDS = ['진료기록 리포트', '재무상담', '보험금청구', '고객', '미청구 내역', '진료기록 리포트', '문의', '자료실', '공지', '설계사 계정'];
+  var COLORS = { '진료기록 리포트': 'blue', '미청구 내역': 'purple', '보험금청구': 'orange', '고객': 'green', '재무상담': 'navy' };
+  var rows = [];
+  for (var i = 0; i < 90; i++) {
+    var k = KINDS[i % KINDS.length];
+    var target = (k === '재무상담') ? ((i % 3) + 1) + '회차' : (k === '공지' || k === '자료실' || k === '문의') ? '게시글' : mask(DEMO_PEOPLE[i % DEMO_PEOPLE.length]);
+    var by = i % 3 === 0 ? '최고관리자' : DEMO_FC[i % 4];
+    rows.push({ time: demoTime(i, 97), kind: k, target: target, no: 470 - i * 4, fc: DEMO_FC[(i + 1) % 4], made: demoTime(i + 30, 131), by: by, ip: '203.0.113.' + (10 + i % 40) });
+  }
+  makeBoard({
+    rows: rows, body: 'bd-body', cols: 6,
+    match: function (r) { return inRange(r.time) && (!val('bd-kind') || r.kind === val('bd-kind')) && has(r.target + r.fc + r.by); },
+    count: function (l) { return '<span>총 <b>' + l.length + '건</b></span>'; },
+    row: function (r) {
+      return '<tr><td class="t-date">' + r.time + '</td>'
+        + '<td><span class="tag ' + (COLORS[r.kind] || '') + '">' + r.kind + '</span></td>'
+        + '<td><div class="strong">' + r.target + '</div><div class="muted">번호 ' + r.no + '</div></td>'
+        + '<td>' + r.fc + '</td>'
+        + '<td class="t-date">' + r.made + '</td>'
+        + '<td><div>' + r.by + '</div><div class="muted">' + r.ip + '</div></td></tr>';
+    }
+  });
+}
+</script>
+</body>
+</html>

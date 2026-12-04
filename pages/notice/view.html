@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko" data-menu="notice">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BoBi · 공지사항</title>
+<link rel="stylesheet" href="../../styles/tokens.css" />
+<link rel="stylesheet" href="../../styles/themes.css" />
+<link rel="stylesheet" href="../../styles/concept-a.css" />
+<link rel="stylesheet" href="../../styles/concept-e.css" />
+<link rel="stylesheet" href="../../styles/board.css" />
+<link rel="stylesheet" href="../../styles/mobile-rules.css" />
+</head>
+<body>
+
+<div id="icons-host"></div>
+
+<div class="layout">
+<div class="cA cE bobi">
+  <div id="gnb-host"></div>
+
+  <main class="emain">
+    <div class="bd-title">
+      <div class="bd-title-l">
+        <span class="bd-ic"><svg class="ic-svg" width="22" height="22"><use href="#i-bell"/></svg></span>
+        <div><h1>공지사항</h1><div class="bd-sub">보비 소식과 안내를 전해드려요</div></div>
+      </div>
+      
+    </div>
+
+    <article style="border:1px solid var(--line);border-radius:var(--r-md);padding:28px 32px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><span class="tag" id="nv-tag"></span><span class="muted" id="nv-meta" style="color:var(--ink-4);font-size:var(--fs-option);"></span></div>
+      <h2 id="nv-title" style="font-size:var(--fs-h2);color:var(--ink);margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--line);"></h2>
+      <div id="nv-body" style="font-size:var(--fs-body);color:var(--ink-2);line-height:1.8;"></div>
+    </article>
+    <div style="display:flex;justify-content:center;margin-top:24px;"><a class="bd-btn" href="list.html">목록으로</a></div>
+
+  </main>
+</div>
+<div id="footer-host"></div>
+</div>
+
+<script src="../../components/layout.js"></script>
+<script>injectShell('notice');</script>
+
+<script>
+window.NOTICE_DATA = [
+  { id: 3, tag: '안내', title: '손해사정 및 보험금 보상 관련 전화상담 안내', views: 27, date: '2026.10.21',
+    body: '보험금 보상과 손해사정 관련 전화상담을 운영합니다.<br><br>· 상담 시간: 평일 10:00 ~ 17:00<br>· 대표번호: 1644-0161<br><br>보험금청구 진행 중 궁금한 점이 있으면 편하게 문의해 주세요.' },
+  { id: 2, tag: '안내', title: '보비 사용매뉴얼 - 모바일용', views: 41, date: '2026.07.31',
+    body: '모바일에서 보비를 쓰는 방법을 정리했습니다. 고객 등록부터 진료기록 리포트 조회, 보험금청구까지 순서대로 확인해 보세요.' },
+  { id: 1, tag: '안내', title: '보비 사용매뉴얼 - PC용', views: 31, date: '2026.07.30',
+    body: 'PC에서 보비를 쓰는 방법을 정리했습니다. 메뉴별 주요 기능과 자주 쓰는 화면을 안내합니다.' }
+];
+</script>
+
+<script>
+  var id = +(new URLSearchParams(location.search).get('id') || 3);
+  var n = NOTICE_DATA.filter(function (x) { return x.id === id; })[0] || NOTICE_DATA[0];
+  document.getElementById('nv-tag').textContent = n.tag;
+  document.getElementById('nv-meta').textContent = n.date + ' · 조회 ' + n.views;
+  document.getElementById('nv-title').textContent = n.title;
+  document.getElementById('nv-body').innerHTML = n.body;
+</script>
+</body>
+</html>

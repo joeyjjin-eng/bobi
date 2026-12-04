@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko" data-menu="log-api">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BoBi · 조회 로그</title>
+<link rel="stylesheet" href="../../../styles/tokens.css" />
+<link rel="stylesheet" href="../../../styles/themes.css" />
+<link rel="stylesheet" href="../../../styles/concept-a.css" />
+<link rel="stylesheet" href="../../../styles/concept-e.css" />
+<link rel="stylesheet" href="../../../styles/board.css" />
+<link rel="stylesheet" href="../../../styles/mobile-rules.css" />
+</head>
+<body>
+
+<div id="icons-host"></div>
+
+<div class="layout">
+<div class="cA cE bobi">
+  <div id="gnb-host"></div>
+
+  <main class="emain">
+    <div class="bd-title">
+      <div class="bd-title-l">
+        <span class="bd-ic"><svg class="ic-svg" width="22" height="22"><use href="#i-alert"/></svg></span>
+        <div><h1>조회 로그</h1><div class="bd-sub">진료기록 리포트·미청구보험금 조회 결과(CODEF 오류코드)</div></div>
+      </div>
+      
+    </div>
+
+    <div class="bd-filter">
+      <input type="date" id="bd-from" value="2026-11-27" aria-label="시작일" />
+      <span class="tilde">~</span>
+      <input type="date" id="bd-to" value="2026-12-04" aria-label="종료일" />
+      <select id="bd-kind"><option value="">구분 전체</option><option>진료기록</option><option>진료기록(고객)</option><option>미청구</option></select>
+      <select id="bd-result"><option value="">결과 전체</option><option>성공</option><option>인증 대기</option><option>실패</option></select>
+      <input class="bd-input" id="bd-q" placeholder="고객 · 오류코드 · 메시지 · 조회한 사람" />
+      <button class="bd-btn navy" id="bd-go" type="button">조회</button>
+    </div>
+    <div class="bd-count" id="bd-count"></div>
+    <div class="bd-table-wrap"><table class="bd-table">
+      <thead><tr><th>일시</th><th>구분</th><th>고객</th><th>단계</th><th>결과</th><th>오류코드</th><th>메시지</th><th>조회한 사람</th></tr></thead>
+      <tbody id="bd-body"></tbody>
+    </table></div>
+    <div class="bd-pager" id="bd-pager"></div>
+
+  </main>
+</div>
+<div id="footer-host"></div>
+</div>
+
+<script src="../../../components/layout.js"></script>
+<script>injectShell('log-api');</script>
+
+<script>
+/* 표 그리기 공통 — rows 를 필터해 PAGE 건씩 그린다 */
+function makeBoard(opt) {
+  var PAGE = opt.pageSize || 15, page = 1, rows = opt.rows;
+  var body = document.getElementById(opt.body), pager = document.getElementById('bd-pager'), count = document.getElementById('bd-count');
+  function filtered() { return rows.filter(opt.match); }
+  function draw() {
+    var list = filtered();
+    var pages = Math.max(1, Math.ceil(list.length / PAGE));
+    if (page > pages) page = pages;
+    var slice = list.slice((page - 1) * PAGE, page * PAGE);
+    body.innerHTML = slice.length ? slice.map(opt.row).join('')
+      : '<tr><td colspan="' + opt.cols + '"><div class="bd-empty">조건에 맞는 내역이 없어요.</div></td></tr>';
+    if (count && opt.count) count.innerHTML = opt.count(list);
+    if (pager) {
+      var h = '';
+      for (var i = 1; i <= pages; i++) h += '<button type="button" class="' + (i === page ? 'on' : '') + '" data-p="' + i + '">' + i + '</button>';
+      pager.innerHTML = h;
+    }
+  }
+  if (pager) pager.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; page = +b.dataset.p; draw(); });
+  var go = document.getElementById('bd-go');
+  if (go) go.addEventListener('click', function () { page = 1; draw(); });
+  var q = document.getElementById('bd-q');
+  if (q) q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { page = 1; draw(); } });
+  draw();
+  return { redraw: function () { page = 1; draw(); } };
+}
+function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function inRange(d) { var s = val('bd-from'), e = val('bd-to'); var day = d.slice(0, 10).replace(/\./g, '-'); return (!s || day >= s) && (!e || day <= e); }
+function has(text) { var q = val('bd-q'); return !q || text.indexOf(q) >= 0; }
+/* 데모 일시 만들기 — 기준일(12/4)에서 i 번째 건 */
+function demoTime(i, step) {
+  var t = new Date(2026, 11, 4, 17, 6).getTime() - i * (step || 47) * 60000;
+  var d = new Date(t);
+  return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0')
+    + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+var DEMO_PEOPLE = ['홍길동', '김영희', '이철수', '박민지', '정우성', '최지우', '한가람', '윤서연', '강도윤', '조하늘', '서지민', '장예린'];
+var DEMO_FC = ['김미래', '이보험', '박설계', '정상담', '최고관리자', '한보장'];
+function demoPhone(i) { return '010-' + String(1000 + (i * 379) % 9000) + '-' + String(1000 + (i * 733) % 9000); }
+function mask(name) { return name.charAt(0) + '*' + name.slice(2); }
+</script>
+
+<script>
+if (!window.__bobiDenied) {
+  var CASES = [
+    { step: '조회 완료', result: '성공', code: 'CF-00000', msg: '정상 조회', src: 'report_search_step3.php' },
+    { step: '인증 요청', result: '인증 대기', code: 'CF-03002', msg: '추가 인증 요청 — 고객 휴대폰 인증 대기 중', src: 'report_search_step2.php' },
+    { step: '조회 완료', result: '성공', code: 'CF-00000', msg: '정상 조회', src: 'report_search_step3.php' },
+    { step: '인증 요청', result: '실패', code: 'CF-12871', msg: '앱이 설치되지 않았거나, 인증서를 발급받지 않으셨습니다. 앱 설치 및 인증서 발급(재발급) 후 거래하시기 바랍니다.', src: 'report_search_step2.php' },
+    { step: '조회 완료', result: '성공', code: 'CF-00000', msg: '정상 조회', src: 'report_search_step3.php' },
+    { step: '인증 입력', result: '실패', code: 'CF-12001', msg: '사용자 입력 시간이 초과되었습니다.', src: 'report_search_step2.php' }
+  ];
+  var KINDS = ['진료기록', '진료기록', '미청구', '진료기록(고객)'];
+  var rows = [];
+  for (var i = 0; i < 39; i++) {
+    var c = CASES[i % CASES.length], k = KINDS[i % KINDS.length];
+    rows.push({ time: demoTime(i, 53), kind: k, name: DEMO_PEOPLE[(i * 5) % DEMO_PEOPLE.length], cno: 552 - i * 3,
+      step: c.step, result: c.result, code: c.code, msg: c.msg, by: DEMO_FC[i % 4], src: (k === '미청구' ? 'unclaim/' : 'charts/') + c.src });
+  }
+  var TAGS = { '성공': 'green', '인증 대기': 'yellow', '실패': 'red' };
+  makeBoard({
+    rows: rows, body: 'bd-body', cols: 8,
+    match: function (r) { return inRange(r.time) && (!val('bd-kind') || r.kind === val('bd-kind')) && (!val('bd-result') || r.result === val('bd-result')) && has(r.name + r.code + r.msg + r.by); },
+    count: function (l) {
+      function n(x) { return l.filter(function (r) { return r.result === x; }).length; }
+      return '<span>총 <b>' + l.length + '건</b></span><span class="ok">성공 <b>' + n('성공') + '</b></span><span class="warn">인증 대기 <b>' + n('인증 대기') + '</b></span><span class="bad">실패 <b>' + n('실패') + '</b></span>';
+    },
+    row: function (r) {
+      return '<tr><td class="t-date">' + r.time + '</td>'
+        + '<td><span class="tag ' + (r.kind === '미청구' ? 'purple' : 'blue') + '">' + r.kind + '</span></td>'
+        + '<td><div class="strong">' + r.name + '</div><div class="muted">고객번호 ' + r.cno + '</div></td>'
+        + '<td>' + r.step + '</td>'
+        + '<td><span class="tag ' + TAGS[r.result] + '">' + r.result + '</span></td>'
+        + '<td class="t-date">' + r.code + '</td>'
+        + '<td style="max-width:320px;">' + r.msg + '</td>'
+        + '<td><div>' + r.by + '</div><div class="muted">' + r.src + '</div></td></tr>';
+    }
+  });
+}
+</script>
+</body>
+</html>
