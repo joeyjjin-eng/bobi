@@ -531,14 +531,6 @@
     }
     var rowsHtml = features.map(function (f) {
       var info = window.getRemaining(f);
-      if (info.unlimited) {
-        return ''
-          + '<div class="up-row">'
-          +   '<span class="upr-l">' + window.getFeatureLabel(f) + '</span>'
-          +   '<div class="upr-bar"><i style="width:0%"></i></div>'
-          +   '<span class="upr-v">무제한 <small>관리자 계정</small></span>'
-          + '</div>';
-      }
       var lim = info.limit;
       var used = Math.max(0, lim - info.remaining);
       if (lim === 0) {
