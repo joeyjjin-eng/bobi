@@ -119,7 +119,7 @@
   .cE .link-card:hover .lk-sub { color: var(--brand-deep); }
 
   .cE .lib-empty { margin: 0; background: #fff; border: 1px dashed var(--line-strong); border-radius: var(--r-md); padding: 40px 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--ink-4); }
-  .cE .lib-empty[hidden] { display: none; }
+  .cE .lib-empty[hidden], .cE .link-search[hidden], .cE .link-tabs[hidden] { display: none; }
   .cE .lib-empty p { margin: 0; font-size: var(--fs-body); font-weight: 600; color: var(--ink-2); }
 
   @media (max-width: 960px) {
@@ -176,7 +176,7 @@
 
       <!-- 하위 폴더가 없을 때: 탭 + 검색 + 링크 카드 그리드 -->
       <div id="links-sec" hidden>
-        <div class="link-search">
+        <div id="link-searchbox" class="link-search">
           <label for="link-search" class="sr-only">보험사명을 검색하세요</label>
           <svg class="ic-svg" width="18" height="18"><use href="#i-search"/></svg>
           <input id="link-search" type="search" placeholder="보험사명을 검색하세요" />
@@ -188,6 +188,10 @@
         <div id="link-empty" class="lib-empty" hidden>
           <p>검색 결과가 없습니다</p>
         </div>
+        <div id="links-none" class="lib-empty" hidden>
+          <p>등록된 자료가 없습니다</p>
+          <p class="sub">이 폴더에 링크가 등록되면 여기에 표시됩니다</p>
+        </div>
       </div>
 
     </div>
@@ -198,6 +202,7 @@
 
 <script src="../../components/layout.js"></script>
 <script>injectShell('library');</script>
+<script src="_data.js"></script>
 <script src="links.js"></script>
 </body>
 </html>

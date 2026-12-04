@@ -51,7 +51,7 @@
   .cE .lib-row-ic.in { color: var(--c-in); }
   .cE .lib-row-ic.surg { color: var(--c-surg); }
   .cE .lib-row-ic.off { color: var(--ink-3); fill-opacity: 0; }
-  .cE .lib-row span.name { font-size: var(--fs-body); font-weight: 500; }
+  .cE .lib-row span.name { font-size: var(--fs-body); font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cE .lib-go { margin-left: auto; color: var(--ink-4); flex: none; }
   .cE .lib-more-row { margin-top: 4px; padding-top: 10px; border-top: 1px dashed var(--line); border-radius: 0 0 var(--r-sm) var(--r-sm); }
   .cE .lib-foot { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; }
@@ -104,7 +104,7 @@
           </div>
           <div>
             <h1>자료실</h1>
-            <div class="ht-sub">카테고리 <b>4</b>개 · 하위 폴더 <b>13</b>개</div>
+            <div class="ht-sub" id="lib-sum"></div>
           </div>
         </div>
       </div>
@@ -113,30 +113,13 @@
     <!-- ===== 카테고리 카드 ===== -->
     <div class="lib-grid">
 
-      <section class="lib-card" aria-labelledby="cat1"><header class="lib-card-head"><span class="lib-chip med" aria-hidden="true"><svg class="ic-svg" width="16" height="16"><use href="#i-folder"/></svg></span><h2 id="cat1">보험사 자료</h2><span class="lib-count"># 4</span></header><div class="lib-list">
-        <a href="links.html?folder=c1" class="lib-row"><svg class="ic-svg lib-row-ic med" width="18" height="18"><use href="#i-folder"/></svg><span class="name">보험회사 콜센터 번호</span><svg class="ic-svg lib-go" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-        <a href="links.html?folder=c2" class="lib-row"><svg class="ic-svg lib-row-ic med" width="18" height="18"><use href="#i-folder"/></svg><span class="name">홈페이지 주소</span><svg class="ic-svg lib-go" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-        <a href="links.html?folder=c3" class="lib-row"><svg class="ic-svg lib-row-ic med" width="18" height="18"><use href="#i-folder"/></svg><span class="name">설계사 전산 주소</span><svg class="ic-svg lib-go" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-        <a href="links.html?folder=c4" class="lib-row"><svg class="ic-svg lib-row-ic med" width="18" height="18"><use href="#i-folder"/></svg><span class="name">모니터링 인콜 번호</span><svg class="ic-svg lib-go" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-      </div><footer class="lib-foot"><span>하위 폴더 4개</span><a href="detail.html?folder=a" class="lib-more">전체보기 ›</a></footer></section>
+      <section class="lib-card" aria-labelledby="cat1"><header class="lib-card-head"><span class="lib-chip med" aria-hidden="true"><svg class="ic-svg" width="16" height="16"><use href="#i-folder"/></svg></span><h2 id="cat1">보험사 자료</h2></header><div class="lib-list" data-list="a"></div><footer class="lib-foot"><span data-count="a"></span><a href="detail.html?folder=a" class="lib-more">전체보기 ›</a></footer></section>
 
-      <section class="lib-card" aria-labelledby="cat2"><header class="lib-card-head"><span class="lib-chip in" aria-hidden="true"><svg class="ic-svg" width="16" height="16"><use href="#i-folder"/></svg></span><h2 id="cat2">계약 및 청약 관리</h2><span class="lib-count"># 2</span></header><div class="lib-list">
-        <a href="detail.html?folder=b1" class="lib-row"><svg class="ic-svg lib-row-ic in" width="18" height="18"><use href="#i-folder"/></svg><span class="name">계약변경, 보험료 납부</span><svg class="ic-svg lib-go" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-        <a href="detail.html?folder=b2" class="lib-row"><svg class="ic-svg lib-row-ic in" width="18" height="18"><use href="#i-folder"/></svg><span class="name">전자청약</span><svg class="ic-svg lib-go" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-      </div><footer class="lib-foot"><span>하위 폴더 2개</span><a href="detail.html?folder=b" class="lib-more">전체보기 ›</a></footer></section>
+      <section class="lib-card" aria-labelledby="cat2"><header class="lib-card-head"><span class="lib-chip in" aria-hidden="true"><svg class="ic-svg" width="16" height="16"><use href="#i-folder"/></svg></span><h2 id="cat2">계약 및 청약 관리</h2></header><div class="lib-list" data-list="b"></div><footer class="lib-foot"><span data-count="b"></span><a href="detail.html?folder=b" class="lib-more">전체보기 ›</a></footer></section>
 
-      <section class="lib-card" aria-labelledby="cat3"><header class="lib-card-head"><span class="lib-chip surg" aria-hidden="true"><svg class="ic-svg" width="16" height="16"><use href="#i-folder"/></svg></span><h2 id="cat3">보험금 청구</h2><span class="lib-count"># 3</span></header><div class="lib-list">
-        <a href="gallery.html?folder=d1" class="lib-row"><svg class="ic-svg lib-row-ic surg" width="18" height="18"><use href="#i-folder"/></svg><span class="name">현장조사 대응 방법</span><svg class="ic-svg lib-go" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-        <a href="gallery.html?folder=d2" class="lib-row"><svg class="ic-svg lib-row-ic surg" width="18" height="18"><use href="#i-folder"/></svg><span class="name">보험금 청구서류</span><svg class="ic-svg lib-go" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-        <a href="gallery.html?folder=d3" class="lib-row"><svg class="ic-svg lib-row-ic surg" width="18" height="18"><use href="#i-folder"/></svg><span class="name">보험금 청구 필요서류</span><svg class="ic-svg lib-go" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-      </div><footer class="lib-foot"><span>하위 폴더 3개</span><a href="detail.html?folder=d" class="lib-more">전체보기 ›</a></footer></section>
+      <section class="lib-card" aria-labelledby="cat3"><header class="lib-card-head"><span class="lib-chip surg" aria-hidden="true"><svg class="ic-svg" width="16" height="16"><use href="#i-folder"/></svg></span><h2 id="cat3">보험금 청구</h2></header><div class="lib-list" data-list="d"></div><footer class="lib-foot"><span data-count="d"></span><a href="detail.html?folder=d" class="lib-more">전체보기 ›</a></footer></section>
 
-      <section class="lib-card" aria-labelledby="cat4"><header class="lib-card-head"><span class="lib-chip off" aria-hidden="true"><svg class="ic-svg" width="16" height="16"><use href="#i-folder"/></svg></span><h2 id="cat4">자동차 관리</h2><span class="lib-count"># 4</span></header><div class="lib-list">
-        <a href="doc.html?folder=e1&amp;doc=doc9" class="lib-row"><svg class="ic-svg lib-row-ic off" width="18" height="18"><use href="#i-note"/></svg><span class="name">사고 접수 방법</span><svg class="ic-svg lib-go" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-        <a href="doc.html?folder=e2&amp;doc=doc10" class="lib-row"><svg class="ic-svg lib-row-ic off" width="18" height="18"><use href="#i-note"/></svg><span class="name">긴급출동 번호</span><svg class="ic-svg lib-go" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-        <a href="doc.html?folder=e3&amp;doc=doc11" class="lib-row"><svg class="ic-svg lib-row-ic off" width="18" height="18"><use href="#i-note"/></svg><span class="name">갱신·할인 특약</span><svg class="ic-svg lib-go" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-        <a href="doc.html?folder=e4&amp;doc=doc12" class="lib-row"><svg class="ic-svg lib-row-ic off" width="18" height="18"><use href="#i-note"/></svg><span class="name">렌터카·대차 안내</span><svg class="ic-svg lib-go" width="16" height="16"><use href="#i-chevron-right"/></svg></a>
-      </div><footer class="lib-foot"><span>하위 폴더 4개</span><a href="detail.html?folder=e" class="lib-more">전체보기 ›</a></footer></section>
+      <section class="lib-card" aria-labelledby="cat4"><header class="lib-card-head"><span class="lib-chip off" aria-hidden="true"><svg class="ic-svg" width="16" height="16"><use href="#i-folder"/></svg></span><h2 id="cat4">자동차 관리</h2></header><div class="lib-list" data-list="e"></div><footer class="lib-foot"><span data-count="e"></span><a href="detail.html?folder=e" class="lib-more">전체보기 ›</a></footer></section>
 
     </div>
 
@@ -147,5 +130,52 @@
 
 <script src="../../components/layout.js"></script>
 <script>injectShell('library');</script>
+<script src="_data.js"></script>
+<script>
+  // 카드 안 목록과 건수는 _data.js 가 정한다
+  (function () {
+    var TONE = { a: 'med', b: 'in', d: 'surg', e: 'off' };
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+      });
+    }
+    // 하위 폴더에 든 자료까지 센다
+    function countAll(node) {
+      var n = (LIB.DOCS[node.id] || []).length;
+      (node.kids || []).forEach(function (k) { n += countAll(k); });
+      return n;
+    }
+    function row(href, tone, icon, name) {
+      return '<a href="' + href + '" class="lib-row">' +
+        '<svg class="ic-svg lib-row-ic ' + tone + '" width="18" height="18"><use href="#' + icon + '"/></svg>' +
+        '<span class="name">' + esc(name) + '</span>' +
+        '<svg class="ic-svg lib-go" width="16" height="16"><use href="#i-chevron-right"/></svg></a>';
+    }
+
+    var total = 0;
+    LIB.TREE.forEach(function (t) {
+      var n = countAll(t);
+      total += n;
+
+      var list = document.querySelector('[data-list="' + t.id + '"]');
+      if (list) {
+        // 폴더를 먼저, 그 아래 자료
+        var html = (t.kids || []).map(function (k) {
+          return row('detail.html?folder=' + k.id, TONE[t.id], 'i-folder', k.name);
+        }).join('');
+        html += (LIB.DOCS[t.id] || []).map(function (d) {
+          return row('doc.html?folder=' + t.id + '&doc=' + esc(d.id), TONE[t.id], 'i-note', d.title);
+        }).join('');
+        list.innerHTML = html;
+      }
+
+      var cnt = document.querySelector('[data-count="' + t.id + '"]');
+      if (cnt) cnt.textContent = '자료 ' + n + '건';
+    });
+    document.getElementById('lib-sum').innerHTML =
+      '카테고리 <b>' + LIB.TREE.length + '</b>개 · 자료 <b>' + total + '</b>건';
+  })();
+</script>
 </body>
 </html>

@@ -3,49 +3,12 @@
   // 루트 카테고리를 index.html과 동일한 4색 체계(med/in/surg/off)에 매핑
   var TONE = ['med', 'in', 'surg', 'off'];
 
-  // 폴더 구조 (깊이 제한 없음) · 이름과 자료 수는 예시
-  var TREE = [
-    { id: 'a', name: '보험사 자료', docs: 32, kids: [
-      { id: 'c1', name: '보험회사 콜센터 번호', docs: 12 },
-      { id: 'c2', name: '홈페이지 주소', docs: 6 },
-      { id: 'c3', name: '설계사 전산 주소', docs: 9 },
-      { id: 'c4', name: '모니터링 인콜 번호', docs: 5 }
-    ]},
-    { id: 'b', name: '계약 및 청약 관리', docs: 14, kids: [
-      { id: 'b1', name: '계약변경, 보험료 납부', docs: 8 },
-      { id: 'b2', name: '전자청약', docs: 6 }
-    ]},
-    { id: 'd', name: '보험금 청구', docs: 21, kids: [
-      { id: 'd1', name: '현장조사 대응 방법', docs: 5 },
-      { id: 'd2', name: '보험금 청구서류', docs: 9 },
-      { id: 'd3', name: '보험금 청구 필요서류', docs: 7 }
-    ]},
-    { id: 'e', name: '자동차 관리', docs: 18, kids: [
-      { id: 'e1', name: '사고 접수 방법', docs: 1 },
-      { id: 'e2', name: '긴급출동 번호', docs: 1 },
-      { id: 'e3', name: '갱신·할인 특약', docs: 1 },
-      { id: 'e4', name: '렌터카·대차 안내', docs: 1 }
-    ]}
-  ];
-
-  // 자료 목록 (예시 · 실제로는 폴더 id로 API 조회) — gallery.html · doc.html 과 동일한 데이터를 사용
-  var DOCS = [
-    { id: 'doc1', title: '생명보험사 고객센터 대표번호 (11월 기준)', date: '2026.11.12', views: 128, isNew: true,  thumb: '../../assets/img/library/doc-01.jpg' },
-    { id: 'doc2', title: '손해보험사 고객센터·사고접수 번호표',       date: '2026.11.10', views: 96,  isNew: true,  thumb: '../../assets/img/library/doc-02.jpg' },
-    { id: 'doc3', title: '보험사별 고객센터 운영시간 안내',           date: '2026.11.06', views: 74,  isNew: false, thumb: '../../assets/img/library/doc-03.jpg' },
-    { id: 'doc4', title: '고객 안내용 콜센터 번호 카드 이미지',     date: '2026.11.03', views: 61,  isNew: false, thumb: '../../assets/img/library/doc-04.jpg' },
-    { id: 'doc5', title: '외국계 보험사 고객센터 번호 모음',         date: '2026.10.29', views: 45,  isNew: false, thumb: '../../assets/img/library/doc-05.jpg' },
-    { id: 'doc6', title: '공제회 고객센터 번호표',                  date: '2026.10.24', views: 33,  isNew: false, thumb: '../../assets/img/library/doc-06.png' },
-    { id: 'doc7', title: '고객센터 연결이 안 될 때 대체 연락처',     date: '2026.10.20', views: 29,  isNew: false, thumb: '../../assets/img/library/doc-07.jpg' },
-    { id: 'doc8', title: 'ARS 단축번호 정리표',                    date: '2026.10.15', views: 22,  isNew: false, thumb: '../../assets/img/library/doc-08.jpg' }
-  ];
-
-  // 리스트형이 아닌 갤러리형으로 보여줄 폴더 — 해당 폴더는 gallery.html 쪽으로 넘긴다 (보험금 청구 = 전부 갤러리)
-  var GALLERY_VIEW = { d1: true, d2: true, d3: true };
-  // 폴더/리스트 없이 바로 게시물로 넘어가는 폴더 — 값은 랜딩할 자료 id (자동차 관리 = 전부 바로 게시물)
-  var DIRECT_POST = { e1: 'doc9', e2: 'doc10', e3: 'doc11', e4: 'doc12' };
-  // 자료 목록이 아니라 탭+링크 카드 그리드로 보여줄 폴더 — 해당 폴더는 links.html 쪽으로 넘긴다 (보험사 자료 = 전부 링크)
-  var LINKS_VIEW = { c1: true, c2: true, c3: true, c4: true };
+  // 데이터는 _data.js 한 곳에서 온다
+  var TREE = LIB.TREE;
+  var GALLERY_VIEW = LIB.GALLERY_VIEW;
+  var DIRECT_POST = LIB.DIRECT_POST;
+  var LINKS_VIEW = LIB.LINKS_VIEW;
+  function docsOf(id) { return LIB.DOCS[id] || []; }
 
   var byId = {}, parent = {}, rootIdx = {};
   (function walk(nodes, p, root) {
@@ -59,7 +22,7 @@
   function tone(id) { return TONE[rootIdx[id] % TONE.length]; }
 
   var params = new URLSearchParams(location.search);
-  var state = { active: byId[params.get('folder')] ? params.get('folder') : 'c1', menu: -1 };
+  var state = { active: byId[params.get('folder')] ? params.get('folder') : 'a', menu: -1 };
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function hasKids(n) { return !!(n.kids && n.kids.length); }
@@ -110,13 +73,20 @@
     var chip = document.getElementById('cur-chip');
     chip.className = 'ht-ic tone-' + t;
     document.getElementById('cur-name').textContent = cur.name;
-    document.getElementById('cur-summary').textContent = hasKids(cur) ? '하위 폴더 ' + cur.kids.length + '개' : '자료 ' + cur.docs + '개';
+    var _sum = [];
+    if (hasKids(cur)) _sum.push('하위 폴더 ' + cur.kids.length + '개');
+    _sum.push('자료 ' + docsOf(cur.id).length + '개');
+    document.getElementById('cur-summary').textContent = _sum.join(' · ');
     document.title = cur.name + ' · 자료실 · BoBi';
 
     var folders = document.getElementById('folders');
     var docs = document.getElementById('docs');
+    if (LINKS_VIEW[cur.id]) { location.replace('links.html?folder=' + cur.id); return; }
+    if (GALLERY_VIEW[cur.id]) { location.replace('gallery.html?folder=' + cur.id); return; }
+
+    // 하위 폴더와 자료는 같이 있을 수 있다 — 폴더를 먼저, 그 아래 자료 목록
+    folders.hidden = !hasKids(cur);
     if (hasKids(cur)) {
-      folders.hidden = false; docs.hidden = true;
       document.getElementById('kid-count').textContent = cur.kids.length;
       document.getElementById('kid-grid').innerHTML = cur.kids.map(function (k) {
         return '<button type="button" class="lib-fold doc-folder" data-go="' + k.id + '">' +
@@ -129,15 +99,18 @@
           '<span class="lib-fold-meta">자료 ' + k.docs + '개</span></span>' +
           '</button>';
       }).join('');
-    } else if (LINKS_VIEW[cur.id]) {
-      location.replace('links.html?folder=' + cur.id);
-    } else if (GALLERY_VIEW[cur.id]) {
-      location.replace('gallery.html?folder=' + cur.id);
-    } else {
-      folders.hidden = true; docs.hidden = false;
-      document.getElementById('doc-count').textContent = cur.docs;
+    }
 
-      document.getElementById('doc-rows').innerHTML = DOCS.map(function (d) {
+    docs.hidden = false;
+    // 자료가 없으면 표 머리글·정렬·페이지를 띄우지 않는다. 폴더만 있는 칸은 빈 상태도 생략한다.
+    var list = docsOf(cur.id);
+    var none = !list.length;
+    document.getElementById('doc-toolbar').hidden = none;
+    document.getElementById('doc-panel').hidden = none;
+    document.getElementById('doc-none').hidden = !none || hasKids(cur);
+    if (!none) {
+      document.getElementById('doc-count').textContent = list.length;
+      document.getElementById('doc-rows').innerHTML = list.map(function (d) {
         return '<a class="table-row" href="doc.html?folder=' + cur.id + '&doc=' + d.id + '">' +
           '<span class="lib-doc-t"><span class="t">' + esc(d.title) + '</span>' +
           (d.isNew ? '<span class="lib-new-badge">NEW</span>' : '') +

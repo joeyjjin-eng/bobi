@@ -135,6 +135,7 @@
 
   /* ===== 하위 폴더 없음 ===== */
   .cE .lib-empty { margin: 0; background: #fff; border: 1px dashed var(--line-strong); border-radius: var(--r-md); padding: 40px 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--ink-4); }
+  .cE .lib-empty[hidden], .cE .lib-doc-toolbar[hidden] { display: none; }
   .cE .lib-empty p { margin: 0; font-size: var(--fs-body); font-weight: 600; color: var(--ink-2); }
   .cE .lib-empty p.sub { font-size: var(--fs-option); font-weight: 500; color: var(--ink-3); }
 
@@ -201,7 +202,7 @@
 
       <!-- 하위 폴더가 없을 때: 자료 목록만 -->
       <div id="docs" hidden>
-        <div class="lib-doc-toolbar">
+        <div id="doc-toolbar" class="lib-doc-toolbar">
           <h2 style="margin: 0; font-size: var(--fs-body); font-weight: 700; color: var(--ink-2)">자료 <span id="doc-count"></span></h2>
           <div class="sort-select">
             <label for="doc-sort" class="sr-only">정렬</label>
@@ -214,7 +215,7 @@
           </div>
         </div>
 
-        <div class="list-panel">
+        <div id="doc-panel" class="list-panel">
           <div class="table-head">
             <span>제목</span>
             <span>등록일</span>
@@ -229,6 +230,11 @@
             <button type="button" class="pg-btn" aria-label="다음 페이지">›</button>
           </nav>
         </div>
+
+        <div id="doc-none" class="lib-empty" hidden>
+          <p>등록된 자료가 없습니다</p>
+          <p class="sub">이 폴더에 자료가 등록되면 여기에 표시됩니다</p>
+        </div>
       </div>
 
     </div>
@@ -239,6 +245,7 @@
 
 <script src="../../components/layout.js"></script>
 <script>injectShell('library');</script>
+<script src="_data.js"></script>
 <script src="detail.js"></script>
 </body>
 </html>

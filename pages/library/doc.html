@@ -17,7 +17,7 @@
   .layout { width: 100%; min-width: 1100px; }
   .cE { width: 100%; }
   .cE .emain { display: flex; flex-direction: column; align-items: center; }
-  .cE .emain > * { width: 100%; max-width: 920px; margin-left: 0; margin-right: 0; }
+  .cE .emain > * { width: 100%; max-width: 1192px; margin-left: 0; margin-right: 0; }
   .ft { padding-left: calc(248px + 36px); padding-right: 36px; }
   .ft-inner { max-width: 1192px; margin: 0 auto; }
 
@@ -33,11 +33,18 @@
   .cE .lib-new-badge { flex: none; padding: 1px 6px; border-radius: 4px; background: var(--brand-pale); color: var(--brand-deep); font-size: var(--fs-option); line-height: 1.4; font-weight: 800; }
 
   /* ===== 첨부파일 (선 아래, 본문 위 — 0개면 자리 자체가 없고, 여러 개면 칩이 옆으로 늘어난다) ===== */
-  .cE .doc-attachments { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
-  .cE .doc-attach-item { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--r-pill); background: #fff; font-size: var(--fs-option); font-weight: 700; color: var(--ink-2); text-decoration: none; }
-  .cE .doc-attach-item:hover { border-color: var(--brand); color: var(--brand-deep); }
-  .cE .doc-attach-item svg { color: var(--brand-deep); flex: none; }
-  .cE .doc-attach-item .fn { min-width: 0; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* 첨부파일 — 칩이 아니라 목록 */
+  .cE .doc-attachments { display: flex; flex-direction: column; margin-bottom: 28px; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: #fff; }
+  .cE .at-head { padding: 12px 16px; background: var(--bg-soft); border-bottom: 1px solid var(--line); font-size: var(--fs-option); font-weight: 700; color: var(--ink-2); }
+  .cE .at-head span { color: var(--ink-3); font-weight: 500; margin-left: 4px; }
+  .cE .at-row { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); font-size: var(--fs-body); line-height: 1.4; }
+  .cE .at-row:last-child { border-bottom: 0; }
+  .cE .at-row:hover { background: var(--bg-warm); }
+  .cE .at-row:hover .at-name { color: #2D65B9; }
+  .cE .at-ic { color: var(--ink-3); flex: none; }
+  .cE .at-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cE .at-ext { flex: none; font-size: var(--fs-option); font-weight: 600; color: var(--ink-3); }
+  .cE .at-go { margin-left: auto; color: var(--ink-3); flex: none; }
 
   /* ===== 미리보기 패널 ===== */
 
@@ -45,16 +52,127 @@
   .cE .doc-body { display: flex; flex-direction: column; gap: 24px; }
   .cE .doc-body p { margin: 0; font-size: var(--fs-body); line-height: 1.5; color: var(--ink-2); }
   .cE .doc-body .blk-h { margin: 0; font-size: var(--fs-h2); font-weight: 700; line-height: 1.35; color: var(--ink); }
-  .cE .doc-body .blk-sub { font-weight: 700; color: var(--ink); }
+  .cE .doc-body .blk-h-n { margin-left: 8px; font-size: var(--fs-body); font-weight: 400; color: var(--ink-3); }
+  /* 표 위에 붙는 제목 — 표의 첫 칸 글자와 시작선을 맞춘다 (th/td 좌측 패딩과 같은 값) */
+  .cE .doc-body .blk-h.is-indent { padding-left: 16px; }
+
+  /* 구분 제목 — 상자 없이 굵기로만 */
+  .cE .doc-body .blk-tag { font-weight: 700; }
+  .cE .doc-body .blk-sub { font-weight: 500; color: var(--ink-3); }
   .cE .doc-body .blk-fig { margin: 0; }
   .cE .doc-body .blk-img { width: 100%; border-radius: var(--r-md); display: block; box-shadow: var(--sh-1); }
   .cE .doc-body figcaption { margin-top: 8px; font-size: var(--fs-option); color: var(--ink-3); text-align: center; }
   .cE .doc-body .blk-table-wrap { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+  /* 구분 제목 바로 아래 오는 표는 제목에 붙여 한 묶음으로 보이게 한다 (24 - 12 = 12) */
+  .cE .doc-body .blk-h + .blk-table-wrap { margin-top: -12px; }
+  /* 앞 섹션이 끝나고 다음 구분 제목이 오는 자리는 넓게 띄운다 (24 + 24 = 48) */
+  .cE .doc-body .blk-table-wrap + .blk-h,
+  .cE .doc-body .blk-cards + .blk-h { margin-top: 24px; }
+  /* 맨 오른쪽 비고 열은 본문보다 한 톤 낮게 */
+  .cE .doc-body td:last-child { color: var(--ink-3); }
   .cE .doc-body table { width: 100%; border-collapse: collapse; }
-  .cE .doc-body th { background: var(--bg-soft); color: var(--ink-2); font-size: var(--fs-option); font-weight: 700; text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-  .cE .doc-body td { font-size: var(--fs-body); color: var(--ink); padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .cE .doc-body th { background: var(--bg-soft); color: var(--ink-2); font-size: var(--fs-option); font-weight: 700; text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .cE .doc-body td { font-size: var(--fs-body); color: var(--ink); padding: 18px 16px; border-bottom: 1px solid var(--line); }
   .cE .doc-body tr:last-child td { border-bottom: 0; }
+  /* concept-a.css 의 전역 표 호버(--brand-pale)는 테마색이라 자료실에서 라벤더로 뜬다 */
+  .cA .doc-body tbody tr:hover { background: var(--bg-warm); }
   .cE .doc-body td.amt { text-align: right; font-variant-numeric: tabular-nums; }
+  /* 그 표에서 제일 먼저 읽어야 하는 열 */
+  .cE .doc-body td.key { color: #2D65B9; }
+  .cE .doc-body td.key--blue { color: #2D65B9; white-space: nowrap; }
+  /* 표의 보험사 칸 — 카드와 같은 로고 */
+  .cE .doc-body td.co { white-space: nowrap; font-weight: 600; }
+  /* 세로줄이 필요한 표 (주행거리처럼 숫자가 빽빽한 표) */
+  .cE .doc-body .is-grid th, .cE .doc-body .is-grid td { border-right: 1px solid var(--line); text-align: center; }
+  .cE .doc-body .is-grid th:last-child, .cE .doc-body .is-grid td:last-child { border-right: 0; }
+  .cE .doc-body .is-grid td:last-child { color: var(--ink); }
+
+  /* 2단 머리글 — 윗단 보험사(로고), 아랫단 연령 구간 */
+  .cE .doc-body .hd-first { vertical-align: middle; text-align: center; }
+  .cE .doc-body .hd-co { text-align: center; border-bottom: 1px solid var(--line); }
+  .cE .doc-body .hd-co-in { display: inline-flex; align-items: center; gap: 6px; justify-content: center; }
+  .cE .doc-body .hd-logo { width: 18px; height: 18px; flex: none; }
+  .cE .doc-body svg.hd-logo { color: var(--ink-3); stroke-width: 1.6; }
+  .cE .doc-body .hd-sub { font-weight: 500; color: var(--ink-3); }
+  .cE .doc-body .hd-row { font-weight: 700; white-space: nowrap; text-align: left; }
+
+  /* 그 주행거리에서 할인율이 가장 높은 칸 */
+  .cE .doc-body td.is-top { background: #FFF1D6; color: #C92238; font-weight: 700; }
+
+  /* 합쳐진 칸은 묶음 전체에 선이 생기므로 오른쪽에 경계를 둔다 */
+  .cE .doc-body td[rowspan] { border-right: 1px solid var(--line); background: var(--bg-warm); }
+  .cE .doc-body .co-cell { display: inline-flex; align-items: center; gap: 8px; }
+  .cE .doc-body .co-logo { width: 22px; height: 22px; flex: none; }
+  .cE .doc-body svg.co-logo { color: var(--ink-3); stroke-width: 1.6; }
+  /* 양식 칸 — 한 보험사의 PDF 링크 묶음 */
+  .cE .doc-body .lk-cell { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cE .doc-body .lk-chip { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: var(--r-sm); background: #D4EFFF; color: #2D65B9; font-size: var(--fs-option); font-weight: 600; line-height: 1.4; text-decoration: none; }
+  .cE .doc-body .lk-chip:hover { background: var(--bobi-brand); color: #fff; }
+
+
+  /* ===== 넓은 표 — 칸 밖으로 넘기지 않고 표 안에서만 민다 ===== */
+  .cE .doc-body .blk-table-wrap.is-wide { overflow-x: auto; }
+  .cE .doc-body .blk-table-wrap.is-wide table { min-width: 940px; }
+  .cE .doc-body th, .cE .doc-body td { vertical-align: top; line-height: 1.6; }
+
+  /* ===== 참고 문구 ===== */
+  .cE .doc-body .blk-note { font-size: var(--fs-option); color: var(--ink-3); padding-left: 14px; position: relative; }
+  .cE .doc-body .blk-note::before { content: '※'; position: absolute; left: 0; color: var(--ink-3); }
+  /* 참고 문구가 여러 줄이면 한 묶음으로 붙인다 (본문 gap 24 → 8) */
+  .cE .doc-body .blk-note + .blk-note { margin-top: -16px; }
+
+  /* ===== 보험사 카드 ===== */
+  .cE .blk-cards { display: flex; flex-direction: column; gap: 20px; }
+  .cE .ic-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; background: var(--bg-soft); border-radius: var(--r-md); }
+  .cE .ic-tab { border: 0; background: none; cursor: pointer; padding: 8px 14px; border-radius: var(--r-sm); font-size: var(--fs-body); font-weight: 600; color: var(--ink-3); line-height: 1.4; }
+  .cE .ic-tab:hover { color: var(--ink); }
+  .cE .ic-tab.on { background: #fff; color: var(--brand-deep); box-shadow: var(--sh-1); }
+
+  .cE .ic-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .cE .ic-grid[hidden] { display: none; }
+  .cE .ic-card { min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--sh-1); }
+  .cE .ic-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .cE .ic-head h3 { margin: 0; font-size: var(--fs-body); font-weight: 700; line-height: 1.4; color: var(--ink); min-width: 0; }
+  /* 로고는 맨 이미지로 — 뒤에 틴트 박스를 깔지 않는다 */
+  .cE .ic-logo { width: 30px; height: 30px; flex: none; }
+  .cE .ic-logo--img img { width: 100%; height: 100%; object-fit: contain; }
+  /* 로고 파일이 없는 보험사 — 보장분석과 같은 우산 아이콘 */
+  svg.ic-logo { color: var(--ink-3); stroke-width: 1.6; }
+
+  .cE .ic-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* 주버튼이 있는 카드는 버튼을 세로로 쌓아 카드 폭에 맞춘다 */
+  .cE .ic-acts--full .ic-btn { flex: 1 1 100%; justify-content: center; }
+  .cE .ic-btn { display: inline-flex; align-items: center; gap: 4px; padding: 7px 10px; border-radius: var(--r-sm); background: #D4EFFF; color: #2D65B9; font-size: var(--fs-option); font-weight: 600; line-height: 1.4; text-decoration: none; }
+  .cE a.ic-btn:hover { background: var(--bobi-brand); color: #fff; }
+  /* 연결할 주소가 없는 버튼 — 자리만 지키고 비활성 */
+  .cE .ic-btn.is-off { background: var(--bg-soft); color: var(--ink-4); cursor: default; }
+  .cE .ic-v.is-off { color: var(--ink-4); }
+  .cE .ic-btn.primary { background: var(--brand); color: #fff; }
+  .cE .ic-btn.primary:hover { background: var(--brand-deep); color: #fff; }
+
+  /* 라벨-값 2열 — 라벨 왼쪽, 값은 제 칸에서 왼쪽 정렬. 값이 길면 그 칸 안에서 줄바꿈된다 */
+  .cE .ic-rows { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); align-items: baseline; justify-items: start; column-gap: 16px; row-gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--fs-body); line-height: 1.4; }
+  .cE .ic-row { display: contents; }
+  .cE .ic-k { color: var(--ink-3); }
+  .cE .ic-v { color: var(--ink); min-width: 0; }
+  .cE .ic-copy { border: 0; background: none; cursor: pointer; padding: 0; justify-self: start; display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-body); font-weight: 600; color: var(--ink); line-height: 1.4; }
+  .cE .ic-copy:hover { color: var(--brand-deep); }
+  .cE .ic-copy.done { color: var(--brand-deep); }
+  .cE .ic-copy .ic-svg { color: var(--ink-2); }
+
+  /* 항목이 긴 카드(청약·배서)는 2열 */
+  .cE .ic-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  @media (max-width: 1320px) { .cE .ic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1320px) { .cE .ic-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 960px) { .cE .ic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .cE .ic-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ===== 게시물이 없을 때 ===== */
+  .cE .lib-empty { margin: 0; background: #fff; border: 1px dashed var(--line-strong); border-radius: var(--r-md); padding: 40px 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--ink-4); }
+  .cE .lib-empty[hidden], .cE .doc-head[hidden], .cE .doc-attachments[hidden] { display: none; }
+  .cE .lib-empty p { margin: 0; font-size: var(--fs-body); font-weight: 600; color: var(--ink-2); }
+  .cE .lib-empty p.sub { font-size: var(--fs-option); font-weight: 500; color: var(--ink-3); }
 
   @media (max-width: 960px) {
     .cE .doc-head h1 { font-size: var(--fs-h2); }
@@ -99,6 +217,12 @@
       <!-- 미리보기 -->
       <div id="doc-preview"></div>
 
+      <!-- 게시물이 없을 때 -->
+      <div id="doc-none" class="lib-empty" hidden>
+        <p>자료가 없습니다</p>
+        <p class="sub">삭제되었거나 주소가 잘못된 게시물입니다</p>
+      </div>
+
     </div>
   </main>
 </div>
@@ -107,6 +231,7 @@
 
 <script src="../../components/layout.js"></script>
 <script>injectShell('library');</script>
+<script src="_data.js"></script>
 <script src="doc.js"></script>
 </body>
 </html>
