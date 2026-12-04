@@ -24,7 +24,7 @@
   /* ===== 페이지 타이틀 ===== */
   /* 타이틀 — emain 패딩을 빠져나가서 좌우 꽉차게, 내부 콘텐츠는 1192px 컬럼 정렬 */
   .cE .nr-title-row { width: calc(100% + 72px) !important; max-width: none !important; margin: -28px -36px 28px; padding: 22px 0; background: #fff; border-bottom: 1px solid var(--line); }
-  .cE .nr-title-inner { max-width: 1192px; margin: 0 auto; padding: 0; display: flex; align-items: center; gap: 22px; }
+  .cE .nr-title-inner { max-width: none; margin: 0; padding: 0 max(36px, calc((100% - 1192px) / 2)); display: flex; align-items: center; gap: 22px; }
   .cE .back-btn { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-option); color: var(--ink-2); text-decoration: none; font-weight: 600; padding: 8px 12px 8px 8px; border: 1px solid var(--line); border-radius: var(--r-pill); background: #fff; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
   .cE .back-btn:hover { background: var(--bg-soft); border-color: var(--ink-4); color: var(--ink); }
   .cE .nr-title-row h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.2; margin: 0; }
@@ -66,11 +66,8 @@
   .cE .cust-row:last-child { border-bottom: none; }
   .cE .cust-row:hover { background: var(--bg-warm); }
   .cE .cust-cell-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .cE .cust-av { width: 36px; height: 36px; border-radius: 50%; background: var(--brand-pale); color: var(--brand-deep); display: grid; place-items: center; font-weight: 800; font-size: var(--fs-body); flex: none; }
+  .cE .cust-av { width: 36px; height: 36px; font-size: var(--fs-body); }
   .cE .cust-nm { font-size: var(--fs-body); font-weight: 700; color: var(--ink); }
-  .cE .gender-chip { font-size: var(--fs-option); font-weight: 700; padding: 2px 9px; border-radius: var(--r-pill); display: inline-block; }
-  .cE .gender-chip.f { background: #FEF0F0; color: #D96060; }
-  .cE .gender-chip.m { background: var(--brand-pale); color: var(--brand-deep); }
   .cE .cust-text { font-size: var(--fs-body); color: var(--ink-2); }
   .cE .cust-reg { font-size: var(--fs-option); color: var(--ink-3); }
   .cE .cust-action { display: flex; justify-content: flex-end; }
@@ -82,7 +79,7 @@
   /* ===== Step 2: 본인인증 카드 ===== */
   .cE .auth-card { width: 100%; max-width: 520px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-1); }
   .cE .auth-head { padding: 24px 28px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 14px; background: linear-gradient(135deg, var(--brand-pale) 0%, #fff 60%); }
-  .cE .auth-avatar { width: 52px; height: 52px; border-radius: 50%; background: #fff; color: var(--brand-deep); display: grid; place-items: center; font-weight: 800; font-size: var(--fs-h2); border: 1px solid var(--brand-soft); flex: none; }
+  .cE .auth-avatar { width: 52px; height: 52px; font-size: var(--fs-h1); }
   .cE .auth-name { font-size: var(--fs-h2); font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 8px; }
   .cE .auth-meta { font-size: var(--fs-option); color: var(--ink-3); margin-top: 4px; }
 
@@ -236,6 +233,7 @@
       grid-column: 1;
       grid-row: 1 / span 3;
       width: 42px !important; height: 42px !important;
+      font-size: var(--fs-h2);
       align-self: start;
       margin-top: 2px;
     }
@@ -274,7 +272,7 @@
     /* ===== Step 2: 본인인증 카드 — 풀폭 ===== */
     .cE .auth-card { max-width: none; border-radius: var(--r-md); }
     .cE .auth-head { padding: 18px 20px 16px; gap: 12px; }
-    .cE .auth-avatar { width: 44px; height: 44px; font-size: var(--fs-body); }
+    .cE .auth-avatar { width: 44px; height: 44px; font-size: var(--fs-h2); }
     .cE .auth-name { font-size: var(--fs-body); gap: 6px; }
     .cE .auth-meta { font-size: var(--fs-option); }
 
@@ -411,7 +409,7 @@
     <div class="step-pane" id="pane-auth" hidden>
       <div class="auth-card nr-pop" id="auth-card">
         <div class="auth-head">
-          <div class="auth-avatar" id="auth-avatar">김</div>
+          <div class="auth-avatar patient-avatar" id="auth-avatar" data-name="김진주">김</div>
           <div>
             <div class="auth-name">
               <span id="auth-name">김진주</span>
@@ -545,7 +543,7 @@
       return ''
         + '<div class="cust-row" data-idx="' + CUSTOMERS.indexOf(c) + '">'
         +   '<div class="cust-cell-name">'
-        +     '<div class="cust-av">' + escapeHTML(c.name[0]) + '</div>'
+        +     '<div class="cust-av patient-avatar" data-name="' + escapeHTML(c.name) + '">' + escapeHTML(c.name[0]) + '</div>'
         +     '<span class="cust-nm">' + escapeHTML(c.name) + '</span>'
         +     '<span class="gender-chip ' + (c.gender === '여' ? 'f' : 'm') + '">' + c.gender + '</span>'
         +   '</div>'
@@ -561,6 +559,8 @@
         + '</div>';
     }).join('');
 
+    if (window.paintPatientAvatars) window.paintPatientAvatars();
+
     tbody.querySelectorAll('.cust-row').forEach(function (row) {
       row.addEventListener('click', function () {
         var idx = parseInt(row.dataset.idx, 10);
@@ -575,7 +575,8 @@
     state.carrier = null;
     state.rrnBack = '';
     state.code = '';
-    document.getElementById('auth-avatar').textContent = c.name[0];
+    document.getElementById('auth-avatar').dataset.name = c.name;
+    if (window.paintPatientAvatars) window.paintPatientAvatars();
     document.getElementById('auth-name').textContent = c.name;
     var genderEl = document.getElementById('auth-gender');
     genderEl.textContent = c.gender;

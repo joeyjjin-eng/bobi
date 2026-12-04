@@ -22,7 +22,7 @@
 
   /* ===== 페이지 타이틀 — 콘텐츠는 1192px 컬럼, 하단 구분선만 화면 꽉차게 ===== */
   .cE .hist-title-row { width: calc(100% + 72px) !important; max-width: none !important; margin: 0 -36px 28px; padding: 0 0 22px; border-bottom: 1px solid var(--line); }
-  .cE .hist-title-inner { max-width: 1192px; margin: 0 auto; padding: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .cE .hist-title-inner { max-width: none; margin: 0; padding: 0 max(36px, calc((100% - 1192px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .cE .ht-l { display: flex; align-items: center; gap: 14px; }
   .cE .ht-ic { width: 44px; height: 44px; border-radius: 12px; background: var(--brand-soft); color: var(--brand-deep); display: grid; place-items: center; flex: none; }
   .cE .ht-l h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.2; margin: 0; color: var(--ink); }
@@ -144,13 +144,10 @@
   /* 콘텐츠 */
   .cE .preview-head { padding: 18px 22px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-shrink: 0; }
   .cE .ph-l { display: flex; align-items: center; gap: 14px; min-width: 0; }
-  .cE .ph-av { width: 48px; height: 48px; border-radius: 50%; background: var(--brand-pale); display: grid; place-items: center; flex: none; font-weight: 800; font-size: var(--fs-h2); color: var(--brand-deep); }
+  .cE .ph-av { width: 48px; height: 48px; font-size: var(--fs-h1); }
   .cE .ph-name-link { font-weight: 800; font-size: var(--fs-h2); color: var(--ink); text-decoration: none; border-bottom: 1px dashed var(--ink-4); padding-bottom: 1px; transition: color .2s ease, border-bottom-color .2s ease; }
   .cE .ph-name-link:hover { color: var(--brand-deep); border-bottom-color: var(--brand); }
   .cE .ph-chips { display: flex; gap: 6px; margin-top: 6px; }
-  .cE .gender-chip { font-size: var(--fs-option); font-weight: 700; padding: 3px 10px; border-radius: var(--r-pill); display: inline-block; }
-  .cE .gender-chip.f { background: #FEF0F0; color: #D96060; }
-  .cE .gender-chip.m { background: var(--brand-pale); color: var(--brand-deep); }
   .cE .age-chip { font-size: var(--fs-option); font-weight: 600; padding: 3px 10px; border-radius: var(--r-pill); background: var(--bg-soft); color: var(--ink-2); }
   .cE .ph-close { background: var(--bg-soft); border: none; border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer; color: var(--ink-3); flex: none; transition: background-color .15s ease, color .15s ease; }
   .cE .ph-close:hover { background: var(--line); color: var(--ink); }
@@ -290,7 +287,7 @@
       z-index: 2;
     }
     .cE .preview-head { padding: 22px 18px 12px; }
-    .cE .ph-av { width: 42px; height: 42px; font-size: var(--fs-body); }
+    .cE .ph-av { width: 42px; height: 42px; font-size: var(--fs-h2); }
     .cE .ph-name-link { font-size: var(--fs-body); }
     .cE .preview-body { padding: 14px 18px; gap: 10px; flex: 0 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .cE .preview-enter { flex: 0 1 auto; }
@@ -647,7 +644,7 @@
       + '<div class="preview-enter">'
       +   '<div class="preview-head">'
       +     '<div class="ph-l">'
-      +       '<div class="ph-av">' + escapeHTML(p.name[0]) + '</div>'
+      +       '<div class="ph-av patient-avatar" data-name="' + escapeHTML(p.name) + '">' + escapeHTML(p.name[0]) + '</div>'
       +       '<div>'
       +         '<a class="ph-name-link" href="../customer/detail.html" title="고객 상세 보기">' + escapeHTML(p.name) + '</a>'
       +         '<div class="ph-chips">'
@@ -679,6 +676,8 @@
       +     '<a href="main.html">리포트 상세 보기 <svg class="ic-svg" width="14" height="14"><use href="#i-chevron-right"/></svg></a>'
       +   '</div>'
       + '</div>';
+
+    if (window.paintPatientAvatars) window.paintPatientAvatars();
 
     document.getElementById('pv-close').addEventListener('click', function () {
       state.selectedIdx = null;

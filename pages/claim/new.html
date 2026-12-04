@@ -27,7 +27,7 @@
   /* ===== 타이틀 (뒤로 + 제목) ===== */
   /* 헤더 하단 여백 = 0 · 스텝 박스가 상하 18px 을 담당 */
   .cE .nr-title-row { width: calc(100% + 72px) !important; max-width: none !important; margin: -28px -36px 0; padding: 22px 0; background: #fff; border-bottom: 1px solid var(--line); }
-  .cE .nr-title-inner { max-width: 1192px; margin: 0 auto; padding: 0; display: flex; align-items: center; gap: 22px; }
+  .cE .nr-title-inner { max-width: none; margin: 0; padding: 0 max(36px, calc((100% - 1192px) / 2)); display: flex; align-items: center; gap: 22px; }
   .cE .back-btn { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-option); color: var(--ink-2); text-decoration: none; font-weight: 600; padding: 8px 12px 8px 8px; border: 1px solid var(--line); border-radius: var(--r-pill); background: #fff; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
   .cE .back-btn:hover { background: var(--bg-soft); border-color: var(--ink-4); color: var(--ink); }
   .cE .nr-title-row h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.2; margin: 0; }
@@ -240,7 +240,7 @@
   .load-body { padding: 6px 12px 14px; overflow-y: auto; flex: 1; }
   .load-row { display: flex; align-items: center; gap: 12px; padding: 12px 10px; border-radius: 10px; cursor: pointer; border: none; background: none; width: 100%; text-align: left; font-family: inherit; transition: background-color .12s ease; }
   .load-row:hover { background: var(--bg-soft); }
-  .load-av { width: 32px; height: 32px; border-radius: 50%; background: var(--brand-pale); color: var(--brand-deep); display: grid; place-items: center; font-size: var(--fs-option); font-weight: 800; flex: none; }
+  .load-av { width: 32px; height: 32px; font-size: var(--fs-body); }
   .load-nm-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .load-nm { font-size: var(--fs-body); font-weight: 700; color: var(--ink); }
   .load-sub { font-size: var(--fs-option); color: var(--ink-3); }
@@ -1343,7 +1343,7 @@
     }
     body.innerHTML = list.map(function (c) {
       return '<button class="load-row" type="button" data-uid="' + c.id + '">'
-        + '<span class="load-av">' + escapeHTML(c.name.slice(0, 1)) + '</span>'
+        + '<span class="load-av patient-avatar" data-name="' + escapeHTML(c.name) + '">' + escapeHTML(c.name.slice(0, 1)) + '</span>'
         + '<span class="load-nm-wrap">'
         +   '<span class="load-nm">' + escapeHTML(c.name) + '</span>'
         +   '<span class="load-sub">' + escapeHTML(c.gender) + ' · ' + escapeHTML(c.birth) + '</span>'
@@ -1351,6 +1351,8 @@
         + '<span class="load-ph">' + escapeHTML(c.phone) + '</span>'
         + '</button>';
     }).join('');
+    if (window.paintPatientAvatars) window.paintPatientAvatars();
+
     body.querySelectorAll('[data-uid]').forEach(function (row) {
       row.addEventListener('click', function () {
         var c = CUSTOMERS.filter(function (x) { return x.id === row.dataset.uid; })[0];

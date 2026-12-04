@@ -8,14 +8,14 @@ html, body { margin: 0; background: var(--white); }
 .ft-inner { max-width: 1192px; margin: 0 auto; }
 
 .policy-title-row { width: calc(100% + 72px) !important; max-width: none !important; margin: 0 -36px 32px; }
-.policy-title-inner { max-width: 1192px; margin: 0 auto; }
+.policy-title-inner { max-width: none; margin: 0; padding: 0 max(36px, calc((100% - 1192px) / 2)); }
 .policy-heading { display: flex; align-items: center; gap: 14px; }
 .policy-heading-icon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 12px; color: var(--brand-deep); background: var(--brand-pale); }
 .policy-heading h1 { margin: 0; font-size: var(--fs-h1); font-weight: 800; line-height: 1.4; }
 .policy-heading p { margin: 4px 0 0; color: var(--ink-3); font-size: var(--fs-body); line-height: 1.4; }
 
 .policy-tabs-row { width: calc(100% + 72px) !important; max-width: none !important; margin: 0 -36px; border-bottom: 1px solid var(--line); }
-.policy-tabs { max-width: 1192px; margin: 0 auto; display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+.policy-tabs { max-width: none; margin: 0; padding: 0 max(36px, calc((100% - 1192px) / 2)); display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
 .policy-tab { position: relative; height: 52px; display: inline-flex; align-items: center; flex: none; color: var(--ink-3); font-size: var(--fs-h2); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .policy-tab::after { content: ''; position: absolute; left: -2px; right: -2px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: transparent; }
 .policy-tab:hover { color: var(--ink); }

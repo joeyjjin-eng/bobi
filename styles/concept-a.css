@@ -214,3 +214,13 @@ body.printing .cA .med-cta { display: none; }
 .cA .pager button { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); cursor: pointer; display: grid; place-items: center; }
 .cA .pager .pp { font-size: var(--fs-label); color: var(--ink-2); padding: 0 14px; }
 .cA .typechip { font-size: var(--fs-option); font-weight: 700; padding: 3px 10px; border-radius: var(--r-pill); background: var(--c-med-bg); color: var(--brand-deep); }
+
+/* 성별 배지 — 전 화면 동일 규격·동일 색. 메뉴 테마를 타지 않는다 */
+.bobi .gender-chip { display: inline-block; font-size: var(--fs-option); font-weight: 700; line-height: 1.4; padding: 3px 10px; border-radius: var(--r-pill); white-space: nowrap; }
+.bobi .gender-chip.f { background: var(--sex-f-bg); color: var(--sex-f); }
+.bobi .gender-chip.m { background: var(--sex-m-bg); color: var(--sex-m); }
+
+/* 고객 아바타 — 전 화면 동일 규칙.
+   색은 이름 해시로 정해진다(components/layout.js paintPatientAvatars). 테마를 타지 않는다.
+   크기만 쓰는 자리에서 덮어쓴다. */
+.patient-avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #8FB8C4; color: #fff; font-family: inherit; font-size: var(--fs-h2); font-weight: 500; line-height: 1.4; flex: none; user-select: none; }

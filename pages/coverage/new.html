@@ -23,7 +23,7 @@
 
   /* ===== 타이틀 ===== */
   .cE .nr-title-row { width: calc(100% + 72px) !important; max-width: none !important; margin: -28px -36px 28px; padding: 22px 0; background: #fff; border-bottom: 1px solid var(--line); }
-  .cE .nr-title-inner { max-width: 1192px; margin: 0 auto; padding: 0; display: flex; align-items: center; gap: 22px; }
+  .cE .nr-title-inner { max-width: none; margin: 0; padding: 0 max(36px, calc((100% - 1192px) / 2)); display: flex; align-items: center; gap: 22px; }
   .cE .back-btn { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-option); color: var(--ink-2); text-decoration: none; font-weight: 600; padding: 8px 12px 8px 8px; border: 1px solid var(--line); border-radius: var(--r-pill); background: #fff; transition: background-color .15s ease, border-color .15s ease, color .15s ease; cursor: pointer; font-family: inherit; }
   .cE .back-btn:hover { background: var(--bg-soft); border-color: var(--ink-4); color: var(--ink); }
   .cE .nr-title-row h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.2; margin: 0; }
@@ -63,11 +63,8 @@
   .cE .cust-row:last-child { border-bottom: none; }
   .cE .cust-row:hover { background: var(--bg-warm); }
   .cE .cust-cell-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .cE .cust-av { width: 36px; height: 36px; border-radius: 50%; background: var(--brand-pale); color: var(--brand-deep); display: grid; place-items: center; font-weight: 800; font-size: var(--fs-body); flex: none; }
+  .cE .cust-av { width: 36px; height: 36px; font-size: var(--fs-body); }
   .cE .cust-nm { font-size: var(--fs-body); font-weight: 700; color: var(--ink); }
-  .cE .gender-chip { font-size: var(--fs-option); font-weight: 700; padding: 2px 9px; border-radius: var(--r-pill); display: inline-block; }
-  .cE .gender-chip.f { background: #FEF0F0; color: #D96060; }
-  .cE .gender-chip.m { background: var(--brand-pale); color: var(--brand-deep); }
   .cE .cust-text { font-size: var(--fs-body); color: var(--ink-2); }
   .cE .cust-meta { font-size: var(--fs-option); color: var(--ink-3); }
   .cE .cust-action { display: flex; justify-content: flex-end; }
@@ -83,7 +80,7 @@
   /* ===== Step 2: 파일 등록 ===== */
   .cE .upload-card { width: 100%; max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px 32px 26px; box-shadow: var(--sh-1); box-sizing: border-box; }
   .cE .upload-head { display: flex; align-items: center; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
-  .cE .upload-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--brand-pale); color: var(--brand-deep); display: grid; place-items: center; font-weight: 800; font-size: var(--fs-h2); flex: none; }
+  .cE .upload-avatar { width: 48px; height: 48px; font-size: var(--fs-h1); }
   .cE .upload-name { font-size: var(--fs-h2); font-weight: 800; color: var(--ink); }
   .cE .upload-meta { font-size: var(--fs-option); color: var(--ink-3); margin-top: 3px; }
   .cE .upload-hint { display: flex; gap: 8px; background: var(--brand-pale); border: 1px solid var(--brand-soft); border-radius: var(--r-md); padding: 12px 16px; font-size: var(--fs-option); color: var(--ink-2); line-height: 1.5; margin-bottom: 18px; }
@@ -172,7 +169,7 @@
       border-right: 1.5px solid var(--ink-4); border-top: 1.5px solid var(--ink-4); transform: rotate(45deg); opacity: .55;
     }
     .cE .cust-row .cust-cell-name { display: contents; }
-    .cE .cust-row .cust-av { grid-column: 1; grid-row: 1 / span 3; width: 42px !important; height: 42px !important; align-self: start; margin-top: 2px; }
+    .cE .cust-row .cust-av { grid-column: 1; grid-row: 1 / span 3; width: 42px !important; height: 42px !important; font-size: var(--fs-h2); align-self: start; margin-top: 2px; }
     .cE .cust-row .cust-nm { grid-column: 2; grid-row: 1; font-size: var(--fs-body) !important; }
     .cE .cust-row .cust-cell-name > .gender-chip { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; }
     .cE .cust-row > span.cust-text { grid-column: 2 / -1; grid-row: 2; font-size: var(--fs-option) !important; color: var(--ink-3) !important; }
@@ -190,7 +187,7 @@
 
     .cE .upload-card { max-width: none; border-radius: var(--r-md); padding: 20px 18px 18px; }
     .cE .upload-head { padding-bottom: 16px; margin-bottom: 16px; gap: 12px; }
-    .cE .upload-avatar { width: 42px; height: 42px; font-size: var(--fs-body); }
+    .cE .upload-avatar { width: 42px; height: 42px; font-size: var(--fs-h2); }
     .cE .dropzone { padding: 26px 16px; }
     .cE .upload-cta { flex-direction: column; gap: 8px; }
     .cE .upload-cta .btn-secondary, .cE .upload-cta .btn-primary { width: 100%; padding: 12px 18px; font-size: var(--fs-body); justify-content: center; }
@@ -278,7 +275,7 @@
     <div class="step-pane" id="pane-upload" hidden>
       <div class="upload-card">
         <div class="upload-head">
-          <div class="upload-avatar" id="up-avatar">홍</div>
+          <div class="upload-avatar patient-avatar" id="up-avatar" data-name="홍길동">홍</div>
           <div>
             <div class="upload-name" id="up-name">홍길동님</div>
             <div class="upload-meta" id="up-meta">010-1234-5678</div>
@@ -407,7 +404,7 @@
       return ''
         + '<div class="cust-row" data-idx="' + CUSTOMERS.indexOf(c) + '">'
         +   '<div class="cust-cell-name">'
-        +     '<div class="cust-av">' + escapeHTML(c.name[0]) + '</div>'
+        +     '<div class="cust-av patient-avatar" data-name="' + escapeHTML(c.name) + '">' + escapeHTML(c.name[0]) + '</div>'
         +     '<span class="cust-nm">' + escapeHTML(c.name) + '</span>'
         +     '<span class="gender-chip ' + (c.gender === '여' ? 'f' : 'm') + '">' + c.gender + '</span>'
         +   '</div>'
@@ -423,6 +420,8 @@
         + '</div>';
     }).join('');
 
+    if (window.paintPatientAvatars) window.paintPatientAvatars();
+
     tbody.querySelectorAll('.cust-row').forEach(function (row) {
       row.addEventListener('click', function () {
         selectCustomer(CUSTOMERS[parseInt(row.dataset.idx, 10)]);
@@ -434,7 +433,8 @@
     state.selected = c;
     state.step = 2;
     state.files = [];
-    document.getElementById('up-avatar').textContent = c.name[0];
+    document.getElementById('up-avatar').dataset.name = c.name;
+    if (window.paintPatientAvatars) window.paintPatientAvatars();
     document.getElementById('up-name').textContent = c.name + '님';
     document.getElementById('up-meta').textContent = c.phone + ' · 기존 보유계약 ' + c.contracts + '건';
     refreshUI();

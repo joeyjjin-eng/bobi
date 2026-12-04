@@ -24,7 +24,7 @@
 
   /* ===== 페이지 타이틀 — 콘텐츠는 1192px 컬럼. 구분선은 아래 탭 줄이 갖는다 ===== */
   .cE .ns-title-row { width: calc(100% + 72px) !important; max-width: none !important; margin: 0 -36px 32px; padding: 0; }
-  .cE .ns-title-inner { max-width: 1192px; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .cE .ns-title-inner { max-width: none; margin: 0; padding: 0 max(36px, calc((100% - 1192px) / 2)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
   .cE .ht-l { display: flex; align-items: center; gap: 14px; min-width: 0; }
   .cE .ht-ic { width: 44px; height: 44px; border-radius: 12px; background: var(--brand-pale); color: var(--brand-deep); display: grid; place-items: center; flex: none; }
   .cE .ht-l h1 { margin: 0; font-size: var(--fs-h1); font-weight: 800; line-height: 1.4; color: var(--ink); }
@@ -33,7 +33,7 @@
 
   /* ===== 하위 메뉴 탭 — 밑줄형. 항목 수가 늘어도 왼쪽부터 쌓이고, 넘치면 가로로 밀린다 ===== */
   .cE .ns-tabs-row { width: calc(100% + 72px) !important; max-width: none !important; margin: 0 -36px; padding: 0; border-bottom: 1px solid var(--line); }
-  .cE .ns-tabs { max-width: 1192px; margin: 0 auto; display: flex; align-items: stretch; gap: 28px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+  .cE .ns-tabs { max-width: none; margin: 0; padding: 0 max(36px, calc((100% - 1192px) / 2)); display: flex; align-items: stretch; gap: 28px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
   .cE .ns-tabs::-webkit-scrollbar { display: none; }
   .cE .ns-tab { position: relative; flex: none; height: 52px; display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; font-family: inherit; font-size: var(--fs-h2); font-weight: 600; line-height: 1.4; color: var(--ink-3); text-decoration: none; white-space: nowrap; cursor: pointer; transition: color .2s ease; }
   /* 활성 표시 바 — 진료기록 리포트 탭(.report-viewseg-btn)과 같은 3px·윗모서리 라운드 */

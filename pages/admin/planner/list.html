@@ -22,7 +22,7 @@
 
   /* ===== 페이지 타이틀 ===== */
   .cE .hist-title-row { width: calc(100% + 72px) !important; max-width: none !important; margin: 0 -36px 28px; padding: 0 0 22px; border-bottom: 1px solid var(--line); }
-  .cE .hist-title-inner { max-width: 1192px; margin: 0 auto; padding: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .cE .hist-title-inner { max-width: none; margin: 0; padding: 0 max(36px, calc((100% - 1192px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .cE .ht-l { display: flex; align-items: center; gap: 14px; }
   .cE .ht-ic { width: 44px; height: 44px; border-radius: 12px; background: #0E1A24; color: #66E1FF; display: grid; place-items: center; flex: none; }
   .cE .ht-l h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.2; margin: 0; color: var(--ink); }
@@ -79,11 +79,8 @@
   .cE .tr-name .nm { font-size: var(--fs-body); font-weight: 700; color: var(--ink); line-height: 1.2; white-space: nowrap; }
   .cE .tr-name .nm-sub { font-size: var(--fs-option); color: var(--ink-3); font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.2; }
 
-  /* 성별 칩 */
+  /* 성별 셀 — 칩 자체는 concept-a.css 공통 규칙 */
   .cE .tr-gender { text-align: center; }
-  .cE .gender-chip { font-size: var(--fs-option); font-weight: 700; padding: 3px 10px; border-radius: var(--r-pill); display: inline-block; }
-  .cE .gender-chip.f { background: #FEF0F0; color: #D96060; }
-  .cE .gender-chip.m { background: var(--brand-pale); color: var(--brand-deep); }
 
   /* 텍스트 셀 */
   .cE .tr-phone,
@@ -160,7 +157,6 @@
     .cE .table-row .tr-role { display: none; }
     .cE .table-row .tr-tier-cell { display: none; }
     .cE .table-row .mobile-meta { grid-area: meta; justify-self: stretch; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: var(--fs-option); color: var(--ink-3); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
-    .cE .table-row .mobile-meta .gender-chip { padding: 2px 7px; font-size: var(--fs-option); }
     .cE .table-row .mobile-meta .mm-sep { color: var(--ink-4); }
     .cE .table-row .tr-org { grid-area: org; justify-self: start; font-size: var(--fs-option); }
     .cE .table-row .tr-status-cell { grid-area: stat; justify-self: end; }

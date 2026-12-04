@@ -23,7 +23,7 @@
 
   /* ===== 페이지 타이틀 — 콘텐츠는 1192px 컬럼, 하단 구분선만 화면 꽉차게 ===== */
   .cE .lib-title-row { width: calc(100% + 72px) !important; max-width: none !important; margin: 0 -36px 28px; padding: 0 0 22px; border-bottom: 1px solid var(--line); }
-  .cE .lib-title-inner { max-width: 1192px; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .cE .lib-title-inner { max-width: none; margin: 0; padding: 0 max(36px, calc((100% - 1192px) / 2)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
   .cE .ht-l { display: flex; align-items: center; gap: 14px; }
   .cE .ht-ic { width: 44px; height: 44px; border-radius: 12px; background: var(--brand-pale); color: var(--brand-deep); display: grid; place-items: center; flex: none; }
   .cE .ht-l h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.2; margin: 0; color: var(--ink); }
@@ -31,7 +31,8 @@
   .cE .ht-sub b { color: var(--ink); font-weight: 700; }
 
   /* ===== 카테고리 카드 ===== */
-  .cE .lib-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+  /* 제목줄이 아래로 28 을 준다 — 여기에 12 를 더해 40 */
+  .cE .lib-grid { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
   .cE .lib-card { min-width: 0; display: flex; flex-direction: column; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
   .cE .lib-card-head { display: flex; align-items: center; gap: 10px; padding: 16px 18px; }
   .cE .lib-chip { width: 28px; height: 28px; border-radius: var(--r-sm); color: #fff; display: grid; place-items: center; flex: none; }
@@ -64,7 +65,6 @@
     .cE .lib-title-inner { padding: 0 16px; flex-wrap: wrap; gap: 12px; }
     .cE .ht-l h1 { font-size: var(--fs-h2); }
     .cE .ht-ic { width: 38px; height: 38px; border-radius: 10px; }
-    /* 제목줄이 이미 아래 여백을 준다 — 데스크탑의 margin-top 28 을 얹으면 빈 공간이 두 배가 된다 */
     .cE .lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
 
     /* 카드 아래 '전체보기' — 글자 크기는 그대로, 누르는 칸만 44 */

@@ -31,8 +31,8 @@ html, body { margin: 0; background: #fff; }
   pointer-events: none;
 }
 .cE .sm-hero-inner {
-  max-width: 1192px; margin: 0 auto;
-  padding: 44px 0 60px;
+  max-width: none; margin: 0;
+  padding: 44px max(36px, calc((100% - 1192px) / 2)) 60px;
   display: grid; grid-template-columns: 210px 1fr; gap: 12px;
   align-items: center; position: relative; z-index: 1;
 }
