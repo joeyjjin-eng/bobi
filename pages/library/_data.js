@@ -43,7 +43,7 @@ window.LIB = {
       {
         "id": "a1",
         "folder": "a",
-        "title": "보험사 완전판매 모니터링 · 고객센터",
+        "title": "보험사 업무지원",
         "date": "2026.12.01",
         "views": 0,
         "isNew": true,
