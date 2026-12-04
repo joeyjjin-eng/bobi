@@ -215,6 +215,40 @@
 <div id="footer-host"></div>
 </div>
 
+<script src="_patient-data.js"></script>
+<script>
+  /* 데모 고객 데이터(_patient-data.js)로 표를 채운다 — 정렬·필터 스크립트보다 먼저 실행 */
+  (function(){
+    const P = window.BOBI_PATIENT;
+    const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const won = n => n.toLocaleString('ko-KR') + '원';
+    const num = s => +String(s).replace(/[^0-9]/g,'') || 0;
+    const td = (v, cls) => '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</td>';
+    const empty = cols => '<tr><td colspan="' + cols + '" style="text-align:center;color:var(--ink-4);padding:28px 0;">조회기간 내 기록이 없어요.</td></tr>';
+    function fill(pane, rows, cols, rowFn, hint, tabCode){
+      const el = document.querySelector('.cd-pane[data-pane="' + pane + '"]');
+      if (!el) return;
+      el.querySelector('tbody').innerHTML = rows.length ? rows.map(rowFn).join('') : empty(cols);
+      const h = el.querySelector('h2 .hint'); if (h) h.textContent = hint;
+      const t = document.querySelector('.cd-tab[data-tab="' + pane + '"] .cd-tab-code'); if (t && tabCode != null) t.textContent = tabCode;
+    }
+    window.__fillReport = { P: P, esc: esc, won: won, num: num, td: td, fill: fill };
+  })();
+
+  (function(){
+    const { P, esc, td, fill } = window.__fillReport;
+    const img = r => /영상진단/.test(r[2]);
+    const sets = {
+      ct:    P.detail.filter(r => /CT/.test(r[2]) || /전산화단층/.test(r[3])),
+      image: P.detail.filter(r => img(r) && /초음파|자기공명|MRI|골밀도/.test(r[3])),
+      xray:  P.detail.filter(r => img(r) && !/초음파|자기공명|MRI|골밀도|전산화단층/.test(r[3]))
+    };
+    Object.keys(sets).forEach(k => {
+      const rows = sets[k];
+      fill(k, rows, 4, r => '<tr>' + td(r[0]) + td(esc(r[1]), 'num') + td(esc(r[2].replace(/\((양방|한방)\)$/, ''))) + td(esc(r[3])) + '</tr>', '· 총 ' + rows.length + '건', rows.length + '건');
+    });
+  })();
+</script>
 <script>
   (function(){
     const tabs = document.querySelectorAll('.cd-tab');
