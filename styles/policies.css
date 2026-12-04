@@ -30,15 +30,11 @@ html, body { margin: 0; background: var(--white); }
 .policy-total strong { color: var(--brand-deep); font-size: var(--fs-h1); font-weight: 800; font-variant-numeric: tabular-nums; }
 .policy-total span { font-size: var(--fs-option); font-weight: 700; }
 
-.policy-filter { display: grid; grid-template-columns: minmax(240px, 1.4fr) minmax(150px, .8fr) minmax(140px, .7fr) minmax(190px, 1fr); gap: 16px; padding: 22px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-warm); }
+/* 필터 상자 — 공용 .filter-bar 와 같은 자리를 쓰므로 무게(.cE)를 맞춘다 */
+.cE .policy-filter { display: grid; grid-template-columns: minmax(150px, .8fr) minmax(140px, .7fr) minmax(190px, 1fr); gap: 16px; padding: 22px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-warm); margin-bottom: 16px; }
 /* 필터 접기 버튼 — 좁은 화면에서만 쓴다 (아래 미디어쿼리에서 보인다) */
-.policy-filter-toggle { display: none; }
-.policy-search, .policy-field { display: flex; min-width: 0; flex-direction: column; gap: 8px; }
+.policy-field { display: flex; min-width: 0; flex-direction: column; gap: 8px; }
 .filter-label { color: var(--ink-3); font-size: var(--fs-option); font-weight: 700; line-height: 1.4; }
-.search-control { height: 44px; display: flex; align-items: center; gap: 9px; padding: 0 13px; color: var(--ink-4); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--white); }
-.search-control:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(66,186,255,.15); }
-.search-control input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font: inherit; font-size: var(--fs-body); }
-.search-control input::placeholder { color: var(--ink-4); }
 .policy-field select { width: 100%; height: 44px; padding: 0 44px 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); color: var(--ink); background-color: var(--white); background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2314202B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; font: inherit; font-size: var(--fs-body); font-weight: 600; appearance: none; }
 .policy-field select:focus-visible { outline: 3px solid rgba(66,186,255,.2); border-color: var(--brand); }
 .archive-check { grid-column: 1 / -1; width: fit-content; display: inline-flex; align-items: center; gap: 9px; color: var(--ink-2); font-size: var(--fs-body); font-weight: 600; cursor: pointer; }
@@ -96,28 +92,8 @@ html, body { margin: 0; background: var(--white); }
   .policy-title-inner, .policy-tabs { padding-left: 16px; padding-right: 16px; }
   .policy-content { padding-top: 32px; }
 
-  /* ===== 필터 — 펼쳐 두면 첫 화면을 통째로 먹는다 =====
-     칩 하나만 남기고, 누를 때만 펼친다. 고른 값이 있으면 칩을 채워 표시한다
-     (동작은 components/layout.js 의 bindFilterCollapse). */
-  .policy-filter-toggle {
-    display: inline-flex; align-items: center; gap: 7px;
-    min-height: 40px; padding: 0 14px; margin-bottom: 16px;
-    border: 1px solid var(--line-strong); border-radius: var(--r-pill);
-    background: var(--white); color: var(--ink);
-    font-family: inherit; font-size: var(--fs-option); font-weight: 700;
-    cursor: pointer; white-space: nowrap;
-    -webkit-tap-highlight-color: transparent;
-    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
-  }
-  .policy-filter-toggle > svg:first-child { color: var(--ink-3); flex: none; }
-  .policy-filter-toggle .pft-chev { color: var(--ink-4); flex: none; transition: transform .18s ease; }
-  .policy-filter-toggle[aria-expanded="true"] .pft-chev { transform: rotate(180deg); }
-  .policy-filter-toggle.on { background: var(--brand); border-color: var(--brand); color: var(--white); }
-  .policy-filter-toggle.on > svg { color: currentColor; opacity: .9; }
-
-  .policy-filter { display: none; grid-template-columns: 1fr 1fr; padding: 18px; }
-  .policy-filter.open { display: grid; }
-  .policy-search, .policy-org { grid-column: 1 / -1; }
+  /* 필터는 공용 바텀시트로 올라온다 — 모양·치수는 styles/mobile-rules.css
+     (.filter-bar#filter-sheet + .filter-trigger, 동작은 components/layout.js) */
   .policy-table-head { display: none; }
   .policy-row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px 20px; padding: 18px; }
   .policy-subject { grid-column: 1 / -1; }
@@ -137,7 +113,7 @@ html, body { margin: 0; background: var(--white); }
   .policy-intro { align-items: flex-start; }
   .policy-total strong { font-size: var(--fs-h1); }
   .policy-filter { grid-template-columns: minmax(0, 1fr); }
-  .policy-search, .policy-org, .archive-check { grid-column: auto; }
+  .policy-org, .archive-check { grid-column: auto; }
   .policy-subject { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
   .policy-thumb { width: 96px; height: 64px; }
   .policy-row p { display: none; }

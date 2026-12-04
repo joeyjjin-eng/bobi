@@ -22,7 +22,8 @@
   function tone(id) { return TONE[rootIdx[id] % TONE.length]; }
 
   var params = new URLSearchParams(location.search);
-  var state = { active: byId[params.get('folder')] ? params.get('folder') : 'a', menu: -1 };
+  var state = { active: byId[params.get('folder')] ? params.get('folder') : 'a', menu: -1,
+                q: '', sort: 'date', period: null };
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function hasKids(n) { return !!(n.kids && n.kids.length); }
@@ -100,12 +101,23 @@
       folders.hidden = true; docs.hidden = false;
 
       // 자료가 없는 폴더는 정렬·페이지를 띄우지 않는다
-      var list = docsOf(cur.id);
+      var list = pickDocs(cur.id);
       var none = !list.length;
       document.getElementById('doc-toolbar').hidden = none;
       document.getElementById('doc-feed').hidden = none;
       document.getElementById('doc-pager').hidden = none;
       document.getElementById('doc-none').hidden = !none;
+      // 시트 안 건수 · 빈 상태 문구 — 검색·기간으로 비었는지, 원래 없는지 구분한다
+      var narrowed = !!(state.q.trim() || (state.period && (state.period.from || state.period.to)));
+      var shown = document.getElementById('doc-shown');
+      if (shown) shown.innerHTML = '총 <b>' + list.length + '건</b> 표시 중';
+      var noneBox = document.getElementById('doc-none');
+      if (noneBox && none) {
+        noneBox.querySelector('p').textContent = narrowed ? '조건에 맞는 자료가 없습니다' : '등록된 자료가 없습니다';
+        noneBox.querySelector('p.sub').textContent = narrowed
+          ? '검색어나 기간을 바꿔 보세요'
+          : '이 폴더에 자료가 등록되면 여기에 표시됩니다';
+      }
       if (none) return;
 
       document.getElementById('doc-count').textContent = list.length;
@@ -133,6 +145,43 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && state.menu !== -1) { state.menu = -1; render(); }
   });
+
+
+  // ===== 검색 · 기간 · 정렬 =====
+  // 폴더 안의 자료만 걸러 보여 준다. 날짜는 'YYYY.MM.DD'.
+  function pickDocs(id) {
+    var list = docsOf(id).slice();
+    var q = state.q.trim();
+    if (q) {
+      list = list.filter(function (d) {
+        return (d.title + ' ' + (d.summary || '')).indexOf(q) !== -1;
+      });
+    }
+    if (state.period) {
+      list = list.filter(function (d) { return state.period.inRange(d.date); });
+    }
+    list.sort(function (a, b) {
+      if (state.sort === 'views') return (b.views || 0) - (a.views || 0);
+      if (state.sort === 'title') return a.title.localeCompare(b.title, 'ko');
+      return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+    });
+    return list;
+  }
+
+  document.getElementById('in-folder-search').addEventListener('input', function (e) {
+    state.q = e.target.value;
+    render();
+  });
+  document.getElementById('sort-pills').addEventListener('click', function (e) {
+    var el = e.target.closest('[data-sort]'); if (!el) return;
+    state.sort = el.getAttribute('data-sort');
+    document.querySelectorAll('#sort-pills .pill').forEach(function (b) {
+      b.classList.toggle('on', b === el);
+    });
+    render();
+  });
+  state.period = window.bindPeriodPicker(function () { render(); });
+
 
   render();
 })();

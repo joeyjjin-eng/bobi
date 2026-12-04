@@ -91,6 +91,7 @@
     --m-gut:      16px;  /* 화면 좌우 여백 (모든 화면 동일) */
     --m-pad:      16px;  /* 카드·리스트 행 내부 좌우 여백 */
     --m-pad-sm:   14px;  /* 검색·필터처럼 얕은 바의 내부 여백 */
+    --m-pad-grp:  20px;  /* 머리글 상자처럼 글만 든 칸의 위아래 여백 */
     --m-gap-in:   12px;  /* 한 묶음 안 요소 사이 */
     --m-gap-grp:  24px;  /* 묶음 사이 */
     --m-gap-card: 16px;  /* 카드·바 사이 (세로) */
@@ -535,30 +536,82 @@
     font-size: var(--fs-option); text-align: center;
   }
 
-  /* ---- 정렬 줄 — 칩은 가로로 밀어서 본다(줄바꿈 금지) ---- */
-  .cE .sort-row {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    column-gap: var(--m-gap-x) !important;
-    row-gap: var(--m-gap-x) !important;
-    margin-bottom: var(--m-gap-card) !important;
+
+  /* ---- 기간 선택 팝오버 → 바텀시트 ----
+     데스크탑에선 검색바에 붙는 팝오버지만, 모바일에선 화면 밖으로 잘린다.
+     필터 시트와 같은 모양·같은 자리로 올라오게 한다. */
+  .cE .period-popover { position: static; }
+  .cE .period-popup {
+    position: fixed !important;
+    left: 0 !important; right: 0 !important; bottom: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    margin: 0 auto !important;
+    max-height: 85vh !important;
+    border-radius: 20px 20px 0 0 !important;
+    padding: 22px 18px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 -10px 32px rgba(8, 22, 32, .22) !important;
+    z-index: 300 !important;
+    overflow-y: auto;
   }
-  /* 칩이 두 줄이 되면 가운데 정렬된 라벨이 두 줄 사이에 뜬다 — 첫 줄에 붙인다 */
-  .cE .sort-row { align-items: flex-start !important; }
-  .cE .sort-row .fg-l {
-    flex: none; font-size: var(--fs-option);
-    display: inline-flex; align-items: center; min-height: var(--m-chip-h);
+  .cE .period-popup:not([hidden]) { animation: ppSheetUp .28s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes ppSheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  /* 드래그 핸들 */
+  .cE .period-popup::before {
+    content: '';
+    position: absolute; top: 8px; left: 50%;
+    transform: translateX(-50%);
+    width: 40px; height: 4px;
+    border-radius: 2px;
+    background: var(--ink-4); opacity: .5;
   }
-  /* 건수는 정렬 칩 위 한 줄 (오른쪽) */
-  .cE .sort-row .fb-count {
-    order: -1;
-    flex: 1 1 100%;
-    margin-left: 0 !important;
-    text-align: right;
-    font-size: var(--fs-option);
+  /* 백드롭 */
+  body:has(.period-popup:not([hidden]))::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: rgba(8, 22, 32, .45);
+    z-index: 299;
+    animation: ppBgIn .2s ease both;
   }
-  /* 칩은 줄을 바꿔 전부 보여 준다. 가로로 밀면 모바일에서는 스크롤바가
+  @keyframes ppBgIn { from { opacity: 0; } to { opacity: 1; } }
+  body:has(.period-popup:not([hidden])) { overflow: hidden; }
+  .cE .pp-range { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .cE .pp-range .dash { display: none; }
+  .cE .pp-title { padding-top: 4px; margin-bottom: 18px; }
+
+  /* ---- 필터 시트 안의 선택칸 · 체크 ----
+     분류처럼 값이 많아 알약으로 늘어놓기 어려운 것은 선택칸으로 둔다.
+     시트 안이니 폭을 꽉 채우고 터치 높이를 지킨다. */
+  .cE .filter-bar .fb-sel { width: 100%; }
+  .cE .filter-bar .fb-sel select {
+    width: 100%;
+    min-height: var(--m-tap);
+    padding: 0 34px 0 14px;
+    font-size: var(--m-fs-input);
+    border-radius: var(--r-sm);
+  }
+  .cE .filter-bar .fb-sel svg.ic-svg { right: 12px; }
+  .cE .filter-bar .fb-check { min-height: var(--m-tap); font-size: var(--fs-option); }
+  /* 보험인사이트(제도·판례) 의 선택칸도 같은 규격으로 */
+  .cE .filter-bar .policy-field { width: 100%; gap: 8px; }
+  .cE .filter-bar .policy-field select { width: 100%; height: var(--m-tap); font-size: var(--m-fs-input); }
+  .cE .filter-bar .archive-check { min-height: var(--m-tap); font-size: var(--fs-option); }
+  /* 자료실 링크 — 분류 탭도 시트 안에서는 폭을 꽉 채운다 */
+  .cE .filter-bar .link-tabs { width: 100%; flex-wrap: wrap; }
+  .cE .filter-bar .link-tab { flex: 1 1 calc(50% - 6px); min-width: 0; height: var(--m-tap); }
+  .cE .filter-bar .fb-reset {
+    width: 100%; min-height: var(--m-tap);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1px solid var(--line-strong); border-radius: var(--r-pill);
+    background: #fff; color: var(--ink-2);
+    font-family: inherit; font-size: var(--fs-option); font-weight: 700; cursor: pointer;
+  }
+
+  /* ---- 정렬 칩 ----
+     정렬 줄(.sort-row)은 필터 시트(.filter-bar#filter-sheet)를 겸한다.
+     줄 자체의 배치는 시트 규칙이 맡고, 여기서는 칩만 손본다.
+     칩은 줄을 바꿔 전부 보여 준다. 가로로 밀면 모바일에서는 스크롤바가
      보이지 않아 마지막 칩이 반쯤 잘린 채로 끝난다 — 있는 줄도 모른다. */
   .cE .sort-pills {
     flex: 1;
@@ -680,6 +733,38 @@
      라벨이 좁은 칸에서 세로로 흩어지고, 목록이 주인인 화면에서 첫 데이터를 밀어낸다. */
   .cE .kpi-row { display: none; }
 
+  /* ---- 보장분석 리포트 머리 ----
+     제목은 제목2(19), 날짜·담당은 옵션(13). 데스크탑의 제목1(24)을 그대로 쓰면
+     좁은 칸에서 두 줄로 접히며 머리가 본문을 밀어낸다.
+     공유는 같은 화면 헤더의 더보기(⋮)에 이미 있다 — 여기서는 뺀다. */
+  .cE .cov-preview-head { padding: var(--m-pad-grp) var(--m-pad); }
+  .cE .cov-preview-head h2 { font-size: var(--fs-h2); line-height: 1.4; }
+  /* 제목과 날짜 줄은 한 묶음이다 — 둘 사이는 좁게 */
+  .cE .cov-preview-head-sub { font-size: var(--fs-option); margin-top: 4px; }
+  .cE .cov-preview-head .menu-popover { display: none; }
+
+  /* ---- 보장분석 섹션 제목 ----
+     섹션 제목(.card-pad h2)과 그 안의 묶음 제목(.shr-cat-head h3)이
+     17 / 19 로 어긋나 작은 쪽이 밀려 보인다. 큰 쪽(제목2 19)으로 맞춘다. */
+  .cE .cov-sec .card-pad h2 { font-size: var(--fs-h2) !important; }
+
+  /* ---- 보장분석 BEFORE/AFTER 요약 줄 ----
+     한 문장이 두세 줄로 접히는 자리라 줄이 붙어 보인다. 행간만 벌린다. */
+  .cE .ba-delta { line-height: 1.6; }
+
+  /* ---- 통계 팁(💡) ----
+     본문과 출처를 15/13 으로 나눠 두면 좁은 칸에서 두 덩어리로 갈라져 보인다.
+     모바일에서는 둘 다 작은 쪽(13)으로 맞춘다. */
+  .cE .shr-tip-txt,
+  .cE .cov-matrix tr.tip .tip-txt { font-size: var(--fs-option); }
+
+  /* ---- 더보기(⋮) 메뉴의 인쇄 ----
+     휴대폰에 붙은 프린터가 없고, 브라우저 인쇄창이 화면을 통째로 덮는다.
+     PDF 저장·전송은 그대로 둔다. */
+  .cE .menu-list .menu-item[data-act="print"],
+  .cE .menu-list .menu-item[data-action="print"],
+  .cE .menu-list #shr-print-action { display: none !important; }
+
   /* ============================================================
      5. 리스트 — 모바일 별도 규칙
      ------------------------------------------------------------
@@ -690,6 +775,12 @@
        padding-right 만 따로 준다 (--m-row-rsv-* 참고).
      ============================================================ */
   .cE .table-head { display: none !important; }
+
+  /* 담당설계사 — 모바일 목록에서는 내보낸다.
+     설계사 본인 화면에서는 늘 자기 이름이라 읽을 값이 없다.
+     담당설계사가 뜻을 갖는 곳은 최고관리자 화면뿐이다. */
+  .cE .table-row .tr-agent,
+  .cE .table-row .h-agent { display: none !important; }
   .cE .list-panel { border-radius: var(--r-md) !important; }
 
   .cE .table-row {

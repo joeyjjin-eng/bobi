@@ -485,10 +485,16 @@
   }
   function visibleHistoryIdxs() {
     var cutoff = periodCutoff(state.historyPeriod);
+    var q = (state.historyQuery || '').trim();
     var out = [];
     for (var i = 0; i < state.history.length; i++) {
-      var d = parseHistDate(state.history[i].date);
+      var h = state.history[i];
+      var d = parseHistDate(h.date);
       if (d && d.getTime() < cutoff.getTime()) continue;
+      if (q) {
+        var hay = (h.disease || '') + ' ' + (h.cond || '');
+        if (hay.indexOf(q) === -1) continue;
+      }
       out.push(i);
     }
     return out;
@@ -505,7 +511,9 @@
     var idxs = visibleHistoryIdxs();
     var host = $('#jmHistList');
     if (!idxs.length) {
-      host.innerHTML = '<div class="jm-hist-empty">해당 기간에 저장된 조회 내역이 없어요.</div>';
+      host.innerHTML = '<div class="jm-hist-empty">'
+        + ((state.historyQuery || '').trim() ? '검색 결과가 없어요.' : '해당 기간에 저장된 조회 내역이 없어요.')
+        + '</div>';
       return;
     }
     var h = '';
@@ -1052,6 +1060,10 @@
 
   // ===== 조회 내역 시트 이벤트 =====
   $('#jmHistory').addEventListener('click', openSheet);
+  $('#jmHistSearch').addEventListener('input', function (e) {
+    state.historyQuery = e.target.value;
+    renderSheetList();
+  });
   $('#jmSheet').addEventListener('click', function (e) {
     if (e.target.closest('[data-close="1"]')) { closeSheet(); return; }
     var pill = e.target.closest('.jm-hist-filter .jm-pill');

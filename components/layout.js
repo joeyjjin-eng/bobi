@@ -891,7 +891,6 @@
     bindMobileShell();
     bindFab();
     bindFilterSheet();
-    bindFilterCollapse();
     bindSmartModal();
     bindQuotaModal();
     bindDevSwitcher();
@@ -907,11 +906,19 @@
     var label = document.getElementById('filter-label');
 
     // 묶음마다 첫 칩이 '전체'다. 첫 칩이 아닌 칩이 켜져 있으면 고른 값이 있는 것.
+    // 선택칸(select)·체크는 값이 들어 있으면 고른 것으로 본다.
     function picked() {
-      var groups = sheet.querySelectorAll('.pills');
+      // 알약 줄(.pills) · 분류 탭 줄(.link-tabs) — 첫 칸이 기본값이다
+      var groups = sheet.querySelectorAll('.pills, .link-tabs');
       for (var i = 0; i < groups.length; i++) {
-        var on = groups[i].querySelector('.pill.on');
-        if (on && on !== groups[i].querySelector('.pill')) return true;
+        var on = groups[i].querySelector(':scope > .on');
+        if (on && on !== groups[i].firstElementChild) return true;
+      }
+      var fields = sheet.querySelectorAll('select, input[type="checkbox"]');
+      for (var j = 0; j < fields.length; j++) {
+        var f = fields[j];
+        if (f.type === 'checkbox') { if (f.checked) return true; }
+        else if (f.value && f.selectedIndex > 0) return true;
       }
       return false;
     }
@@ -937,10 +944,116 @@
     });
     // 칩을 누른 뒤 — 페이지의 핸들러가 .on 을 옮긴 다음에 칩 라벨을 다시 쓴다
     sheet.addEventListener('click', function (e) {
-      if (e.target.closest('.pill')) setTimeout(paint, 20);
+      if (e.target.closest('.pill, .link-tab')) setTimeout(paint, 20);
     });
+    sheet.addEventListener('change', function () { setTimeout(paint, 20); });
     paint();
   }
+
+  // ===== 기간 선택 팝오버 (공통) =====
+  // 목록 화면의 [달력] 버튼. 마크업은 아래 아이디를 그대로 쓴다.
+  //   .period-popover > #period-trigger(#period-label) + #period-popup
+  //   #pp-start · #pp-end · .pp-preset[data-months] · #pp-apply · #pp-clear
+  // 모양은 styles/searchbar.css(데스크탑) · styles/mobile-rules.css(모바일).
+  // onChange(from, to) 에서 목록을 다시 그린다. 값은 'YYYY-MM-DD' 또는 ''.
+  window.bindPeriodPicker = function (onChange) {
+    var trigger = document.getElementById('period-trigger');
+    var popup   = document.getElementById('period-popup');
+    if (!trigger || !popup) return null;
+    var label = document.getElementById('period-label');
+    var start = document.getElementById('pp-start');
+    var end   = document.getElementById('pp-end');
+    var state = { from: '', to: '' };
+
+    function dot(v) { return v ? v.replace(/-/g, '.') : ''; }
+    function toInput(d) {
+      return d.getFullYear() + '-' +
+        String(d.getMonth() + 1).padStart(2, '0') + '-' +
+        String(d.getDate()).padStart(2, '0');
+    }
+    function paint() {
+      if (state.from || state.to) {
+        if (label) label.textContent = (dot(state.from) || '시작일') + ' ~ ' + (dot(state.to) || '종료일');
+        trigger.classList.add('has-value');
+      } else {
+        if (label) label.textContent = '기간 선택';
+        trigger.classList.remove('has-value');
+      }
+    }
+    function clearPresets() {
+      popup.querySelectorAll('.pp-preset').forEach(function (b) { b.classList.remove('on'); });
+    }
+    function open() {
+      popup.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      start.value = state.from;
+      end.value = state.to;
+    }
+    function shut() {
+      popup.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (popup.hidden) open(); else shut();
+    });
+    document.addEventListener('click', function (e) {
+      if (popup.hidden) return;
+      if (popup.contains(e.target) || trigger.contains(e.target)) return;
+      shut();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !popup.hidden) shut();
+    });
+
+    popup.querySelectorAll('.pp-preset').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var today = window.getToday ? window.getToday() : new Date();
+        var from = new Date(today);
+        from.setMonth(from.getMonth() - parseInt(btn.dataset.months, 10));
+        end.value = toInput(today);
+        start.value = toInput(from);
+        clearPresets();
+        btn.classList.add('on');
+      });
+    });
+    start.addEventListener('change', clearPresets);
+    end.addEventListener('change', clearPresets);
+
+    var apply = document.getElementById('pp-apply');
+    if (apply) apply.addEventListener('click', function () {
+      state.from = start.value;
+      state.to = end.value;
+      paint();
+      shut();
+      if (onChange) onChange(state.from, state.to);
+    });
+    var clear = document.getElementById('pp-clear');
+    if (clear) clear.addEventListener('click', function () {
+      start.value = '';
+      end.value = '';
+      clearPresets();
+      state.from = '';
+      state.to = '';
+      paint();
+      if (onChange) onChange('', '');
+    });
+
+    paint();
+    // 목록 쪽에서 값을 읽어 쓴다 — 행 날짜를 'YYYY-MM-DD' 로 바꿔 비교한다
+    return {
+      get from() { return state.from; },
+      get to() { return state.to; },
+      inRange: function (ymd) {
+        if (!ymd) return true;
+        var v = String(ymd).replace(/[.\/]/g, '-');
+        if (state.from && v < state.from) return false;
+        if (state.to && v > state.to) return false;
+        return true;
+      }
+    };
+  };
 
   // 모바일 상단바를 '뒤로 + 제목' 으로 바꾼다 (상세 화면용).
   // 본문 상단에 텍스트 뒤로가기 링크를 두지 않기 위한 공통 수단.
@@ -957,37 +1070,6 @@
   };
 
   // 하단 플로팅 버튼(.m-fab) — 푸터가 화면에 들어오면 비켜 준다
-  // 필터 접기 (모바일) — #policy-filter-toggle 로 .policy-filter 를 여닫는다.
-  // 보험인사이트(제도·판례)처럼 검색·분류 칸이 넷 이상인 화면에서 쓴다.
-  // 치수·모양은 styles/policies.css. 둘 다 있는 페이지에서만 동작한다.
-  function bindFilterCollapse() {
-    var trigger = document.getElementById('policy-filter-toggle');
-    var box     = document.getElementById('policy-filter');
-    if (!trigger || !box) return;
-
-    // 고른 값이 있으면 칩을 채워 둔다 — 접힌 채로도 필터가 걸린 걸 알 수 있게
-    function picked() {
-      var fields = box.querySelectorAll('input, select');
-      for (var i = 0; i < fields.length; i++) {
-        var f = fields[i];
-        if (f.type === 'checkbox') { if (f.checked) return true; }
-        else if (f.value) return true;
-      }
-      return false;
-    }
-    function paint() { trigger.classList.toggle('on', picked()); }
-
-    trigger.addEventListener('click', function () {
-      var open = box.classList.toggle('open');
-      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    box.addEventListener('input', paint);
-    box.addEventListener('change', paint);
-    // 초기화 버튼은 값을 코드로 지운다 — change 가 뜨지 않으니 클릭으로도 다시 칠한다
-    box.addEventListener('click', paint);
-    paint();
-  }
-
   function bindFab() {
     var fab = document.querySelector('.m-fab');
     var ft = document.querySelector('.ft');

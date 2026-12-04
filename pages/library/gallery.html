@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../styles/themes.css" />
 <link rel="stylesheet" href="../../styles/concept-a.css" />
 <link rel="stylesheet" href="../../styles/concept-e.css" />
+<link rel="stylesheet" href="../../styles/searchbar.css" />
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -48,10 +49,6 @@
   .cE .ht-ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; }
   .cE .ht-l h1 { margin: 0; font-size: var(--fs-h1); font-weight: 800; line-height: 1.3; color: var(--ink); }
   .cE .ht-sub { margin-top: 2px; font-size: var(--fs-option); color: var(--ink-3); }
-  .cE .lib-search { flex: 0 1 320px; min-width: 220px; display: flex; align-items: center; gap: 8px; height: 42px; box-sizing: border-box; padding: 0 14px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); }
-  .cE .lib-search svg { color: var(--ink-4); flex: none; }
-  .cE .lib-search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-family: inherit; font-size: var(--fs-body); color: var(--ink); }
-  .cE .lib-search input::placeholder { color: var(--ink-4); }
 
   /* ===== 하위 폴더 그리드 ===== */
   .cE .lib-sub-head { margin: 0 0 10px; font-size: var(--fs-body); font-weight: 700; color: var(--ink-2); }
@@ -144,7 +141,6 @@
   @media (max-width: 960px) {
     .cE .ht-l h1 { font-size: var(--fs-h2); }
     .cE .ht-ic { width: 38px; height: 38px; border-radius: 10px; }
-    .cE .lib-search { flex: 1 1 100%; min-width: 0; }
     .cE .lib-fold-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cE .lib-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -185,11 +181,74 @@
             <div id="cur-summary" class="ht-sub"></div>
           </div>
         </div>
-        <div class="lib-search">
+      </div>
+
+      <!-- 검색 · 정렬 — 다른 목록 화면과 같은 줄.
+           모바일에서는 알약 검색창 + 아랫줄 정렬로 바뀐다 (styles/mobile-rules.css) -->
+      <div class="search-bar">
+        <div class="sb-field">
+          <span class="si-ic"><svg class="ic-svg" width="18" height="18"><use href="#i-search"/></svg></span>
           <label for="in-folder-search" class="sr-only">이 폴더에서 검색</label>
-          <svg class="ic-svg" width="18" height="18"><use href="#i-search"/></svg>
           <input id="in-folder-search" type="search" placeholder="이 폴더에서 검색" />
         </div>
+        <div class="sb-divider"></div>
+        <div class="period-popover">
+          <button type="button" class="period-trigger" id="period-trigger" aria-expanded="false" aria-haspopup="dialog" aria-label="기간 선택">
+            <svg class="ic-svg" width="14" height="14"><use href="#i-calendar"/></svg>
+            <span id="period-label">기간 선택</span>
+            <svg class="ic-svg" width="12" height="12"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="period-popup" id="period-popup" hidden role="dialog" aria-label="등록 기간">
+            <div class="pp-title">등록 기간</div>
+            <div class="pp-range">
+              <div class="date-field">
+                <label class="dlabel" for="pp-start">시작일</label>
+                <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
+                  <svg class="ic-svg" width="16" height="16"><use href="#i-calendar"/></svg>
+                  <input type="date" id="pp-start" />
+                </div>
+              </div>
+              <span class="dash">—</span>
+              <div class="date-field">
+                <label class="dlabel" for="pp-end">종료일</label>
+                <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
+                  <svg class="ic-svg" width="16" height="16"><use href="#i-calendar"/></svg>
+                  <input type="date" id="pp-end" />
+                </div>
+              </div>
+            </div>
+            <div class="pp-presets">
+              <button type="button" class="pp-preset" data-months="1">최근 1개월</button>
+              <button type="button" class="pp-preset" data-months="3">최근 3개월</button>
+              <button type="button" class="pp-preset" data-months="6">최근 6개월</button>
+              <button type="button" class="pp-preset" data-months="12">최근 1년</button>
+            </div>
+            <div class="pp-actions">
+              <button type="button" class="pp-clear" id="pp-clear">초기화</button>
+              <button type="button" class="pp-apply" id="pp-apply">적용</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 필터 — 기간 선택 옆 아이콘 버튼. 동작은 components/layout.js -->
+        <button class="filter-trigger" id="filter-trigger" type="button" aria-expanded="false" aria-controls="filter-sheet" aria-label="필터">
+          <svg class="ic-svg" width="14" height="14"><use href="#i-filter"/></svg>
+          <span id="filter-label">필터</span>
+          <svg class="ic-svg" width="12" height="12"><use href="#i-chevron-down"/></svg>
+        </button>
+      </div>
+
+      <!-- 필터 · 정렬 (모바일에서는 바텀시트) -->
+      <div class="filter-bar" id="filter-sheet">
+        <div class="filter-group">
+          <span class="fg-l">정렬</span>
+          <div class="pills" id="sort-pills">
+            <button class="pill on" data-sort="date" type="button">최신순</button>
+            <button class="pill" data-sort="views" type="button">조회순</button>
+            <button class="pill" data-sort="title" type="button">이름순</button>
+          </div>
+        </div>
+        <span class="fb-count" id="doc-shown">총 <b>0건</b> 표시 중</span>
       </div>
 
       <!-- 하위 폴더가 있을 때: 폴더만 -->
@@ -202,15 +261,6 @@
       <div id="docs" hidden>
         <div id="doc-toolbar" class="lib-doc-toolbar">
           <h2 style="margin: 0; font-size: var(--fs-body); font-weight: 700; color: var(--ink-2)">자료 <span id="doc-count"></span></h2>
-          <div class="sort-select">
-            <label for="doc-sort" class="sr-only">정렬</label>
-            <select id="doc-sort">
-              <option>최신순</option>
-              <option>조회순</option>
-              <option>이름순</option>
-            </select>
-            <svg class="ic-svg" width="12" height="12"><use href="#i-chevron-down"/></svg>
-          </div>
         </div>
 
         <div id="doc-feed" class="lib-feed"></div>

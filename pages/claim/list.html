@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../styles/themes.css" />
 <link rel="stylesheet" href="../../styles/concept-a.css" />
 <link rel="stylesheet" href="../../styles/concept-e.css" />
+<link rel="stylesheet" href="../../styles/searchbar.css" />
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -286,6 +287,43 @@
         <svg class="ic-svg" width="12" height="12"><use href="#i-chevron-down"/></svg>
       </div>
 
+      <div class="period-popover">
+        <button type="button" class="period-trigger" id="period-trigger" aria-expanded="false" aria-haspopup="dialog" aria-label="기간 선택">
+          <svg class="ic-svg" width="14" height="14"><use href="#i-calendar"/></svg>
+          <span id="period-label">기간 선택</span>
+          <svg class="ic-svg" width="12" height="12"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="period-popup" id="period-popup" hidden role="dialog" aria-label="청구 기간">
+          <div class="pp-title">청구 기간</div>
+          <div class="pp-range">
+            <div class="date-field">
+              <label class="dlabel" for="pp-start">시작일</label>
+              <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
+                <svg class="ic-svg" width="16" height="16"><use href="#i-calendar"/></svg>
+                <input type="date" id="pp-start" />
+              </div>
+            </div>
+            <span class="dash">—</span>
+            <div class="date-field">
+              <label class="dlabel" for="pp-end">종료일</label>
+              <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
+                <svg class="ic-svg" width="16" height="16"><use href="#i-calendar"/></svg>
+                <input type="date" id="pp-end" />
+              </div>
+            </div>
+          </div>
+          <div class="pp-presets">
+            <button type="button" class="pp-preset" data-months="1">최근 1개월</button>
+            <button type="button" class="pp-preset" data-months="3">최근 3개월</button>
+            <button type="button" class="pp-preset" data-months="6">최근 6개월</button>
+            <button type="button" class="pp-preset" data-months="12">최근 1년</button>
+          </div>
+          <div class="pp-actions">
+            <button type="button" class="pp-clear" id="pp-clear">초기화</button>
+            <button type="button" class="pp-apply" id="pp-apply">적용</button>
+          </div>
+        </div>
+      </div>
       <!-- 필터 — 기간 선택 옆 아이콘 버튼. 동작은 components/layout.js -->
       <button class="filter-trigger" id="filter-trigger" type="button" aria-expanded="false" aria-controls="filter-sheet" aria-label="필터">
         <svg class="ic-svg" width="14" height="14"><use href="#i-filter"/></svg>
@@ -368,7 +406,7 @@
     emergency:  ['응급실 내원확인서 · 진료차트 중 1종', '약제비 영수증']
   };
 
-  var state = { status:'all', query:'', sort:'recent', modal:null, docCat:'outpatient', page:1 };
+  var state = { status:'all', query:'', sort:'recent', modal:null, docCat:'outpatient', page:1, period:null };
   var PAGE_SIZE = 15;
 
   function escapeHTML(s) {
@@ -389,6 +427,7 @@
         var hay = c.customer + ' ' + c.beneficiary + ' ' + c.insurer + ' ' + c.incident;
         if (hay.indexOf(q) === -1) return false;
       }
+      if (state.period && !state.period.inRange(c.date)) return false;
       return true;
     }).sort(function (a, b) {
       if (state.sort === 'name') return a.customer.localeCompare(b.customer, 'ko');
@@ -575,12 +614,18 @@
   document.addEventListener('keydown', function (e) { if (!modal.hidden && e.key === 'Escape') closeInfo(); });
 
   render();
+
+  // 기간 선택 — layout.js 가 뒤에서 로드되므로 바인딩만 밖으로 넘긴다
+  window.__bindPeriod = function () {
+    state.period = window.bindPeriodPicker(function () { state.page = 1; render(); });
+  };
 })();
 </script>
 
 <script src="../../components/layout.js"></script>
 <script>
   injectShell('claim');
+  if (window.__bindPeriod) window.__bindPeriod();
   // 신규 청구 시작 — 잔여 확인
   document.querySelectorAll('[data-quota]').forEach(function (el) {
     el.addEventListener('click', function (e) {

@@ -34,16 +34,16 @@
   .cE .form-card { width: 100%; max-width: 640px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 32px 36px 28px; box-shadow: var(--sh-1); }
 
   /* 안내 배너 — 핵심: 연락처로 약관동의 링크 발송 */
-  .cE .info-banner { display: flex; gap: 11px; padding: 14px 16px; background: var(--brand-pale); border: 1px solid var(--brand-soft); border-radius: 12px; margin-bottom: 24px; font-size: var(--fs-option); color: var(--ink-2); line-height: 1.55; }
-  .cE .info-banner svg { color: var(--brand-deep); flex: none; margin-top: 1px; }
-  .cE .info-banner b { color: var(--brand-deep); font-weight: 800; }
+  .cE .info-banner { display: flex; gap: 11px; padding: 14px 16px; background: var(--notice-bg); border: 1px solid var(--notice-line); border-radius: 12px; margin-bottom: 24px; font-size: var(--fs-option); color: var(--ink-2); line-height: 1.55; }
+  .cE .info-banner svg { color: var(--notice); flex: none; margin-top: 1px; }
+  .cE .info-banner b { color: var(--notice); font-weight: 800; }
 
   /* 폼 필드 */
   .cE .form-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
   .cE .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .cE .form-row .form-field { margin-bottom: 20px; }
   .cE .f-label { font-size: var(--fs-option); font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 6px; }
-  .cE .f-label .req { color: #C9603A; font-weight: 800; }
+  .cE .f-label .req { color: var(--st-bad); font-weight: 800; }
   .cE .f-label .opt { font-size: var(--fs-option); color: var(--ink-4); font-weight: 600; padding: 2px 7px; background: var(--bg-soft); border-radius: var(--r-pill); margin-left: 2px; }
   .cE .f-input { height: 46px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: #fff; font-family: inherit; font-size: var(--fs-body); color: var(--ink); transition: border-color .15s ease, box-shadow .15s ease; box-sizing: border-box; width: 100%; }
   .cE .f-input::placeholder { color: var(--ink-4); }
@@ -67,7 +67,7 @@
   .cE .btn-cancel:hover { background: var(--bg-soft); color: var(--ink); border-color: var(--ink-3); }
   .cE .btn-submit { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 26px; background: var(--brand-grad); color: #fff; border: none; border-radius: var(--r-pill); font-family: inherit; font-size: var(--fs-body); font-weight: 700; cursor: pointer; box-shadow: var(--sh-brand); transition: filter .15s ease, transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease; }
   .cE .btn-submit:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-1px); }
-  .cE .btn-submit:disabled { background: #FFF1E8; color: #C9603A; border-color: #FFD4B5; box-shadow: none; cursor: not-allowed; filter: none; transform: none; }
+  .cE .btn-submit:disabled { background: var(--bg-soft); color: var(--ink-4); border: 1px solid var(--line-strong); box-shadow: none; cursor: not-allowed; filter: none; transform: none; }
 
   /* ===== 발송 확인 모달 ===== */
   .confirm-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 24px; font-family: 'Pretendard', system-ui, sans-serif; }
@@ -121,7 +121,7 @@
       height: 48px; padding: 0 16px;
       line-height: 1.4; text-align: center; white-space: nowrap;
     }
-    .cE .btn-submit { box-shadow: 0 6px 16px rgba(255, 142, 92, 0.28); }
+    .cE .btn-submit { box-shadow: var(--sh-brand); }
 
     /* 발송 확인 모달 */
     .confirm-modal { padding: 16px; }
@@ -189,7 +189,7 @@
         </div>
 
         <div class="form-actions">
-          <a class="btn-cancel" href="list.html">취소</a>
+          <a class="btn-cancel" id="btn-cancel" href="list.html">취소</a>
           <button class="btn-submit" type="submit" id="f-submit" disabled>
             <svg class="ic-svg" width="16" height="16"><use href="#i-send"/></svg>
             등록하고 링크 발송
@@ -236,6 +236,14 @@
 </div>
 
 <script>
+// 돌아갈 곳 — 다른 메뉴의 '신규 고객 등록' 에서 왔으면 그 화면으로 되돌린다.
+// 등록 절차는 이 화면 하나뿐이라, 어디서 들어왔는지만 ?back= 으로 받는다.
+var BACK_MAP = {
+  report:    '../report/new.html',
+  unclaimed: '../unclaimed/new.html',
+  coverage:  '../coverage/new.html'
+};
+var BACK_HREF = BACK_MAP[new URLSearchParams(location.search).get('back')] || 'list.html';
   (function () {
     var nameInput = document.getElementById('f-name');
     var phoneInput = document.getElementById('f-phone');
@@ -337,7 +345,7 @@
 
       var msg = '✓ ' + name + '님 고객 등록 완료\n\n약관동의 링크가 ' + phone + ' 로 SMS 발송되었습니다.';
       alert(msg);
-      window.location.href = 'list.html';
+      window.location.href = BACK_HREF;
     });
   })();
 </script>
@@ -345,6 +353,11 @@
 <script src="../../components/layout.js"></script>
 <script>injectShell('customer');
   // 모바일 상단바 — 햄버거 대신 뒤로가기 (본문 상단 텍스트 링크를 대신한다)
-  if (window.setDetailTopbar) setDetailTopbar('고객 추가', 'list.html');</script>
+  if (window.setDetailTopbar) setDetailTopbar('고객 추가', BACK_HREF);
+  // 취소 — 들어온 화면으로 되돌린다
+  (function () {
+    var c = document.getElementById('btn-cancel');
+    if (c) c.href = BACK_HREF;
+  })();</script>
 </body>
 </html>

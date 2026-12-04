@@ -140,23 +140,6 @@
   .cE .auth-cta .btn-primary:hover:not(:disabled) { filter: brightness(1.05); }
   .cE .auth-cta .btn-primary:disabled { background: var(--line); color: var(--ink-4); box-shadow: none; cursor: not-allowed; }
 
-  /* ===== 신규 고객 등록 모달 ===== */
-  .nr-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 24px; font-family: 'Pretendard', system-ui, sans-serif; }
-  .nr-modal[hidden] { display: none; }
-  .nr-modal-card { background: #fff; border-radius: 18px; padding: 0; max-width: 460px; width: 100%; box-shadow: var(--sh-2); overflow: hidden; }
-  .nr-modal-head { padding: 22px 26px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-  .nr-modal-head-l { display: flex; align-items: center; gap: 12px; }
-  .nr-modal-head-ic { width: 40px; height: 40px; border-radius: 12px; background: var(--ink); color: #fff; display: grid; place-items: center; flex: none; }
-  .nr-modal-head h3 { font-size: var(--fs-h2); font-weight: 800; color: var(--ink); margin: 0; }
-  .nr-modal-head .desc { font-size: var(--fs-option); color: var(--ink-3); margin-top: 4px; }
-  .nr-modal-close { background: var(--bg-soft); border: none; border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer; color: var(--ink-3); flex: none; }
-  .nr-modal-close:hover { background: var(--line); color: var(--ink); }
-  .nr-modal-body { padding: 22px 26px; display: flex; flex-direction: column; gap: 16px; }
-  .nr-modal-row { display: flex; gap: 14px; }
-  .nr-modal-row > * { flex: 1; }
-  .nr-modal-row .field.f-wide { flex: 1.4; }
-  .nr-modal-actions { padding: 16px 26px 22px; border-top: 1px solid var(--line); display: flex; gap: 10px; }
-
   /* 페이지네이션 (cust-foot) */
   .cE .cust-pages { display: inline-flex; gap: 4px; align-items: center; }
   .cE .cust-pg-btn { min-width: 32px; height: 32px; padding: 0 9px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font-family: inherit; font-size: var(--fs-option); font-weight: 600; border-radius: 8px; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
@@ -319,17 +302,6 @@
       justify-content: center;
     }
 
-    /* ===== 신규 고객 등록 모달 — 모바일 컴팩션 ===== */
-    .nr-modal { padding: 12px; }
-    .nr-modal-card { max-width: 100%; border-radius: 16px; }
-    .nr-modal-head { padding: 18px 20px 14px; gap: 12px; }
-    .nr-modal-head-ic { width: 36px; height: 36px; border-radius: 10px; }
-    .nr-modal-head h3 { font-size: var(--fs-body); }
-    .nr-modal-head .desc { font-size: var(--fs-option); }
-    .nr-modal-body { padding: 18px 20px; gap: 14px; }
-    .nr-modal-row { flex-direction: column; gap: 14px; }
-    .nr-modal-actions { padding: 14px 20px 20px; flex-direction: column; gap: 8px; }
-    .nr-modal-actions > button { width: 100% !important; padding: 12px 18px !important; justify-content: center !important; }
   }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
@@ -382,10 +354,12 @@
             고객 목록
             <span class="cnt" id="cust-count">총 <b>0명</b></span>
           </h2>
-          <button class="new-cust-btn" type="button" id="open-new-cust">
+          <!-- 신규 고객 등록 — 내고객의 "고객 추가" 화면으로 보낸다.
+               등록 절차(약관동의 링크 발송)가 한 곳에만 있게 한다. -->
+          <a class="new-cust-btn" href="../customer/new.html?back=report">
             <svg class="ic-svg" width="14" height="14"><use href="#i-plus"/></svg>
             신규 고객 등록
-          </button>
+          </a>
         </div>
         <div class="cust-thead">
           <span>고객명</span>
@@ -427,53 +401,6 @@
 <div id="footer-host"></div>
 </div>
 
-<!-- 신규 고객 등록 모달 -->
-<div class="nr-modal" id="new-cust-modal" hidden>
-  <div class="nr-modal-card nr-pop">
-    <div class="nr-modal-head">
-      <div class="nr-modal-head-l">
-        <div class="nr-modal-head-ic"><svg class="ic-svg" width="18" height="18"><use href="#i-user"/></svg></div>
-        <div>
-          <h3>신규 고객 등록</h3>
-          <div class="desc">고객 명단에 새 고객을 추가해요</div>
-        </div>
-      </div>
-      <button class="nr-modal-close" type="button" id="close-new-cust" aria-label="닫기">
-        <svg class="ic-svg" width="14" height="14"><use href="#i-x"/></svg>
-      </button>
-    </div>
-    <div class="nr-modal-body">
-      <div class="field">
-        <label class="field-l" for="nc-name">이름</label>
-        <input class="input-box" type="text" id="nc-name" placeholder="고객 이름" />
-      </div>
-      <div class="field">
-        <label class="field-l" for="nc-phone">연락처</label>
-        <input class="input-box" type="text" id="nc-phone" placeholder="010-0000-0000" inputmode="numeric" />
-      </div>
-      <div class="nr-modal-row">
-        <div class="field">
-          <label class="field-l">성별</label>
-          <div class="carrier-row" id="nc-gender">
-            <button type="button" class="carrier-btn" data-gender="남">남</button>
-            <button type="button" class="carrier-btn" data-gender="여">여</button>
-          </div>
-        </div>
-        <div class="field f-wide">
-          <label class="field-l" for="nc-birth">생년월일</label>
-          <input class="input-box" type="text" id="nc-birth" placeholder="YYYY.MM.DD" inputmode="numeric" />
-        </div>
-      </div>
-    </div>
-    <div class="nr-modal-actions">
-      <button class="btn-secondary" type="button" id="cancel-new-cust" style="background:#fff;color:var(--ink-2);border:1px solid var(--line-strong);border-radius:var(--r-pill);padding:12px 22px;font-family:inherit;font-size:var(--fs-body);font-weight:700;cursor:pointer;">취소</button>
-      <button class="btn-primary" type="button" id="save-new-cust" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand-grad);color:#fff;border:none;border-radius:var(--r-pill);padding:12px 24px;font-family:inherit;font-size:var(--fs-body);font-weight:700;cursor:pointer;box-shadow:var(--sh-brand);">
-        <svg class="ic-svg" width="14" height="14"><use href="#i-plus"/></svg>
-        등록하기
-      </button>
-    </div>
-  </div>
-</div>
 
 <script>
 (function () {
@@ -854,32 +781,6 @@
   document.getElementById('cust-search').addEventListener('input', function (e) {
     state.query = e.target.value.trim();
     renderCustList();
-  });
-
-  // 신규 고객 모달
-  var modal = document.getElementById('new-cust-modal');
-  document.getElementById('open-new-cust').addEventListener('click', function () {
-    modal.hidden = false;
-  });
-  document.getElementById('close-new-cust').addEventListener('click', function () {
-    modal.hidden = true;
-  });
-  document.getElementById('cancel-new-cust').addEventListener('click', function () {
-    modal.hidden = true;
-  });
-  document.getElementById('save-new-cust').addEventListener('click', function () {
-    modal.hidden = true;
-  });
-  modal.addEventListener('click', function (e) {
-    if (e.target === modal) modal.hidden = true;
-  });
-
-  // 성별 토글
-  document.querySelectorAll('#nc-gender .carrier-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('#nc-gender .carrier-btn').forEach(function (b) { b.classList.remove('on'); });
-      btn.classList.add('on');
-    });
   });
 
   // 초기 렌더

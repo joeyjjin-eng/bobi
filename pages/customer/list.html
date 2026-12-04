@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../styles/themes.css" />
 <link rel="stylesheet" href="../../styles/concept-a.css" />
 <link rel="stylesheet" href="../../styles/concept-e.css" />
+<link rel="stylesheet" href="../../styles/searchbar.css" />
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -166,7 +167,7 @@
      ============================================================ */
   @media (max-width: 960px) {
     /* 타이틀 · 검색 · 필터 치수는 styles/mobile-rules.css 가 정한다 */
-    .cE .add-btn { box-shadow: 0 6px 16px rgba(255,142,92,0.28); }
+    .cE .add-btn { box-shadow: var(--sh-brand); }
 
 
     .cE .sort-select select { padding-right: 18px; }
@@ -324,6 +325,43 @@
         <span class="row-chk" aria-hidden="true"></span><span class="sel-label">선택</span>
       </button>
 
+      <div class="period-popover">
+        <button type="button" class="period-trigger" id="period-trigger" aria-expanded="false" aria-haspopup="dialog" aria-label="기간 선택">
+          <svg class="ic-svg" width="14" height="14"><use href="#i-calendar"/></svg>
+          <span id="period-label">기간 선택</span>
+          <svg class="ic-svg" width="12" height="12"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="period-popup" id="period-popup" hidden role="dialog" aria-label="등록 기간">
+          <div class="pp-title">등록 기간</div>
+          <div class="pp-range">
+            <div class="date-field">
+              <label class="dlabel" for="pp-start">시작일</label>
+              <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
+                <svg class="ic-svg" width="16" height="16"><use href="#i-calendar"/></svg>
+                <input type="date" id="pp-start" />
+              </div>
+            </div>
+            <span class="dash">—</span>
+            <div class="date-field">
+              <label class="dlabel" for="pp-end">종료일</label>
+              <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
+                <svg class="ic-svg" width="16" height="16"><use href="#i-calendar"/></svg>
+                <input type="date" id="pp-end" />
+              </div>
+            </div>
+          </div>
+          <div class="pp-presets">
+            <button type="button" class="pp-preset" data-months="1">최근 1개월</button>
+            <button type="button" class="pp-preset" data-months="3">최근 3개월</button>
+            <button type="button" class="pp-preset" data-months="6">최근 6개월</button>
+            <button type="button" class="pp-preset" data-months="12">최근 1년</button>
+          </div>
+          <div class="pp-actions">
+            <button type="button" class="pp-clear" id="pp-clear">초기화</button>
+            <button type="button" class="pp-apply" id="pp-apply">적용</button>
+          </div>
+        </div>
+      </div>
       <!-- 필터 — 기간 선택 옆 아이콘 버튼. 동작은 components/layout.js -->
       <button class="filter-trigger" id="filter-trigger" type="button" aria-expanded="false" aria-controls="filter-sheet" aria-label="필터">
         <svg class="ic-svg" width="14" height="14"><use href="#i-filter"/></svg>
@@ -412,7 +450,7 @@
   ];
 
   // ===== 상태 ===================================================
-  var state = { gender: '전체', age: '전체', query: '', sort: 'reg' };
+  var state = { gender: '전체', age: '전체', query: '', sort: 'reg', period: null };
 
   var AGE_TEST = {
     '전체':   function () { return true; },
@@ -443,6 +481,7 @@
       if (state.gender !== '전체') { if (p.g !== state.gender) return false; }
       if (state.age !== '전체') { if (!AGE_TEST[state.age](p.age)) return false; }
       if (q) { if (p.name.indexOf(q) === -1 && p.phone.indexOf(q) === -1) return false; }
+      if (state.period && !state.period.inRange(p.reg)) return false;
       return true;
     }).sort(SORTERS[state.sort]);
   }
@@ -626,11 +665,17 @@
   });
 
   render();
+
+  // 기간 선택 — layout.js 가 뒤에서 로드되므로 바인딩만 밖으로 넘긴다
+  window.__bindPeriod = function () {
+    state.period = window.bindPeriodPicker(function () { render(); });
+  };
 })();
 </script>
 
 <script src="../../components/layout.js"></script>
 <script>injectShell('customer');
+  if (window.__bindPeriod) window.__bindPeriod();
   // '선택' — 누를 때만 체크박스를 보여 준다 (상시 자리 차지 안 함)
   (function () {
     var btn = document.getElementById('sel-toggle');

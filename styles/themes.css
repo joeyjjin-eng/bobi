@@ -101,6 +101,12 @@
   --st-bad:  #D4495C;  --st-bad-bg:  #FCEBEB;   /* 미가입 · 주의 · 오류 */
   --st-idle: #7C8B97;  --st-idle-bg: #F1F3F7;   /* 대기 · 해당없음 */
 
+  /* 안내 배너 — 살구. 메뉴 테마색을 타지 않는다.
+     '무엇이 발송된다' 같은 알림은 어느 메뉴에서나 같은 색으로 읽히게 둔다. */
+  --notice:      #C2673F;
+  --notice-bg:   #FFF5EE;
+  --notice-line: #FFDDC9;
+
   /* 성별 배지 — 뜻이 고정된 구분색. 전 화면 공통이라 테마를 타지 않는다 */
   --sex-f:    #D96060;  --sex-f-bg: #FEF0F0;   /* 여 */
   --sex-m:    #4273C4;  --sex-m-bg: #EDF3FC;   /* 남 */

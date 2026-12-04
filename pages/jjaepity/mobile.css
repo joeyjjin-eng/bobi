@@ -893,6 +893,27 @@ button.jm-stat.outline:hover { border-color: var(--ink-4); box-shadow: 0 4px 12p
 .jm-sheet-close:hover, .jm-sheet-back:hover { background: var(--bg-soft); color: var(--ink); }
 .jm-sheet-back { margin-left: -6px; }
 
+/* 읽어 주기용 라벨 — 화면에서는 감춘다 */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+.jm-hist-search {
+  flex: none;
+  margin: 12px 16px 0;
+  display: flex; align-items: center; gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+}
+.jm-hist-search svg { color: var(--ink-4); flex: none; }
+.jm-hist-search input {
+  flex: 1; min-width: 0;
+  border: 0; outline: 0; background: none;
+  font-family: inherit; font-size: 16px; color: var(--ink);
+}
+.jm-hist-search input::placeholder { color: var(--ink-4); }
+
 .jm-hist-filter {
   flex: none;
   padding: 12px 16px;

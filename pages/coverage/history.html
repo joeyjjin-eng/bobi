@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../styles/themes.css" />
 <link rel="stylesheet" href="../../styles/concept-a.css" />
 <link rel="stylesheet" href="../../styles/concept-e.css" />
+<link rel="stylesheet" href="../../styles/searchbar.css" />
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -124,6 +125,44 @@
         <span class="si-ic"><svg class="ic-svg" width="18" height="18"><use href="#i-search"/></svg></span>
         <input type="text" id="search-input" placeholder="고객 이름 · 담당 설계사" />
       </div>
+      <div class="sb-divider"></div>
+      <div class="period-popover">
+        <button type="button" class="period-trigger" id="period-trigger" aria-expanded="false" aria-haspopup="dialog" aria-label="기간 선택">
+          <svg class="ic-svg" width="14" height="14"><use href="#i-calendar"/></svg>
+          <span id="period-label">기간 선택</span>
+          <svg class="ic-svg" width="12" height="12"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="period-popup" id="period-popup" hidden role="dialog" aria-label="등록 기간">
+          <div class="pp-title">등록 기간</div>
+          <div class="pp-range">
+            <div class="date-field">
+              <label class="dlabel" for="pp-start">시작일</label>
+              <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
+                <svg class="ic-svg" width="16" height="16"><use href="#i-calendar"/></svg>
+                <input type="date" id="pp-start" />
+              </div>
+            </div>
+            <span class="dash">—</span>
+            <div class="date-field">
+              <label class="dlabel" for="pp-end">종료일</label>
+              <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
+                <svg class="ic-svg" width="16" height="16"><use href="#i-calendar"/></svg>
+                <input type="date" id="pp-end" />
+              </div>
+            </div>
+          </div>
+          <div class="pp-presets">
+            <button type="button" class="pp-preset" data-months="1">최근 1개월</button>
+            <button type="button" class="pp-preset" data-months="3">최근 3개월</button>
+            <button type="button" class="pp-preset" data-months="6">최근 6개월</button>
+            <button type="button" class="pp-preset" data-months="12">최근 1년</button>
+          </div>
+          <div class="pp-actions">
+            <button type="button" class="pp-clear" id="pp-clear">초기화</button>
+            <button type="button" class="pp-apply" id="pp-apply">적용</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ===== 리스트 ===== -->
@@ -131,7 +170,7 @@
       <div class="table-head">
         <span>등록일</span>
         <span class="h-name">고객명</span>
-        <span>담당 설계사</span>
+        <span class="h-agent">담당 설계사</span>
         <span class="h-file">첨부파일</span>
         <span>정상계약</span>
         <span class="h-amt">월보험료</span>
@@ -164,6 +203,7 @@
   ];
 
   var query = '';
+  var period = null;
 
   function escapeHTML(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -174,6 +214,7 @@
 
   function filterList() {
     return ALL.filter(function (p) {
+      if (period && !period.inRange(p.date)) return false;
       return !query || p.name.indexOf(query) !== -1 || p.agent.indexOf(query) !== -1;
     });
   }
@@ -207,10 +248,17 @@
   });
 
   renderTable();
+
+  // 기간 선택 — layout.js 가 뒤에서 로드되므로 바인딩만 밖으로 넘긴다
+  window.__bindPeriod = function () {
+    period = window.bindPeriodPicker(function () { renderTable(); });
+  };
 })();
 </script>
 
 <script src="../../components/layout.js"></script>
-<script>injectShell('coverage');</script>
+<script>injectShell('coverage');
+  if (window.__bindPeriod) window.__bindPeriod();
+</script>
 </body>
 </html>

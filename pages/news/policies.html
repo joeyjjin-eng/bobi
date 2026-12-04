@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../styles/themes.css" />
 <link rel="stylesheet" href="../../styles/concept-a.css" />
 <link rel="stylesheet" href="../../styles/concept-e.css" />
+<link rel="stylesheet" href="../../styles/searchbar.css" />
 <link rel="stylesheet" href="../../styles/news-article.css" />
 <link rel="stylesheet" href="../../styles/policies.css" />
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
@@ -53,30 +54,32 @@
           </div>
         </header>
 
-        <button type="button" class="policy-filter-toggle" id="policy-filter-toggle"
-                aria-expanded="false" aria-controls="policy-filter">
-          <svg class="ic-svg" width="15" height="15" aria-hidden="true"><use href="#i-filter"/></svg>
-          <span class="pft-label">검색 · 필터</span>
-          <svg class="ic-svg pft-chev" width="13" height="13" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-        </button>
-        <div class="policy-filter" id="policy-filter" aria-label="정책 자료 필터">
-          <label class="policy-search">
-            <span class="filter-label">검색</span>
-            <span class="search-control">
-              <svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-search"/></svg>
-              <input type="search" id="policy-q" placeholder="제목·기관·내용" autocomplete="off" />
-            </span>
-          </label>
+        <!-- 검색 · 필터 — 다른 목록 화면과 같은 줄.
+             모바일에서는 알약 검색창 + 동그란 필터 버튼(→ 바텀시트)으로 바뀐다 -->
+        <div class="search-bar">
+          <div class="sb-field">
+            <span class="si-ic"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-search"/></svg></span>
+            <label for="policy-q" class="sr-only">제도 자료 검색</label>
+            <input type="search" id="policy-q" placeholder="제목·기관·내용" autocomplete="off" />
+          </div>
+          <button class="filter-trigger" id="filter-trigger" type="button" aria-expanded="false" aria-controls="filter-sheet" aria-label="필터">
+            <svg class="ic-svg" width="14" height="14"><use href="#i-filter"/></svg>
+            <span id="filter-label">필터</span>
+            <svg class="ic-svg" width="12" height="12"><use href="#i-chevron-down"/></svg>
+          </button>
+        </div>
+
+        <div class="policy-filter filter-bar" id="filter-sheet" aria-label="정책 자료 필터">
           <label class="policy-field">
-            <span class="filter-label">뉴스 분류</span>
+            <span class="filter-label fg-l">뉴스 분류</span>
             <select id="policy-kind"><option value="">모든 분류</option></select>
           </label>
           <label class="policy-field">
-            <span class="filter-label">상태</span>
+            <span class="filter-label fg-l">상태</span>
             <select id="policy-state"><option value="">모든 상태</option></select>
           </label>
           <label class="policy-field policy-org">
-            <span class="filter-label">관련 기관·서비스</span>
+            <span class="filter-label fg-l">관련 기관·서비스</span>
             <select id="policy-org"><option value="">모든 기관</option></select>
           </label>
           <label class="archive-check">

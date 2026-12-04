@@ -582,7 +582,9 @@
 .cE .ct-empty { padding: 48px; text-align: center; font-size: var(--fs-body); color: var(--ink-3); background: #fff; }
 
 /* ===== 정렬 줄 — 기준을 한 줄에 모두 펼쳐 둔다 ===== */
-.cE .sort-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 0 4px; }
+/* 정렬 줄 — 모바일에서는 이 줄이 필터 바텀시트(.filter-bar)가 된다.
+   데스크탑에서는 카드 껍데기를 벗고 지금처럼 한 줄로 둔다. */
+.cE .sort-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 0 4px; background: none; border: 0; border-radius: 0; }
 .cE .sort-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .cE .sort-pill { display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: 8px 15px; font-family: inherit; font-size: var(--fs-option); font-weight: 600; line-height: 1.4; color: var(--ink-3); cursor: pointer; white-space: nowrap; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
 .cE .sort-pill:hover { color: var(--ink-2); border-color: var(--ink-4); }

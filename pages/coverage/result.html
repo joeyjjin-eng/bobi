@@ -453,11 +453,14 @@
   .cE .ba-delta { margin: 16px 0 0; font-size: var(--fs-body); color: var(--ink); font-weight: 600; }
   .cE .ba-delta span { font-weight: 500; color: var(--ink-3); margin-left: 6px; }
 
-  /* BEFORE/AFTER 계약 표 — 제목줄만 둥근 틴트 박스로 구분하고, 표는 색을 입히지 않는다.
+  /* BEFORE/AFTER 계약 표 — 제목줄만 칠하지 않고 묶음 전체에 틴트를 깐다.
+     제목과 표가 한 덩어리로 묶여 어느 쪽 계약인지 끝까지 따라온다.
      비포=중립 회색, 애프터=보장분석 테마색(현재 피치). */
+  .cE .ba-block { background: var(--st-idle-bg); border-radius: var(--r-lg); overflow: hidden; }
+  .cE .ba-block.after { background: var(--brand-pale); }
   .cE .ba-block + .ba-block { margin-top: 28px; }
-  .cE .ba-block-head { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: var(--r-lg); background: var(--st-idle-bg); margin-bottom: 14px; }
-  .cE .ba-block.after .ba-block-head { background: var(--brand-pale); }
+  /* 제목줄 — 칸을 따로 두지 않는다. 좌우 여백만 표의 첫 칸에 맞춘다 */
+  .cE .ba-block-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: none; }
   .cE .ba-block .ba-tag { padding: 4px 10px; border-radius: var(--r-pill); background: #657583; color: #fff; line-height: 1.2; }
   .cE .ba-block.after .ba-tag { background: var(--brand-deep); color: #fff; }
   .cE .ba-block-head .ba-tag { font-size: var(--fs-h2); }
@@ -467,7 +470,7 @@
   .cE .ba-block.after .ba-block-total { color: var(--brand-deep); }
   .cE .ba-table-wrap { overflow-x: auto; }
   .cE .ba-table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
-  .cE .ba-table th { text-align: left; font-weight: 600; color: var(--ink-2); background: var(--bg-soft); padding: 12px 16px; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  .cE .ba-table th { text-align: left; font-weight: 600; color: var(--ink-2); background: none; padding: 12px 16px; white-space: nowrap; border-bottom: 1px solid var(--line); }
   .cE .ba-table th.amt { text-align: right; }
   .cE .ba-table td { padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: var(--fs-body); white-space: nowrap; vertical-align: middle; }
   .cE .ba-table tbody tr:last-child td { border-bottom: none; }
@@ -483,9 +486,8 @@
   .cE .ba-chip.keep { background: var(--st-idle-bg); color: var(--st-idle); }
   .cE .edt-status-btn[aria-pressed="true"][data-v="join"],
   .cE .ba-chip.join { background: var(--st-ok-bg); color: var(--st-ok); font-weight: 700; }
-  /* BEFORE 표는 중립이라 마우스오버도 회색. AFTER 표만 테마색 */
-  .cE .ba-block .ba-table tbody tr:hover { background: var(--st-idle-bg); }
-  .cE .ba-block.after .ba-table tbody tr:hover { background: var(--brand-pale); }
+  /* 묶음 전체가 이미 틴트라 마우스오버는 흰 기를 덧씌워 밝힌다 */
+  .cE .ba-block .ba-table tbody tr:hover { background: rgba(255, 255, 255, .55); }
 
   /* ===== 리포트 탭 — 보장 내용 카드 (고객용 카피) ===== */
   .cE .shr-cat-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 22px 24px; margin-top: 16px; }
@@ -734,21 +736,62 @@
     .cE .edt-remove-cov { width: var(--m-tap); height: var(--m-tap); }
     .cE .edt-table .edt-input { min-width: 0; }
 
-    /* BEFORE & AFTER — 세로 스택, 화살표는 아래 방향 */
-    .cE .shr-row { grid-template-columns: minmax(0, 1fr) 20px auto; grid-template-areas: "label label label" "before arrow after"; gap: var(--m-sp-tight) var(--m-sp-group); }
-    .cE .shr-row-l { grid-area: label; }
-    .cE .shr-row-b { grid-area: before; text-align: left; }
-    .cE .shr-row-arrow { grid-area: arrow; }
-    .cE .shr-row-a { grid-area: after; }
-    .cE .shr-row.head { grid-template-areas: "before arrow after"; }
-    .cE .shr-row.head span:first-child { display: none; }
+    /* BEFORE & AFTER — 모바일 전용 배치.
+       데스크탑의 네 칸(담보 | 지금 | → | 상담 후)은 폭이 모자라 무너진다.
+       왼쪽에 담보 이름, 오른쪽에 금액을 위아래로 쌓는다.
+         담보 이름        지금 9,600만원
+                        상담 후 9,600만원
+       칸 머리글(지금 / 상담 후)은 줄마다 금액 앞에 붙이고 머리 줄은 뺀다. */
+    .cE .shr-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "label before"
+        "label after";
+      align-items: baseline;
+      gap: 2px var(--m-sp-group);
+      padding: var(--m-sp-group) 0;
+    }
+    .cE .shr-row-l { grid-area: label; align-self: center; }
+    .cE .shr-row-arrow { display: none; }
+    .cE .shr-row-b,
+    .cE .shr-row-a { text-align: right; white-space: nowrap; }
+    .cE .shr-row-b {
+      grid-area: before;
+      font-size: var(--fs-option); font-weight: 500; color: var(--ink-3);
+    }
+    .cE .shr-row-a { grid-area: after; font-weight: 700; }
+    /* 금액 앞 머리글 — 어느 쪽 금액인지 줄마다 알려 준다 */
+    .cE .shr-row-b::before,
+    .cE .shr-row-a::before {
+      margin-right: 6px;
+      font-size: var(--fs-option); font-weight: 500; color: var(--ink-3);
+    }
+    .cE .shr-row-b::before { content: '지금'; }
+    /* '상담 후' 는 데스크탑 머리글과 같은 테마색 — 바뀐 쪽을 색으로 가린다 */
+    .cE .shr-row-a::before { content: '상담 후'; color: var(--brand-deep); font-weight: 600; }
+    .cE .shr-row.head { display: none; }
 
-    .cE .ba-compare { grid-template-columns: minmax(0, 1fr); row-gap: var(--m-sp-group); }
-    .cE .ba-mid { height: 28px; transform: rotate(90deg); }
-    .cE .ba-main { font-size: var(--fs-h1); }
+    /* 보험료 BEFORE/AFTER — 간격을 사다리에서 한 단계씩 내린다
+       (12→8 · 16→12 · 20→16). 숫자가 커서 여백이 넉넉하면 한 화면에 안 들어온다. */
+    .cE #sec-r-premium .card-pad h2 { margin-bottom: var(--m-sp-tight) !important; }
+    .cE .ba-compare { grid-template-columns: minmax(0, 1fr); row-gap: var(--m-sp-tight); }
+    .cE .ba-col { padding: var(--m-pad); }
+    .cE .ba-main { font-size: var(--fs-h1); margin-top: var(--m-sp-tight); }
+    .cE .ba-rows { margin-top: var(--m-sp-group); padding-top: var(--m-sp-tight); gap: 6px; }
+    .cE .ba-mid { height: 20px; transform: rotate(90deg); }
+    .cE .ba-delta { margin-top: var(--m-sp-group); }
+    /* 틴트는 화면 양끝까지 — 바깥 카드(.card-pad)의 좌우 여백을 뚫고 나간다.
+       안쪽 계약 카드만 그 여백만큼 들여쓴다. */
+    .cE .ba-block {
+      width: calc(100% + var(--m-pad) * 2);
+      margin-left: calc(var(--m-pad) * -1);
+      margin-right: calc(var(--m-pad) * -1);
+      padding: 0 var(--m-pad) var(--m-pad);
+      border-radius: 0;
+    }
     .cE .ba-block + .ba-block { margin-top: var(--m-sp-section); }
     /* 제목줄 — 좁으면 금액이 아랫줄로 내려간다 (가로로 밀리지 않게) */
-    .cE .ba-block-head { flex-wrap: wrap; gap: var(--m-sp-tight); padding: var(--m-sp-group) var(--m-pad); margin-bottom: var(--m-sp-group); }
+    .cE .ba-block-head { flex-wrap: wrap; gap: var(--m-sp-tight); padding: var(--m-sp-group) 0; }
     .cE .ba-block-head .ba-tag { font-size: var(--fs-body); }
     /* 보장영역 카드 — 화면 여백 위에 또 들여쓰지 않게 */
     /* 계약 상세 표도 7열이라 폰 폭에 안 들어간다 — 계약마다 카드로 */
@@ -849,8 +892,8 @@
     .cE .cov-co-product-head { flex-wrap: wrap; gap: var(--m-sp-tight); padding: var(--m-sp-group) var(--m-pad); }
     .cE .cov-detail-table th, .cE .cov-detail-table td { padding: var(--m-sp-group) var(--m-pad); }
 
+    /* 글자 크기 · 공유 버튼 숨김은 styles/mobile-rules.css 가 정한다 */
     .cE .cov-preview-head { flex-direction: column; align-items: flex-start; gap: var(--m-sp-group); padding: var(--m-pad); }
-    .cE .cov-share-btn { align-self: flex-start; height: 40px; padding: 0 16px; font-size: var(--fs-body); }
 
     .nr-modal { padding: 12px; }
     .nr-modal-card { max-width: 100%; border-radius: 16px; }
