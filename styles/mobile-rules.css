@@ -14,9 +14,11 @@
    4. 검색 · 필터    — 검색 한 줄 44, 필터는 칩 하나 + 바텀시트
    5. 리스트         — 표 머리 숨김, 행은 카드처럼 (별도 규칙)
    6. 카드 · 표
-   7. 터치 타깃
-   8. 입력창        — 본문과 같은 15
-   9. 하단 플로팅 버튼이 가리는 자리
+   7. 보험인사이트   — 세 탭이 머리·탭·띠·목록 짜임을 공유한다
+   8. 터치 타깃
+   9. 입력창        — 본문과 같은 15
+  10. 하단 플로팅 버튼이 가리는 자리
+  11. 좁은 화면(≤640) — 열 접기 (이 블록만 ≤960 밖에 있다)
    ============================================================ */
 
 /* ============================================================
@@ -116,6 +118,7 @@
     --m-fs-input:   15px;  /* 입력창 — 타이포를 본문에 맞춘다 (iOS 확대는 감수) */
 
     /* 간격 사다리 — 기준 1-2. 전부 4px 배수. 이 다섯 단계 밖의 값은 쓰지 않는다 */
+    --m-sp-line:    4px;   /* 한 묶음 안 정보 줄끼리 (메타 두 줄 등) */
     --m-sp-tight:   8px;   /* 줄 사이 (묶음 안 밀접) */
     --m-sp-group:  12px;   /* 요소 사이 (묶음 안 일반) */
     --m-sp-card:   16px;   /* 카드·항목 사이 */
@@ -806,9 +809,11 @@
   /* 펼친 하위 행 */
   .cE .row-sub { padding: 0 var(--m-pad) var(--m-gap-x) !important; }
 
-  /* 페이지네이션 */
+  /* 페이지네이션 — 데스크탑 margin-top(22)에 모바일 padding(12)이 더해져
+     목록과 34 가 벌어졌다. 마진도 여기서 다시 잡아 합을 24 로 둔다. */
   .cE .pagination,
   .cE .pager {
+    margin-top: var(--m-sp-group) !important;
     padding: var(--m-row-y) var(--m-pad) !important;
     gap: 4px !important;
     flex-wrap: wrap;
@@ -978,7 +983,399 @@
   .cE .gd-note { padding: var(--m-pad); }
 
   /* ============================================================
-     7. 터치 타깃 — 손가락이 닿는 최소 크기
+     7. 보험인사이트 (pages/news) — 오늘의 뉴스 · 보험과 제도 · 판례노트
+     ------------------------------------------------------------
+     세 탭이 같은 짜임을 쓴다 —
+       페이지 제목줄 → 탭 줄 → 띠(지면 머리) → 섹션 → 목록.
+     데스크탑은 1192px 칸에 -36px 음의 마진으로 띠를 깔지만,
+     모바일에서는 그 36 을 전부 --m-gut(16) 으로 바꾼다.
+     글자 — 페이지 제목 19 / 탭 15 / 섹션 17 / 본문 15 / 보조 13.
+     읽는 지면(.nd-page · 판례 상세)은 에디토리얼 단계(24/19/17/15)를
+     그대로 두고 여백만 줄인다.
+     ============================================================ */
+
+  /* ---- 제목줄 — 아래 선과 띠만 화면 끝까지 ---- */
+  .cE .ns-title-row,
+  .cE .policy-title-row {
+    width: calc(100% + var(--m-gut) * 2) !important;
+    max-width: none !important;
+    margin: 0 calc(var(--m-gut) * -1) var(--m-sp-group) !important;
+    padding: 0 !important;
+  }
+  .cE .ns-title-inner,
+  .cE .policy-title-inner {
+    max-width: none !important;
+    padding: 0 var(--m-gut) !important;
+  }
+  /* 보험과 제도·판례노트의 제목 묶음 — 오늘의 뉴스(.ht-l)와 같은 치수로 */
+  .cE .policy-heading { align-items: center; gap: var(--m-sp-group); }
+  .cE .policy-heading-icon {
+    width: var(--m-ic); height: var(--m-ic);
+    border-radius: 10px;
+  }
+  .cE .policy-heading-icon svg { width: 22px; height: 22px; }
+  .cE .policy-heading h1 { font-size: var(--fs-h2); line-height: 1.4; }
+  /* 페이지 설명은 세 탭을 싸잡아 설명한다. 탭마다 더 구체적인 설명이
+     바로 아래 또 나오므로 모바일에서는 빼고 탭별 설명만 남긴다. */
+  .cE .ns-title-row .ht-sub,
+  .cE .policy-heading p { display: none; }
+
+  /* ---- 탭 줄 — 밑줄형. 15 로 줄이면 세 개가 한 화면에 들어온다 ---- */
+  .cE .ns-tabs-row,
+  .cE .policy-tabs-row {
+    width: calc(100% + var(--m-gut) * 2) !important;
+    max-width: none !important;
+    margin: 0 calc(var(--m-gut) * -1) !important;
+  }
+  .cE .ns-tabs,
+  .cE .policy-tabs {
+    padding: 0 var(--m-gut);
+    gap: var(--m-sp-card);
+    -webkit-overflow-scrolling: touch;
+    -ms-overflow-style: none;
+  }
+  .cE .policy-tabs::-webkit-scrollbar { display: none; }
+  .cE .ns-tab,
+  .cE .policy-tab { height: var(--m-tap); font-size: var(--m-fs-body); }
+  /* 고른 탭도 굵기는 그대로 둔다 — 색과 밑줄 바로 충분하고,
+     굵기를 올리면 한글이 두꺼워져 글자가 커진 것처럼 보인다 */
+  .cE .ns-tab.on,
+  .cE .policy-tab.on { font-weight: 600; }
+
+  /* ---- 띠 — 탭 바로 아래부터 화면 끝까지 ---- */
+  .cE .ns-today,
+  .cE .case-hero {
+    width: calc(100% + var(--m-gut) * 2) !important;
+    max-width: none !important;
+    margin: 0 calc(var(--m-gut) * -1) !important;
+    padding: var(--m-sp-card) 0 !important;
+  }
+  .cE .ns-today > *,
+  .cE .case-hero > * { padding-left: var(--m-gut); padding-right: var(--m-gut); }
+
+  /* ---- 지면 머리 — 제목 17 · 설명 13 · 집계는 아래 줄 ---- */
+  .cE .ns-intro,
+  .cE .policy-intro {
+    flex-direction: column; align-items: stretch;
+    gap: var(--m-sp-tight);
+  }
+  /* 띠 안(오늘의 뉴스·판례노트)은 다음 묶음이 제 여백을 갖는다 */
+  .cE .ns-intro,
+  .cE .case-page .policy-intro { margin-bottom: 0; }
+  /* 보험과 제도는 머리 바로 아래가 검색줄이다 */
+  .cE .policy-intro { margin-bottom: var(--m-sp-group); }
+  /* 지면 제목('오늘의 뉴스'·'보험과 제도'·'판례노트')은 바로 위 탭이 이미
+     같은 말로 표시하고 있다. 집계도 목록 머리의 건수와 겹친다 —
+     그쪽은 필터를 걸면 바뀌는 살아 있는 숫자라 그쪽을 남긴다. */
+  .cE .ns-intro-t,
+  .cE .policy-intro h2,
+  .cE .ns-intro-stat,
+  .cE .case-stat,
+  .cE .policy-total { display: none; }
+  .cE .ns-intro-sub,
+  .cE .policy-intro > div > p { margin-top: 4px; font-size: var(--m-fs-meta); line-height: 1.4; }
+  .cE .policy-content { padding: var(--m-sp-group) 0 var(--m-sp-section); }
+  /* 판례노트는 위가 띠라 그 아래 패딩 24 가 이미 있다 — 여기선 0 으로 두고
+     첫 섹션(.case-find)이 16 을 얹어 합을 40 으로 맞춘다 */
+  .cE .case-page .policy-content { padding: 0 0 var(--m-sp-section); }
+
+  /* ---- 섹션 — 묶음 사이 40, 머리와 내용 사이 12 ---- */
+  .cE .ns-sec { margin-top: var(--m-sp-section); }
+  .cE .ns-today-sec { margin-top: var(--m-sp-block); }
+  .cE .ns-sec-head { margin-bottom: var(--m-sp-group); gap: var(--m-sp-tight); }
+  .cE .ns-sec-head h2 { font-size: var(--m-fs-sec); gap: var(--m-sp-tight); }
+  .cE .ns-sec-ic { width: 24px; height: 24px; }
+  .cE .ns-sec-ic svg { width: 14px; height: 14px; }
+  .cE .ns-sec-meta { font-size: var(--m-fs-meta); }
+  .cE .ns-link { min-height: var(--m-chip-h); font-size: var(--m-fs-meta); }
+
+  /* ---- 상품·보장 소식 가로 트랙 ----
+     화살표는 뺀다 — 손가락으로 민다. 카드 폭은 다음 장이 걸치게 272. */
+  /* 띠 다음 섹션 — 띠는 안쪽 아래 16 을 갖고, 밖에서 24 를 더해 합이 40.
+     섹션 간격 40 을 통째로 밖에 주면 안쪽 패딩과 겹쳐 64 가 된다. */
+  .cE .ns-prod {
+    width: calc(100% + var(--m-gut) * 2) !important;
+    margin: var(--m-sp-block) calc(var(--m-gut) * -1) 0;
+  }
+  .cE .ns-prod .ns-sec-head { padding-left: var(--m-gut); padding-right: var(--m-gut); }
+  .cE .ns-track {
+    gap: var(--m-sp-card);
+    padding-left: var(--m-gut); padding-right: var(--m-gut);
+    scroll-padding-left: var(--m-gut);
+  }
+  .cE .ns-track .ns-card { width: 272px; }
+  .cE .ns-pbody { padding: var(--m-pad); gap: var(--m-sp-tight); }
+  /* 좌우 단추 — 카드 위에 띄우지 않고 트랙 아래 가운데로 내린다.
+     띄워 두면 그림을 가리고, 없애면 마우스로 넘길 방법이 사라진다.
+     (손가락 스와이프 · 마우스 끌기는 components/layout.js 의 bindDragScroll) */
+  .cE .ns-track-wrap {
+    display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: center;
+    gap: var(--m-sp-group);
+  }
+  .cE .ns-track { flex: 1 1 100%; cursor: grab; }
+  .cE .ns-track.is-dragging { cursor: grabbing; user-select: none; }
+  .cE .ns-arrow {
+    position: static; transform: none;
+    left: auto; right: auto;
+    width: 40px; height: 40px;
+    border: 1px solid var(--line-strong);
+    box-shadow: none;
+  }
+
+  /* ---- 기사 카드 — 288 이 두 장 들어가면 2열, 아니면 1열 ---- */
+  .cE .ns-grid {
+    grid-template-columns: repeat(auto-fill, minmax(288px, 1fr));
+    column-gap: var(--m-sp-card); row-gap: var(--m-sp-block);
+  }
+  .cE .ns-card { gap: var(--m-sp-tight); }
+  /* 카드 gap(8) 에 4 를 더해 그림↔글은 12 */
+  .cE .ns-grid .ns-thumb { margin-bottom: var(--m-sp-line); }
+  .cE .ns-card .tt { font-size: var(--m-fs-sec); }
+  .cE .ns-card .ex { font-size: var(--m-fs-body); }
+
+  /* ---- 주제 칩 — 한 줄로 밀어 본다 ---- */
+  .cE .ns-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: var(--m-sp-tight);
+    width: calc(100% + var(--m-gut) * 2);
+    margin: 0 calc(var(--m-gut) * -1);
+    padding: 0 var(--m-gut);
+  }
+  .cE .ns-chips::-webkit-scrollbar { display: none; }
+  .cE .ns-chip {
+    flex: none;
+    height: 36px; padding: 0 14px;
+    font-size: var(--m-fs-btn-sm);
+  }
+  .cE .ns-chips + .search-bar { margin-top: var(--m-sp-group); }
+
+  /* ---- 목록 ---- */
+  .cE .ns-panel { margin-top: var(--m-sp-group); border-radius: var(--r-md); }
+  .cE .ns-row {
+    min-height: var(--m-row-h);
+    padding: var(--m-row-y) var(--m-pad);
+    column-gap: var(--m-sp-group) !important;
+    row-gap: var(--m-sp-tight);
+  }
+  .cE .ns-row .bd { gap: var(--m-sp-tight); }
+  .cE .ns-row .bd .tt { margin-top: 0; }
+  .cE .ns-row .tt { font-size: var(--m-fs-item); }
+  .cE .ns-row .ex { font-size: var(--m-fs-meta); }
+  .cE .ns-row .dt { font-size: var(--m-fs-meta); }
+  .cE .ns-empty,
+  .cE .policy-empty { margin-top: var(--m-sp-group); padding: var(--m-sp-section) var(--m-gut); }
+
+  /* ---- 목록으로 가는 줄들 — 검색·주의·건수는 12 로 이어 붙이고,
+         건수와 목록 사이만 8 로 붙인다(건수는 목록의 머리다) ---- */
+  /* ---- 보험과 제도 목록 ---- */
+  .cE .policy-table-head { display: none; }
+  .cE .policy-list { border-radius: var(--r-md); }
+  .cE .policy-list-head { margin: var(--m-sp-group) 0 var(--m-sp-tight); }
+  .cE .policy-list-head h3 { font-size: var(--m-fs-sec); }
+  .cE .policy-list-head span { font-size: var(--m-fs-meta); }
+  .cE .policy-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    min-height: var(--m-row-h);
+    padding: var(--m-row-y) var(--m-pad);
+    gap: var(--m-sp-tight) var(--m-sp-group);
+  }
+  .cE .policy-subject {
+    grid-column: 1 / -1;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: var(--m-sp-group);
+  }
+  .cE .policy-thumb { width: 104px; height: 62px; }
+  .cE .policy-row h4 { margin-bottom: var(--m-sp-tight); font-size: var(--m-fs-item); }
+  .cE .policy-row p { font-size: var(--m-fs-meta); }
+  .cE .policy-kind,
+  .cE .policy-state { font-size: var(--m-fs-meta); }
+  .cE .policy-org-cell { display: none; }
+
+  /* ---- 판례노트 — 고객 카드뉴스 ---- */
+  .cE .case-panel { margin-top: var(--m-sp-block); padding: var(--m-pad); }
+  .cE .case-panel h3 { font-size: var(--m-fs-sec); }
+  .cE .case-panel-sub { margin-top: 4px; font-size: var(--m-fs-meta); }
+  /* 좌우 여백은 띠(.case-hero > *)의 것을 그대로 쓴다 — 지우면 카드가 화면 밖으로 나간다 */
+  .cE .case-cardnews { margin-top: var(--m-sp-block); padding-top: 0; padding-bottom: 0; }
+  /* 카드 줄은 화면 끝까지 흘린다 — 다음 장이 걸쳐 보이게 */
+  .cE .cn-rail-wrap {
+    margin-top: var(--m-sp-card);
+    width: calc(100% + var(--m-gut) * 2);
+    margin-left: calc(var(--m-gut) * -1);
+  }
+  /* scroll-padding 을 같이 주지 않으면 첫 장이 왼쪽 여백만큼 밀려서 멈춘다 */
+  .cE .cn-rail {
+    gap: var(--m-sp-group);
+    padding: 0 var(--m-gut) var(--m-sp-tight);
+    scroll-padding-left: var(--m-gut);
+  }
+  .cE .cn-card-btn { gap: var(--m-sp-tight); }
+  .cE .cn-card-art { margin-bottom: var(--m-sp-line); }
+  .cE .cn-card-title { font-size: var(--m-fs-body); }
+  .cE .cn-card-foot { font-size: var(--m-fs-meta); }
+  .cE .cn-nav { margin-top: var(--m-sp-group); gap: var(--m-sp-group); }
+  .cE .cn-hint { font-size: var(--m-fs-meta); }
+
+  /* ---- 판례 자료 찾기 ---- */
+  .cE .case-find { margin-top: var(--m-sp-block); }
+  .cE .case-find-head { margin-bottom: var(--m-sp-group); }
+  .cE .case-find-head h3 { font-size: var(--m-fs-sec); }
+  .cE .filter-bar .case-reset-tx { display: inline; }
+  .cE .case-guard { margin-top: var(--m-sp-group); padding: var(--m-pad); font-size: var(--m-fs-meta); }
+  .cE .case-listmeta { margin: var(--m-sp-group) 0 var(--m-sp-tight); font-size: var(--m-fs-meta); }
+  .cE .case-list { border-radius: var(--r-md); }
+  .cE .case-row-btn { gap: var(--m-sp-group); padding: var(--m-row-y) var(--m-pad); min-height: var(--m-row-h); }
+  .cE .case-row-title { font-size: var(--m-fs-item); }
+  .cE .case-row-meta { margin-top: var(--m-sp-tight); font-size: var(--m-fs-meta); }
+  .cE .case-row-result { margin-top: var(--m-sp-line); font-size: var(--m-fs-meta); }
+  /* 줄 전체가 버튼이다 — 꺾쇠는 뜻이 없고 제목 칸만 좁힌다 */
+  .cE .case-row-go { display: none; }
+  .cE .case-pager { gap: var(--m-sp-group); margin-top: var(--m-sp-block); }
+  .cE .case-page-btn { height: var(--m-tap); padding: 0 var(--m-pad); font-size: var(--m-fs-btn-sm); }
+  .cE .case-page-now { font-size: var(--m-fs-meta); }
+
+  /* ---- 기존 판례 관련 보도 ---- */
+  .cE .case-press { margin-top: var(--m-sp-section); padding: var(--m-pad); border-radius: var(--r-md); }
+  .cE .case-press > summary { min-height: var(--m-tap); font-size: var(--m-fs-sec); }
+  .cE .case-press-list { margin-top: var(--m-sp-group); }
+  .cE .case-press-btn { gap: var(--m-sp-group); padding: var(--m-row-y) 0; min-height: var(--m-row-h); }
+  .cE .case-press-title { font-size: var(--m-fs-body); }
+  .cE .case-press-meta { margin-top: var(--m-sp-tight); font-size: var(--m-fs-meta); }
+
+  /* ============================================================
+     7-1. 기사 · 제도 · 판례 레이어 — 모바일에서는 화면 전체
+     ------------------------------------------------------------
+     읽는 지면이라 글자 단계(제목 24 / 머리글 19 / 본문 17 / 라벨 15)는
+     그대로 두고, 데스크탑 여백(40~48)만 모바일 치수로 줄인다.
+     닫기 줄은 판 아래에 붙여 둔다 — 기사를 끝까지 내리지 않아도 닫힌다.
+     ============================================================ */
+  .cE .nl-dim,
+  .cE .policy-modal { padding: 0; }
+  .cE .nl-sheet,
+  .cE .policy-modal-sheet { max-width: none; height: 100%; border-radius: 0; }
+  .cE .nl-scroll,
+  .cE .policy-modal-scroll { height: 100%; max-height: none; }
+  .cE .nl-body,
+  .cE .policy-modal-body,
+  .cE #case-modal .policy-modal-body { padding: var(--m-sp-block) var(--m-gut) var(--m-sp-card); }
+  .cE .nl-foot,
+  .cE .policy-modal-foot,
+  .cE #case-modal .policy-modal-foot {
+    position: sticky; bottom: 0;
+    padding: var(--m-sp-tight) var(--m-gut) calc(var(--m-sp-tight) + env(safe-area-inset-bottom, 0px));
+    background: #fff;
+    border-top: 1px solid var(--line);
+  }
+  .cE .nl-close,
+  .cE .policy-modal-close { min-height: var(--m-tap); font-size: var(--m-fs-btn-sm); }
+
+  /* ---- 읽는 지면의 글자 단계 ----
+     데스크탑 에디토리얼 스케일(32/19/17/15)은 제목이 본문의 두 배라 성립한다.
+     모바일에서 제목이 24 로 내려오면 19(머리글)·17(본문)이 제목에 붙어
+     셋이 같은 크기로 보인다. 모바일 단계는 24 / 17 / 15 / 13 —
+     본문은 앱 본문(15)으로 내리고, 17 은 핵심 요약 한 자리에만 남긴다. */
+  .cE .nd-page { --fs-read: var(--fs-body); }
+  /* 핵심 요약만 17 — 제목 24 와 본문 15 사이 한 단.
+     프로젝트에서 17 을 쓰는 자리는 여기 하나뿐이다. 다른 데로 번지지 않게 둘 것. */
+  .cE .nd-lead,
+  .cE .cs-lead { font-size: 17px; }
+
+  /* ---- 기사 지면 ---- */
+  .cE .nd-backbar { gap: var(--m-sp-group); padding-bottom: var(--m-sp-group); margin-bottom: var(--m-sp-block); }
+  .cE .nd-back,
+  .cE .nd-kind { font-size: var(--m-fs-meta); }
+  /* 머리 메타 · 기사 정보 — 한 칸에 세로로 쌓으면 제목이 화면 아래로 밀린다.
+     라벨은 왼쪽, 값은 오른쪽 끝에 두고 한 줄씩 받는다. */
+  .cE .nd-meta { padding: var(--m-sp-group) 0; row-gap: var(--m-sp-tight); }
+  .cE .nd-meta > div,
+  .cE .nd-spec > div {
+    display: flex; align-items: baseline;
+    justify-content: space-between; gap: var(--m-sp-group);
+  }
+  .cE .nd-meta dd,
+  .cE .nd-spec dd { margin: 0; text-align: right; }
+  .cE .nd-meta > div,
+  .cE .nd-spec > div { min-height: 0; }
+  .cE .nd-main h1,
+  .cE .nd-lead-tag,
+  .cE .nd-src { margin-top: var(--m-sp-block); }
+  .cE .nd-lead { margin-top: var(--m-sp-group); }
+  .cE .nd-src .ic { width: 32px; height: 32px; }
+  .cE .nd-art,
+  .cE .nd-text { margin-top: var(--m-sp-block); }
+  .cE .nd-text p { margin-bottom: var(--m-sp-card); }
+  .cE .nd-spec {
+    margin-top: var(--m-sp-section);
+    padding: var(--m-pad);
+    row-gap: var(--m-sp-tight);
+  }
+  .cE .nd-empty { padding: var(--m-sp-section) var(--m-gut); }
+
+  /* ---- 판례 상세 ---- */
+  .cE .cs-head { padding-bottom: var(--m-sp-card); }
+  .cE .cs-head-top { gap: var(--m-sp-tight); }
+  .cE .cs-head h1 { margin-top: var(--m-sp-group); font-size: var(--fs-h1); }
+  .cE .cs-lead { margin-top: var(--m-sp-tight); }
+  .cE .cs-cite { margin-top: var(--m-sp-tight); }
+  /* 원문·공유 단추는 한 줄에 나눠 채운다 */
+  .cE .cs-acts { width: 100%; gap: var(--m-sp-tight); }
+  .cE .cs-act { flex: 1 1 0; min-width: 0; justify-content: center; height: 40px; font-size: var(--m-fs-btn-sm); }
+  .cE .cs-tabs { gap: var(--m-sp-card); }
+  .cE .cs-tab { height: var(--m-tap); font-size: var(--m-fs-body); }
+  .cE .cs-warn { margin-top: var(--m-sp-card); padding: var(--m-pad); }
+  .cE .cs-sec { margin-top: var(--m-sp-block); }
+  .cE .cs-sec h2 { margin-bottom: var(--m-sp-group); font-size: var(--m-fs-sec); }
+  .cE .cs-sec p { margin-bottom: var(--m-sp-card); }
+  .cE .cs-src { margin: -8px 0 var(--m-sp-card) !important; }
+  .cE .cs-field { margin-top: var(--m-sp-card); padding: var(--m-pad); }
+  .cE .case-tags { margin-top: var(--m-sp-block); gap: var(--m-sp-tight); }
+  .cE .case-tags li { height: 28px; font-size: var(--m-fs-meta); }
+
+  /* ---- 판례 상세 · 고객 카드 ---- */
+  .cE .cs-pane[data-pane="card"] { margin-top: var(--m-sp-block); }
+  .cE .cv-stage { gap: var(--m-sp-tight); }
+  .cE .cv-main { width: min(400px, 100%); }
+  /* 좌우 단추는 뺀다 — 카드 폭을 그만큼 잃고, 아래 번호 줄이 같은 일을 한다 */
+  .cE .cv-nav { display: none; }
+  .cE .cv-cap { margin-top: var(--m-sp-card); gap: var(--m-sp-line); }
+  .cE .cv-cap b { font-size: var(--m-fs-sec); }
+  .cE .cv-cap span { font-size: var(--m-fs-meta); }
+  .cE .cv-strip { margin-top: var(--m-sp-card); gap: var(--m-sp-tight); }
+  .cE .cv-chip { width: 72px; }
+  .cE .cv-chip .cn-cover { width: 68px; }
+  .cE .cv-acts { margin-top: var(--m-sp-block); gap: var(--m-sp-tight); }
+  .cE .cs-btn { height: var(--m-bar-h); font-size: var(--m-fs-btn); }
+
+  /* ---- 관련 보도 — 정보가 적어 화면 전체로 펴지 않는다 ---- */
+  .cE .press-modal { padding: var(--m-gut); }
+  .cE .press-sheet {
+    max-width: none;
+    max-height: calc(100vh - var(--m-gut) * 2);
+    overflow-y: auto;
+    padding: var(--m-pad-grp) var(--m-pad);
+    border-radius: 16px;
+  }
+  .cE .pr-eyebrow { font-size: var(--m-fs-meta); }
+  .cE .pr-title { margin-top: var(--m-sp-tight); font-size: var(--fs-h2); }
+  .cE .pr-kind { margin-top: var(--m-sp-group); }
+  .cE .pr-sum { margin-top: var(--m-sp-group); font-size: var(--m-fs-body); }
+  .cE .pr-facts {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--m-sp-card);
+    padding: var(--m-pad);
+    row-gap: var(--m-sp-group);
+  }
+  .cE .pr-linked { margin-top: var(--m-sp-card); padding: var(--m-sp-group); }
+  .cE .pr-acts { margin-top: var(--m-sp-block); }
+  .cE .pr-foot { margin-top: var(--m-sp-card); padding-top: var(--m-sp-card); font-size: var(--m-fs-meta); }
+  .cE .cs-toast { left: var(--m-gut); right: var(--m-gut); bottom: var(--m-gut); transform: none; text-align: center; }
+
+  /* ============================================================
+     8. 터치 타깃 — 손가락이 닿는 최소 크기
      ============================================================ */
   .cE .search-btn,
   .cE .reset-btn,
@@ -1006,7 +1403,7 @@
   .cE .sel-toggle { min-height: var(--m-tap); }
 
   /* ============================================================
-     8. 입력창 — 본문과 같은 15
+     9. 입력창 — 본문과 같은 15
      ------------------------------------------------------------
      타이포를 한 단계로 통일한다. 모바일 글자는 본문 15 를 기준으로 둔다.
      (참고 — iOS 사파리는 16px 미만 입력칸에 포커스가 가면 화면을 확대하고
@@ -1025,10 +1422,66 @@
   .cE .search-bar .sort-select select { font-size: var(--fs-body); }
 
   /* ============================================================
-     9. 하단 플로팅 버튼이 가리는 자리
+    10. 하단 플로팅 버튼이 가리는 자리
      ------------------------------------------------------------
      FAB 은 화면에 떠 있으므로 마지막 행을 덮는다.
      그 화면의 본문 끝에 FAB 높이만큼 비워 둔다.
      ============================================================ */
   .cE .emain:has(.m-fab) { padding-bottom: var(--m-fab-clear) !important; }
+}
+
+/* ============================================================
+   11. 좁은 화면 (≤ 640px) — 열 접기
+   ------------------------------------------------------------
+   위 ≤960 규격은 치수를 맡고, 여기서는 '칸을 몇 개로 둘까' 만 바꾼다.
+   폰 한 손 폭에서 가로로 나란히 두면 읽을 수 없게 되는 것들이다.
+   ============================================================ */
+@media (max-width: 640px) {
+
+  /* ---- 보험인사이트 목록 한 줄 — 제목에 폭을 몰아 준다 ----
+     줄 전체가 버튼이라 화살표는 뜻이 없고, 그림 없는 자료의
+     빈 자리는 회색 네모만 남는다. 둘 다 빼고 썸네일도 줄인다. */
+  .cE .ns-row { grid-template-columns: minmax(0, 1fr) 72px; }
+  .cE .ns-row .dt { grid-column: 1 / -1; padding-top: 0; }
+  .cE .ns-row .ns-thumb { width: 72px; }
+  .cE .ns-row .ns-thumb.none { display: none; }
+  .cE .ns-row:has(.ns-thumb.none) { grid-template-columns: minmax(0, 1fr); }
+  .cE .ns-row .go { display: none; }
+  .cE .ns-row .tt {
+    display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .cE .ns-row .ex { display: none; }
+
+  /* ---- 오늘의 보험 헤드라인 — 한 칸으로 쌓으면 기사끼리 경계가 없다 ----
+     그림 → 뱃지 → 제목 → 요약이 다음 기사 그림으로 그냥 이어진다.
+     띠 위에 얹힌 글이라 상자를 씌우지 않고 가는 선으로만 가른다.
+     띠 색(--bg-soft) 위에서는 --line 이 묻혀서 보이지 않는다. */
+  .cE .ns-grid { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .cE .ns-grid .ns-card + .ns-card {
+    margin-top: var(--m-sp-block);
+    padding-top: var(--m-sp-block);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  /* ---- 보험과 제도 목록 — 요약은 접는다 (제목 두 줄까지 받는다) ---- */
+  .cE .policy-subject { grid-template-columns: 88px minmax(0, 1fr); }
+  .cE .policy-thumb { width: 88px; height: 54px; }
+  .cE .policy-row p { display: none; }
+  .cE .policy-row h4 { margin-bottom: 0; }
+
+  /* ---- 판례노트 카드뉴스 — 한 화면에 두 장 반 ---- */
+  .cE .cn-card { flex-basis: 150px; }
+
+  /* ---- 판례 목록 썸네일 ---- */
+  .cE .case-row-thumb { width: 52px; height: 65px; }
+  .cE .case-row-thumb .cn-cover,
+  .cE .case-row-thumb .cn-img { transform: scale(.25); }
+
+  /* ---- 판례 상세 · 고객 카드 넘겨보기 ---- */
+  .cE .cv-chip { width: 58px; }
+  .cE .cv-chip .cn-cover { width: 54px; }
+
+  /* ---- 판례·보도 레이어의 단추 — 나란히 두면 라벨이 잘린다 ---- */
+  .cE .cs-btn { width: 100%; justify-content: center; }
 }
