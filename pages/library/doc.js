@@ -20,13 +20,67 @@
     return (GALLERY_VIEW[id] ? 'gallery.html' : 'detail.html') + '?folder=' + id;
   }
 
-  var byId = {};
-  (function walk(nodes) {
+  var byId = {}, parent = {};
+  (function walk(nodes, p) {
     nodes.forEach(function (n) {
-      byId[n.id] = n;
-      if (n.kids) walk(n.kids);
+      byId[n.id] = n; parent[n.id] = p;
+      if (n.kids) walk(n.kids, n.id);
     });
-  })(TREE);
+  })(TREE, null);
+
+  /* ===== 현재 위치 — 폴더 화면(detail.html)과 같은 경로 줄 ===== */
+  var crumbMenu = -1;
+
+  function crumbsHTML(folderId, docId, docTitle) {
+    var path = [];
+    for (var p = folderId; p; p = parent[p]) path.unshift(byId[p]);
+    // 문서 자체도 경로의 마지막 칸이다
+    var crumbs = path.map(function (n) { return { id: n.id, name: n.name, folder: true }; });
+    if (docId) crumbs.push({ id: docId, name: docTitle, folder: false });
+
+    return crumbs.map(function (c, i) {
+      var isLast = i === crumbs.length - 1;
+      var par = c.folder ? parent[c.id] : folderId;
+      var sibs = (c.folder && i === 0) ? TREE : (byId[par] ? byId[par].kids || [] : []);
+      var opts = sibs.map(function (sv) {
+        return { name: sv.name, icon: 'i-folder', cur: sv.id === c.id, href: folderHref(sv.id) };
+      });
+      // 맨 끝 칸은 그 자리에 함께 있는 자료까지 보여 준다
+      if (isLast && par) {
+        opts = opts.concat((LIB.DOCS[par] || []).map(function (d) {
+          return { name: d.title, icon: 'i-note', cur: d.id === c.id,
+                   href: 'doc.html?folder=' + par + '&doc=' + d.id };
+        }));
+      }
+      var only = opts.length < 2;
+      var on = !only && crumbMenu === i;
+      var label = (c.folder && i === 0) ? '카테고리 이동'
+        : (isLast ? (byId[par] ? byId[par].name : '') + ' 안' : (byId[par] ? byId[par].name : '') + ' 안의 폴더');
+      var menu = on
+        ? '<ul role="listbox" aria-label="' + esc(label) + '" class="lib-dd-menu">' +
+          '<li class="lib-dd-label">' + esc(label) + '</li>' +
+          opts.map(function (o) {
+            return '<li role="option" aria-selected="' + o.cur + '">' +
+              '<a class="lib-dd-opt' + (o.cur ? ' cur' : '') + '" href="' + esc(o.href) + '">' +
+              '<svg class="ic-svg ic" width="16" height="16"><use href="#' + o.icon + '"/></svg>' +
+              '<span class="nm">' + esc(o.name) + '</span>' +
+              (o.cur ? '<svg class="ic-svg chk" width="16" height="16" stroke-width="2.4"><use href="#i-check"/></svg>' : '') +
+              '</a></li>';
+          }).join('') + '</ul>'
+        : '';
+      return '<span class="sep" aria-hidden="true">›</span>' +
+        '<span class="crumb-wrap">' +
+        '<button type="button" class="lib-crumb' + (isLast ? ' cur' : '') + (on ? ' open' : '') + (only ? ' is-only' : '') + '"' +
+        (only ? ' disabled' : ' data-crumb="' + i + '" aria-haspopup="listbox" aria-expanded="' + on + '"') +
+        '><span>' + esc(c.name) + '</span>' +
+        (only ? '' : '<svg class="ic-svg" width="14" height="14" stroke-width="2.2"><use href="#i-chevron-down"/></svg>') +
+        '</button>' + menu + '</span>';
+    }).join('');
+  }
+
+  function paintCrumbs(folderId, docId, docTitle) {
+    document.getElementById('crumbs').innerHTML = crumbsHTML(folderId, docId, docTitle);
+  }
 
   /* ===== 본문 블록 ===== */
 
@@ -70,17 +124,29 @@
       '</article>';
   }
 
+  // 탭 이름 뒤의 건수('손해보험 13개사')는 떼어 탭 아래 줄로 내린다
+  function tabParts(label) {
+    var m = String(label == null ? '' : label).match(/^(.*\S)\s+(\d[\d,]*\s*\S*)$/);
+    return m ? { name: m[1], count: m[2] } : { name: label, count: '' };
+  }
+
   function cardsHTML(b, bi) {
     var tabs = b.tabs || [];
+    var parts = tabs.map(function (t) { return tabParts(t.label); });
     var nav = tabs.length > 1
-      ? '<div class="ic-tabs" role="tablist">' + tabs.map(function (t, i) {
+      ? '<div class="ic-tabs" role="tablist">' + parts.map(function (p, i) {
           return '<button type="button" role="tab" class="ic-tab' + (i === 0 ? ' on' : '') +
-            '" aria-selected="' + (i === 0) + '" data-cards="' + bi + '" data-tab="' + i + '">' + esc(t.label) + '</button>';
+            '" aria-selected="' + (i === 0) + '" data-cards="' + bi + '" data-tab="' + i + '">' + esc(p.name) + '</button>';
         }).join('') + '</div>'
       : '';
     var cols = b.cols ? ' ic-grid--' + b.cols : '';
+    // 건수 줄과 카드 칸은 같은 data-pane 을 쓴다 — 탭을 누르면 함께 바뀐다
     var panes = tabs.map(function (t, i) {
-      return '<div class="ic-grid' + cols + '" data-pane="' + bi + '-' + i + '"' + (i === 0 ? '' : ' hidden') + '>' +
+      var hide = i === 0 ? '' : ' hidden';
+      return (parts[i].count
+          ? '<p class="ic-count" data-pane="' + bi + '-' + i + '"' + hide + '>' + esc(parts[i].count) + '</p>'
+          : '') +
+        '<div class="ic-grid' + cols + '" data-pane="' + bi + '-' + i + '"' + hide + '>' +
         t.items.map(cardHTML).join('') + '</div>';
     }).join('');
     return '<div class="blk-cards">' + nav + panes + '</div>';
@@ -147,45 +213,69 @@
     }).join('');
   }
 
-  // 카드 안의 칸 — 네 칸 모두 같은 제목 레벨(아이콘 + 본문 굵게)에 같은 간격
-  function gdSecHTML(icon, title, inner, full) {
+  // 칸 제목에 맞는 아이콘 — 표마다 칸 이름이 다르므로 이름을 보고 고른다
+  function gdIcon(label) {
+    var s = String(label || '');
+    if (/한도|금액/.test(s)) return 'i-won';
+    if (/주소|발급처|접수처/.test(s)) return 'i-map-pin';
+    if (/팩스|fax/i.test(s)) return 'i-printer';
+    if (/번호|연락|전화|센터/.test(s)) return 'i-phone';
+    if (/유의|비고|주의|차이/.test(s)) return 'i-alert';
+    if (/추가|대체|조건/.test(s)) return 'i-plus';
+    return 'i-file-text';
+  }
+
+  // 카드 안의 칸 — 모두 같은 제목 레벨(아이콘 + 본문 굵게)에 같은 간격
+  function gdSecHTML(title, inner, full) {
+    if (!inner) return '';
     return '<section class="gd-sec' + (full ? ' gd-sec--full' : '') + '">' +
-      '<h4 class="gd-sh"><svg class="ic-svg" width="16" height="16"><use href="#' + icon + '"/></svg>' +
+      '<h4 class="gd-sh"><svg class="ic-svg" width="16" height="16"><use href="#' + gdIcon(title) + '"/></svg>' +
       esc(title) + '</h4>' + inner + '</section>';
   }
 
-  function gdItemHTML(row, head, cat, open) {
-    var base = gdBase(row[1]);
+  // 한 줄짜리는 점을 찍지 않는다 — 외톨이 글머리표는 목록이 아니다
+  function gdBody(lines) {
+    if (!lines.length) return '';
+    if (lines.length === 1) {
+      var e = lines[0];
+      return '<p class="gd-val">' +
+        (e.co ? '<b class="gd-co">' + esc(e.co) + '</b>' : '') + escML(e.text) + '</p>';
+    }
+    return '<ul class="gd-ul gd-ul--dot">' + gdListHTML(lines) + '</ul>';
+  }
+
+  function gdItemHTML(row, head, cat, open, logo) {
+    // 첫 칸이 '서류' 면 준비물 체크 목록, 그 밖(번호·한도 등)이면 값 그대로 읽는다
+    var checklist = /서류/.test(head[1] || '');
+    var base = checklist ? gdBase(row[1]) : gdLines(row[1]).map(function (e) {
+      return { sub: false, text: e.text, co: e.co };
+    });
     var extra = gdLines(row[2]);
-    var issuer = String(row[3] || '').trim();
+    var third = String(row[3] || '').trim();
     var notes = gdLines(row[4]);
-    // 검색은 그 행의 모든 칸을 본다 (담보 이름 포함)
+    // 검색은 그 행의 모든 칸을 본다 (담보·분류 이름 포함)
     var q = (cat + ' ' + row.join(' ')).replace(/\s+/g, ' ').toLowerCase();
 
-    var baseHTML = base.map(function (b) {
-      if (b.sub) return '<li class="gd-li-sub">' + gdEm(escML(b.text)) + '</li>';
-      return '<li><svg class="ic-svg gd-ck" width="16" height="16"><use href="#i-check-circle"/></svg>' +
-        '<span>' + gdEm(escML(b.text)) + '</span></li>';
-    }).join('');
+    var firstHTML = checklist
+      ? '<ul class="gd-ul gd-ul--base">' + base.map(function (b) {
+          if (b.sub) return '<li class="gd-li-sub">' + gdEm(escML(b.text)) + '</li>';
+          return '<li><svg class="ic-svg gd-ck" width="16" height="16"><use href="#i-check-circle"/></svg>' +
+            '<span>' + gdEm(escML(b.text)) + '</span></li>';
+        }).join('') + '</ul>'
+      : gdBody(base);
 
     var body =
-      gdSecHTML('i-file-text', head[1] || '기본 필요서류',
-        '<ul class="gd-ul gd-ul--base">' + baseHTML + '</ul>', !extra.length) +
-      (extra.length
-        ? gdSecHTML('i-plus', head[2] || '추가·대체 서류',
-            '<ul class="gd-ul gd-ul--dot">' + gdListHTML(extra) + '</ul>')
-        : '') +
-      (issuer
-        ? gdSecHTML('i-map-pin', head[3] || '발급처',
-            '<p class="gd-val">' + escML(issuer) + '</p>', true)
-        : '') +
+      gdSecHTML(head[1] || '기본 필요서류', firstHTML, !extra.length) +
+      gdSecHTML(head[2] || '추가·대체 서류', gdBody(extra)) +
+      // 주소·발급처 칸은 줄바꿈과 글머리표가 원문 그대로여야 한다
+      (third ? gdSecHTML(head[3] || '발급처', '<p class="gd-val">' + escML(third) + '</p>', true) : '') +
       (notes.length
-        ? gdSecHTML('i-alert', head[4] || '유의사항',
-            '<div class="gd-note"><ul class="gd-ul gd-ul--dot">' + gdListHTML(notes) + '</ul></div>', true)
+        ? gdSecHTML(head[4] || '유의사항', '<div class="gd-note">' + gdBody(notes) + '</div>', true)
         : '');
 
     return '<details class="gd-item" data-q="' + esc(q) + '"' + (open ? ' open' : '') + '>' +
       '<summary class="gd-sum">' +
+        (logo || '') +
         '<span class="gd-sum-t">' +
           '<span class="gd-t">' + escML(row[0]) + '</span>' +
           '<span class="gd-b">' + esc(gdBrief(base)) + '</span>' +
@@ -207,7 +297,9 @@
         '<h2 class="gd-gh">' + esc(c.name) +
         (c.count ? '<span class="gd-gn">' + esc(c.count) + '</span>' : '') + '</h2>' +
         c.rows.map(function (r, ri) {
-          return gdItemHTML(r, c.head, c.name, i === 0 && ri === 0);
+          // 첫 칸이 보험사면 카드에도 로고를 붙인다 (보험사 카드와 같은 맨 로고)
+          var logo = c.logoCol === 0 ? logoHTML((c.logos || [])[ri], 'gd-logo') : '';
+          return gdItemHTML(r, c.head, c.name, i === 0 && ri === 0, logo);
         }).join('') + '</section>';
     }).join('');
 
@@ -216,19 +308,18 @@
       '<div class="search-bar">' +
         '<div class="sb-field">' +
           '<span class="si-ic"><svg class="ic-svg" width="18" height="18"><use href="#i-search"/></svg></span>' +
-          '<label class="sr-only" for="gd-q">청구서류 검색</label>' +
-          '<input id="gd-q" type="search" autocomplete="off" ' +
-            'placeholder="상황·담보·서류명으로 검색 (예: 골절, 임플란트, 진단서)">' +
+          '<label class="sr-only" for="gd-q">이 문서에서 검색</label>' +
+          '<input id="gd-q" type="search" autocomplete="off" placeholder="이 문서에서 검색">' +
         '</div>' +
         // 담보 버튼은 모바일에서만 보인다 (데스크탑은 아래 필터바가 늘 펼쳐져 있다)
-        '<button class="filter-trigger" id="filter-trigger" type="button" ' +
+        '<button class="filter-trigger lib-filter-trigger" id="filter-trigger" type="button" ' +
           'aria-expanded="false" aria-controls="filter-sheet" aria-label="담보 선택">' +
           '<svg class="ic-svg" width="14" height="14"><use href="#i-filter"/></svg>' +
           '<span id="filter-label">담보</span>' +
           '<svg class="ic-svg" width="12" height="12"><use href="#i-chevron-down"/></svg>' +
         '</button>' +
       '</div>' +
-      '<div class="filter-bar" id="filter-sheet">' +
+      '<div class="filter-bar lib-filter" id="filter-sheet">' +
         '<div class="filter-group"><span class="fg-l">담보</span>' +
         '<div class="pills" id="gd-pills">' + pills + '</div></div>' +
         '<span class="fb-count" id="gd-count"></span>' +
@@ -276,7 +367,8 @@
     (blocks || []).forEach(function (b, i) {
       if (b.t === 'h' && (blocks[i + 1] || {}).t === 'table') {
         var tb = blocks[i + 1];
-        cats.push({ name: b.text, count: b.count, head: tb.head || [], rows: tb.rows || [] });
+        cats.push({ name: b.text, count: b.count, head: tb.head || [], rows: tb.rows || [],
+                    logoCol: tb.logoCol, logos: tb.logos });
         if (at < 0) { at = out.length; out.push(null); }
         return;
       }
@@ -387,21 +479,24 @@
   if (!doc) {
     document.querySelector('.doc-head').hidden = true;
     document.getElementById('doc-attachments').hidden = true;
-    document.getElementById('doc-back').href = folderHref(folderId);
+    paintCrumbs(folderId);
     document.getElementById('doc-none').hidden = false;
     return;
   }
   if (doc.folder) folderId = doc.folder;
 
   document.title = doc.title + ' · 자료실 · BoBi';
-  document.getElementById('doc-back').href = folderHref(folderId);
+  paintCrumbs(folderId, doc.id, doc.title);
+  // 모바일은 경로 줄 대신 상단바를 쓴다. 상단바에는 '온 곳', 본문에는 '지금 제목'
+  if (window.setDetailTopbar) {
+    window.setDetailTopbar(byId[folderId] ? byId[folderId].name : '자료실', folderHref(folderId));
+  }
 
   // 모든 게시물은 글이다 — 아이콘은 첨부파일 종류가 아니라 게시물 자체를 나타낸다
   document.getElementById('doc-ic').innerHTML = '<svg class="ic-svg" width="22" height="22"><use href="#i-note"/></svg>';
 
-  document.getElementById('doc-new').hidden = !doc.isNew;
   document.getElementById('doc-title-text').textContent = doc.title;
-  document.getElementById('doc-meta').textContent = doc.date + ' · 조회 ' + doc.views;
+  document.getElementById('doc-meta').textContent = doc.date;
 
   // 첨부파일은 구분선 아래, 본문 위에 칩으로 붙는다 (0~N개, 게시물 본문과는 별개)
   var attachList = document.getElementById('doc-attachments');
@@ -428,6 +523,97 @@
   var isGuide = doc.view === 'guide';
   document.getElementById('doc-preview').innerHTML =
     '<div class="doc-body">' + renderBody(isGuide ? toGuide(doc.body) : doc.body) + '</div>';
+
+  /* ===== 가이드가 아닌 문서의 검색 — 보험사 카드와 표를 한 입력으로 걸러 낸다 ===== */
+  if (!isGuide) (function () {
+    var body = document.querySelector('.doc-body');
+    if (!body) return;
+
+    var bar = document.createElement('div');
+    bar.className = 'search-bar doc-search';
+    bar.innerHTML = '<div class="sb-field">' +
+      '<span class="si-ic"><svg class="ic-svg" width="18" height="18"><use href="#i-search"/></svg></span>' +
+      '<label class="sr-only" for="doc-q">이 문서에서 검색</label>' +
+      '<input id="doc-q" type="search" autocomplete="off" placeholder="이 문서에서 검색">' +
+      '</div>';
+    var sub = body.querySelector('.blk-sub');
+    body.insertBefore(bar, sub ? sub.nextSibling : body.firstChild);
+
+    var none = document.createElement('p');
+    none.className = 'gd-empty';
+    none.hidden = true;
+    none.textContent = '찾는 내용이 없습니다. 다른 말로 검색해 보세요.';
+    body.appendChild(none);
+
+    var cards = [].slice.call(body.querySelectorAll('.ic-card'));
+    var rows = [].slice.call(body.querySelectorAll('.blk-table-wrap tbody tr'));
+    var wraps = [].slice.call(body.querySelectorAll('.blk-table-wrap'));
+    var grids = [].slice.call(body.querySelectorAll('.ic-grid'));
+    var counts = [].slice.call(body.querySelectorAll('.ic-count'));
+    var tabRows = [].slice.call(body.querySelectorAll('.ic-tabs'));
+    if (!cards.length && !rows.length) { bar.remove(); none.remove(); return; }
+
+    cards.concat(rows).forEach(function (el) {
+      el.setAttribute('data-q', (el.textContent || '').replace(/\s+/g, ' ').toLowerCase());
+    });
+
+    // 앞 블록이 구분 제목이면 그 제목도 같이 숨긴다
+    function headOf(el) {
+      var prev = el.previousElementSibling;
+      return prev && prev.classList.contains('blk-h') ? prev : null;
+    }
+
+    function restoreTabs() {
+      tabRows.forEach(function (t) { t.hidden = false; });
+      [].forEach.call(body.querySelectorAll('.ic-tab'), function (tb) {
+        var key = tb.getAttribute('data-cards') + '-' + tb.getAttribute('data-tab');
+        var on = tb.classList.contains('on');
+        [].forEach.call(body.querySelectorAll('[data-pane="' + key + '"]'), function (p) { p.hidden = !on; });
+      });
+    }
+
+    document.getElementById('doc-q').addEventListener('input', function () {
+      var q = this.value.trim().toLowerCase();
+      var hit = 0;
+
+      if (q) {
+        // 검색 중에는 탭을 넘어 전부 뒤진다
+        tabRows.forEach(function (t) { t.hidden = true; });
+        counts.forEach(function (c) { c.hidden = true; });
+        grids.forEach(function (g) { g.hidden = false; });
+      } else {
+        counts.forEach(function (c) { c.hidden = false; });
+        restoreTabs();
+      }
+
+      cards.forEach(function (c) {
+        var ok = !q || c.getAttribute('data-q').indexOf(q) !== -1;
+        c.hidden = !ok;
+        if (ok) hit++;
+      });
+      rows.forEach(function (r) {
+        var ok = !q || r.getAttribute('data-q').indexOf(q) !== -1;
+        r.hidden = !ok;
+        if (ok) hit++;
+      });
+
+      // 남은 것이 없는 칸과 그 제목은 접는다
+      if (q) {
+        grids.forEach(function (g) {
+          var n = [].filter.call(g.querySelectorAll('.ic-card'), function (c) { return !c.hidden; }).length;
+          g.hidden = !n;
+        });
+      }
+      wraps.forEach(function (w) {
+        var n = [].filter.call(w.querySelectorAll('tbody tr'), function (r) { return !r.hidden; }).length;
+        w.hidden = !!q && !n;
+        var h = headOf(w);
+        if (h) h.hidden = w.hidden;
+      });
+
+      none.hidden = !q || hit > 0;
+    });
+  })();
 
   // 가이드 — 담보 필터와 검색. 담보는 하나씩 보고, 검색은 담보를 넘어 전체를 뒤진다
   var gd = document.getElementById('gd');
@@ -483,11 +669,23 @@
 
     // 필터바를 지금 그려 넣었으니 모바일 바텀시트를 다시 묶는다
     if (window.bindFilterSheet) window.bindFilterSheet();
+    if (window.bindDragScroll) window.bindDragScroll(document.getElementById('gd-pills'));
     gdApply();
   }
 
   // 카드 탭 전환
   document.addEventListener('click', function (e) {
+    var cb = e.target.closest('[data-crumb]');
+    if (cb) {
+      var ci = +cb.getAttribute('data-crumb');
+      crumbMenu = crumbMenu === ci ? -1 : ci;
+      paintCrumbs(folderId, doc && doc.id, doc && doc.title);
+      return;
+    }
+    if (crumbMenu !== -1 && !e.target.closest('.lib-dd-menu')) {
+      crumbMenu = -1;
+      paintCrumbs(folderId, doc && doc.id, doc && doc.title);
+    }
     var tb = e.target.closest('[data-cards]');
     if (tb) {
       var bi = tb.getAttribute('data-cards'), ti = tb.getAttribute('data-tab');
@@ -503,10 +701,54 @@
     }
     // 번호 복사
     var cp = e.target.closest('[data-copy]');
-    if (cp && navigator.clipboard) {
-      navigator.clipboard.writeText(cp.getAttribute('data-copy'));
-      cp.classList.add('done');
-      setTimeout(function () { cp.classList.remove('done'); }, 1200);
+    if (cp) {
+      var text = cp.getAttribute('data-copy');
+      copyText(text).then(function (ok) {
+        if (ok) {
+          cp.classList.add('done');
+          setTimeout(function () { cp.classList.remove('done'); }, 1200);
+          toast(text + ' 복사됨');
+        } else {
+          toast('복사하지 못했습니다. 길게 눌러 직접 복사해 주세요.');
+        }
+      });
     }
   });
+
+  /* ===== 복사 + 알림 ===== */
+  // file:// 이나 http 에서는 navigator.clipboard 를 못 쓴다. 그럴 때는 옛 방식으로 받는다.
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; },
+                                                      function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-100px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  var toastEl, toastTimer;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement('p');
+      toastEl.className = 'copy-toast';
+      toastEl.setAttribute('role', 'status');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 1600);
+  }
 })();

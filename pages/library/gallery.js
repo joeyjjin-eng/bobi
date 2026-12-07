@@ -126,10 +126,9 @@
           '<div class="lib-feed-thumb">' +
           (d.thumb ? '<img src="' + d.thumb + '" alt="" loading="lazy">' :
             '<svg class="ic-svg" width="40" height="40"><use href="#i-note"/></svg>') +
-          (d.isNew ? '<span class="lib-new-badge">NEW</span>' : '') +
           '</div>' +
           '<span class="lib-feed-title">' + esc(d.title) + '</span>' +
-          '<span class="lib-feed-meta">' + d.date + ' · 조회 ' + d.views + '</span>' +
+          '<span class="lib-feed-meta">' + d.date + '</span>' +
           '</a>';
       }).join('');
     }
@@ -161,7 +160,6 @@
       list = list.filter(function (d) { return state.period.inRange(d.date); });
     }
     list.sort(function (a, b) {
-      if (state.sort === 'views') return (b.views || 0) - (a.views || 0);
       if (state.sort === 'title') return a.title.localeCompare(b.title, 'ko');
       return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
     });

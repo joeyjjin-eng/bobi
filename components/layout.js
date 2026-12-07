@@ -952,6 +952,39 @@
   }
   window.bindFilterSheet = bindFilterSheet;
 
+  // 가로로 넘치는 줄(알약 탭 등)을 마우스로 끌어서 민다.
+  // 터치는 브라우저 기본 스크롤을 그대로 쓴다. 끌고 난 뒤의 클릭은 삼킨다.
+  window.bindDragScroll = function (el) {
+    if (!el || el.getAttribute('data-drag-scroll')) return;
+    el.setAttribute('data-drag-scroll', '1');
+    var down = false, moved = false, startX = 0, startLeft = 0;
+
+    el.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return;
+      down = true; moved = false;
+      startX = e.clientX; startLeft = el.scrollLeft;
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 4) {
+        moved = true;
+        el.classList.add('is-dragging');
+      }
+      if (moved) { el.scrollLeft = startLeft - dx; e.preventDefault(); }
+    });
+    function end() { down = false; el.classList.remove('is-dragging'); }
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointerleave', end);
+    el.addEventListener('pointercancel', end);
+    el.addEventListener('click', function (e) {
+      if (!moved) return;
+      moved = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+  };
+
   // ===== 기간 선택 팝오버 (공통) =====
   // 목록 화면의 [달력] 버튼. 마크업은 아래 아이디를 그대로 쓴다.
   //   .period-popover > #period-trigger(#period-label) + #period-popup
@@ -1069,6 +1102,13 @@
       + '</a>'
       + '<span class="m-title">' + (title || '') + '</span>'
       + '<span class="m-spacer" aria-hidden="true"></span>';
+
+    // 뒤로는 '왔던 자리'로 — 방문 기록이 있으면 그걸 쓰고, 없으면 href(상위 화면)로 간다.
+    // (메인에서 바로 들어온 상세는 상위 폴더가 아니라 메인으로 돌아가야 한다)
+    var back = topbar.querySelector('.m-back');
+    if (back) back.addEventListener('click', function (e) {
+      if (history.length > 1) { e.preventDefault(); history.back(); }
+    });
   };
 
   // 하단 플로팅 버튼(.m-fab) — 푸터가 화면에 들어오면 비켜 준다

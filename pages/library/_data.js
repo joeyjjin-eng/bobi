@@ -37,6 +37,17 @@ window.LIB = {
   LINKS_VIEW: {},
   DIRECT_POST: {},
 
+  // 내용이 첨부 링크뿐인 폴더는 목록에서 바로 펼친다 (화면 이동 없음)
+  EXPAND_IN_LIST: {
+    "d-form": true
+  },
+
+  // 자료가 많은 폴더는 분류 탭으로 나눈다.
+  // 분류 이름은 각 자료 summary 의 ' · ' 앞부분에서 가져온다 (예: "손해보험 · 양식 2건" → 손해보험)
+  GROUP_BY: {
+    "d-form": { "label": "분류" }
+  },
+
   // 폴더 id 별 자료
   DOCS: {
     "a": [
@@ -1534,6 +1545,7 @@ window.LIB = {
         "id": "d1",
         "folder": "d",
         "title": "보험사별 보험금청구 안내",
+        "view": "guide",
         "date": "2026.12.01",
         "views": 0,
         "isNew": true,
