@@ -842,6 +842,21 @@
   .cE .raw-table tbody td { font-size: var(--fs-option); padding: 10px; }
   .cE .raw-table tbody td.num { max-width: none; }
 
+  /* ---- 자료실 상황별 청구서류 가이드 (pages/library/doc.html) ----
+     카드 한 장이 상황 하나. 검색·담보 필터는 위 4번 규격(칩 + 바텀시트)을 그대로 쓴다. */
+  .cE .gd { gap: var(--m-gap-card); }
+  .cE .gd .search-bar input { min-height: var(--m-bar-h); font-size: var(--m-fs-input); }
+  .cE .gd-list { gap: var(--m-sp-section); }
+  .cE .gd-group { gap: var(--m-sp-tight); }
+  .cE .gd-gh { font-size: var(--m-fs-body); }
+  .cE .gd-sum { gap: var(--m-gap-x); min-height: var(--m-row-h); padding: var(--m-row-y) var(--m-pad); }
+  .cE .gd-t { font-size: var(--m-fs-sec); }
+  .cE .gd-b { font-size: var(--m-fs-meta); }
+  .cE .gd-sh, .cE .gd-val { font-size: var(--m-fs-body); }
+  .cE .gd-body { grid-template-columns: minmax(0, 1fr); gap: var(--m-sp-block); padding: var(--m-pad); }
+  .cE .gd-ul { font-size: var(--m-fs-body); gap: var(--m-sp-tight); }
+  .cE .gd-note { padding: var(--m-pad); }
+
   /* ============================================================
      7. 터치 타깃 — 손가락이 닿는 최소 크기
      ============================================================ */

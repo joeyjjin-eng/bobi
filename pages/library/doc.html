@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../styles/themes.css" />
 <link rel="stylesheet" href="../../styles/concept-a.css" />
 <link rel="stylesheet" href="../../styles/concept-e.css" />
+<link rel="stylesheet" href="../../styles/searchbar.css" />
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -60,7 +61,7 @@
   .cE .doc-body .blk-tag { font-weight: 700; }
   .cE .doc-body .blk-sub { font-weight: 500; color: var(--ink-3); }
   .cE .doc-body .blk-fig { margin: 0; }
-  .cE .doc-body .blk-img { width: 100%; border-radius: var(--r-md); display: block; box-shadow: var(--sh-1); }
+  .cE .doc-body .blk-img { width: 100%; border-radius: var(--r-md); display: block; }
   .cE .doc-body figcaption { margin-top: 8px; font-size: var(--fs-option); color: var(--ink-3); text-align: center; }
   .cE .doc-body .blk-table-wrap { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
   /* 구분 제목 바로 아래 오는 표는 제목에 붙여 한 묶음으로 보이게 한다 (24 - 12 = 12) */
@@ -126,11 +127,11 @@
   .cE .ic-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; background: var(--bg-soft); border-radius: var(--r-md); }
   .cE .ic-tab { border: 0; background: none; cursor: pointer; padding: 8px 14px; border-radius: var(--r-sm); font-size: var(--fs-body); font-weight: 600; color: var(--ink-3); line-height: 1.4; }
   .cE .ic-tab:hover { color: var(--ink); }
-  .cE .ic-tab.on { background: #fff; color: var(--brand-deep); box-shadow: var(--sh-1); }
+  .cE .ic-tab.on { background: #fff; color: var(--brand-deep); }
 
   .cE .ic-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
   .cE .ic-grid[hidden] { display: none; }
-  .cE .ic-card { min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--sh-1); }
+  .cE .ic-card { min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); }
   .cE .ic-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .cE .ic-head h3 { margin: 0; font-size: var(--fs-body); font-weight: 700; line-height: 1.4; color: var(--ink); min-width: 0; }
   /* 로고는 맨 이미지로 — 뒤에 틴트 박스를 깔지 않는다 */
@@ -173,6 +174,75 @@
   .cE .lib-empty[hidden], .cE .doc-head[hidden], .cE .doc-attachments[hidden] { display: none; }
   .cE .lib-empty p { margin: 0; font-size: var(--fs-body); font-weight: 600; color: var(--ink-2); }
   .cE .lib-empty p.sub { font-size: var(--fs-option); font-weight: 500; color: var(--ink-3); }
+
+  /* ===== 상황별 청구서류 가이드 (doc.view = 'guide') =====
+     표 대신 상황 하나당 카드 하나. 위에 검색 + 담보 칩, 카드는 접었다 펼친다.
+     모바일 치수는 styles/mobile-rules.css 에서 한 번에 맞춘다. */
+  /* 검색바·필터바(알약)는 목록 화면과 같은 것을 쓴다 — styles/searchbar.css */
+  .cE .gd { display: flex; flex-direction: column; gap: 20px; }
+  /* 데스크탑 — 담보는 알약만 둔다. 상자도 라벨도 없이 (모바일은 바텀시트 규격 그대로) */
+  @media (min-width: 961px) {
+    .cE .gd .search-bar, .cE .gd .filter-bar { margin-bottom: 0; }
+    .cE .gd .filter-bar { background: none; border: 0; padding: 0; }
+    .cE .gd .filter-bar .fg-l { display: none; }
+  }
+
+  /* 묶음(담보) 사이 48 · 카드 사이 16 (카드 안 여백이 28이라 8은 붙어 보인다) */
+  .cE .gd-list { display: flex; flex-direction: column; gap: 48px; }
+  .cE .gd-group { display: flex; flex-direction: column; gap: 16px; }
+  .cE .gd-group[hidden] { display: none; }
+  /* 담보를 하나 골라 볼 때는 알약이 이미 담보를 말한다. 검색 결과일 때만 묶음 제목을 보인다 */
+  .cE .doc-body .gd-gh { display: none; margin: 0 0 4px; font-size: var(--fs-body); font-weight: 700; line-height: 1.4; color: var(--ink-3); }
+  .cE .gd.is-searching .gd-gh { display: block; }
+  .cE .gd-gn { margin-left: 6px; font-weight: 400; color: var(--ink-3); }
+
+  /* 상황 카드 — 그림자 없이 테두리로만 구분. 접힌 줄에는 제목과 서류 이름만 */
+  .cE .gd-item { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .cE .gd-item[hidden] { display: none; }
+  .cE .gd-sum { display: flex; align-items: center; gap: 16px; padding: 28px; cursor: pointer; list-style: none; border-radius: var(--r-lg); }
+  .cE .gd-sum::-webkit-details-marker { display: none; }
+  .cE .gd-sum:hover { background: var(--bg-warm); }
+  .cE .gd-item[open] .gd-sum { border-bottom: 1px solid var(--line); border-radius: var(--r-lg) var(--r-lg) 0 0; }
+  .cE .gd-sum-t { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .cE .gd-t { font-size: var(--fs-h2); font-weight: 700; line-height: 1.4; color: var(--ink); }
+  .cE .gd-b { font-size: var(--fs-option); line-height: 1.4; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cE .gd-item[open] .gd-b { display: none; }
+  .cE .gd-chev { margin-left: auto; flex: none; color: var(--ink-3); transition: transform .15s ease; }
+  .cE .gd-item[open] .gd-chev { transform: rotate(180deg); }
+
+  /* 펼친 안쪽 — 기본 필요서류 | 추가·대체 서류 두 칸, 발급처·유의사항은 한 줄 전체.
+     여백은 본문 카드(.card-pad 28)와 같은 값. 칸 사이 28 : 칸 안 10 (약 3배) */
+  .cE .gd-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; padding: 24px 28px 28px; align-items: start; }
+  .cE .gd-sec { min-width: 0; }
+  .cE .gd-sec--full { grid-column: 1 / -1; }
+  /* 칸 제목 — 네 칸이 모두 같다. 아이콘 + 본문 굵게 (제목 성격 글자는 옵션 13으로 내리지 않는다) */
+  .cE .doc-body .gd-sh { display: flex; align-items: center; gap: 6px; margin: 0 0 12px; font-size: var(--fs-body); font-weight: 700; line-height: 1.4; color: var(--ink); }
+  .cE .gd-sh .ic-svg { flex: none; }
+  .cE .doc-body .gd-val { margin: 0; font-size: var(--fs-body); line-height: 1.4; color: var(--ink); }
+  .cE .gd-ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: var(--fs-body); line-height: 1.4; color: var(--ink); }
+  .cE .gd-ul--base > li { display: flex; align-items: flex-start; gap: 8px; }
+  .cE .gd-ck { flex: none; margin-top: 2px; color: var(--brand); }
+  .cE .gd-ul--dot > li,
+  .cE .gd-ul--base .gd-li-sub { position: relative; display: block; padding-left: 12px; }
+  .cE .gd-ul--base .gd-li-sub { margin-left: 24px; }
+  .cE .gd-ul--dot > li::before,
+  .cE .gd-ul--base .gd-li-sub::before { content: ''; position: absolute; left: 2px; top: 9px; width: 3px; height: 3px; border-radius: 50%; background: var(--ink-4); }
+  /* 검색어가 걸린 자리 — 글자 색은 그대로 두고 바탕만 칠한다. 메뉴 테마색이 아니라 주조색 */
+  .cE .gd-hit { background: var(--bobi-brand-soft, #C2F3FF); color: inherit; border-radius: 3px; padding: 0 1px; }
+  /* 놓치면 안 되는 말만 — 그 밖에는 본문 색 그대로 */
+  .cE .gd-em { font-style: normal; font-weight: 700; color: var(--brand-deep); }
+  /* 보험사별 예외 — 보험사명은 라벨이지 상태가 아니다. 상자 없이 굵기와 색으로만 뗀다 */
+  .cE .gd-co { margin-right: 6px; color: var(--brand-deep); font-weight: 700; }
+  /* 유의사항만 틴트 상자 — 제목 줄은 다른 칸과 같고 내용만 상자에 담는다 */
+  .cE .gd-note { padding: 18px 20px; background: var(--bg-soft); border-radius: var(--r-sm); }
+
+  .cE .doc-body .gd-empty { margin: 0; padding: 40px 20px; text-align: center; border: 1px dashed var(--line-strong); border-radius: var(--r-md); font-size: var(--fs-body); color: var(--ink-3); }
+  .cE .doc-body .gd-empty[hidden] { display: none; }
+
+  /* 창이 좁아지면 두 칸을 한 칸으로 — 좁은 칸에 긴 문장을 밀어 넣지 않는다 */
+  @media (max-width: 1240px) {
+    .cE .gd-body { grid-template-columns: minmax(0, 1fr); }
+  }
 
   @media (max-width: 960px) {
     .cE .doc-head h1 { font-size: var(--fs-h2); }

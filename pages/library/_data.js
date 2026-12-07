@@ -1942,6 +1942,7 @@ window.LIB = {
         "id": "d2",
         "folder": "d",
         "title": "상황별 청구서류",
+        "view": "guide",
         "date": "2026.12.01",
         "views": 0,
         "isNew": true,
@@ -1953,7 +1954,7 @@ window.LIB = {
           },
           {
             "t": "h",
-            "text": "공통",
+            "text": "공통서류",
             "count": "5건",
             "tone": "navy"
           },

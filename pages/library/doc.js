@@ -86,6 +86,208 @@
     return '<div class="blk-cards">' + nav + panes + '</div>';
   }
 
+  /* ===== 상황별 가이드 — 5열 표를 상황·담보 카드로 (doc.view === 'guide') =====
+     데이터(_data.js)는 그대로 두고 보여 주는 방식만 바꾼다.
+     표 한 행 = 카드 하나. 기본 필요서류 / 추가·대체 서류 / 발급처 / 유의사항으로 나눠 담는다. */
+
+  // 줄 머리에 붙는 보험사명은 배지로 떼어낸다. 긴 이름부터 본다 (처브(라이나손보) > 처브)
+  var CO_NAMES = ['처브(라이나손보)', 'DB손보', '농협생명', '한화생명', '삼성화재', '현대해상', '신한라이프',
+    '삼성생명', '교보생명', 'KB손보', '우체국', '라이나', '메리츠', '흥국', '처브', 'AIG']
+    .sort(function (a, b) { return b.length - a.length; });
+
+  function gdCo(line) {
+    for (var i = 0; i < CO_NAMES.length; i++) {
+      var n = CO_NAMES[i];
+      if (line.indexOf(n) !== 0) continue;
+      // '처브: + 진료비세부산정내역서' 처럼 보험사명을 뗀 뒤 남는 이음표도 걷어낸다
+      var rest = line.slice(n.length).replace(/^\s*[:：]?\s*\+?\s*/, '');
+      if (rest) return { co: n, text: rest };
+    }
+    return { co: '', text: line };
+  }
+
+  function gdLines(cell) {
+    return String(cell || '').split('\n')
+      .map(function (s) { return s.trim(); })
+      .filter(Boolean)
+      .map(gdCo);
+  }
+
+  // 기본 필요서류 — ①②③ 번호와 ' + ' 로 이어 붙인 서류를 한 줄씩 끊는다.
+  // '-' 로 시작하는 줄은 바로 위 항목의 하위 항목이다
+  function gdBase(cell) {
+    var out = [];
+    String(cell || '').split('\n').forEach(function (raw) {
+      var line = raw.trim();
+      var sub = /^[-–]\s*/.test(line);
+      line = line.replace(/^[-–+]\s*/, '').replace(/^[①②③④⑤⑥⑦⑧⑨⑩]\s*/, '').trim();
+      if (!line) return;
+      if (sub) { out.push({ sub: true, text: line }); return; }
+      line.split(/\s\+\s/).forEach(function (p) {
+        p = p.trim();
+        if (p) out.push({ sub: false, text: p });
+      });
+    });
+    return out;
+  }
+
+  // 강조는 '필수' 하나만 — 기본 필요서류에서 놓치면 안 되는 말
+  function gdEm(html) { return html.replace(/필수(?:기재)?/g, '<em class="gd-em">$&</em>'); }
+
+  // 접힌 줄에 보이는 한 줄 요약 — 서류 이름만 앞에서 셋
+  function gdBrief(items) {
+    return items.filter(function (x) { return !x.sub; })
+      .map(function (x) { return x.text.split(/\s\(|\s-\s|[:：]/)[0].trim(); })
+      .filter(Boolean).slice(0, 3).join(' · ');
+  }
+
+  function gdListHTML(arr) {
+    return arr.map(function (e) {
+      return '<li>' + (e.co ? '<b class="gd-co">' + esc(e.co) + '</b>' : '') + escML(e.text) + '</li>';
+    }).join('');
+  }
+
+  // 카드 안의 칸 — 네 칸 모두 같은 제목 레벨(아이콘 + 본문 굵게)에 같은 간격
+  function gdSecHTML(icon, title, inner, full) {
+    return '<section class="gd-sec' + (full ? ' gd-sec--full' : '') + '">' +
+      '<h4 class="gd-sh"><svg class="ic-svg" width="16" height="16"><use href="#' + icon + '"/></svg>' +
+      esc(title) + '</h4>' + inner + '</section>';
+  }
+
+  function gdItemHTML(row, head, cat, open) {
+    var base = gdBase(row[1]);
+    var extra = gdLines(row[2]);
+    var issuer = String(row[3] || '').trim();
+    var notes = gdLines(row[4]);
+    // 검색은 그 행의 모든 칸을 본다 (담보 이름 포함)
+    var q = (cat + ' ' + row.join(' ')).replace(/\s+/g, ' ').toLowerCase();
+
+    var baseHTML = base.map(function (b) {
+      if (b.sub) return '<li class="gd-li-sub">' + gdEm(escML(b.text)) + '</li>';
+      return '<li><svg class="ic-svg gd-ck" width="16" height="16"><use href="#i-check-circle"/></svg>' +
+        '<span>' + gdEm(escML(b.text)) + '</span></li>';
+    }).join('');
+
+    var body =
+      gdSecHTML('i-file-text', head[1] || '기본 필요서류',
+        '<ul class="gd-ul gd-ul--base">' + baseHTML + '</ul>', !extra.length) +
+      (extra.length
+        ? gdSecHTML('i-plus', head[2] || '추가·대체 서류',
+            '<ul class="gd-ul gd-ul--dot">' + gdListHTML(extra) + '</ul>')
+        : '') +
+      (issuer
+        ? gdSecHTML('i-map-pin', head[3] || '발급처',
+            '<p class="gd-val">' + escML(issuer) + '</p>', true)
+        : '') +
+      (notes.length
+        ? gdSecHTML('i-alert', head[4] || '유의사항',
+            '<div class="gd-note"><ul class="gd-ul gd-ul--dot">' + gdListHTML(notes) + '</ul></div>', true)
+        : '');
+
+    return '<details class="gd-item" data-q="' + esc(q) + '"' + (open ? ' open' : '') + '>' +
+      '<summary class="gd-sum">' +
+        '<span class="gd-sum-t">' +
+          '<span class="gd-t">' + escML(row[0]) + '</span>' +
+          '<span class="gd-b">' + esc(gdBrief(base)) + '</span>' +
+        '</span>' +
+        '<svg class="ic-svg gd-chev" width="18" height="18"><use href="#i-chevron-down"/></svg>' +
+      '</summary>' +
+      '<div class="gd-body">' + body + '</div></details>';
+  }
+
+  function guideHTML(g) {
+    // 담보는 하나씩 고른다 ('전체' 없음). 검색은 담보와 상관없이 전체를 뒤진다
+    var pills = g.cats.map(function (c, i) {
+      return '<button type="button" class="pill' + (i === 0 ? ' on' : '') +
+        '" data-cat="' + i + '">' + esc(c.name) + '</button>';
+    }).join('');
+
+    var groups = g.cats.map(function (c, i) {
+      return '<section class="gd-group" data-cat="' + i + '"' + (i === 0 ? '' : ' hidden') + '>' +
+        '<h2 class="gd-gh">' + esc(c.name) +
+        (c.count ? '<span class="gd-gn">' + esc(c.count) + '</span>' : '') + '</h2>' +
+        c.rows.map(function (r, ri) {
+          return gdItemHTML(r, c.head, c.name, i === 0 && ri === 0);
+        }).join('') + '</section>';
+    }).join('');
+
+    // 검색바 · 필터바는 목록 화면과 같은 묶음 (styles/searchbar.css · 모바일은 바텀시트)
+    return '<div class="gd" id="gd">' +
+      '<div class="search-bar">' +
+        '<div class="sb-field">' +
+          '<span class="si-ic"><svg class="ic-svg" width="18" height="18"><use href="#i-search"/></svg></span>' +
+          '<label class="sr-only" for="gd-q">청구서류 검색</label>' +
+          '<input id="gd-q" type="search" autocomplete="off" ' +
+            'placeholder="상황·담보·서류명으로 검색 (예: 골절, 임플란트, 진단서)">' +
+        '</div>' +
+        // 담보 버튼은 모바일에서만 보인다 (데스크탑은 아래 필터바가 늘 펼쳐져 있다)
+        '<button class="filter-trigger" id="filter-trigger" type="button" ' +
+          'aria-expanded="false" aria-controls="filter-sheet" aria-label="담보 선택">' +
+          '<svg class="ic-svg" width="14" height="14"><use href="#i-filter"/></svg>' +
+          '<span id="filter-label">담보</span>' +
+          '<svg class="ic-svg" width="12" height="12"><use href="#i-chevron-down"/></svg>' +
+        '</button>' +
+      '</div>' +
+      '<div class="filter-bar" id="filter-sheet">' +
+        '<div class="filter-group"><span class="fg-l">담보</span>' +
+        '<div class="pills" id="gd-pills">' + pills + '</div></div>' +
+        '<span class="fb-count" id="gd-count"></span>' +
+      '</div>' +
+      '<div class="gd-list">' + groups + '</div>' +
+      '<p class="gd-empty" hidden>찾는 상황이 없습니다. 다른 말로 검색해 보세요.</p>' +
+      '</div>';
+  }
+
+  /* 검색어 표시 — 글자 마디(텍스트 노드)만 건드려서 안쪽 태그(배지·강조·아이콘)를 깨지 않는다 */
+  function gdClearHits(root) {
+    [].forEach.call(root.querySelectorAll('mark.gd-hit'), function (m) {
+      var p = m.parentNode;
+      p.replaceChild(document.createTextNode(m.textContent), m);
+      p.normalize();
+    });
+  }
+
+  function gdMarkHits(root, q) {
+    if (!q) return;
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var hits = [], n;
+    while ((n = walk.nextNode())) {
+      if (n.nodeValue.toLowerCase().indexOf(q) !== -1) hits.push(n);
+    }
+    hits.forEach(function (t) {
+      var s = t.nodeValue, low = s.toLowerCase();
+      var frag = document.createDocumentFragment(), i = 0, k;
+      while ((k = low.indexOf(q, i)) !== -1) {
+        if (k > i) frag.appendChild(document.createTextNode(s.slice(i, k)));
+        var m = document.createElement('mark');
+        m.className = 'gd-hit';
+        m.textContent = s.slice(k, k + q.length);
+        frag.appendChild(m);
+        i = k + q.length;
+      }
+      if (i < s.length) frag.appendChild(document.createTextNode(s.slice(i)));
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+
+  // 구분 제목 + 표 짝을 가이드 블록 하나로 모은다 (sub·note 등 나머지 블록은 그대로 둔다)
+  function toGuide(blocks) {
+    var cats = [], out = [], at = -1;
+    (blocks || []).forEach(function (b, i) {
+      if (b.t === 'h' && (blocks[i + 1] || {}).t === 'table') {
+        var tb = blocks[i + 1];
+        cats.push({ name: b.text, count: b.count, head: tb.head || [], rows: tb.rows || [] });
+        if (at < 0) { at = out.length; out.push(null); }
+        return;
+      }
+      if (b.t === 'table' && (blocks[i - 1] || {}).t === 'h') return;   // 바로 위 제목과 함께 담았다
+      out.push(b);
+    });
+    if (at < 0) return blocks;
+    out[at] = { t: 'guide', cats: cats };
+    return out;
+  }
+
   function renderBody(blocks) {
     return (blocks || []).map(function (b, bi) {
       if (b.t === 'p') return '<p>' + escML(b.text) + '</p>';
@@ -102,6 +304,7 @@
       if (b.t === 'sub') return '<p class="blk-sub">' + esc(b.text) + '</p>';
       if (b.t === 'note') return '<p class="blk-note">' + escML(b.text) + '</p>';
       if (b.t === 'cards') return cardsHTML(b, bi);
+      if (b.t === 'guide') return guideHTML(b);
       if (b.t === 'img') {
         return '<figure class="blk-fig"><img class="blk-img" src="' + esc(b.src) + '" alt="' + esc(b.caption || '') + '">' +
           (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '') + '</figure>';
@@ -222,7 +425,66 @@
   }
 
   // 게시물 본문 — 모든 게시물이 글/표/카드로 구성된 본문을 가진다
-  document.getElementById('doc-preview').innerHTML = '<div class="doc-body">' + renderBody(doc.body) + '</div>';
+  var isGuide = doc.view === 'guide';
+  document.getElementById('doc-preview').innerHTML =
+    '<div class="doc-body">' + renderBody(isGuide ? toGuide(doc.body) : doc.body) + '</div>';
+
+  // 가이드 — 담보 필터와 검색. 담보는 하나씩 보고, 검색은 담보를 넘어 전체를 뒤진다
+  var gd = document.getElementById('gd');
+  if (gd) {
+    var gdQ = document.getElementById('gd-q');
+    var gdItems = [].slice.call(gd.querySelectorAll('.gd-item'));
+    var gdGroups = [].slice.call(gd.querySelectorAll('.gd-group'));
+    var gdPills = [].slice.call(gd.querySelectorAll('#gd-pills .pill'));
+    var gdCount = document.getElementById('gd-count');
+    var gdEmpty = gd.querySelector('.gd-empty');
+    var gdList = gd.querySelector('.gd-list');
+    var gdCat = '0';
+
+    var gdApply = function () {
+      var q = (gdQ.value || '').trim().toLowerCase();
+      var hit = 0;
+      gdClearHits(gdList);
+      gdGroups.forEach(function (g) {
+        var gc = g.getAttribute('data-cat');
+        var n = 0;
+        [].forEach.call(g.querySelectorAll('.gd-item'), function (it) {
+          // 검색 중이면 담보를 가리지 않는다 — 어느 담보에서 나왔는지는 묶음 제목이 알려 준다
+          var ok = q ? it.getAttribute('data-q').indexOf(q) !== -1 : gc === gdCat;
+          it.hidden = !ok;
+          // 찾은 항목은 펼쳐 두고 검색어 자리를 칠한다 — 한 번 더 누르거나 눈으로 훑지 않게
+          if (ok) { n++; if (q) { it.open = true; gdMarkHits(it, q); } }
+        });
+        g.hidden = !n;
+        hit += n;
+      });
+      gd.classList.toggle('is-searching', !!q);
+      // 검색 중에는 고른 담보를 끈다 (지금 보는 것이 담보 하나가 아니므로)
+      gdPills.forEach(function (p) {
+        p.classList.toggle('on', !q && p.getAttribute('data-cat') === gdCat);
+      });
+      gdCount.innerHTML = '총 <b>' + hit + '건</b> 표시 중';
+      if (!q) {
+        // 검색어가 없으면 맨 위 하나만 펼친 처음 상태로 돌아간다
+        var first = gdItems.filter(function (it) { return !it.hidden; })[0];
+        gdItems.forEach(function (it) { it.open = (it === first); });
+      }
+      gdEmpty.hidden = hit > 0;
+    };
+
+    gdQ.addEventListener('input', gdApply);
+    gd.addEventListener('click', function (e) {
+      var p = e.target.closest('#gd-pills .pill');
+      if (!p) return;
+      gdCat = p.getAttribute('data-cat');
+      gdQ.value = '';            // 담보를 고르면 그 담보를 처음부터 본다
+      gdApply();
+    });
+
+    // 필터바를 지금 그려 넣었으니 모바일 바텀시트를 다시 묶는다
+    if (window.bindFilterSheet) window.bindFilterSheet();
+    gdApply();
+  }
 
   // 카드 탭 전환
   document.addEventListener('click', function (e) {

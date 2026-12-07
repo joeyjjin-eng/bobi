@@ -899,6 +899,7 @@
 
   // 필터 바텀시트 (모바일) — #filter-trigger 로 .filter-bar 를 여닫는다.
   // 치수·모양은 styles/mobile-rules.css. 둘 다 있는 페이지에서만 동작한다.
+  // 필터바를 나중에 그려 넣는 화면은 다 그린 뒤 window.bindFilterSheet() 를 한 번 더 부른다.
   function bindFilterSheet() {
     var trigger = document.getElementById('filter-trigger');
     var sheet   = document.getElementById('filter-sheet');
@@ -949,6 +950,7 @@
     sheet.addEventListener('change', function () { setTimeout(paint, 20); });
     paint();
   }
+  window.bindFilterSheet = bindFilterSheet;
 
   // ===== 기간 선택 팝오버 (공통) =====
   // 목록 화면의 [달력] 버튼. 마크업은 아래 아이디를 그대로 쓴다.
