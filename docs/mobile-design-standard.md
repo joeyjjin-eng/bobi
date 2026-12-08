@@ -40,6 +40,7 @@ PC 기준값은 `styles/tokens.css`(라이브의 `/css/bobi/tokens.css`)를 그�
 - **글자 굵기는 400 · 500 · 600 · 700 만 쓴다. 800 · 900 은 PC·모바일 모두 절대 쓰지 않는다.** 가장 굵은 강조도 700.
   - 굵은 글자 안의 `<b>`·`<strong>` 은 브라우저가 `bolder` 로 더 굵게 만든다. `styles/tokens.css` 에서 `b, strong { font-weight: 700 }` 으로 고정했다.
   - 같은 파일의 Pretendard 굵기 범위를 `100 700` 으로 묶어, 700보다 굵게 요청해도 700으로 그려진다.
+- **새로 만들거나 고치는 화면에는 13px 이하 글자를 쓰지 않는다.** 보조 글자(라벨·칩·메타·표 머리)는 14px, 본문·버튼·탭은 15px(--fs-body).
 - 한글 줄바꿈은 모바일 전역 `word-break: keep-all` (어절 단위). `overflow-wrap: anywhere / break-word` 는 쓰지 않는다 — 칸이 좁아지면 글자가 세로로 쌓인다.
 
 ### PC 대비 바뀌는 점과 근거

@@ -192,7 +192,7 @@
 /* 주요질환 상세 — 탭 */
 /* 본문 중간 탭은 밑줄형(최상단 탭과 비슷)을 쓰지 않고 보비 칩(.sort-pill) 모양을 쓴다 */
 .cE .cd-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-.cE .cd-tab { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--r-pill); font-family: inherit; font-size: var(--fs-option); font-weight: 600; line-height: 1.4; color: var(--ink-3); cursor: pointer; white-space: nowrap; transition: color .15s ease, border-color .15s ease, background-color .15s ease; -webkit-tap-highlight-color: transparent; }
+.cE .cd-tab { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 18px; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--r-pill); font-family: inherit; font-size: var(--fs-body); font-weight: 600; line-height: 1.4; color: var(--ink-3); cursor: pointer; white-space: nowrap; transition: color .15s ease, border-color .15s ease, background-color .15s ease; -webkit-tap-highlight-color: transparent; }
 .cE .cd-tab-ic { width: 18px; height: 18px; display: block; opacity: .55; transition: opacity .15s ease; }
 .cE .cd-tab.on .cd-tab-ic { opacity: 1; }
 .cE .cd-tab:hover { color: var(--ink-2); border-color: var(--ink-4); }
@@ -200,7 +200,7 @@
 .cE .cd-tab.on:hover { background: #E3F4FF; }
 .cE .cd-tab:focus { outline: none; }
 .cE .cd-tab:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-.cE .cd-tab-code { font-size: var(--fs-option); color: var(--ink-4); font-weight: 500; }
+.cE .cd-tab-code { font-size: 14px; color: var(--ink-4); font-weight: 500; }
 .cE .cd-tab.on .cd-tab-code { color: var(--brand); font-weight: 600; }
 .cE .cd-pane[hidden] { display: none; }
 
@@ -231,7 +231,7 @@
 /* 전체 진료기록 카드 — 탭 헤더 (탭 + 전체보기) */
 .cE .rec-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 12px; gap: 16px; }
 .cE .rec-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.cE .rec-tab { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--r-pill); font-family: inherit; font-size: var(--fs-option); font-weight: 600; line-height: 1.4; color: var(--ink-3); cursor: pointer; white-space: nowrap; transition: color .15s ease, border-color .15s ease, background-color .15s ease; -webkit-tap-highlight-color: transparent; }
+.cE .rec-tab { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--r-pill); font-family: inherit; font-size: var(--fs-body); font-weight: 600; line-height: 1.4; color: var(--ink-3); cursor: pointer; white-space: nowrap; transition: color .15s ease, border-color .15s ease, background-color .15s ease; -webkit-tap-highlight-color: transparent; }
 .cE .rec-tab:hover { color: var(--ink-2); border-color: var(--ink-4); }
 .cE .rec-tab.on { background: var(--brand-pale); border-color: var(--brand); color: var(--brand-deep); font-weight: 700; }
 .cE .rec-tab.on:hover { background: #E3F4FF; }
@@ -517,7 +517,7 @@
   .cE .rec-head { flex-wrap: wrap; gap: 8px; }
   .cE .rec-tabs { overflow-x: auto; flex-wrap: nowrap; max-width: 100%; gap: 6px; scrollbar-width: none; }
   .cE .rec-tabs::-webkit-scrollbar { display: none; }
-  .cE .rec-tab { flex: none; height: 36px; padding: 0 13px; }
+  .cE .rec-tab { flex: none; height: 38px; padding: 0 14px; font-size: 14px; }
   .cE .rec-head .more { padding-bottom: 0; font-size: var(--fs-option); }
 
   /* 테이블 — 가로 스크롤 */

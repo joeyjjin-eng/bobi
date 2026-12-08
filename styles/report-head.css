@@ -128,7 +128,7 @@ html, body { margin: 0; }
 
 /* ===== 운영에서 옮긴 화면이 쓰는 작은 부품 — 저장소 규칙으로 ===== */
 .cE .uc-chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.cE .uc-chip { padding: 9px 18px; border-radius: var(--r-pill); font-size: var(--fs-option); font-weight: 700; background: #fff; color: var(--ink-2); border: 1px solid var(--line-strong); cursor: pointer; font-family: inherit; text-decoration: none; }
+.cE .uc-chip { padding: 9px 18px; border-radius: var(--r-pill); font-size: 14px; font-weight: 700; background: #fff; color: var(--ink-2); border: 1px solid var(--line-strong); cursor: pointer; font-family: inherit; text-decoration: none; }
 .cE .uc-chip:hover:not(.on) { background: var(--bg-soft); color: var(--ink); }
 .cE .uc-chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .cE .cd-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
