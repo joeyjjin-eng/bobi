@@ -15,6 +15,14 @@
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .sc-wrap{ max-width:1100px; }
   .sc-meta{ font-size:var(--fs-option); color:var(--ink-3); margin:4px 0 16px; line-height:1.6; }
+  /* 알릴의무 텍스트 버튼 — 건강체 본문 안, '자료:' 줄 오른쪽 */
+  .hc-tools{ display:flex; align-items:center; justify-content:space-between; gap:16px; margin:4px 0 16px; }
+  .hc-tools .sc-meta{ margin:0; }
+  .hc-tools .hc-copy-btn{ flex:none; }
+  @media (max-width: 960px){
+    .hc-tools{ flex-direction:column; align-items:stretch; gap:12px; }
+    .hc-tools .hc-copy-btn{ justify-content:center; width:100%; box-sizing:border-box; }
+  }
   .sc-meta .warn{ color:#B07816; font-weight:700; }
   .sc-all{ display:flex; align-items:center; gap:14px; padding:16px 20px; border-radius:var(--r-md, 12px); margin-bottom:18px; border:1px solid; }
   .sc-all .ic{ flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; }
@@ -139,11 +147,13 @@
   <div id="gnb-host"></div>
   <main class="emain">
     <div class="rh-host" data-tab="precheck" data-sub="healthcheck"></div>
-    <button class="disclosure-btn" type="button" id="hc-copy" data-rh-action><svg class="ic-svg" width="16" height="16"><use href="#i-copy"></use></svg> 알릴의무 텍스트</button>
 <script src="../../components/report-head.js"></script>
 <div class="sc-wrap">
+    <div class="hc-tools">
     <div class="sc-meta">
         자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원) · 기준일 2026.12.04            </div>
+        <button class="disclosure-btn hc-copy-btn" type="button" id="hc-copy"><svg class="ic-svg" width="16" height="16"><use href="#i-copy"></use></svg> 알릴의무 텍스트</button>
+    </div>
         <div class="sc-q">
         <div class="sc-q-head">
             <span class="sc-q-no">1</span>
