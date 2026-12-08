@@ -141,13 +141,11 @@
     .cpm-text{ min-height:200px; max-height:50vh; }
     .cpm-btn{ flex:1; justify-content:center; }
   }
-  /* 알릴의무 질문 분류 탭 */
-  .hc-qtabs{ display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:8px; margin:0 0 20px; }
-  .hc-qtabs button{ height:44px; padding:0 8px; border:0; border-radius:10px; background:var(--bg-soft); color:var(--ink-2); font-family:inherit; font-size:var(--fs-option); font-weight:500; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:background .15s, color .15s; }
-  .hc-qtabs button:hover{ background:#E9EEF3; color:var(--ink); }
-  .hc-qtabs button.on{ background:var(--ink); color:#fff; font-weight:700; }
-  .hc-qtabs button:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
-  @media (max-width:960px){ .hc-qtabs{ display:flex; gap:6px; margin:0 -16px 16px; padding:0 16px; overflow-x:auto; scrollbar-width:none; } .hc-qtabs::-webkit-scrollbar{ display:none; } .hc-qtabs button{ flex:none; height:40px; padding:0 14px; overflow:visible; } }
+  /* 알릴의무 질문 분류 탭 — 레포 공용 .cd-tabs 사용, 간격만 조정 */
+  .cE .cd-tabs.hc-qtabs{ margin:0 0 20px; }
+  .cE .hc-qtabs .cd-tab{ padding:10px 20px; white-space:nowrap; }
+  .cE .hc-qtabs .cd-tab-code{ font-weight:500; }
+  @media (max-width:960px){ .cE .cd-tabs.hc-qtabs{ margin:0 0 16px; } .cE .hc-qtabs .cd-tab{ padding:12px 12px; } }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
 <link rel="stylesheet" href="../../styles/mobile-rules.css" />
@@ -169,7 +167,7 @@
         자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원) · 기준일 2026.12.04            </div>
         <button class="disclosure-btn hc-copy-btn" type="button" id="hc-copy"><svg class="ic-svg" width="16" height="16"><use href="#i-copy"></use></svg> 알릴의무 텍스트</button>
     </div>
-    <div class="hc-qtabs" role="tablist" aria-label="알릴의무 질문"><button type="button" role="tab" id="hcq-t0" aria-controls="hcq-p0" aria-selected="true" class="on">3개월 내 진료</button><button type="button" role="tab" id="hcq-t1" aria-controls="hcq-p1" aria-selected="false">3개월 내 상시 복용</button><button type="button" role="tab" id="hcq-t2" aria-controls="hcq-p2" aria-selected="false">1년 내 추가검사</button><button type="button" role="tab" id="hcq-t3" aria-controls="hcq-p3" aria-selected="false">5년 내 입원·수술·투약</button><button type="button" role="tab" id="hcq-t4" aria-controls="hcq-p4" aria-selected="false">5년 내 11대 질병</button></div>
+    <div class="cd-tabs hc-qtabs" role="tablist" aria-label="알릴의무 질문"><button type="button" class="cd-tab on" role="tab" id="hcq-t0" aria-controls="hcq-p0" aria-selected="true">3개월 내 진료<span class="cd-tab-code">21건</span></button><button type="button" class="cd-tab" role="tab" id="hcq-t1" aria-controls="hcq-p1" aria-selected="false">3개월 내 상시 복용<span class="cd-tab-code">3종류</span></button><button type="button" class="cd-tab" role="tab" id="hcq-t2" aria-controls="hcq-p2" aria-selected="false">1년 내 추가검사<span class="cd-tab-code">1건</span></button><button type="button" class="cd-tab" role="tab" id="hcq-t3" aria-controls="hcq-p3" aria-selected="false">5년 내 입원·수술·투약<span class="cd-tab-code">79건</span></button><button type="button" class="cd-tab" role="tab" id="hcq-t4" aria-controls="hcq-p4" aria-selected="false">5년 내 11대 질병<span class="cd-tab-code">1종류</span></button></div>
     <div class="hc-qpanel" role="tabpanel" id="hcq-p0" aria-labelledby="hcq-t0">
         <div class="sc-q">
         <div class="sc-q-head">
