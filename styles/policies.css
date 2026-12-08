@@ -86,38 +86,8 @@ html, body { margin: 0; background: var(--white); }
   .policy-subject { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; }
   .policy-thumb { width: 112px; height: 68px; }
 }
-@media (max-width: 960px) {
-  .layout { min-width: 0; }
-  .policy-title-row, .policy-tabs-row { width: calc(100% + 32px) !important; margin-left: -16px; margin-right: -16px; }
-  .policy-title-inner, .policy-tabs { padding-left: 16px; padding-right: 16px; }
-  .policy-content { padding-top: 32px; }
+/* 모바일(≤960) 치수는 styles/mobile-rules.css 7번 — 보험인사이트 묶음에서 한 번에 둔다 */
 
-  /* 필터는 공용 바텀시트로 올라온다 — 모양·치수는 styles/mobile-rules.css
-     (.filter-bar#filter-sheet + .filter-trigger, 동작은 components/layout.js) */
-  .policy-table-head { display: none; }
-  .policy-row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px 20px; padding: 18px; }
-  .policy-subject { grid-column: 1 / -1; }
-  .policy-kind-cell, .policy-org-cell, .policy-state-cell { display: inline-flex; align-items: center; }
-  .policy-org-cell { display: none; }
-  .policy-modal { padding: 0; }
-  .policy-modal-sheet { max-width: none; height: 100%; border-radius: 0; }
-  .policy-modal-scroll { height: 100%; max-height: none; }
-  .policy-modal-body { padding: 32px 20px 24px; }
-  .policy-modal-foot { padding: 0 20px 24px; }
-}
-@media (max-width: 640px) {
-  .policy-heading-icon { width: 38px; height: 38px; border-radius: var(--r-sm); }
-  .policy-intro h2 { font-size: var(--fs-h1); }
-  .policy-heading p { display: none; }
-  .policy-tabs { gap: 20px; }
-  .policy-intro { align-items: flex-start; }
-  .policy-total strong { font-size: var(--fs-h1); }
-  .policy-filter { grid-template-columns: minmax(0, 1fr); }
-  .policy-org, .archive-check { grid-column: auto; }
-  .policy-subject { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
-  .policy-thumb { width: 96px; height: 64px; }
-  .policy-row p { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }

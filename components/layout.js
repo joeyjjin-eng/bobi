@@ -19,7 +19,7 @@
      <script>injectShell('report');</script>
    </body>
 
-   active 키: 'search' | 'home' | 'customer' | 'report' | 'unclaimed' | 'coverage' | 'claim' | 'jjaepity' | 'consult' | 'library' | 'news' | 'notice' | 'faq' | 'counsel' | 'planner' | 'log-send' | 'log-api' | 'log-pay' | 'log-delete' | 'log-excel' | 'log-usage' | 'mypage'
+   active 키: 'home' | 'customer' | 'report' | 'unclaimed' | 'coverage' | 'claim' | 'jjaepity' | 'consult' | 'library' | 'news' | 'notice' | 'planner' | 'mypage'
    ============================================================ */
 (function () {
   // 스크립트가 로드된 경로에서 프로젝트 루트의 상대경로 추출
@@ -46,46 +46,103 @@
   // 보험금청구만 잔여 소진 후 건당 500원 추가결제 가능
   var CLAIM_EXTRA_PRICE = 500;
 
-  // ===== 데모 계정 (버전 스위처용) =====
-  // 운영 사이트(weplatbobi.kr)와 맞춘 3가지 버전.
-  //   admin — 최고관리자. 운영 화면 전체(설계사관리 · 로그 메뉴 포함)를 본다. FREE 플랜이지만 사용량 무제한.
-  //   basic — BASIC 플랜 설계사 (정기결제 · 사용 이력 있음)
-  //   pro   — PRO 플랜 설계사 (정기결제 · 7일 경과)
+  // ===== 데모 에이전트 (플랜 스위처용) =====
   // billing   — 현재 결제 상태 (약관 제6조 해지 판정용)
   // usedSince — 해당 결제 이후 기능별 사용 건수 (약관 제5조 1항 미사용 판정용)
   // payments  — 결제 내역. kind: plan=요금제 · extra=추가 이용권(약관 제2조 5호)
+  //
+  // 결제 방식은 정기결제와 일반결제 둘뿐이다(약관 제2조 3·4호). 이용기간은 모두 1개월.
+  //            | 취소 가능 | 취소 불가
+  //   정기결제  | 최신규    | 김미래 (사용 이력) · 이보험 (7일 경과)
+  //   일반결제  | 정미연    | 윤상호 (7일 경과) · 박만료 (만료)
   var AGENTS = [
-    { id: 'admin', label: '최고관리자', name: '최고관리자', initial: '최', org: '메가', role: '본부장', plan: 'free',
-      isAdmin: true, unlimited: true,
-      remaining: { report: 0, unclaimed: 0, jjaepity: 0, claim: 0 },
-      usage30: { report: 0, unclaimed: 0, jjaepity: 0 },
+    // FREE — 결제 자체가 없음
+    { id: 'hong',  name: '홍길동', initial: '홍', org: '메가미래라이프', role: 'FC',   plan: 'free',
+      remaining: { report: 0,  unclaimed: 6,  jjaepity: 0,  claim: 0  },
+      usage30: { report: 10, unclaimed: 4,  jjaepity: 0 },
       payment: null,
       billing: null, usedSince: null, payments: [] },
 
-    { id: 'basic', label: '베이직', name: '김미래', initial: '김', org: '삼성생명', role: '팀장', plan: 'basic',
+    // 정기결제 · 취소 가능 — 결제 2일 경과 + 사용 0건 → 해지 O / 취소 O
+    { id: 'choi',  name: '최신규', initial: '최', org: '교보생명',       role: 'FC',   plan: 'basic',
+      remaining: { report: 50, unclaimed: 50, jjaepity: 20, claim: 10 },
+      usage30: { report: 0,  unclaimed: 0,  jjaepity: 0 },
+      payment: { type: 'card' },
+      billing: { paymentKey: 'tgen_20260809_bobi_choi_0001', method: 'auto', paidAt: '2026-08-09', periodEnd: '2026-09-08', amount: 5900 },
+      usedSince: { report: 0, unclaimed: 0, jjaepity: 0, claim: 0 },
+      payments: [ { date: '2026-08-09', kind: 'plan', amount: 5900, status: 'paid' } ] },
+
+    // 정기결제 · 취소 불가(사용 이력) — 해지 O / 취소 X
+    { id: 'kim',   name: '김미래', initial: '김', org: '삼성생명',       role: '팀장', plan: 'basic',
       remaining: { report: 8,  unclaimed: 35, jjaepity: 3,  claim: 5  },
       usage30: { report: 42, unclaimed: 15, jjaepity: 17 },
       payment: { type: 'card' },
-      billing: { paymentKey: 'tgen_20261128_bobi_kim_0007', method: 'auto', paidAt: '2026-11-28', periodEnd: '2026-12-27', amount: 5900 },
+      billing: { paymentKey: 'tgen_20260805_bobi_kim_0007', method: 'auto', paidAt: '2026-08-05', periodEnd: '2026-09-04', amount: 5900 },
       usedSince: { report: 9, unclaimed: 3, jjaepity: 4, claim: 1 },
       payments: [
-        { date: '2026-11-28', kind: 'plan',  amount: 5900, status: 'paid' },
-        { date: '2026-11-20', kind: 'extra', amount: 500,  status: 'paid' },
-        { date: '2026-10-28', kind: 'plan',  amount: 5900, status: 'paid' },
-        { date: '2026-09-28', kind: 'plan',  amount: 5900, status: 'paid' }
+        { date: '2026-08-05', kind: 'plan',  amount: 5900, status: 'paid' },
+        { date: '2026-07-28', kind: 'extra', amount: 500,  status: 'paid' },
+        { date: '2026-07-05', kind: 'plan',  amount: 5900, status: 'paid' },
+        { date: '2026-06-05', kind: 'plan',  amount: 5900, status: 'paid' },
+        { date: '2026-05-05', kind: 'plan',  amount: 5900, status: 'refund' },
+        { date: '2026-04-05', kind: 'plan',  amount: 5900, status: 'paid' }
       ] },
 
-    { id: 'pro', label: '프로', name: '이보험', initial: '이', org: '한화생명', role: '지점장', plan: 'pro',
+    // 정기결제 · 취소 불가(7일 경과) · PRO — 해지 O / 취소 X
+    { id: 'lee',   name: '이보험', initial: '이', org: '한화생명',       role: '지점장', plan: 'pro',
       remaining: { report: 12, unclaimed: 60, jjaepity: 40, claim: 15 },
       usage30: { report: 88, unclaimed: 40, jjaepity: 20 },
       payment: { type: 'card' },
-      billing: { paymentKey: 'tgen_20261115_bobi_lee_0003', method: 'auto', paidAt: '2026-11-15', periodEnd: '2026-12-14', amount: 14900 },
+      billing: { paymentKey: 'tgen_20260722_bobi_lee_0003', method: 'auto', paidAt: '2026-07-22', periodEnd: '2026-08-21', amount: 14900 },
       usedSince: { report: 31, unclaimed: 12, jjaepity: 8, claim: 3 },
       payments: [
-        { date: '2026-11-15', kind: 'plan',  amount: 14900, status: 'paid' },
-        { date: '2026-11-02', kind: 'extra', amount: 500,   status: 'paid' },
-        { date: '2026-10-15', kind: 'plan',  amount: 14900, status: 'paid' }
-      ] }
+        { date: '2026-07-22', kind: 'plan',  amount: 14900, status: 'paid' },
+        { date: '2026-07-19', kind: 'extra', amount: 500,   status: 'paid' },
+        { date: '2026-06-22', kind: 'plan',  amount: 14900, status: 'paid' }
+      ] },
+
+    // 일반결제 · 취소 가능 — 해지 대상 없음 → 해지 X / 취소 O
+    { id: 'jung',  name: '정미연', initial: '정', org: '미래에셋생명',   role: 'FC',   plan: 'basic',
+      remaining: { report: 50, unclaimed: 50, jjaepity: 20, claim: 10 },
+      usage30: { report: 0,  unclaimed: 0,  jjaepity: 0 },
+      payment: { type: 'virtual' },
+      billing: { paymentKey: 'tgen_20260808_bobi_jung_0001', method: 'once', paidAt: '2026-08-08', periodEnd: '2026-09-07', amount: 5900,
+                 deposit: { status: 'DONE', at: '2026-08-08' } },
+      usedSince: { report: 0, unclaimed: 0, jjaepity: 0, claim: 0 },
+      payments: [ { date: '2026-08-08', kind: 'plan', amount: 5900, status: 'paid' } ] },
+
+    // 일반결제 · 취소 불가(7일 경과) · PRO — 해지 X / 취소 X
+    { id: 'yoon',  name: '윤상호', initial: '윤', org: '신한라이프',     role: '지점장', plan: 'pro',
+      remaining: { report: 64, unclaimed: 80, jjaepity: 45, claim: 22 },
+      usage30: { report: 36, unclaimed: 20, jjaepity: 15 },
+      payment: { type: 'transfer' },
+      billing: { paymentKey: 'tgen_20260727_bobi_yoon_0002', method: 'once', paidAt: '2026-07-27', periodEnd: '2026-08-26', amount: 14900 },
+      usedSince: { report: 36, unclaimed: 20, jjaepity: 15, claim: 8 },
+      payments: [
+        { date: '2026-07-27', kind: 'plan',  amount: 14900, status: 'paid' },
+        { date: '2026-08-03', kind: 'extra', amount: 500,   status: 'paid' }
+      ] },
+
+    // 일반결제(가상계좌) · 입금 대기 — 발급만 받고 미입금. 아직 이용 권한이 없다(약관 제3조 6항)
+    { id: 'oh',    name: '오대기', initial: '오', org: '흥국생명',       role: 'FC',   plan: 'basic',
+      remaining: { report: 0,  unclaimed: 0,  jjaepity: 0,  claim: 0  },
+      usage30: { report: 0,  unclaimed: 0,  jjaepity: 0 },
+      payment: { type: 'virtual' },
+      billing: { paymentKey: 'tgen_20260810_bobi_oh_0001', method: 'once', paidAt: '2026-08-10', periodEnd: '2026-09-09', amount: 5900,
+                 deposit: { status: 'WAITING', dueDate: '2026-08-12T23:59', bank: '국민은행', accountNumber: '123456-78-901234' } },
+      usedSince: { report: 0, unclaimed: 0, jjaepity: 0, claim: 0 },
+      payments: [ { date: '2026-08-10', kind: 'plan', amount: 5900, status: 'ready' } ] },
+
+    // 일반결제 · 만료 — 해지 X / 취소 X
+    { id: 'park',  name: '박만료', initial: '박', org: 'DB손해보험',     role: 'FC',   plan: 'basic', expired: true,
+      remaining: { report: 0,  unclaimed: 0,  jjaepity: 0,  claim: 0  },
+      usage30: { report: 0,  unclaimed: 0,  jjaepity: 0 },
+      payment: { type: 'virtual' },
+      expiredAt: '2026-06-05',
+      billing: { paymentKey: 'tgen_20260506_bobi_park_0001', method: 'once', paidAt: '2026-05-06', periodEnd: '2026-06-05', amount: 5900,
+                 deposit: { status: 'DONE', at: '2026-05-06' } },
+      usedSince: { report: 12, unclaimed: 5, jjaepity: 2, claim: 0 },
+      payments: [ { date: '2026-05-06', kind: 'plan', amount: 5900, status: 'paid' } ] }
   ];
 
   var FEATURE_LABEL = {
@@ -96,14 +153,12 @@
   };
 
   function getCurrentAgent() {
-    var id = 'admin';
-    try { id = localStorage.getItem('bobi-agent-id') || 'admin'; } catch (e) {}
+    var id = 'hong';
+    try { id = localStorage.getItem('bobi-agent-id') || 'hong'; } catch (e) {}
     for (var i = 0; i < AGENTS.length; i++) if (AGENTS[i].id === id) return AGENTS[i];
     return AGENTS[0];
   }
   window.getCurrentAgent = getCurrentAgent;
-  window.isAdmin = function () { return !!getCurrentAgent().isAdmin; };
-  window.isUnlimited = function () { return !!getCurrentAgent().unlimited; };
   window.getPlans = function () { return PLANS; };
   window.getAgents = function () { return AGENTS; };
   window.getFeatureLabel = function (f) { return FEATURE_LABEL[f] || f; };
@@ -154,8 +209,6 @@
     var agent = getCurrentAgent();
     var plan = getEffectivePlan(agent);
     var limit = plan.limits[feature] || 0;
-    // 관리자 계정 — 한도 없음
-    if (agent.unlimited) return { remaining: Infinity, limit: Infinity, unlimited: true, plan: plan };
     // 만료된 플랜은 잔여 0으로 처리
     if (agent.expired) return { remaining: 0, limit: limit, plan: plan };
     var raw = (agent.remaining && typeof agent.remaining[feature] === 'number') ? agent.remaining[feature] : 0;
@@ -174,7 +227,7 @@
   // ===== 결제 · 구독 =====
   // 약관 제1항(미사용 7일 내 전액환불) · 제4항(정기결제 해지) 자동 판정.
   // 그 밖의 환불은 제9항에 따라 고객센터 접수.
-  var TODAY = new Date('2026-12-04');          // 데모 기준일
+  var TODAY = new Date('2026-08-11');          // 데모 기준일
   var REFUND_WINDOW_DAYS = 7;                  // 약관 제1항 환불 가능 기간
   var SUPPORT = { tel: '1644-0161', email: 'cs@weplat.co.kr', hours: '평일 09:00–18:00' };
   var BILLING_LABEL = { auto: '정기결제', once: '일반결제' };   // 약관 제2조 3·4호
@@ -412,76 +465,12 @@
     + '<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>'
     + '<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9.5" r="1.7"/><path d="M4 17l5-5 3.5 3.5L17 11l3.5 3.5"/></symbol>';
 
-  // ===== 메뉴 목록 (데스크탑 GNB · 모바일 드로어 공통) =====
-  // 운영 사이트(weplatbobi.kr) 메뉴 순서와 같다. 설계사관리 · 로그는 관리자 계정에만 보인다.
-  var LOG_MENU = [
-    { key: 'log-send',   href: 'pages/admin/logs/send.html',   icon: 'i-send',        label: '발송 로그' },
-    { key: 'log-api',    href: 'pages/admin/logs/api.html',    icon: 'i-alert',       label: '조회 로그' },
-    { key: 'log-pay',    href: 'pages/admin/logs/pay.html',    icon: 'i-won',         label: '결제·해지 내역' },
-    { key: 'log-delete', href: 'pages/admin/logs/delete.html', icon: 'i-trash',       label: '삭제 로그' },
-    { key: 'log-excel',  href: 'pages/admin/logs/excel.html',  icon: 'i-download',    label: '엑셀 받기 기록' },
-    { key: 'log-usage',  href: 'pages/admin/logs/usage.html',  icon: 'i-trending-up', label: '사용 현황' }
-  ];
-  window.getLogMenu = function () { return LOG_MENU.slice(); };
-
-  function navListHTML(active, mode) {
-    var tagCls = mode === 'desk' ? 'beta-tag' : 'm-drawer-beta';
-    var dotCls = mode === 'desk' ? 'badge' : 'm-drawer-badge';
-    function item(key, href, icon, label, extra) {
+  // ===== GNB 템플릿 (데스크탑) =====
+  function gnbHTML(active) {
+    function navItem(key, href, icon, label, extra) {
       var cls = (active === key) ? ' class="on"' : '';
       return '<a' + cls + ' href="' + href + '"><svg class="ic-svg" width="19" height="19"><use href="#' + icon + '"/></svg>' + label + (extra || '') + '</a>';
     }
-    var tag = function (t) { return '<span class="' + tagCls + '">' + t + '</span>'; };
-    var admin = getCurrentAgent().isAdmin;
-    var html = ''
-      + item('search',    BASE + 'pages/search/index.html',     'i-search',       '통합검색')
-      + item('home',      BASE + 'home.html',                   'i-home',         '홈')
-      + item('customer',  BASE + 'pages/customer/list.html',    'i-users',        '내고객')
-      + item('report',    BASE + 'pages/report/history.html',   'i-file-text',    '진료기록 리포트')
-      + item('unclaimed', BASE + 'pages/unclaimed/history.html','i-search-check', '미청구보험금', tag('BETA'))
-      + item('coverage',  BASE + 'pages/coverage/history.html', 'i-shield',       '보장분석')
-      + item('claim',     BASE + 'pages/claim/list.html',       'i-won',          '보험금청구')
-      + item('jjaepity',  BASE + 'pages/jjaepity/index.html',   'i-wing',         '째피티', '<span class="' + dotCls + '"></span>')
-      + item('consult',   BASE + 'pages/consult/index.html',    'i-trending-up',  '재무상담')
-      + item('library',   BASE + 'pages/library/index.html',    'i-folder',       '자료실', tag('NEW'))
-      + item('news',      BASE + 'pages/news/index.html',       'i-newspaper',    '보험인사이트', tag('NEW'))
-      + item('notice',    BASE + 'pages/notice/list.html',      'i-bell',         '공지사항')
-      + item('faq',       BASE + 'pages/counsel/faq.html',      'i-help-circle',  '자주 묻는 질문')
-      + item('counsel',   BASE + 'pages/counsel/list.html',     'i-message',      '문의하기');
-    if (admin) {
-      html += item('planner', BASE + 'pages/admin/planner/list.html', 'i-user-2', '설계사관리');
-      var inLog = String(active || '').indexOf('log-') === 0;
-      html += ''
-        + '<details class="enav-grp"' + (inLog ? ' open' : '') + '>'
-        +   '<summary' + (inLog ? ' class="has-on"' : '') + '><svg class="ic-svg" width="19" height="19"><use href="#i-layers"/></svg>로그'
-        +     '<svg class="ic-svg enav-caret" width="15" height="15"><use href="#i-chevron-down"/></svg></summary>'
-        +   '<div class="enav-sub">'
-        +     LOG_MENU.map(function (m) {
-                return '<a' + (active === m.key ? ' class="on"' : '') + ' href="' + BASE + m.href + '">'
-                  + '<svg class="ic-svg" width="16" height="16"><use href="#' + m.icon + '"/></svg>' + m.label + '</a>';
-              }).join('')
-        +   '</div>'
-        + '</details>';
-    }
-    return html;
-  }
-
-  // 로그 펼침 메뉴 — 메뉴 항목과 같은 모양
-  var NAV_GROUP_CSS = ''
-    + '.enav-grp > summary { display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-radius: 12px; color: var(--ink-2); font-size: var(--fs-body); font-weight: 600; cursor: pointer; list-style: none; user-select: none; }'
-    + '.enav-grp > summary::-webkit-details-marker { display: none; }'
-    + '.enav-grp > summary:hover { background: var(--bg-soft); color: var(--ink); }'
-    + '.enav-grp > summary.has-on { color: var(--brand-deep); font-weight: 700; }'
-    + '.enav-grp .enav-caret { margin-left: auto; transition: transform .15s ease; }'
-    + '.enav-grp[open] .enav-caret { transform: rotate(180deg); }'
-    + '.enav-grp .enav-sub { display: flex; flex-direction: column; gap: 2px; margin: 2px 0 4px; }'
-    + '.enav-grp .enav-sub a { padding: 8px 14px 8px 30px !important; font-size: var(--fs-label) !important; }'
-    + '.m-drawer-list .enav-grp > summary { padding: 12px 14px; }'
-    // 메뉴가 길어져도 사이드바 안 블록이 줄어들지 않게 — 넘치면 사이드바 자체가 스크롤된다
-    + '.cE .eside > * { flex-shrink: 0; }';
-
-  // ===== GNB 템플릿 (데스크탑) =====
-  function gnbHTML(active) {
     var agent = getCurrentAgent();
     var plan = getEffectivePlan(agent);
     return ''
@@ -498,31 +487,71 @@
       +     '<div class="plan"><span class="k">현재 플랜</span><a class="v" href="' + BASE + 'pages/plan/index.html" style="text-decoration:none;">' + plan.label + ' ›</a></div>'
       +     '<a class="mybtn' + (active === 'mypage' ? ' on' : '') + '" href="' + BASE + 'pages/mypage/index.html">마이페이지</a>'
       +   '</div>'
-      +   '<nav class="enav">' + navListHTML(active, 'desk') + '</nav>'
-      +   devSwitcherHTML(agent)
+      +   '<nav class="enav">'
+      +     navItem('home',     BASE + 'home.html',                  'i-home',         '홈')
+      +     navItem('customer', BASE + 'pages/customer/list.html',      'i-users',        '내고객')
+      +     navItem('report',   BASE + 'pages/report/history.html',     'i-file-text',    '진료기록 리포트')
+      +     navItem('unclaimed', BASE + 'pages/unclaimed/history.html', 'i-search-check', '미청구보험금', '<span class="beta-tag">BETA</span>')
+      +     navItem('coverage', BASE + 'pages/coverage/history.html',   'i-shield',       '보장분석')
+      +     navItem('claim',    BASE + 'pages/claim/list.html',         'i-won',          '보험금청구')
+      +     navItem('jjaepity', BASE + 'pages/jjaepity/index.html',     'i-wing',         '째피티', '<span class="badge"></span>')
+      +     navItem('consult',  BASE + 'pages/consult/index.html',      'i-trending-up',  '재무상담')
+      +     navItem('library',  BASE + 'pages/library/index.html',      'i-folder',       '자료실', '<span class="beta-tag">NEW</span>')
+      +     navItem('news',     BASE + 'pages/news/index.html',        'i-newspaper',    '보험인사이트', '<span class="beta-tag">NEW</span>')
+      +     navItem('notice',   '#',                                    'i-bell',         '공지사항')
+      +     navItem('planner',  BASE + 'pages/admin/planner/list.html', 'i-user-2',       '설계사관리')
+      +   '</nav>'
+      +   devSwitcherHTML(agent, plan)
       +   '<div class="logout"><svg class="ic-svg" width="17" height="17"><use href="#i-log-out"/></svg> 로그아웃</div>'
       + '</aside>';
   }
 
-  // ===== [DEV] 버전 스위처 — 최고관리자 · 베이직 · 프로 =====
-  function devSwitcherHTML(agent) {
+  // ===== [DEV] 로그인 설계사 + 플랜 스위처 =====
+  // 스위처 옵션에 붙일 결제 상황 (결제방식 · 취소 가능 여부)
+  function agentSituation(a) {
+    if (!a.billing) return 'FREE';
+    var abbr = { auto: '정기결제', once: '일반결제' }[a.billing.method];
+    if (a.billing.deposit && a.billing.deposit.status === 'WAITING') return abbr + ' · 입금대기';
+    if (a.expired) return abbr + ' · 만료';
+    var used = 0;
+    ['report', 'unclaimed', 'jjaepity', 'claim'].forEach(function (f) {
+      used += (a.usedSince && a.usedSince[f]) || 0;
+    });
+    if (dayDiff(new Date(a.billing.paidAt), TODAY) > REFUND_WINDOW_DAYS) return abbr + ' · 기한경과';
+    return abbr + (used > 0 ? ' · 사용이력' : ' · 환불가능');
+  }
+
+  function devSwitcherHTML(agent, plan) {
     var opts = AGENTS.map(function (a) {
       var sel = (a.id === agent.id) ? ' selected' : '';
-      return '<option value="' + a.id + '"' + sel + '>' + a.label + '</option>';
+      return '<option value="' + a.id + '"' + sel + '>' + a.name + ' · ' + agentSituation(a) + '</option>';
+    }).join('');
+    var planOpts = Object.keys(PLANS).map(function (k) {
+      var sel = (plan.key === k) ? ' selected' : '';
+      return '<option value="' + k + '"' + sel + '>' + PLANS[k].label + '</option>';
     }).join('');
     return ''
       + '<div class="dev-switch" aria-label="개발자 도구">'
       +   '<div class="dev-switch-title">🛠 임시 스위처</div>'
       +   '<label class="dev-switch-row">'
-      +     '<span>버전</span>'
+      +     '<span>설계사</span>'
       +     '<select class="dev-switch-sel" data-role="agent">' + opts + '</select>'
+      +   '</label>'
+      +   '<label class="dev-switch-row">'
+      +     '<span>플랜</span>'
+      +     '<select class="dev-switch-sel" data-role="plan">' + planOpts + '</select>'
       +   '</label>'
       + '</div>';
   }
 
   // ===== 모바일 상단 헤더 + 드로어 (하단 탭바 제거) =====
   function mobileShellHTML(active) {
+    function drawerItem(key, href, icon, label, extra) {
+      var cls = (active === key) ? ' class="on"' : '';
+      return '<a' + cls + ' href="' + href + '"><svg class="ic-svg" width="19" height="19"><use href="#' + icon + '"/></svg>' + label + (extra || '') + '</a>';
+    }
     var agent = getCurrentAgent();
+    var plan = getEffectivePlan(agent);
     return ''
       + '<header class="m-topbar">'
       +   '<button class="m-ham" type="button" aria-label="메뉴 열기"><svg class="ic-svg" width="22" height="22"><use href="#i-menu"/></svg></button>'
@@ -536,8 +565,21 @@
       +       '<button class="m-drawer-close" type="button" aria-label="닫기"><svg class="ic-svg" width="18" height="18"><use href="#i-x"/></svg></button>'
       +     '</div>'
       +     '<a class="m-drawer-mybtn' + (active === 'mypage' ? ' on' : '') + '" href="' + BASE + 'pages/mypage/index.html">마이페이지</a>'
-      +     '<div class="m-drawer-list">' + navListHTML(active, 'mobile') + '</div>'
-      +     devSwitcherHTML(agent)
+      +     '<div class="m-drawer-list">'
+      +       drawerItem('home',     BASE + 'home.html',                    'i-home',         '홈')
+      +       drawerItem('customer', BASE + 'pages/customer/list.html',     'i-users',        '내고객')
+      +       drawerItem('report',    BASE + 'pages/report/history.html',    'i-file-text',    '진료기록 리포트')
+      +       drawerItem('unclaimed', BASE + 'pages/unclaimed/history.html', 'i-search-check', '미청구보험금', '<span class="m-drawer-beta">BETA</span>')
+      +       drawerItem('coverage',  BASE + 'pages/coverage/history.html',  'i-shield',       '보장분석')
+      +       drawerItem('claim',     BASE + 'pages/claim/list.html',        'i-won',          '보험금청구')
+      +       drawerItem('jjaepity',  BASE + 'pages/jjaepity/index.html',    'i-wing',         '째피티', '<span class="m-drawer-badge"></span>')
+      +       drawerItem('consult',   BASE + 'pages/consult/index.html',     'i-trending-up',  '재무상담')
+      +       drawerItem('library',   BASE + 'pages/library/index.html',     'i-folder',       '자료실', '<span class="m-drawer-beta">NEW</span>')
+      +       drawerItem('news',     BASE + 'pages/news/index.html',       'i-newspaper',    '보험인사이트', '<span class="m-drawer-beta">NEW</span>')
+      +       drawerItem('notice',   '#',                                   'i-bell',         '공지사항')
+      +       drawerItem('planner',  BASE + 'pages/admin/planner/list.html','i-user-2',       '설계사관리')
+      +     '</div>'
+      +     devSwitcherHTML(agent, plan)
       +     '<div class="m-drawer-logout"><svg class="ic-svg" width="17" height="17"><use href="#i-log-out"/></svg> 로그아웃</div>'
       +   '</div>'
       + '</div>';
@@ -701,7 +743,6 @@
   window.renderQuotaPill = function (feature) {
     var info = window.getRemaining(feature);
     var cls = 'quota-pill';
-    if (info.unlimited) return '<span class="' + cls + '">이번 달 <b>무제한</b></span>';
     if (info.limit === 0) {
       return '<a class="' + cls + ' gone" href="' + BASE + 'pages/plan/index.html">플랜 업그레이드 하기 ›</a>';
     }
@@ -738,7 +779,15 @@
 
   function bindDevSwitcher() {
     document.querySelectorAll('.dev-switch-sel').forEach(function (sel) {
-      sel.addEventListener('change', function () { window.setCurrentAgent(sel.value); });
+      sel.addEventListener('change', function () {
+        var role = sel.getAttribute('data-role');
+        if (role === 'agent') {
+          try { localStorage.removeItem('bobi-plan-override-' + getCurrentAgent().id); } catch (e) {}
+          window.setCurrentAgent(sel.value);
+        } else if (role === 'plan') {
+          window.setCurrentPlan(sel.value);
+        }
+      });
     });
   }
 
@@ -769,15 +818,13 @@
       +     '<div class="ft-links">'
       +       '<button class="ft-link">이용약관</button>'
       +       '<span class="ft-sep">|</span>'
-      +       '<button class="ft-link">유료 서비스 이용약관</button>'
-      +       '<span class="ft-sep">|</span>'
       +       '<button class="ft-link bold">개인정보처리방침</button>'
       +     '</div>'
       +     '<div class="ft-info">'
       // 항목마다 .ft-i 로 묶는다 — 좁은 화면에서 번호가 가운데서 잘리지 않게
-      +       '<p><span class="ft-i">주식회사 천호인터내셔널</span><span class="ft-sep-dot">·</span><span class="ft-i">대표 이승엽</span><span class="ft-sep-dot">·</span><span class="ft-i">사업자등록번호 342-81-00261</span><span class="ft-sep-dot">·</span><span class="ft-i">통신판매업신고번호 제 2024-대구중구-0202 호</span></p>'
-      +       '<p><span class="ft-i">대구광역시 중구 달구벌대로 1929, 2층 (대신동)</span></p>'
-      +       '<p><span class="ft-i">대표번호 <b style="color:var(--ink-2);">' + SUPPORT.tel + '</b></span></p>'
+      +       '<p><span class="ft-i">고객센터 ' + SUPPORT.tel + '</span><span class="ft-sep-dot">·</span><span class="ft-i">' + SUPPORT.email + '</span><span class="ft-sep-dot">·</span><span class="ft-i">' + SUPPORT.hours + '</span></p>'
+      +       '<p><span class="ft-i">주식회사 천호인터내셔널</span><span class="ft-sep-dot">·</span><span class="ft-i">대표 이승엽</span><span class="ft-sep-dot">·</span><span class="ft-i">사업자등록번호 342-81-00261</span></p>'
+      +       '<p><span class="ft-i">대구광역시 중구 달구벌대로 1929, 2층 (대신동)</span><span class="ft-sep-dot">·</span><span class="ft-i">대표번호 1644-0161</span></p>'
       +     '</div>'
       +   '</div>'
       + '</footer>';
@@ -820,17 +867,6 @@
       // 데스크탑 GNB + 모바일 헤더/탭바를 함께 주입. CSS @media로 토글.
       gnbHost.outerHTML = gnbHTML(active) + mobileShellHTML(active);
     }
-    // 관리자 전용 화면(설계사관리 · 로그)은 설계사 계정에서 막는다
-    if ((active === 'planner' || String(active).indexOf('log-') === 0) && !getCurrentAgent().isAdmin) {
-      var main = document.querySelector('.emain');
-      if (main) main.innerHTML = ''
-        + '<div class="bd-denied" style="text-align:center;padding:96px 0;color:var(--ink-3);">'
-        +   '<h2 style="color:var(--ink);font-size:var(--fs-h2);margin:0 0 8px;">관리자만 볼 수 있는 화면이에요</h2>'
-        +   '<p style="margin:0 0 20px;">설계사관리와 로그 메뉴는 최고관리자 계정에서 확인할 수 있어요.</p>'
-        +   '<a href="' + BASE + 'home.html" style="color:var(--brand-deep);font-weight:700;">홈으로 가기 ›</a>'
-        + '</div>';
-      window.__bobiDenied = true;
-    }
     var footerHost = document.getElementById('footer-host');
     if (footerHost) footerHost.outerHTML = footerHTML();
     // 스마트보비 준비중 모달 — body 끝에 한 번만 주입
@@ -845,7 +881,7 @@
     // 잔여 부족 모달 + 스위처 + 잔여 뱃지 스타일
     if (!document.getElementById('qm-modal')) {
       var qStyle = document.createElement('style');
-      qStyle.textContent = QUOTA_MODAL_CSS + DEV_SWITCH_CSS + QUOTA_PILL_CSS + NAV_GROUP_CSS;
+      qStyle.textContent = QUOTA_MODAL_CSS + DEV_SWITCH_CSS + QUOTA_PILL_CSS;
       document.head.appendChild(qStyle);
       var qHolder = document.createElement('div');
       qHolder.innerHTML = quotaModalHTML();
@@ -863,6 +899,7 @@
 
   // 필터 바텀시트 (모바일) — #filter-trigger 로 .filter-bar 를 여닫는다.
   // 치수·모양은 styles/mobile-rules.css. 둘 다 있는 페이지에서만 동작한다.
+  // 필터바를 나중에 그려 넣는 화면은 다 그린 뒤 window.bindFilterSheet() 를 한 번 더 부른다.
   function bindFilterSheet() {
     var trigger = document.getElementById('filter-trigger');
     var sheet   = document.getElementById('filter-sheet');
@@ -913,6 +950,40 @@
     sheet.addEventListener('change', function () { setTimeout(paint, 20); });
     paint();
   }
+  window.bindFilterSheet = bindFilterSheet;
+
+  // 가로로 넘치는 줄(알약 탭 등)을 마우스로 끌어서 민다.
+  // 터치는 브라우저 기본 스크롤을 그대로 쓴다. 끌고 난 뒤의 클릭은 삼킨다.
+  window.bindDragScroll = function (el) {
+    if (!el || el.getAttribute('data-drag-scroll')) return;
+    el.setAttribute('data-drag-scroll', '1');
+    var down = false, moved = false, startX = 0, startLeft = 0;
+
+    el.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return;
+      down = true; moved = false;
+      startX = e.clientX; startLeft = el.scrollLeft;
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 4) {
+        moved = true;
+        el.classList.add('is-dragging');
+      }
+      if (moved) { el.scrollLeft = startLeft - dx; e.preventDefault(); }
+    });
+    function end() { down = false; el.classList.remove('is-dragging'); }
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointerleave', end);
+    el.addEventListener('pointercancel', end);
+    el.addEventListener('click', function (e) {
+      if (!moved) return;
+      moved = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+  };
 
   // ===== 기간 선택 팝오버 (공통) =====
   // 목록 화면의 [달력] 버튼. 마크업은 아래 아이디를 그대로 쓴다.
@@ -1031,6 +1102,15 @@
       + '</a>'
       + '<span class="m-title">' + (title || '') + '</span>'
       + '<span class="m-spacer" aria-hidden="true"></span>';
+
+    // 뒤로는 '뎁스상 한 칸 위'로 — 방문 기록(페이지 뒤로)이 아니라 상위 화면 주소로 간다.
+    // 같은 화면을 어느 경로로 들어왔든 돌아가는 자리가 흔들리지 않는다.
+    // 상위 주소가 없을 때만 방문 기록을 쓴다.
+    var back = topbar.querySelector('.m-back');
+    if (back && !backHref) back.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (history.length > 1) history.back();
+    });
   };
 
   // 하단 플로팅 버튼(.m-fab) — 푸터가 화면에 들어오면 비켜 준다

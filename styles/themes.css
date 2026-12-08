@@ -176,6 +176,7 @@ html[data-menu="planner"] {
 html[data-menu] {
   --bobi-brand:      #42BAFF;
   --bobi-brand-deep: #1C50A1;
+  --bobi-brand-soft: #C2F3FF;
   --bobi-brand-pale: #EEF9FF;
   --bobi-brand-grad: linear-gradient(135deg, #66E1FF 0%, #42BAFF 45%, #1C50A1 100%);
 

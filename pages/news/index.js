@@ -95,6 +95,8 @@
     next.addEventListener('click', function () { step(1); });
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
+    // 마우스로도 끌어서 민다 (터치는 브라우저 기본 스크롤)
+    if (window.bindDragScroll) window.bindDragScroll(track);
     update();
   }
 

@@ -146,40 +146,6 @@
     .cE .ns-row .ns-thumb { width: 104px; }
   }
 
-  @media (max-width: 960px) {
-    .cE .ns-title-row { width: calc(100% + 32px) !important; margin: 0 -16px 32px; padding: 0; }
-    .cE .ns-title-inner { padding: 0 16px; }
-    .cE .ns-tabs-row { width: calc(100% + 32px) !important; margin: 0 -16px; }
-    .cE .ns-tabs { gap: 20px; padding: 0 16px; }
-
-    /* ===== 주제 칩 · 필터 — 모바일에서는 절제 =====
-       칩은 한 줄로 밀어 보고, 검색은 44 한 줄,
-       분류·보기 방식 두 개의 선택상자는 접어서 필요할 때만 편다. */
-    .cE .ns-chips {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      gap: var(--m-sp-tight);
-      width: calc(100% + 32px);
-      margin: 0 -16px;
-      padding: 0 16px;
-    }
-    .cE .ns-chips::-webkit-scrollbar { display: none; }
-    .cE .ns-chip { flex: none; height: var(--m-chip-h); padding: 0 14px; font-size: var(--fs-option); }
-
-    .cE .ns-today { width: calc(100% + 32px) !important; margin: 0 -16px; padding: 28px 0; }
-    .cE .ns-today > * { padding-left: 16px; padding-right: 16px; }
-    .cE .ns-prod { width: calc(100% + 32px) !important; margin: 48px -16px 0; }
-    .cE .ns-prod .ns-sec-head { padding-left: 16px; padding-right: 16px; }
-    .cE .ns-track { padding-left: 16px; padding-right: 16px; }
-    .cE .ns-arrow.prev { left: 8px; }
-    .cE .ns-arrow.next { right: 8px; }
-    .cE .ns-track .ns-card { width: 290px; }
-    .cE .ht-l h1 { font-size: var(--fs-h2); }
-    .cE .ht-ic { width: 38px; height: 38px; border-radius: 10px; }
-    .cE .ns-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
 
 
   /* ===== 기사 레이어 — 목록 위에 지면을 띄운다
@@ -194,29 +160,6 @@
   .cE .nl-close { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; font-family: inherit; font-size: var(--fs-body); font-weight: 600; line-height: 1.4; color: var(--ink-3); cursor: pointer; transition: color .2s ease; }
   .cE .nl-close:hover { color: var(--ink); }
 
-  @media (max-width: 960px) {
-    .cE .nl-dim { padding: 0; }
-    .cE .nl-sheet { max-width: none; height: 100%; border-radius: 0; }
-    .cE .nl-scroll { height: 100%; max-height: none; }
-    .cE .nl-body { padding: 32px 20px 24px; }
-    .cE .nl-foot { padding: 0 20px 24px; }
-  }
-
-  @media (max-width: 640px) {
-    .layout { min-width: 0; }
-    .cE .ns-grid { grid-template-columns: minmax(0, 1fr); }
-    /* 목록 한 줄 — 제목에 폭을 몰아 준다.
-       행 전체가 버튼이라 화살표는 뜻이 없고, 빈 이미지 자리는 회색 네모만 남는다.
-       둘 다 빼고 썸네일도 줄여서 제목이 두 줄 안에 들어오게 한다. */
-    .cE .ns-row { grid-template-columns: minmax(0, 1fr) 72px; column-gap: var(--m-sp-group); }
-    .cE .ns-row .dt { grid-column: 1 / -1; padding-top: 0; }
-    .cE .ns-row .ns-thumb { width: 72px; }
-    .cE .ns-row .ns-thumb.none { display: none; }
-    .cE .ns-row:has(.ns-thumb.none) { grid-template-columns: minmax(0, 1fr); }
-    .cE .ns-row .go { display: none; }
-    .cE .ns-row .tt { font-size: var(--m-fs-item); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .cE .ns-row .ex { display: none; }
-  }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
 <link rel="stylesheet" href="../../styles/mobile-rules.css" />

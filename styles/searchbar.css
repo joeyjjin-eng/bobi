@@ -65,8 +65,8 @@
 .cE .filter-group { display: flex; align-items: center; gap: 10px; }
 .cE .fg-l { font-size: var(--fs-option); color: var(--ink-3); font-weight: 700; }
 .cE .pills { display: flex; gap: 6px; flex-wrap: wrap; }
-.cE .pill { border: 1px solid var(--line-strong); background: #fff; color: var(--ink-3); border-radius: var(--r-pill); padding: 7px 14px; font-size: var(--fs-option); font-weight: 600; font-family: inherit; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
-.cE .pill:hover { color: var(--ink-2); border-color: var(--ink-4); }
+.cE .pill { border: 1px solid var(--line); background: #fff; color: var(--ink-3); border-radius: var(--r-pill); padding: 7px 14px; font-size: var(--fs-option); font-weight: 600; font-family: inherit; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.cE .pill:hover { color: var(--ink-2); border-color: var(--line-strong); }
 .cE .pill.on { background: var(--brand); color: #fff; border-color: var(--brand); }
 .cE .fb-divider { width: 1px; height: 20px; background: var(--line-strong); }
 .cE .fb-count { margin-left: auto; font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; }

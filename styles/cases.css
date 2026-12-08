@@ -226,40 +226,4 @@
 .cs-toast { position: fixed; left: 50%; bottom: 32px; z-index: 360; transform: translateX(-50%); margin: 0; padding: 12px 20px; border-radius: var(--r-pill); color: #FFFFFF; background: rgba(14, 26, 36, .92); font-size: var(--fs-body); font-weight: 600; line-height: 1.4; box-shadow: var(--sh-2); }
 .cs-toast[hidden] { display: none; }
 
-@media (max-width: 960px) {
-  .case-panel { padding: 24px 20px; }
-  .cE .case-hero { width: calc(100% + 32px) !important; margin-left: -16px; margin-right: -16px; padding: 28px 0 32px; }
-  .cE .case-hero > * { padding-left: 16px; padding-right: 16px; }
-  .case-page .policy-filter { grid-template-columns: repeat(2, minmax(0, 1fr)) 44px; }
-  .case-row-btn { padding: 18px; gap: 14px; }
-  .case-press { padding: 20px; }
-  #case-modal .policy-modal-body { padding: 24px 20px 20px; }
-  #case-modal .policy-modal-foot { padding: 0 20px 20px; }
-  .cE .cv-main { width: min(400px, 100%); }
-  .cE .cv-chip { width: 72px; }
-  .cE .cv-chip .cn-cover { width: 68px; }
-  .cE .cs-field { padding: 18px 20px; }
-}
-@media (max-width: 640px) {
-  /* 제목·설명과 집계를 한 줄에 두면 설명 칸이 한두 단어 폭까지 눌려
-     "판결과 분쟁조정의 / 쟁점, 판단 요지," 처럼 세로로 쌓인다.
-     설명에 한 줄을 다 주고 집계는 그 아래로 내린다. */
-  .case-page .policy-intro { flex-direction: column; align-items: stretch; gap: 0; }
-  .policy-intro .case-stat { margin-top: 10px; }
-  .case-page .policy-filter { grid-template-columns: minmax(0, 1fr); }
-  .case-reset { width: 100%; }
-  .case-reset-tx { display: inline; }
-  .cn-card { flex-basis: 150px; }
-  .case-row-thumb { width: 52px; height: 65px; }
-  .case-row-thumb .cn-cover, .case-row-thumb .cn-img { transform: scale(.25); }
-  .cE .cv-stage { gap: 8px; }
-  .cE .cv-main { width: 100%; }
-  .cE .cv-nav { width: 38px; height: 38px; }
-  .cE .cv-strip { gap: 8px; }
-  .cE .cv-chip { width: 58px; }
-  .cE .cv-chip .cn-cover { width: 54px; }
-  .cE .cs-btn { width: 100%; justify-content: center; }
-  .press-sheet { padding: 24px 20px; }
-  .pr-facts { grid-template-columns: minmax(0, 1fr); }
-  .pr-acts .cs-btn { width: 100%; justify-content: center; }
-}
+/* 모바일(≤960) 치수는 styles/mobile-rules.css 7번 — 보험인사이트 묶음에서 한 번에 둔다 */

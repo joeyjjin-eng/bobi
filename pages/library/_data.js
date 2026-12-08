@@ -37,13 +37,24 @@ window.LIB = {
   LINKS_VIEW: {},
   DIRECT_POST: {},
 
+  // 내용이 첨부 링크뿐인 폴더는 목록에서 바로 펼친다 (화면 이동 없음)
+  EXPAND_IN_LIST: {
+    "d-form": true
+  },
+
+  // 자료가 많은 폴더는 분류 탭으로 나눈다.
+  // 분류 이름은 각 자료 summary 의 ' · ' 앞부분에서 가져온다 (예: "손해보험 · 양식 2건" → 손해보험)
+  GROUP_BY: {
+    "d-form": { "label": "분류" }
+  },
+
   // 폴더 id 별 자료
   DOCS: {
     "a": [
       {
         "id": "a1",
         "folder": "a",
-        "title": "보험사 완전판매 모니터링 · 고객센터",
+        "title": "보험사 업무지원",
         "date": "2026.12.01",
         "views": 0,
         "isNew": true,
@@ -1534,6 +1545,7 @@ window.LIB = {
         "id": "d1",
         "folder": "d",
         "title": "보험사별 보험금청구 안내",
+        "view": "guide",
         "date": "2026.12.01",
         "views": 0,
         "isNew": true,
@@ -1942,6 +1954,7 @@ window.LIB = {
         "id": "d2",
         "folder": "d",
         "title": "상황별 청구서류",
+        "view": "guide",
         "date": "2026.12.01",
         "views": 0,
         "isNew": true,
@@ -1953,7 +1966,7 @@ window.LIB = {
           },
           {
             "t": "h",
-            "text": "공통",
+            "text": "공통서류",
             "count": "5건",
             "tone": "navy"
           },
@@ -2665,6 +2678,19 @@ window.LIB = {
             "mergeCol": 0,
             "keyCol": 2,
             "keyTone": "blue",
+            "mView": {
+              "kind": "pairs",
+              "group": 0,
+              "name": 1,
+              "nameSuffix": "카드",
+              "lead": 2,
+              "pairs": 3,
+              "groupLabel": "보험사",
+              "unitLabel": "카드사",
+              "leadLabel": "무이자",
+              "pairsLabel": "부분무이자",
+              "pairSuffix": "회차 고객부담"
+            },
             "logos": [
               "icn_blogo_ss_s.png",
               "icn_blogo_ss_s.png",
@@ -3011,6 +3037,13 @@ window.LIB = {
                 "-"
               ]
             ],
+            "mView": {
+              "kind": "matrix",
+              "groupLabel": "보험사",
+              "bandLabel": "연령",
+              "distLabel": "주행거리",
+              "bestLabel": "가장 높은 할인율"
+            },
             "hi": [
               [
                 5
