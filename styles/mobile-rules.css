@@ -845,7 +845,7 @@
   .cA thead th,
   .cA tbody td,
   .cE .raw-table thead th,
-  .cE .raw-table tbody td { font-size: var(--fs-option); padding: 10px; }
+  .cE .raw-table tbody td { font-size: 14px; padding: 10px; }
   .cE .raw-table tbody td.num { max-width: none; }
 
   /* ---- 자료실 분류·담보 알약 ----
