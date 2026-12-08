@@ -51,7 +51,7 @@
     +   '</div>'
     +   '<div class="rep-head-right">'
     +     '<a class="rep-refetch-btn" href="new.html"><svg class="ic-svg" width="14" height="14"><use href="#i-rotate-ccw"/></svg> 오늘 기준 재조회</a>'
-    +     '<div class="rep-asof">조회일자<br /><b style="color:var(--ink);font-size:var(--fs-body)">' + esc(P.queriedAt || '') + '</b><span class="rep-asof-ago">' + ago() + '</span></div>'
+    +     '<div class="rep-asof">조회일자<br /><b style="color:var(--ink);font-size:var(--fs-option)">' + esc(P.queriedAt || '') + '</b><span class="rep-asof-ago">' + ago() + '</span></div>'
     +     '<div class="menu-popover">'
     +       '<button class="menu-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-label="더보기"><svg class="ic-svg" width="20" height="20"><use href="#i-more-vertical"/></svg></button>'
     +       '<div class="menu-list" hidden role="menu">'
