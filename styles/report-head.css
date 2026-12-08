@@ -5,45 +5,63 @@
    ============================================================ */
 html, body { margin: 0; }
 .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-/* ===== 최상단 탭 — 세그먼트 컨트롤 (회색 트랙 안에서 선택된 탭만 흰 알약으로 떠오름) =====
-   아이콘 없음 · 글자 굵기 700 (800·900 쓰지 않음) */
+/* ===== 최상단 탭 — 밑줄 탭 (페이지 이동 메뉴) =====
+   안 고른 탭도 진회색으로 읽히게 · 전체 폭 기준선 + 선택 탭 3px 브랜드 바 · 손 올리면 칸 배경
+   아이콘 없음 · 글자 17px / 700 · 칸 높이 52px
+   하위 메뉴(건강체·유병자)는 알약 칩 — "최상단 = 밑줄 탭, 하위 = 알약 칩" */
 .rtabs .rtabs-top {
-  display: inline-flex !important; align-items: center; gap: 4px !important;
-  padding: 4px !important; margin: 8px 0 0; box-sizing: border-box;
-  background: var(--bg-soft, #F4F7FA); border: none !important; border-radius: var(--r-pill, 100px);
-  max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  display: flex !important; align-items: flex-end; gap: 4px !important;
+  padding: 0 !important; margin: 8px 0 0 -20px; box-sizing: border-box;
+  border: none !important; border-radius: 0;
+  /* 기준선은 헤더 왼쪽 선(20px 안쪽)부터 — 첫 탭 글자를 헤더에 맞추고 손 올림 배경은 살림 */
+  background: linear-gradient(var(--line, #E6EBF0), var(--line, #E6EBF0)) 20px 100% / calc(100% - 20px) 1px no-repeat;
+  overflow-x: auto; scrollbar-width: none;
 }
 .rtabs .rtabs-top::-webkit-scrollbar { display: none; }
 .rtabs .rtabs-top a.rtabs-t,
 .rtabs .rtabs-top a.rtabs-t:link,
 .rtabs .rtabs-top a.rtabs-t:visited {
   position: relative; flex: none; display: inline-flex !important; align-items: center; justify-content: center; box-sizing: border-box;
-  height: 44px; padding: 0 24px !important; margin: 0;
-  border: none !important; border-radius: var(--r-pill, 100px) !important; background: transparent !important; box-shadow: none;
-  font-family: inherit; font-size: var(--fs-body, 15px) !important; font-weight: 700 !important; letter-spacing: -0.02em;
-  color: var(--ink-3, #7C8B97) !important; text-decoration: none; white-space: nowrap;
-  transition: color .2s ease, background-color .2s ease, box-shadow .2s ease; -webkit-tap-highlight-color: transparent;
+  height: 52px; padding: 0 20px !important; margin: 0;
+  border: none !important; border-radius: var(--r-sm, 10px) var(--r-sm, 10px) 0 0 !important; background: transparent !important;
+  font-family: inherit; font-size: 17px !important; font-weight: 700 !important; letter-spacing: -0.02em;
+  color: var(--ink-2, #44545F) !important; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: color .15s ease, background-color .15s ease; -webkit-tap-highlight-color: transparent;
 }
 .rtabs .rtabs-top a.rtabs-t svg { display: none; }   /* 아이콘 쓰지 않음 */
-.rtabs .rtabs-top a.rtabs-t::after { display: none; }
-.rtabs .rtabs-top a.rtabs-t:hover { color: var(--ink, #0E1A24) !important; }
-.rtabs .rtabs-top a.rtabs-t.on { color: var(--ink, #0E1A24) !important; background: #fff !important; box-shadow: var(--sh-1); }
-/* 교통사고 — 선택 시 주황 글자 */
+.rtabs .rtabs-top a.rtabs-t::after {
+  content: ""; position: absolute; left: 20px; right: 20px; bottom: 0; height: 3px;
+  border-radius: 3px 3px 0 0; background: transparent; transition: background-color .15s ease;
+}
+.rtabs .rtabs-top a.rtabs-t:hover { color: var(--ink, #0E1A24) !important; background: var(--bg-soft, #F4F7FA) !important; }
+.rtabs .rtabs-top a.rtabs-t:hover::after { background: var(--line-strong, #D4DBE2); }
+.rtabs .rtabs-top a.rtabs-t:active { background: var(--line, #E6EBF0) !important; }
+.rtabs .rtabs-top a.rtabs-t.on { color: var(--brand-deep, #1C50A1) !important; }
+.rtabs .rtabs-top a.rtabs-t.on:hover { background: transparent !important; }
+.rtabs .rtabs-top a.rtabs-t.on::after { background: var(--brand, #42BAFF); }
+/* 교통사고 — 선택 시 주황 */
 .rtabs .rtabs-top a.rtabs-t.car.on { color: #B07816 !important; }
-.rtabs .rtabs-top a.rtabs-t:focus-visible { outline: 2px solid var(--brand, #42BAFF); outline-offset: 2px; }
+.rtabs .rtabs-top a.rtabs-t.car.on::after { background: #E67E22; }
+.rtabs .rtabs-top a.rtabs-t:focus-visible { outline: 2px solid var(--brand, #42BAFF); outline-offset: -2px; }
 
 @media (max-width: 960px) {
-  .rtabs .rtabs-top { display: flex !important; width: 100%; margin-top: 4px; padding: 2px !important; gap: 0 !important; }
+  .rtabs .rtabs-top { margin: 4px 0 0; gap: 0 !important; background-position: 0 100%; background-size: 100% 1px; }
   .rtabs .rtabs-top a.rtabs-t,
   .rtabs .rtabs-top a.rtabs-t:link,
-  .rtabs .rtabs-top a.rtabs-t:visited { flex: 1 1 0; min-width: 0; height: 44px; padding: 0 4px !important; font-size: 14px !important; letter-spacing: -0.04em; }
+  .rtabs .rtabs-top a.rtabs-t:visited { flex: 1 1 0; min-width: 0; height: 48px; padding: 0 4px !important; font-size: 15px !important; letter-spacing: -0.04em; }
+  .rtabs .rtabs-top a.rtabs-t::after { left: 8px; right: 8px; }
+}
+@media (max-width: 380px) {
+  .rtabs .rtabs-top a.rtabs-t,
+  .rtabs .rtabs-top a.rtabs-t:link,
+  .rtabs .rtabs-top a.rtabs-t:visited { font-size: 14px !important; }
 }
 @media print { .rtabs { display: none !important; } }
 
 
 /* ===== 탭 줄 오른쪽 버튼 (알릴의무 보기 · 진단코드 검색 등) ===== */
 .rtabs { position: relative; }
-.rtabs > .rtabs-actions { position: absolute; right: 0; top: 8px; height: 52px; display: flex; align-items: center; gap: 8px; }
+.rtabs > .rtabs-actions { position: absolute; right: 0; top: 0; height: 52px; display: flex; align-items: center; gap: 8px; }
 .rtabs > .rtabs-actions > * { margin: 0 !important; }
 
 /* ===== 하위 칩 (사전확인자료 안: 고지 텍스트 · 건강체 · 간편심사 …) — 조회기간 프리셋과 같은 모양 ===== */
