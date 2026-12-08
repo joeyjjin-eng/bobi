@@ -3,7 +3,7 @@
    쓰는 법: <div class="rh-host" data-tab="precheck" data-sub="healthcheck"></div>
             <script src="../../components/report-head.js"></script>  (injectShell 보다 먼저)
    data-tab: report | precheck | records | car
-   data-sub: (사전확인자료 하위) precheck | healthcheck | simplecheck | medsummary | recheck | caution
+   data-sub: (사전확인자료 하위) healthcheck | simplecheck
    페이지 안의 [data-rh-action] 요소는 탭 줄 오른쪽으로 옮겨진다.
    스타일은 styles/report-head.css
    ============================================================ */
@@ -16,18 +16,14 @@
   var sub = host.dataset.sub || '';
 
   var TABS = [
-    { key: 'report',   label: '진료기록',     href: 'main.html',     icon: 'i-file-text' },
-    { key: 'precheck', label: '사전확인자료', href: 'precheck.html', icon: 'i-shield' },
+    { key: 'report',   label: '리포트',       href: 'main.html',     icon: 'i-file-text' },
+    { key: 'precheck', label: '사전확인자료', href: 'healthcheck.html', icon: 'i-shield' },
     { key: 'records',  label: '전체진료기록', href: 'records.html',  icon: 'i-layers' },
     { key: 'car',      label: '교통사고',     href: 'main.html#car', icon: 'i-car', cls: ' car' }
   ];
   var SUBS = [
-    { key: 'precheck',    label: '고지 텍스트',      href: 'precheck.html' },
     { key: 'healthcheck', label: '건강체(일반심사)', href: 'healthcheck.html' },
-    { key: 'simplecheck', label: '유병자 간편심사',  href: 'simplecheck.html' },
-    { key: 'medsummary',  label: '장기 복용 약',     href: 'medsummary.html' },
-    { key: 'recheck',     label: '재검사 소견',      href: 'recheck.html' },
-    { key: 'caution',     label: '주의사항',         href: 'caution.html' }
+    { key: 'simplecheck', label: '유병자 간편심사',  href: 'simplecheck.html' }
   ];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ago() {
