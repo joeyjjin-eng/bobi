@@ -220,8 +220,8 @@
     margin-top: 18px;
   }
   .cE .cd-tabs::-webkit-scrollbar { display: none; }
-  .cE .cd-tabs { gap: 6px; }
-  .cE .cd-tab { flex: none; height: 38px; padding: 0 14px; font-size: 14px; }
+  .cE .cd-tabs { gap: 4px; padding: 4px; }
+  .cE .cd-tab { height: 40px; padding: 0 12px; font-size: 14px; }
   .cE .cd-tab-ic { width: 16px; height: 16px; }
   .cE .cd-tab-code { font-size: 14px; }
 
