@@ -24,16 +24,16 @@
   .cE .cust-rep-head { padding: 28px 0 32px; border: none; border-radius: 0; margin-top: 0; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
   .cE .cust-rep-head .patient-avatar { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #8FB8C4; color: #fff; flex: none; font-family: inherit; font-size: 26px; font-weight: 500; user-select: none; }
   .cE .cust-rep-head .h-eyebrow { font-size: var(--fs-option); color: var(--brand-deep); font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
-  .cE .cust-rep-head .h-eyebrow .status-pill { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border-radius: var(--r-pill); background: #E7FAF6; color: #15967F; font-size: var(--fs-option); font-weight: 800; }
+  .cE .cust-rep-head .h-eyebrow .status-pill { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border-radius: var(--r-pill); background: #E7FAF6; color: #15967F; font-size: var(--fs-option); font-weight: 700; }
   .cE .cust-rep-head .h-eyebrow .status-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #15C0A0; }
-  .cE .cust-rep-head h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.2; margin: 4px 0 0; }
+  .cE .cust-rep-head h1 { font-size: var(--fs-h1); font-weight: 700; line-height: 1.2; margin: 4px 0 0; }
   .cE .cust-rep-head .rep-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; }
   .cE .cust-rep-head .rep-meta span { font-size: var(--fs-option); color: var(--ink-2); display: inline-flex; align-items: center; gap: 4px; }
   .cE .cust-rep-head .rep-meta b { color: var(--ink); font-weight: 700; }
   .cE .cust-rep-head .rep-meta .sx-f { color: #C92238; font-weight: 700; }
   .cE .cust-rep-right { display: flex; align-items: center; gap: 16px; }
   .cE .cust-rep-right .rep-asof { text-align: right; font-size: var(--fs-option); color: var(--ink-3); line-height: 1.5; }
-  .cE .cust-rep-right .rep-asof b { color: var(--ink); font-size: var(--fs-body); font-weight: 800; }
+  .cE .cust-rep-right .rep-asof b { color: var(--ink); font-size: var(--fs-body); font-weight: 700; }
 
   /* ===== 트리거 카드 — 2개(진료기록 / 미청구 조회 시작) ===== */
   .cE .trigger-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
@@ -45,8 +45,8 @@
   .cE .trig:hover .tc-go { color: var(--brand-deep); transform: translateX(2px); }
   .cE .trig .tc-ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; flex: none; }
   .cE .trig .tc-body { min-width: 0; }
-  .cE .trig .tc-tag { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border-radius: var(--r-pill); font-size: var(--fs-option); font-weight: 800; }
-  .cE .trig .tc-v { font-size: var(--fs-body); font-weight: 800; color: var(--ink); margin-top: 6px; line-height: 1.3; }
+  .cE .trig .tc-tag { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border-radius: var(--r-pill); font-size: var(--fs-option); font-weight: 700; }
+  .cE .trig .tc-v { font-size: var(--fs-body); font-weight: 700; color: var(--ink); margin-top: 6px; line-height: 1.3; }
   .cE .trig .tc-meta { font-size: var(--fs-option); color: var(--ink-3); margin-top: 4px; font-weight: 500; line-height: 1.45; }
   .cE .trig .tc-meta b { color: var(--ink); font-weight: 700; }
   .cE .trig .tc-go { color: var(--ink-4); display: flex; align-items: center; transition: color .12s ease, transform .12s ease; }
@@ -62,7 +62,7 @@
   .cE .cust-grid { display: grid; grid-template-columns: 1fr 1.45fr; gap: 20px; align-items: stretch; }
   .cE .cust-grid > .col { display: flex; flex-direction: column; gap: 20px; }
   .cE .cust-grid .card-pad { margin-top: 0; }
-  .cE .cust-grid .card-pad h2 { font-size: var(--fs-h2); font-weight: 800; margin: 0 0 16px; display: flex; align-items: center; gap: 8px; }
+  .cE .cust-grid .card-pad h2 { font-size: var(--fs-h2); font-weight: 700; margin: 0 0 16px; display: flex; align-items: center; gap: 8px; }
   .cE .cust-grid .card-pad h2 svg { color: var(--brand-deep); }
   .cE .cust-grid .card-pad h2 .h-action { margin-left: auto; font-size: var(--fs-option); font-weight: 600; color: var(--ink-3); cursor: pointer; background: none; border: none; padding: 0; font-family: inherit; display: inline-flex; align-items: center; gap: 4px; }
   .cE .cust-grid .card-pad h2 .h-action:hover { color: var(--brand-deep); }
@@ -81,7 +81,7 @@
   .cE .act-cell:last-child { border-right: none; }
   .cE .act-cell:first-child { padding-left: 0; }
   .cE .act-cell .act-l { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; }
-  .cE .act-cell .act-v { font-size: var(--fs-body); color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .cE .act-cell .act-v { font-size: var(--fs-body); color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
   .cE .act-cell .act-meta { font-size: var(--fs-option); color: var(--ink-3); font-weight: 500; line-height: 1.4; }
   .cE .act-cell .rel-tag { align-self: flex-start; }
 
@@ -90,13 +90,13 @@
   .act-modal[hidden] { display: none; }
   .act-modal-card { background: #fff; border-radius: 18px; padding: 28px 32px 24px; max-width: 560px; width: 100%; max-height: 84vh; overflow: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.25); box-sizing: border-box; }
   .act-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
-  .act-modal-head h3 { margin: 0 0 4px; font-size: var(--fs-h2); font-weight: 800; color: var(--ink); }
+  .act-modal-head h3 { margin: 0 0 4px; font-size: var(--fs-h2); font-weight: 700; color: var(--ink); }
   .act-modal-head .am-sub { margin: 0; font-size: var(--fs-option); color: var(--ink-3); line-height: 1.55; font-weight: 500; }
   .act-modal .info-close { display: inline-flex; align-items: center; gap: 4px; background: none; border: none; padding: 6px 10px; margin: -6px -10px; font-family: inherit; font-size: var(--fs-option); font-weight: 600; color: var(--ink-3); cursor: pointer; white-space: nowrap; border-radius: 8px; transition: color .15s ease, background-color .15s ease; }
   .act-modal .info-close:hover { color: var(--ink); background: var(--bg-soft); }
   .act-modal .info-close svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .act-modal .act-day-h { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; padding: 0 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
-  .act-modal .act-day-h b { color: var(--ink); font-weight: 800; margin-right: 6px; font-size: var(--fs-body); }
+  .act-modal .act-day-h b { color: var(--ink); font-weight: 700; margin-right: 6px; font-size: var(--fs-body); }
   .act-modal .act-timeline { list-style: none; padding: 0; margin: 0; }
   .act-modal .at-item { display: grid; grid-template-columns: 14px 52px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px dashed var(--line); align-items: start; }
   .act-modal .at-item:last-child { border-bottom: none; padding-bottom: 4px; }
@@ -136,7 +136,7 @@
   .edit-modal[hidden] { display: none; }
   .edit-modal-card { position: relative; background: #fff; border-radius: 18px; padding: 28px 32px 24px; max-width: 520px; width: 100%; max-height: 90vh; overflow: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.25); box-sizing: border-box; }
   .edit-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
-  .edit-modal-head h3 { margin: 0 0 4px; font-size: var(--fs-h2); font-weight: 800; color: var(--ink); }
+  .edit-modal-head h3 { margin: 0 0 4px; font-size: var(--fs-h2); font-weight: 700; color: var(--ink); }
   .edit-modal-head .em-sub { margin: 0; font-size: var(--fs-option); color: var(--ink-3); line-height: 1.55; font-weight: 500; }
   .edit-modal-card .em-close { background: none; border: none; padding: 8px; margin: -8px; cursor: pointer; color: var(--ink-3); display: inline-flex; border-radius: 8px; transition: color .15s ease, background-color .15s ease; flex: none; }
   .edit-modal-card .em-close:hover { background: var(--bg-soft); color: var(--ink); }
@@ -155,7 +155,7 @@
   .edit-modal-card .seg-btn { border: none; background: transparent; font-family: inherit; font-size: var(--fs-body); font-weight: 600; color: var(--ink-2); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: background-color .15s ease, color .15s ease; }
   .edit-modal-card .seg-btn + .seg-btn { border-left: 1px solid var(--line); }
   .edit-modal-card .seg-btn:hover { background: var(--bg-soft); color: var(--ink); }
-  .edit-modal-card .seg-btn.on { background: var(--brand-pale); color: var(--brand-deep); font-weight: 800; }
+  .edit-modal-card .seg-btn.on { background: var(--brand-pale); color: var(--brand-deep); font-weight: 700; }
   .edit-modal-card .seg-btn.on.f { background: #FBEEF0; color: #C16070; }
   .edit-modal-card .seg-btn .seg-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0; transition: opacity .15s ease; }
   .edit-modal-card .seg-btn.on .seg-dot { opacity: 1; }

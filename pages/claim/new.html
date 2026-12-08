@@ -30,7 +30,7 @@
   .cE .nr-title-inner { max-width: none; margin: 0; padding: 0 max(36px, calc((100% - 1192px) / 2)); display: flex; align-items: center; gap: 22px; }
   .cE .back-btn { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-option); color: var(--ink-2); text-decoration: none; font-weight: 600; padding: 8px 12px 8px 8px; border: 1px solid var(--line); border-radius: var(--r-pill); background: #fff; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
   .cE .back-btn:hover { background: var(--bg-soft); border-color: var(--ink-4); color: var(--ink); }
-  .cE .nr-title-row h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.2; margin: 0; }
+  .cE .nr-title-row h1 { font-size: var(--fs-h1); font-weight: 700; line-height: 1.2; margin: 0; }
   .cE .nr-title-info { display: flex; flex-direction: column; }
   .cE .nr-title-row .sub { font-size: var(--fs-option); color: var(--ink-3); margin-top: 4px; }
   .cE .nr-title-row .sub b { color: var(--ink-2); font-weight: 700; }
@@ -54,7 +54,7 @@
   .cE .pane-main { min-width: 0; padding-bottom: 48px; }
 
   /* pane 타이틀 블록: h1 하단 18px 통일 (모든 스텝에서 h1 → 다음요소 간격 일정) */
-  .cE .pane-h1 { font-size: var(--fs-h2); font-weight: 800; color: var(--ink); line-height: 1.6; margin: 0 0 18px; }
+  .cE .pane-h1 { font-size: var(--fs-h2); font-weight: 700; color: var(--ink); line-height: 1.6; margin: 0 0 18px; }
   .cE .pane-desc { font-size: var(--fs-option); color: var(--ink-3); line-height: 1.6; margin: 0 0 18px; }
 
   .step-pane[hidden] { display: none; }
@@ -63,7 +63,7 @@
   .cE .p-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 20px 22px; margin-bottom: 12px; box-shadow: var(--sh-1); }
   .cE .p-card.hi { border-color: var(--ink-4); }
   .cE .p-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
-  .cE .p-card-title { font-size: var(--fs-body); font-weight: 800; color: var(--ink); }
+  .cE .p-card-title { font-size: var(--fs-body); font-weight: 700; color: var(--ink); }
   .cE .p-card-hint { font-size: var(--fs-option); color: var(--ink-3); font-weight: 500; flex: 1; }
   .cE .p-card-tools { display: inline-flex; gap: 6px; align-items: center; flex: none; }
   .cE .icon-btn { width: 28px; height: 28px; border-radius: 8px; border: none; background: none; color: var(--ink-4); cursor: pointer; display: grid; place-items: center; transition: background-color .12s ease, color .12s ease; }
@@ -112,16 +112,16 @@
   /* ===== Step 1: 보험사 선택 ===== */
   /* 섹션 헤더 → 그리드: 14px (같은 그룹, 살짝 붙임) */
   .cE .ins-section-h { display: flex; align-items: baseline; gap: 8px; margin: 0 0 14px 4px; }
-  .cE .ins-section-t { font-size: var(--fs-body); font-weight: 800; color: var(--ink); }
+  .cE .ins-section-t { font-size: var(--fs-body); font-weight: 700; color: var(--ink); }
   .cE .ins-section-c { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; }
-  .cE .ins-section-c b { color: var(--brand-deep); font-weight: 800; }
+  .cE .ins-section-c b { color: var(--brand-deep); font-weight: 700; }
   .cE .insurer-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
   .cE .insurer-btn { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; box-sizing: border-box; box-shadow: var(--sh-1); font-family: inherit; text-align: left; transition: border-color .12s ease, background-color .12s ease; min-height: 56px; }
   .cE .insurer-btn:hover { border-color: var(--ink-4); }
   .cE .insurer-btn.on { border-color: var(--brand); background: var(--brand-pale); box-shadow: none; }
   .cE .insurer-logo { width: 34px; height: 34px; border-radius: 8px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; flex: none; overflow: hidden; }
   .cE .insurer-logo img { max-width: 26px; max-height: 26px; object-fit: contain; }
-  .cE .insurer-logo .insurer-fallback { font-size: var(--fs-option); font-weight: 800; color: var(--ink-3); }
+  .cE .insurer-logo .insurer-fallback { font-size: var(--fs-option); font-weight: 700; color: var(--ink-3); }
   .cE .insurer-btn.on .insurer-logo { border-color: var(--brand-soft); }
   .cE .insurer-name { flex: 1; min-width: 0; font-size: var(--fs-body); font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cE .insurer-btn .ic-check { color: var(--brand-deep); flex: none; opacity: 0; width: 16px; height: 16px; }
@@ -134,7 +134,7 @@
   .cE .type-btn.on { border-color: var(--brand); background: var(--brand-pale); box-shadow: none; }
   .cE .type-icwrap { width: 44px; height: 44px; border-radius: 10px; background: var(--bg-soft); color: var(--ink-2); display: grid; place-items: center; flex: none; }
   .cE .type-btn.on .type-icwrap { background: #fff; color: var(--brand-deep); }
-  .cE .type-name { font-size: var(--fs-body); font-weight: 800; color: var(--ink); }
+  .cE .type-name { font-size: var(--fs-body); font-weight: 700; color: var(--ink); }
   .cE .type-desc { font-size: var(--fs-option); color: var(--ink-3); margin-top: 2px; }
   .cE .type-btn .ic-check { color: var(--brand-deep); flex: none; opacity: 0; }
   .cE .type-btn.on .ic-check { opacity: 1; }
@@ -193,7 +193,7 @@
   .cE .signer-roles { display: inline-flex; gap: 4px; flex: none; }
   .cE .signer-role-tag { font-size: var(--fs-option); font-weight: 700; padding: 3px 8px; border-radius: 4px; background: var(--brand-pale); color: var(--brand-deep); white-space: nowrap; }
   .cE .signer-name { font-size: var(--fs-body); font-weight: 700; color: var(--ink); white-space: nowrap; }
-  .cE .signer-phone { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-body); font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; flex: none; }
+  .cE .signer-phone { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-body); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; flex: none; }
   .cE .signer-phone svg { color: var(--ink-3); flex: none; }
   .cE .signer-phone.empty { color: var(--ink-3); font-weight: 500; }
   .cE .signer-phone.empty svg { color: var(--ink-4); }
@@ -218,7 +218,7 @@
      · Group B (서명자 카드 → 액션) 20px */
   .cE .success-wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 72px 16px 48px; }
   .cE .success-ic { width: 96px; height: 96px; border-radius: 50%; background: var(--brand-pale); color: var(--brand-deep); display: grid; place-items: center; margin-bottom: 20px; }
-  .cE .success-title { font-size: var(--fs-h1); font-weight: 800; color: var(--ink); margin: 0 0 48px; }
+  .cE .success-title { font-size: var(--fs-h1); font-weight: 700; color: var(--ink); margin: 0 0 48px; }
   .cE .success-signers { width: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
   .cE .success-actions { display: flex; gap: 10px; width: 100%; justify-content: center; }
   .cE .success-actions .btn-primary { flex: 1; max-width: 220px; }
@@ -229,7 +229,7 @@
   .load-modal[hidden] { display: none; }
   .load-card { background: #fff; border-radius: 18px; max-width: 460px; width: 100%; box-shadow: var(--sh-2); overflow: hidden; display: flex; flex-direction: column; max-height: 75vh; }
   .load-head { padding: 22px 26px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-  .load-head h3 { font-size: var(--fs-h2); font-weight: 800; color: var(--ink); margin: 0 0 4px 0; }
+  .load-head h3 { font-size: var(--fs-h2); font-weight: 700; color: var(--ink); margin: 0 0 4px 0; }
   .load-head .desc { font-size: var(--fs-option); color: var(--ink-3); }
   .load-close { background: var(--bg-soft); border: none; border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer; color: var(--ink-3); flex: none; }
   .load-close:hover { background: var(--line); color: var(--ink); }
@@ -467,7 +467,7 @@
         <div class="p-card" style="padding: 18px 20px;">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
             <svg class="ic-svg" width="18" height="18" style="color:var(--ink-3);" id="signer-head-ic"><use href="#i-send"/></svg>
-            <span style="font-size:var(--fs-body);font-weight:800;color:var(--ink);" id="signer-head-t">서명 링크 받을 분</span>
+            <span style="font-size:var(--fs-body);font-weight:700;color:var(--ink);" id="signer-head-t">서명 링크 받을 분</span>
           </div>
           <div class="signer-list" id="signer-list"></div>
 

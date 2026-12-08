@@ -31,7 +31,7 @@
 .cE .ct-title-l { display: flex; align-items: center; gap: 14px; }
 .cE .ct-title-ic { width: 44px; height: 44px; border-radius: 12px; background: var(--brand-pale); color: var(--brand-deep); display: grid; place-items: center; flex: none; }
 .cE .ct-title-txt { display: flex; flex-direction: column; }
-.cE .ct-title-row h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.2; margin: 0; color: var(--ink); }
+.cE .ct-title-row h1 { font-size: var(--fs-h1); font-weight: 700; line-height: 1.2; margin: 0; color: var(--ink); }
 .cE .ct-title-sub { font-size: var(--fs-option); color: var(--ink-3); margin-top: 2px; }
 .cE .ct-title-sub b { color: var(--ink); font-weight: 700; }
 .cE .ct-title-act { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; flex: none; }

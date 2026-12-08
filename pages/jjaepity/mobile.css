@@ -58,7 +58,7 @@ button, a, label, input, select, [role="button"], [data-action] {
 }
 .jm-subhead-t { flex: 1; min-width: 0; line-height: 1.4; display: flex; align-items: center; }
 .jm-name {
-  font-size: var(--fs-body); font-weight: 800;
+  font-size: var(--fs-body); font-weight: 700;
   color: var(--ink);
 }
 .jm-subhead-pill {
@@ -110,7 +110,7 @@ button, a, label, input, select, [role="button"], [data-action] {
 @keyframes jm-notice-in { from { opacity: 0; transform: translateY(-4px); } }
 .jm-notice-title {
   margin: 0 0 8px;
-  font-size: var(--fs-option); font-weight: 800;
+  font-size: var(--fs-option); font-weight: 700;
   color: #fff;
   line-height: 1.4;
 }
@@ -187,8 +187,8 @@ button, a, label, input, select, [role="button"], [data-action] {
   font-weight: 500;
 }
 .jm-bubble.card { width: 100%; box-sizing: border-box; }
-.jm-bubble strong { font-weight: 800; }
-.jm-bubble .brand { color: var(--brand-deep); font-weight: 800; }
+.jm-bubble strong { font-weight: 700; }
+.jm-bubble .brand { color: var(--brand-deep); font-weight: 700; }
 
 .jm-help {
   display: inline-block;
@@ -456,7 +456,7 @@ button, a, label, input, select, [role="button"], [data-action] {
   border: none;
   background: transparent;
   font-family: inherit;
-  font-size: var(--fs-h2); font-weight: 800;
+  font-size: var(--fs-h2); font-weight: 700;
   color: var(--ink);
   outline: none;
   text-align: center;
@@ -503,7 +503,7 @@ button, a, label, input, select, [role="button"], [data-action] {
   border-radius: 50%;
   background: var(--brand);
   color: #fff;
-  font-size: var(--fs-option); font-weight: 800;
+  font-size: var(--fs-option); font-weight: 700;
   display: grid; place-items: center;
 }
 .jm-conf-info { flex: 1; min-width: 0; }
@@ -555,7 +555,7 @@ button, a, label, input, select, [role="button"], [data-action] {
   border: none;
   border-radius: var(--r-sm);
   font-family: inherit;
-  font-size: var(--fs-option); font-weight: 800;
+  font-size: var(--fs-option); font-weight: 700;
   color: #fff;
   cursor: pointer;
 }
@@ -612,7 +612,7 @@ button, a, label, input, select, [role="button"], [data-action] {
 }
 .jm-load-title {
   margin: 12px 0 6px;
-  font-size: var(--fs-h2); font-weight: 800;
+  font-size: var(--fs-h2); font-weight: 700;
   color: var(--ink); line-height: 1.4;
 }
 .jm-load-sub {
@@ -620,7 +620,7 @@ button, a, label, input, select, [role="button"], [data-action] {
   font-size: var(--fs-option); line-height: 1.5;
   color: var(--ink-3);
 }
-.jm-load-sub strong { color: var(--brand-deep); font-weight: 800; }
+.jm-load-sub strong { color: var(--brand-deep); font-weight: 700; }
 .jm-load-bar-wrap { width: 100%; }
 .jm-load-bar-top {
   display: flex; justify-content: space-between;
@@ -695,7 +695,7 @@ button.jm-stat.outline:hover { border-color: var(--ink-4); box-shadow: 0 4px 12p
   line-height: 1.4;
 }
 .jm-stat .v {
-  font-size: var(--fs-h1); font-weight: 800;
+  font-size: var(--fs-h1); font-weight: 700;
   color: var(--ink-3);
   line-height: 1.15;
 }
@@ -714,7 +714,7 @@ button.jm-stat.outline:hover { border-color: var(--ink-4); box-shadow: 0 4px 12p
   border: none;
   border-radius: var(--r-sm);
   font-family: inherit;
-  font-size: var(--fs-body); font-weight: 800;
+  font-size: var(--fs-body); font-weight: 700;
   color: #fff;
   cursor: pointer;
 }
@@ -878,7 +878,7 @@ button.jm-stat.outline:hover { border-color: var(--ink-4); box-shadow: 0 4px 12p
 .jm-sheet-head h3 {
   flex: 1; min-width: 0;
   margin: 0;
-  font-size: var(--fs-h2); font-weight: 800;
+  font-size: var(--fs-h2); font-weight: 700;
   color: var(--ink);
   line-height: 1.4;
 }
@@ -969,7 +969,7 @@ button.jm-stat.outline:hover { border-color: var(--ink-4); box-shadow: 0 4px 12p
 }
 .jm-hist-dis {
   margin-top: 4px;
-  font-size: var(--fs-body); font-weight: 800;
+  font-size: var(--fs-body); font-weight: 700;
   color: var(--ink);
   line-height: 1.4;
   word-break: keep-all;
@@ -1019,7 +1019,7 @@ button.jm-hist-badge:active { transform: scale(0.97); }
 .jm-hist-section { margin-bottom: 20px; }
 .jm-hist-section h4 {
   margin: 0 0 10px;
-  font-size: var(--fs-body); font-weight: 800;
+  font-size: var(--fs-body); font-weight: 700;
   color: var(--ink);
   line-height: 1.4;
 }
@@ -1036,7 +1036,7 @@ button.jm-hist-badge:active { transform: scale(0.97); }
 }
 .jm-hist-entry + .jm-hist-entry { margin-top: 8px; }
 .jm-hist-entry-no {
-  font-size: var(--fs-option); font-weight: 800;
+  font-size: var(--fs-option); font-weight: 700;
   color: var(--brand-deep);
   line-height: 1.4;
   margin-bottom: 8px;
@@ -1066,8 +1066,8 @@ button.jm-hist-badge:active { transform: scale(0.97); }
   line-height: 1.4;
   margin-bottom: 12px;
 }
-.jm-hist-summary strong { font-weight: 800; }
-.jm-hist-summary .brand { color: var(--brand-deep); font-weight: 800; }
+.jm-hist-summary strong { font-weight: 700; }
+.jm-hist-summary .brand { color: var(--brand-deep); font-weight: 700; }
 
 /* ===== 상품 리스트 시트 (전체 상품 · 아코디언) ===== */
 .jm-prod-body {
@@ -1099,7 +1099,7 @@ button.jm-hist-badge:active { transform: scale(0.97); }
 .jm-prod-tab:hover { color: var(--ink); }
 .jm-prod-tab.on {
   color: var(--ink);
-  font-weight: 800;
+  font-weight: 700;
 }
 .jm-prod-tab.on::after {
   content: '';
@@ -1123,7 +1123,7 @@ button.jm-hist-badge:active { transform: scale(0.97); }
 .jm-prod-sec-head h4 {
   flex: 1;
   margin: 0;
-  font-size: var(--fs-body); font-weight: 800;
+  font-size: var(--fs-body); font-weight: 700;
   color: var(--ink);
   line-height: 1.4;
 }
@@ -1168,7 +1168,7 @@ button.jm-hist-badge:active { transform: scale(0.97); }
 .jm-grp-head:hover { background: var(--bg-soft); }
 .jm-grp-name {
   flex: 1;
-  font-size: var(--fs-body); font-weight: 800;
+  font-size: var(--fs-body); font-weight: 700;
   color: var(--ink);
   line-height: 1.4;
 }
@@ -1177,7 +1177,7 @@ button.jm-hist-badge:active { transform: scale(0.97); }
   background: var(--brand-pale);
   color: var(--brand-deep);
   border-radius: var(--r-pill);
-  font-size: var(--fs-option); font-weight: 800;
+  font-size: var(--fs-option); font-weight: 700;
   line-height: 1.4;
 }
 .jm-grp-arrow {
@@ -1224,7 +1224,7 @@ button.jm-hist-badge:active { transform: scale(0.97); }
 .jm-grp-item .notes-t {
   display: block;
   color: var(--brand-deep);
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: 6px;
 }
 .jm-grp-item .notes-l { display: block; padding-left: 2px; }
@@ -1280,7 +1280,7 @@ button.jm-hist-badge:active { transform: scale(0.97); }
 .jm-confirm-close:hover { background: var(--bg-soft); color: var(--ink); }
 .jm-confirm-title {
   margin: 0 0 12px;
-  font-size: var(--fs-h2); font-weight: 800;
+  font-size: var(--fs-h2); font-weight: 700;
   color: var(--ink);
   line-height: 1.4;
 }

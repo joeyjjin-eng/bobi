@@ -37,6 +37,9 @@ PC 기준값은 `styles/tokens.css`(라이브의 `/css/bobi/tokens.css`)를 그�
 
 - 이 단계 밖의 크기는 쓰지 않는다. 필요하면 토큰을 늘리고, `font-size: NNpx` 를 직접 쓰지 않는다.
 - 12px 미만 금지.
+- **글자 굵기는 400 · 500 · 600 · 700 만 쓴다. 800 · 900 은 PC·모바일 모두 절대 쓰지 않는다.** 가장 굵은 강조도 700.
+  - 굵은 글자 안의 `<b>`·`<strong>` 은 브라우저가 `bolder` 로 더 굵게 만든다. `styles/tokens.css` 에서 `b, strong { font-weight: 700 }` 으로 고정했다.
+  - 같은 파일의 Pretendard 굵기 범위를 `100 700` 으로 묶어, 700보다 굵게 요청해도 700으로 그려진다.
 - 한글 줄바꿈은 모바일 전역 `word-break: keep-all` (어절 단위). `overflow-wrap: anywhere / break-word` 는 쓰지 않는다 — 칸이 좁아지면 글자가 세로로 쌓인다.
 
 ### PC 대비 바뀌는 점과 근거

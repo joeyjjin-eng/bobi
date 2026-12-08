@@ -11,7 +11,7 @@ html, body { margin: 0; background: var(--white); }
 .policy-title-inner { max-width: none; margin: 0; padding: 0 max(36px, calc((100% - 1192px) / 2)); }
 .policy-heading { display: flex; align-items: center; gap: 14px; }
 .policy-heading-icon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 12px; color: var(--brand-deep); background: var(--brand-pale); }
-.policy-heading h1 { margin: 0; font-size: var(--fs-h1); font-weight: 800; line-height: 1.4; }
+.policy-heading h1 { margin: 0; font-size: var(--fs-h1); font-weight: 700; line-height: 1.4; }
 .policy-heading p { margin: 4px 0 0; color: var(--ink-3); font-size: var(--fs-body); line-height: 1.4; }
 
 .policy-tabs-row { width: calc(100% + 72px) !important; max-width: none !important; margin: 0 -36px; border-bottom: 1px solid var(--line); }
@@ -19,15 +19,15 @@ html, body { margin: 0; background: var(--white); }
 .policy-tab { position: relative; height: 52px; display: inline-flex; align-items: center; flex: none; color: var(--ink-3); font-size: var(--fs-h2); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .policy-tab::after { content: ''; position: absolute; left: -2px; right: -2px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: transparent; }
 .policy-tab:hover { color: var(--ink); }
-.policy-tab.on { color: var(--brand-deep); font-weight: 800; }
+.policy-tab.on { color: var(--brand-deep); font-weight: 700; }
 .policy-tab.on::after { background: var(--brand); }
 
 .policy-content { padding: 44px 0 80px; }
 .policy-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
-.policy-intro h2 { margin: 0; font-size: var(--fs-h1); font-weight: 800; line-height: 1.35; }
+.policy-intro h2 { margin: 0; font-size: var(--fs-h1); font-weight: 700; line-height: 1.35; }
 .policy-intro p { margin: 6px 0 0; color: var(--ink-2); font-size: var(--fs-body); line-height: 1.5; }
 .policy-total { display: flex; align-items: baseline; gap: 7px; flex: none; color: var(--ink-3); }
-.policy-total strong { color: var(--brand-deep); font-size: var(--fs-h1); font-weight: 800; font-variant-numeric: tabular-nums; }
+.policy-total strong { color: var(--brand-deep); font-size: var(--fs-h1); font-weight: 700; font-variant-numeric: tabular-nums; }
 .policy-total span { font-size: var(--fs-option); font-weight: 700; }
 
 /* 필터 상자 — 공용 .filter-bar 와 같은 자리를 쓰므로 무게(.cE)를 맞춘다 */
@@ -44,7 +44,7 @@ html, body { margin: 0; background: var(--white); }
 .archive-check input:focus-visible + .check-ui { box-shadow: 0 0 0 3px rgba(66,186,255,.22); }
 
 .policy-list-head { display: flex; align-items: center; justify-content: space-between; margin: 44px 0 16px; }
-.policy-list-head h3 { margin: 0; font-size: var(--fs-h2); font-weight: 800; }
+.policy-list-head h3 { margin: 0; font-size: var(--fs-h2); font-weight: 700; }
 .policy-list-head span { color: var(--ink-3); font-size: var(--fs-option); font-weight: 700; font-variant-numeric: tabular-nums; }
 .policy-list { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--white); }
 .policy-table-head, .policy-row { display: grid; grid-template-columns: minmax(520px, 1fr) 112px 170px 92px; column-gap: 36px; align-items: center; }

@@ -11,7 +11,7 @@
 /* ---- 머리 ---- */
 .ds-head { padding: 22px 26px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 16px; }
 .ds-head-l { flex: 1; min-width: 0; }
-.ds-head h3 { font-size: var(--fs-h2); font-weight: 800; color: var(--ink); margin: 0; line-height: 1.4; }
+.ds-head h3 { font-size: var(--fs-h2); font-weight: 700; color: var(--ink); margin: 0; line-height: 1.4; }
 .ds-step { flex: none; font-size: var(--fs-option); font-weight: 700; line-height: 1.4; color: var(--brand-deep); background: var(--brand-pale); border-radius: var(--r-pill); padding: 5px 12px; white-space: nowrap; }
 .ds-x { flex: none; width: 30px; height: 30px; border-radius: 8px; border: none; background: none; color: var(--ink-4); cursor: pointer; display: grid; place-items: center; transition: background-color .12s ease, color .12s ease; }
 .ds-x:hover { background: var(--bg-soft); color: var(--ink-2); }

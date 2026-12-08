@@ -47,7 +47,7 @@
   /* ===== 탭 (report-viewseg 패턴 재사용) — 스크롤 시 상단 고정 ===== */
   .cE .report-viewseg { display: flex; align-items: stretch; margin: 8px 0 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 6; background: #fff; }
   .cE .report-viewseg-tabs { display: flex; align-items: stretch; gap: 4px; }
-  .cE .report-viewseg-btn { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px 16px; border: none; background: transparent; font-family: inherit; font-size: var(--fs-h2); font-weight: 800; color: var(--ink-3); text-decoration: none; cursor: pointer; transition: color .2s ease; margin-bottom: -1px; -webkit-tap-highlight-color: transparent; }
+  .cE .report-viewseg-btn { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px 16px; border: none; background: transparent; font-family: inherit; font-size: var(--fs-h2); font-weight: 700; color: var(--ink-3); text-decoration: none; cursor: pointer; transition: color .2s ease; margin-bottom: -1px; -webkit-tap-highlight-color: transparent; }
   .cE .report-viewseg-btn::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 3px; background: transparent; border-radius: 3px 3px 0 0; transition: background-color .2s ease; }
   .cE .report-viewseg-btn:hover { color: var(--ink); }
   .cE .report-viewseg-btn svg { color: currentColor; }
@@ -89,7 +89,7 @@
   .cE .cov-tile-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; }
   .cE .cov-tile-l { font-size: var(--fs-body); color: var(--ink-2); font-weight: 600; }
   .cE .cov-tile-sub { font-size: var(--fs-option); color: var(--ink-3); font-weight: 500; }
-  .cE .cov-tile-v { font-size: var(--fs-h1); font-weight: 800; }
+  .cE .cov-tile-v { font-size: var(--fs-h1); font-weight: 700; }
   .cE .cov-bar { display: flex; width: 100%; height: 26px; border-radius: 7px; overflow: hidden; font-size: var(--fs-option); font-weight: 600; }
   .cE .cov-bar span { display: flex; align-items: center; padding: 0 10px; color: var(--ink); white-space: nowrap; }
   .cE .cov-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; width: 100%; font-size: var(--fs-option); color: var(--ink-3); }
@@ -106,7 +106,7 @@
   .cE .cov-kpi .ck-ic svg { stroke-width: 1.6; }
   .cE .cov-kpi .ck-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
   .cE .cov-kpi .ck-l { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; line-height: 1.4; }
-  .cE .cov-kpi .ck-v { font-size: var(--fs-h1); font-weight: 800; line-height: 1.4; margin-top: 2px; color: var(--ink); }
+  .cE .cov-kpi .ck-v { font-size: var(--fs-h1); font-weight: 700; line-height: 1.4; margin-top: 2px; color: var(--ink); }
   .cE .cov-kpi .ck-v small { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; margin-left: 3px; }
   .cE .cov-kpi .ck-d { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; line-height: 1.4; margin-top: 3px; }
   .cE .cov-kpi .ck-bar { display: flex; width: 100%; height: 8px; margin-top: 8px; border-radius: var(--r-pill); overflow: hidden; background: #fff; }
@@ -127,7 +127,7 @@
   .cE .csh-donut svg { transform: rotate(-90deg); display: block; }
   .cE .csh-donut-txt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0 30px; text-align: center; }
   .cE .csh-donut-l { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; line-height: 1.4; }
-  .cE .csh-donut-v { font-size: 34px; font-weight: 800; line-height: 1.3; color: var(--ink); }
+  .cE .csh-donut-v { font-size: 34px; font-weight: 700; line-height: 1.3; color: var(--ink); }
   .cE .csh-donut-v small { font-size: var(--fs-h2); font-weight: 700; margin-left: 1px; }
   .cE .csh-donut-m { font-size: var(--fs-option); color: var(--ink-3); font-weight: 600; line-height: 1.4; }
   .cE .csh-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -140,7 +140,7 @@
   .cE .csh-row .cr-ic { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--sc); color: #fff; }
   .cE .csh-row .cr-ic svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   .cE .csh-row .cr-l { font-size: var(--fs-body); font-weight: 700; line-height: 1.4; color: var(--ink); }
-  .cE .csh-row .cr-v { margin-left: auto; font-size: var(--fs-h2); font-weight: 800; line-height: 1.4; color: var(--ink); }
+  .cE .csh-row .cr-v { margin-left: auto; font-size: var(--fs-h2); font-weight: 700; line-height: 1.4; color: var(--ink); }
   .cE .csh-row .cr-p { font-size: var(--fs-option); font-weight: 600; line-height: 1.4; color: var(--ink-3); }
   /* 꽉 찬 원은 글자용 상태색(st-*)보다 한 톤 밝게 — 어두운 색을 면으로 쓰면 칙칙해진다 */
   .cE .csh-row.ok   { --sc: #2ED28F; }
@@ -217,7 +217,7 @@
   .cE .cov-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 22px 24px; display: flex; flex-direction: column; gap: var(--s4); }
   .cE .cov-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .cE .cov-card-l { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-body); font-weight: 600; color: var(--ink-2); }
-  .cE .cov-amt { font-size: 32px; font-weight: 800; margin: 8px 0 0; }
+  .cE .cov-amt { font-size: 32px; font-weight: 700; margin: 8px 0 0; }
   .cE .cov-sub { font-size: var(--fs-body); color: var(--ink-2); margin: 8px 0 0; }
   .cE .cov-badge { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-option); font-weight: 700; padding: 3px 10px 3px 8px; border-radius: var(--r-pill); white-space: nowrap; flex: none; line-height: 1.4; }
   .cE .cov-badge svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -429,7 +429,7 @@
   /* ===== 리포트 탭 — 고객용 머리말 ===== */
   .cE .cov-preview-head { background: var(--bg-soft); border-radius: var(--r-md); padding: 28px 32px; margin-bottom: 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
   .cE .cov-preview-head-l { min-width: 0; }
-  .cE .cov-preview-head h2 { font-size: var(--fs-h1); font-weight: 800; color: var(--ink); margin: 0; }
+  .cE .cov-preview-head h2 { font-size: var(--fs-h1); font-weight: 700; color: var(--ink); margin: 0; }
   .cE .cov-preview-head-sub { font-size: var(--fs-option); color: var(--ink-2); font-weight: 500; margin: 8px 0 0; }
   .cE .cov-share-btn { display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 20px; border-radius: var(--r-pill); background: var(--brand-grad); color: #fff; border: none; box-shadow: var(--sh-brand); font-family: inherit; font-size: var(--fs-body); font-weight: 700; line-height: 1.4; cursor: pointer; white-space: nowrap; flex: none; transition: filter .15s ease; }
   .cE .cov-share-btn:hover { filter: brightness(1.05); }
@@ -444,7 +444,7 @@
   .cE .ba-col.after .ba-tag { color: var(--brand-deep); }
   .cE .ba-tag em { font-style: normal; font-weight: 600; color: var(--ink-4); margin-left: 6px; }
   .cE .ba-col.after .ba-tag em { color: var(--brand-deep); }
-  .cE .ba-main { display: block; margin-top: 12px; font-size: 30px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cE .ba-main { display: block; margin-top: 12px; font-size: 30px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
   .cE .ba-rows { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 9px; }
   .cE .ba-col.after .ba-rows { border-top-color: var(--brand-soft); }
   .cE .ba-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: var(--fs-body); color: var(--ink-2); }
@@ -466,7 +466,7 @@
   .cE .ba-block-head .ba-tag { font-size: var(--fs-h2); }
   .cE .ba-block-sub { font-size: var(--fs-body); color: var(--ink-2); font-weight: 600; }
   .cE .ba-block.after .ba-block-sub { color: var(--brand-deep); }
-  .cE .ba-block-total { margin-left: auto; font-size: var(--fs-body); font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+  .cE .ba-block-total { margin-left: auto; font-size: var(--fs-body); font-weight: 700; color: var(--ink-2); white-space: nowrap; }
   .cE .ba-block.after .ba-block-total { color: var(--brand-deep); }
   .cE .ba-table-wrap { overflow-x: auto; }
   .cE .ba-table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }

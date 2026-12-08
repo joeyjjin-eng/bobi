@@ -210,7 +210,7 @@
       + '<tr class="addrow" data-addrow><td colspan="2" class="ct-add" data-add="tpl-cf">+ 항목 추가</td></tr>';
 
     foot.innerHTML = '<tr><td>' + name + ' 소계</td>'
-      + '<td class="amt" style="font-size:var(--fs-h1);font-weight:800;">' + round1(now)
+      + '<td class="amt" style="font-size:var(--fs-h1);font-weight:700;">' + round1(now)
       + '<span style="font-size:var(--fs-option);font-weight:600;color:var(--ink-3);"> 만원</span></td></tr>';
 
     $$('.ct-in', body).forEach(bindEditable);

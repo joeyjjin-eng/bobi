@@ -131,7 +131,7 @@
 .tt-card-top { padding: 32px 32px 0; display: flex; gap: 18px; align-items: flex-start; }
 .tt-card-mascot { width: 76px; height: 76px; flex: none; object-fit: contain; filter: drop-shadow(0 10px 22px rgba(66,186,255,.22)); }
 .tt-kicker { font-size: var(--fs-option); font-weight: 700; line-height: 1.4; text-transform: uppercase; color: var(--ink-3); }
-.tt-card-title { margin: 8px 0 10px; font-size: var(--fs-h1); font-weight: 800; line-height: 1.4; color: var(--ink); }
+.tt-card-title { margin: 8px 0 10px; font-size: var(--fs-h1); font-weight: 700; line-height: 1.4; color: var(--ink); }
 .tt-card-sub { margin: 0; font-size: var(--fs-body); font-weight: 500; line-height: 1.4; color: var(--ink-2); }
 .tt-card-sub b { color: var(--ink); font-weight: 700; }
 
