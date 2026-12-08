@@ -1103,11 +1103,13 @@
       + '<span class="m-title">' + (title || '') + '</span>'
       + '<span class="m-spacer" aria-hidden="true"></span>';
 
-    // 뒤로는 '왔던 자리'로 — 방문 기록이 있으면 그걸 쓰고, 없으면 href(상위 화면)로 간다.
-    // (메인에서 바로 들어온 상세는 상위 폴더가 아니라 메인으로 돌아가야 한다)
+    // 뒤로는 '뎁스상 한 칸 위'로 — 방문 기록(페이지 뒤로)이 아니라 상위 화면 주소로 간다.
+    // 같은 화면을 어느 경로로 들어왔든 돌아가는 자리가 흔들리지 않는다.
+    // 상위 주소가 없을 때만 방문 기록을 쓴다.
     var back = topbar.querySelector('.m-back');
-    if (back) back.addEventListener('click', function (e) {
-      if (history.length > 1) { e.preventDefault(); history.back(); }
+    if (back && !backHref) back.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (history.length > 1) history.back();
     });
   };
 

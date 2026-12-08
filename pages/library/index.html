@@ -181,7 +181,9 @@
           return row('detail.html?folder=' + k.id, TONE[t.id], 'i-folder', k.name);
         }).join('');
         html += (LIB.DOCS[t.id] || []).map(function (d) {
-          return row('doc.html?folder=' + t.id + '&doc=' + esc(d.id), TONE[t.id], 'i-note', d.title);
+          // from=index — 첫화면에서 바로 연 글은 뒤로 가면 폴더가 아니라 첫화면으로 돌아간다
+          return row('doc.html?folder=' + t.id + '&doc=' + esc(d.id) + '&from=index',
+                     TONE[t.id], 'i-note', d.title);
         }).join('');
         list.innerHTML = html;
       }
@@ -205,7 +207,7 @@
         (LIB.DOCS[node.id] || []).forEach(function (d) {
           items.push({
             name: d.title, icon: 'i-note',
-            href: 'doc.html?folder=' + node.id + '&doc=' + esc(d.id),
+            href: 'doc.html?folder=' + node.id + '&doc=' + esc(d.id) + '&from=index',
             q: d.title + ' ' + (d.summary || '')
           });
         });

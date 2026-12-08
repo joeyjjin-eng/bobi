@@ -104,6 +104,7 @@
     --m-chip-h:   32px;  /* 칩·필터 버튼 높이 */
     --m-tap:      44px;  /* 최소 터치 높이 */
     --m-ic:       34px;  /* 제목 아이콘 */
+    --m-topbar-h: 54px;  /* 상단 바 높이 (concept-e.css .m-topbar) */
 
     /* 글자 단계 — docs/mobile-design-standard.md 1-1 (전 단계를 여기서 연다) */
     --m-fs-page:    20px;  /* 페이지 제목 */
@@ -963,6 +964,207 @@
   .cE .ic-grid--2 .ic-k { display: block; margin-bottom: 2px; }
   .cE .ic-v,
   .cE .ic-copy { font-size: var(--m-fs-body); }
+
+  /* ---- 자료실 문서 — 열 많은 표의 카드 보기 (table.mView) ----
+     표를 가로로 밀어 보게 하지 않는다. 표는 숨기고 한 행을 카드 하나로 세운다.
+     보험사는 알약으로 하나씩 고르고(= 자료실 담보 알약과 같은 줄),
+     카드 안은 라벨 왼쪽 · 값 오른쪽. 마크업은 pages/library/doc.js 의 mvHTML. */
+  .cE .doc-body .blk-table-wrap.has-mv { display: none; }
+  .cE .doc-body .mv { display: flex; flex-direction: column; gap: var(--m-sp-group); }
+  /* 알약 줄은 고정 바(.doc-pick)가 자리를 잡는다 — lib-filter 의 아래 마진은 끈다 */
+  .cE .mv .mv-filter { margin: 0 !important; }
+  .cE .mv .mv-count { margin: 0; padding-left: var(--m-pad); font-size: var(--m-fs-meta); color: var(--ink-3); }
+  .cE .mv .mv-count b { color: var(--ink); font-weight: 700; }
+  /* 묶음 사이는 섹션 간격 — 검색 중에만 둘 이상 보인다 */
+  .cE .mv-list { display: flex; flex-direction: column; gap: var(--m-sp-section); }
+  .cE .mv-group { display: flex; flex-direction: column; gap: var(--m-sp-card); }
+  /* 묶음 제목(보험사)은 검색 중에만 — 알약으로 고른 동안은 알약이 이미 말한다 */
+  .cE .mv-gh { display: none; }
+  .cE .mv.is-searching .mv-gh {
+    display: flex; align-items: center; gap: var(--m-gap-x);
+    margin: 0 0 calc(var(--m-sp-tight) * -1); padding-left: var(--m-pad);
+    font-size: var(--m-fs-body); font-weight: 700; line-height: 1.4; color: var(--ink-3);
+  }
+  .cE .mv-logo { width: 22px; height: 22px; flex: none; }
+  .cE .mv-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .cE svg.mv-logo { color: var(--ink-3); stroke-width: 1.6; }
+
+  .cE .mv-card {
+    display: flex; flex-direction: column; gap: var(--m-sp-group);
+    padding: var(--m-pad); background: #fff;
+    border: 1px solid var(--line); border-radius: var(--r-lg);
+  }
+  .cE .mv-nm { margin: 0; font-size: var(--m-fs-sec); font-weight: 700; line-height: 1.4; color: var(--ink); }
+  .cE .mv-rows {
+    display: flex; flex-direction: column; gap: var(--m-sp-group);
+    padding-top: var(--m-pad); border-top: 1px solid var(--line);
+  }
+  .cE .mv-line,
+  .cE .mv-plist li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--m-gap-x); }
+  .cE .mv-k { font-size: var(--m-fs-meta); line-height: 1.4; color: var(--ink-3); }
+  /* 그 카드에서 제일 먼저 읽는 값 — 표의 key 칸과 같은 색 */
+  .cE .mv-v { font-size: var(--m-fs-item); font-weight: 700; line-height: 1.4; color: #2D65B9; white-space: nowrap; }
+  .cE .mv-v.is-off { font-weight: 500; color: var(--ink-4); }
+  .cE .mv-part { display: flex; flex-direction: column; gap: var(--m-sp-tight); }
+  .cE .mv-plist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--m-sp-tight); }
+  .cE .mv-p-k { font-size: var(--m-fs-body); font-weight: 600; line-height: 1.4; color: var(--ink); white-space: nowrap; }
+  .cE .mv-p-v { font-size: var(--m-fs-meta); line-height: 1.4; color: var(--ink-3); white-space: nowrap; }
+
+  /* ---- 자료실 문서 — 고르는 줄(알약)은 상단 바 아래에 붙여 둔다 ----
+     표·목록이 길어 아래로 내려 읽는 화면이다. 그냥 두면 알약 줄이 상단 바
+     밑으로 반쯤 밀려 들어가 잘린 채로 보인다. 상단 바 바로 아래에 세우고
+     바탕을 깔아 그 밑으로 내용이 지나가게 한다. */
+  .cE .doc-body .doc-pick {
+    position: sticky; top: var(--m-topbar-h); z-index: 20;
+    width: calc(100% + var(--m-gut) * 2);
+    /* 검색 줄과의 사이는 다른 화면과 같은 8 — 바의 위 패딩이 그 8 을 맡는다.
+       그래서 바 자체는 검색 줄에 붙이고(-8), 안쪽 줄이 각자 여백을 갖는다. */
+    margin: calc(var(--m-gap-x) * -1) calc(var(--m-gut) * -1) 0;
+    padding: 0;
+    background: #fff; border-bottom: 1px solid var(--line);
+  }
+  /* 상단 바에 붙어 있는 동안만 — 아래로 지나가는 표가 바와 섞여 보이지 않게.
+     그림자는 이렇게 떠 있는 층에만 쓴다 (카드·패널은 그대로 테두리로만). */
+  .cE .doc-body .doc-pick.is-stuck { box-shadow: 0 6px 12px -8px rgba(14, 26, 36, .22); }
+  /* 보험사 줄 — 위아래 같은 8 */
+  .cE .mv .mv-filter,
+  .cE .mx .mx-filter { padding: var(--m-gap-x) var(--m-gut) !important; }
+  /* 알약은 보이는 높이 그대로 두고 누르는 칸만 44 로 넓힌다 (기준 1-3).
+     절대 위치라 줄 높이는 그대로다 — 두 줄 사이가 8+12 라 터치 칸이 겹치지 않는다. */
+  .cE .doc-pick .pill { position: relative; }
+  .cE .doc-pick .pill::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 50%;
+    height: var(--m-tap); transform: translateY(-50%);
+  }
+  /* 알약 줄은 가로로 미는 칸(overflow-x)이라 세로로도 잘린다.
+     44 터치 칸이 줄 밖으로 나가면 알약 아래가 싹둑 잘려 보인다.
+     나가는 만큼 위아래 여백을 주고 같은 값의 음의 마진으로 당겨 줄 높이는 그대로 둔다. */
+  .cE .doc-pick .mv-pills,
+  .cE .doc-pick .mx-pills {
+    padding-top: 4px; padding-bottom: 4px;      /* (44 - 36) / 2 */
+    margin-top: -4px; margin-bottom: -4px;
+  }
+  .cE .doc-pick .mx-bands {
+    padding-top: 6px; padding-bottom: 6px;      /* (44 - 32) / 2 */
+    margin-top: -6px; margin-bottom: -6px;
+  }
+  /* 아랫단(연령) — 윗단에 딸린 줄이다. 이름표를 앞에 달고 칩을 한 단계 작게,
+     고른 칩은 꽉 채우지 않고 연한 바탕으로 둔다 (윗단과 같은 무게로 보이지 않게) */
+  /* 아랫단(연령) — 바 안의 낮은 칸. 틴트 바탕으로 한 단계 아래임을 보이고,
+     그 안에서 위아래 같은 12 를 갖는다. 윗줄 알약과는 8 + 12 = 21 만큼 떨어져
+     44 터치 칸끼리 겹치지 않는다. */
+  .cE .mx-bandbar {
+    display: flex; align-items: center; gap: var(--m-gap-x);
+    margin: 0; padding: var(--m-sp-group) var(--m-gut);
+    /* 표 머리글(--bg-soft)과 같은 톤을 쓰면 표의 머리줄처럼 보인다 */
+    background: var(--bg-warm); border-top: 1px solid var(--line);
+  }
+  .cE .mx-bandbar .fg-sub {
+    flex: none; padding-left: 2px;
+    font-size: var(--m-fs-meta); font-weight: 600; line-height: 1.4; color: var(--ink-3);
+  }
+  .cE .mx-bandwrap { min-width: 0; flex: 1 1 auto; }
+  .cE .mx-bands {
+    display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; gap: var(--m-gap-x);
+    width: calc(100% + var(--m-gut));
+    padding-right: var(--m-gut);
+  }
+  .cE .mx-bands::-webkit-scrollbar { display: none; }
+  .cE .mx-bands .pill {
+    flex: none; min-height: var(--m-chip-h); padding: 0 12px;
+    font-size: var(--m-fs-meta); font-weight: 600;
+  }
+  .cE .mx-bands .pill.on {
+    background: var(--brand-pale); border-color: var(--brand); color: var(--brand-deep);
+  }
+
+  /* ---- 자료실 문서 — 2단 머리글 표의 표 보기 (mView.kind = matrix) ----
+     윗줄 알약으로 보험사, 아랫줄 칩으로 연령 구간을 고른다.
+     표는 늘 세 열 — 주행거리 | 고른 칸의 값 | 그 줄 최고값과 보험사.
+     첫 열과 끝 열만 폭을 고정하고 가운데 값 칸이 남는 자리를 가진다. */
+  .cE .doc-body .mx { display: flex; flex-direction: column; gap: var(--m-sp-group); }
+  .cE .mx .mx-filter { margin: 0 !important; }
+  /* 표 위 한 줄 — 왼쪽에 켜고 끄는 버튼, 오른쪽에 검색 건수.
+     글자를 담은 버튼 하나다(알약과 같은 모양). 켜면 색이 찬다. */
+  .cE .mx-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--m-gap-x); margin: 0;
+    font-size: var(--m-fs-meta); line-height: 1.4; color: var(--ink-3);
+  }
+  /* 알약(보험사 탭)과 같은 모양을 쓰지 않는다 — 고르는 탭이 아니라 거르는 도구다.
+     모서리는 알약이 아닌 각진 쪽, 앞에 조절손잡이 아이콘.
+     켜고 끔은 색이 아니라 명암을 뒤집어 보인다 — 끄면 연한 회색 바탕,
+     켜면 검은 바탕에 흰 글자. 테두리와 테마색은 쓰지 않는다. */
+  .cE .mx-tg {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    min-height: var(--m-chip-h); padding: 0 12px;
+    /* 테두리는 없다 — 켜고 끌 때 높이가 달라지지 않게 자리만 둔다 */
+    border: 1px solid transparent; border-radius: var(--r-sm);
+    background: var(--bg-soft); color: var(--ink-2);
+    font-family: inherit; font-size: var(--m-fs-meta); font-weight: 600; line-height: 1.4;
+    white-space: nowrap; cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .cE .mx-tg .ic-svg { flex: none; color: var(--ink-3); }
+  .cE .mx-tg.on {
+    background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700;
+  }
+  .cE .mx-tg.on .ic-svg { color: #fff; }
+  /* 보이는 높이는 32, 누르는 칸은 44 (기준 1-3) */
+  .cE .mx-tg { position: relative; }
+  .cE .mx-tg::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 50%;
+    height: var(--m-tap); transform: translateY(-50%);
+  }
+  .cE .mx-count b { color: var(--ink); font-weight: 700; }
+  .cE .mx-list { display: flex; flex-direction: column; gap: var(--m-sp-block); }
+  /* 보험사·구간 이름은 검색 중에만 — 고른 동안은 알약이 이미 말한다 */
+  .cE .mx-gh { display: none; }
+  .cE .mx.is-searching .mx-gh {
+    display: flex; align-items: center; gap: var(--m-gap-x);
+    margin: 0 0 var(--m-sp-tight); padding-left: 2px;
+    font-size: var(--m-fs-body); font-weight: 700; line-height: 1.4; color: var(--ink-3);
+  }
+  .cE .mx-gb { font-weight: 500; color: var(--ink-4); }
+  /* 검색 중에는 줄 위의 보험사·구간 제목이 머리글과 같은 말을 한다 — 머리글은 접는다 */
+  .cE .mx.is-searching .mx-tbl thead { display: none; }
+  .cE .mx-logo { width: 22px; height: 22px; flex: none; }
+  .cE .mx-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .cE svg.mx-logo { color: var(--ink-3); stroke-width: 1.6; }
+
+  /* 아주 좁은 화면에서만 쓰는 안전망 — 보통은 표가 화면에 그대로 들어간다 */
+  .cE .mx-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .cE .mx-tbl { table-layout: fixed; width: 100%; border-collapse: collapse; }
+  /* 값 칸만 폭을 잡고 첫 열이 남는 자리를 갖는다 — 노란 칸이 가로로 번지지 않게 */
+  .cE .mx-tbl .c-v { width: 116px; }
+  .cE .doc-body .mx-tbl th,
+  .cE .doc-body .mx-tbl td {
+    padding: 12px 8px; font-size: var(--m-fs-item); line-height: 1.4;
+    text-align: center; vertical-align: middle;
+    border-bottom: 1px solid var(--line);
+  }
+  .cE .doc-body .mx-tbl thead th { background: var(--bg-soft); font-size: var(--m-fs-meta); font-weight: 700; color: var(--ink-3); }
+  .cE .doc-body .mx-tbl tbody tr:last-child th,
+  .cE .doc-body .mx-tbl tbody tr:last-child td { border-bottom: 0; }
+  /* 첫 열 — 그 줄이 무엇인지 말하는 칸. 왼쪽 정렬에 한 줄 유지.
+     머리글과 달리 본문 줄머리에는 바탕을 깔지 않는다 (한쪽 색띠가 되지 않게) */
+  .cE .doc-body .mx-tbl .mx-h-d,
+  .cE .doc-body .mx-tbl .mx-d { text-align: left; padding-left: 12px; white-space: nowrap; font-weight: 700; }
+  .cE .doc-body .mx-tbl .mx-d { background: #fff; color: var(--ink); }
+  .cE .doc-body .mx-tbl td { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cE .doc-body .mx-tbl td.is-off { font-weight: 500; color: var(--ink-4); }
+  /* 1위 칸 — 표에서 노란 칸·빨간 글씨로 보던 그 칸이다 (is-top 규칙을 그대로 받는다).
+     값 아래에 어느 보험사인지, 연령으로 갈리면 그 구간까지 적는다. */
+  .cE .doc-body .mx-tbl td.mx-best { padding-top: 10px; padding-bottom: 10px; }
+  .cE .doc-body .mx-tbl td.mx-best b { display: block; font-weight: 700; color: inherit; }
+  .cE .doc-body .mx-tbl td.mx-best span {
+    display: block; margin-top: 2px; font-size: var(--m-fs-caption);
+    font-weight: 600; line-height: 1.3; color: var(--ink-2);
+  }
+  .cE .doc-body .mx-tbl td.mx-best .mx-bb { margin-top: 0; font-weight: 500; color: var(--ink-3); }
+  /* 고른 칸이 그 줄에서 가장 높을 때 — 데스크탑 표와 같은 노란 칸 */
+  .cE .doc-body .mx-tbl td.is-top { background: #FFF1D6; color: #C92238; font-weight: 700; }
 
   /* ---- 자료실 상황별 청구서류 가이드 (pages/library/doc.html) ----
      카드 한 장이 상황 하나. 검색·담보 필터는 위 4번 규격(칩 + 바텀시트)을 그대로 쓴다. */

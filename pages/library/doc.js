@@ -152,6 +152,294 @@
     return '<div class="blk-cards">' + nav + panes + '</div>';
   }
 
+  /* ===== 모바일 카드 보기 — 열이 많은 표를 카드 목록으로 (table.mView) =====
+     mView.kind 가 보여 주는 방식을 고른다 —
+       'pairs'  (기본) 첫 칸으로 묶어 알약 + 카드   (무이자카드)
+       'matrix' 2단 머리글 표를 구간 아코디언으로   (주행거리 할인율)
+  ====================================================================
+     데이터(_data.js)는 그대로 두고 좁은 화면에서 보여 주는 방식만 바꾼다.
+     표 한 행 = 카드 하나. 첫 칸(보험사)으로 묶어 알약으로 하나씩 고르고,
+     그 안의 카드사만 세로로 쌓는다. 표를 가로로 밀어 보게 하지 않는다.
+     mView = { group, name, lead, pairs — 열 번호
+               nameSuffix, groupLabel, unitLabel, leadLabel, pairsLabel, pairSuffix — 붙는 말 }
+     데스크탑에서는 .mv 가 숨고 표가 보인다 (doc.html · styles/mobile-rules.css). */
+
+  // '7개월(1~3)  ·  11개월(1~5)' → [7개월 | 1~3회차 고객부담, ...]
+  function mvPairsHTML(cell, suffix) {
+    return String(cell == null ? '' : cell).split('·')
+      .map(function (s) { return s.trim(); })
+      .filter(function (s) { return s && s !== '-'; })
+      .map(function (s) {
+        var m = s.match(/^(.+?)\s*\(([^)]*)\)\s*$/);
+        var k = m ? m[1].trim() : s;
+        var v = m ? m[2].trim() : '';
+        return '<li><span class="mv-p-k">' + escML(k) + '</span>' +
+          (v ? '<span class="mv-p-v">' + escML(v) + esc(suffix || '') + '</span>' : '') + '</li>';
+      }).join('');
+  }
+
+  function mvHTML(b, bi) {
+    var mv = b.mView;
+    var groups = [], at = {};
+    (b.rows || []).forEach(function (r, ri) {
+      var g = String(r[mv.group] == null ? '' : r[mv.group]);
+      if (!(g in at)) { at[g] = groups.length; groups.push({ name: g, logo: (b.logos || [])[ri], rows: [] }); }
+      groups[at[g]].rows.push(ri);
+    });
+
+    var pills = groups.map(function (g, gi) {
+      return '<button type="button" class="pill' + (gi === 0 ? ' on' : '') +
+        '" data-mvg="' + gi + '">' + esc(g.name) + '</button>';
+    }).join('');
+
+    var list = groups.map(function (g, gi) {
+      var cards = g.rows.map(function (ri) {
+        var r = b.rows[ri];
+        var lead = String(r[mv.lead] == null ? '' : r[mv.lead]).trim();
+        var on = lead && lead !== '-';
+        var pairs = mvPairsHTML(r[mv.pairs], mv.pairSuffix);
+        // 검색은 그 행의 모든 칸을 본다 (보험사 이름 포함)
+        var q = (g.name + ' ' + r.join(' ')).replace(/\s+/g, ' ').toLowerCase();
+        return '<article class="mv-card" data-q="' + esc(q) + '">' +
+          // 표에서는 칸 제목이 '카드사' 라고 말해 주지만 카드에는 그 줄이 없다
+          '<h4 class="mv-nm">' + escML(r[mv.name]) + esc(mv.nameSuffix || '') + '</h4>' +
+          '<div class="mv-rows">' +
+            '<div class="mv-line">' +
+              '<span class="mv-k">' + esc(mv.leadLabel || '') + '</span>' +
+              '<span class="mv-v' + (on ? '' : ' is-off') + '">' + (on ? escML(lead) : '없음') + '</span>' +
+            '</div>' +
+            (pairs
+              ? '<div class="mv-part"><span class="mv-k">' + esc(mv.pairsLabel || '') + '</span>' +
+                '<ul class="mv-plist">' + pairs + '</ul></div>'
+              : '') +
+          '</div></article>';
+      }).join('');
+      // 묶음 제목은 검색 중에만 보인다 — 알약으로 고른 동안은 알약이 이미 보험사를 말한다
+      return '<section class="mv-group" data-mvg="' + gi + '"' + (gi === 0 ? '' : ' hidden') + '>' +
+        '<h3 class="mv-gh">' + logoHTML(g.logo, 'mv-logo') + esc(g.name) + '</h3>' +
+        cards + '</section>';
+    }).join('');
+
+    return '<div class="mv" data-cur="0" data-unit="' + esc(mv.unitLabel || '') + '">' +
+      '<div class="doc-pick">' +
+        '<div class="filter-bar lib-filter mv-filter"><div class="filter-group">' +
+          '<span class="fg-l">' + esc(mv.groupLabel || '') + '</span>' +
+          '<div class="pills mv-pills">' + pills + '</div>' +
+        '</div></div>' +
+      '</div>' +
+      '<p class="mv-count"></p>' +
+      '<div class="mv-list">' + list + '</div>' +
+      '</div>';
+  }
+
+  // 알약으로 고른 묶음만 보이고, 검색 중에는 묶음을 넘어 전부 뒤진다
+  function mvApply(box, q) {
+    var cur = box.getAttribute('data-cur') || '0';
+    var hit = 0;
+    [].forEach.call(box.querySelectorAll('.mv-group'), function (g) {
+      var gi = g.getAttribute('data-mvg'), n = 0;
+      [].forEach.call(g.querySelectorAll('.mv-card'), function (c) {
+        var ok = q ? c.getAttribute('data-q').indexOf(q) !== -1 : gi === cur;
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      g.hidden = !n;
+      hit += n;
+    });
+    box.classList.toggle('is-searching', !!q);
+    [].forEach.call(box.querySelectorAll('.mv-pills .pill'), function (p) {
+      p.classList.toggle('on', !q && p.getAttribute('data-mvg') === cur);
+    });
+    var cnt = box.querySelector('.mv-count');
+    if (cnt) {
+      cnt.innerHTML = q
+        ? '총 <b>' + hit + '건</b> 표시 중'
+        : esc(box.getAttribute('data-unit')) + ' <b>' + hit + '곳</b>';
+    }
+    return hit;
+  }
+
+  /* ===== 모바일 표 보기 — 2단 머리글 표를 한 칸씩 (mView.kind === 'matrix') =====
+     열이 10개라 그대로는 화면에 못 담는다. 윗줄 알약으로 보험사를,
+     연령으로 갈리는 보험사는 아랫줄 칩으로 구간을 고른다.
+     표는 늘 두 열이다 — 주행거리 | 고른 칸의 값. 다른 보험사 값은 섞지 않는다.
+     고른 칸이 그 줄 1위면 노란 칸이 된다 (데스크탑 표와 같은 표시).
+     '가장 높은 할인율' 버튼을 켜면 줄마다 1위 칸만 모아 보여 준다.
+     그 값은 표에서 노란 칸·빨간 글씨로 표시하던 바로 그 칸이라 같은 모양으로 둔다.
+     알약 줄은 켜든 끄든 늘 그 자리에 있다 — 켜져 있는 동안은 전부 꺼진 모양이고,
+     보험사를 누르면 버튼이 꺼지면서 그 보험사 표로 간다. */
+
+  // 윗단(보험사·가로 병합) + 아랫단(연령 구간)을 열 하나씩으로 편다
+  function mxCols(b) {
+    var cols = [], i = 1;
+    (b.headTop || []).forEach(function (g) {
+      var span = g.span || 1;
+      for (var k = 0; k < span; k++) {
+        cols.push({ co: g.label, logo: g.logo, band: (b.headSub || [])[i - 1] || '',
+                    i: i, first: k === 0 });
+        i++;
+      }
+    });
+    return cols;
+  }
+
+  function mxHTML(b) {
+    var mv = b.mView;
+    var cols = mxCols(b);
+
+    // 보험사 하나 = 알약 하나. 그 안의 연령 구간이 둘 이상이면 아랫줄 칩이 생긴다
+    var groups = [];
+    cols.forEach(function (c) {
+      if (c.first) groups.push({ co: c.co, logo: c.logo, bands: [] });
+      groups[groups.length - 1].bands.push(c);
+    });
+
+    var pills = groups.map(function (g) {
+      return '<button type="button" class="pill' + (g.bands[0].i === 1 ? ' on' : '') +
+        '" data-col="' + g.bands[0].i + '">' + esc(g.co) + '</button>';
+    }).join('');
+
+    var bandBars = groups.filter(function (g) { return g.bands.length > 1; })
+      .map(function (g) {
+        return '<div class="pills mx-bands" data-co="' + esc(g.co) + '" hidden>' +
+          g.bands.map(function (c) {
+            return '<button type="button" class="pill" data-col="' + c.i + '">' +
+              escML(c.band) + '</button>';
+          }).join('') + '</div>';
+      }).join('');
+    // 연령 줄은 바로 위 보험사 줄에 딸린 아랫단이다 — 앞에 이름표를 달아 그 관계를 보인다
+    var bandBlock = bandBars
+      ? '<div class="mx-bandbar"><span class="fg-sub">' + esc(mv.bandLabel || '') + '</span>' +
+        '<div class="mx-bandwrap">' + bandBars + '</div></div>'
+      : '';
+
+    // 연령으로 갈리는 보험사는 1위 보기에서 구간까지 적는다
+    var multi = {};
+    groups.forEach(function (g) { multi[g.co] = g.bands.length > 1; });
+
+    var panes = cols.map(function (c) {
+      var rows = (b.rows || []).map(function (r, ri) {
+        var hi = (b.hi || [])[ri] || [];
+        var v = String(r[c.i] == null ? '' : r[c.i]).trim();
+        var off = !v || v === '-';
+        var cn = (hi.indexOf(c.i) !== -1 ? 'is-top' : '') + (off ? ' is-off' : '');
+        // 검색은 그 줄에 보이는 것만 본다 (보험사 · 연령 구간 · 주행거리 · 값)
+        var q = (c.co + ' ' + c.band + ' ' + r[0] + ' ' + v).replace(/\s+/g, ' ').toLowerCase();
+        return '<tr data-q="' + esc(q) + '">' +
+          '<th scope="row" class="mx-d">' + escML(r[0]) + '</th>' +
+          '<td' + (cn.trim() ? ' class="' + cn.trim() + '"' : '') + '>' + (off ? '-' : escML(v)) + '</td>' +
+          '</tr>';
+      }).join('');
+
+      return '<section class="mx-pane" data-col="' + c.i + '"' + (c.i === 1 ? '' : ' hidden') + '>' +
+        '<h3 class="mx-gh">' + logoHTML(c.logo, 'mx-logo') + esc(c.co) +
+        '<span class="mx-gb">' + escML(c.band) + '</span></h3>' +
+        '<div class="mx-wrap"><table class="mx-tbl">' +
+        '<colgroup><col class="c-d"><col class="c-v"></colgroup>' +
+        '<thead><tr><th class="mx-h-d">' + esc(mv.distLabel || '') + '</th>' +
+        '<th class="mx-h-v">' + escML(c.band) + '</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div></section>';
+    }).join('');
+
+    // 가장 높은 할인율 — 줄마다 1위 칸(표의 hi) 하나만 모은다
+    var bestRows = (b.rows || []).map(function (r, ri) {
+      var hi = (b.hi || [])[ri] || [];
+      var top = cols.filter(function (t) { return t.i === hi[0]; })[0];
+      var v = top ? String(r[top.i] == null ? '' : r[top.i]).trim() : '';
+      var q = (r[0] + ' ' + (top ? top.co + ' ' + top.band : '') + ' ' + v)
+        .replace(/\s+/g, ' ').toLowerCase();
+      return '<tr data-q="' + esc(q) + '">' +
+        '<th scope="row" class="mx-d">' + escML(r[0]) + '</th>' +
+        (top && v && v !== '-'
+          ? '<td class="mx-best is-top"><b>' + escML(v) + '</b><span>' + escML(top.co) + '</span>' +
+            (multi[top.co] ? '<span class="mx-bb">' + escML(top.band) + '</span>' : '') + '</td>'
+          : '<td class="mx-best is-off">-</td>') +
+        '</tr>';
+    }).join('');
+
+    var bestPane = '<section class="mx-pane" data-col="best" hidden>' +
+      '<div class="mx-wrap"><table class="mx-tbl">' +
+      '<colgroup><col class="c-d"><col class="c-v"></colgroup>' +
+      '<thead><tr><th class="mx-h-d">' + esc(mv.distLabel || '') + '</th>' +
+      '<th class="mx-h-v">' + esc(mv.bestLabel || '') + '</th></tr></thead>' +
+      '<tbody>' + bestRows + '</tbody></table></div></section>';
+
+
+    return '<div class="mx" data-cur="1" data-view="co">' +
+      // 고르는 줄은 상단바 바로 아래 붙어 있는다 — 표를 내려 읽어도 반쯤 가리지 않게
+      '<div class="doc-pick">' +
+        '<div class="filter-bar lib-filter mx-filter"><div class="filter-group">' +
+          '<span class="fg-l">' + esc(mv.groupLabel || '') + '</span>' +
+          '<div class="pills mx-pills">' + pills + '</div>' +
+        '</div></div>' + bandBlock +
+      '</div>' +
+      '<div class="mx-bar">' +
+        '<button type="button" class="mx-tg" aria-pressed="false">' +
+          '<svg class="ic-svg" width="15" height="15"><use href="#i-filter"/></svg>' +
+          esc(mv.bestLabel || '') +
+        '</button>' +
+        '<span class="mx-count"></span>' +
+      '</div>' +
+      '<div class="mx-list">' + panes + bestPane + '</div></div>';
+  }
+
+  // 고른 칸의 표만 보이고, 검색 중에는 보험사·구간을 넘어 전부 뒤진다.
+  // '가장 높은 할인율' 보기에서는 1위 표 하나만 본다.
+  function mxApply(box, q) {
+    var cur = box.getAttribute('data-cur') || '1';
+    var best = box.getAttribute('data-view') === 'best';
+    var hit = 0;
+
+    [].forEach.call(box.querySelectorAll('.mx-pane'), function (p) {
+      var col = p.getAttribute('data-col'), n = 0;
+      var inView = best === (col === 'best');
+      [].forEach.call(p.querySelectorAll('tbody tr'), function (tr) {
+        var ok = !q || tr.getAttribute('data-q').indexOf(q) !== -1;
+        tr.hidden = !ok;
+        if (ok) n++;
+      });
+      p.hidden = !inView || (q ? !n : !best && col !== cur);
+      if (!p.hidden) hit += n;
+    });
+
+    box.classList.toggle('is-searching', !!q);
+
+    // 버튼은 켜고 끄는 상태만 맞춘다 — 알약 줄은 켜든 끄든 그 자리에 둔다
+    var tg = box.querySelector('.mx-tg');
+    if (tg) {
+      tg.classList.toggle('on', best);
+      tg.setAttribute('aria-pressed', best ? 'true' : 'false');
+    }
+
+    // 윗줄 — 고른 칸이 들어 있는 보험사. 아랫줄 — 그 보험사의 연령 구간
+    var curBands = null;
+    [].forEach.call(box.querySelectorAll('.mx-bands'), function (row) {
+      var on = !q && [].some.call(row.querySelectorAll('.pill'), function (p) {
+        return p.getAttribute('data-col') === cur;
+      });
+      row.hidden = !on;
+      if (on) curBands = row;
+      [].forEach.call(row.querySelectorAll('.pill'), function (p) {
+        p.classList.toggle('on', !q && !best && p.getAttribute('data-col') === cur);
+      });
+    });
+    // 연령 구간이 하나뿐인 보험사는 칩 줄 자체를 쓰지 않는다 (빈 자리도 남기지 않는다)
+    var bandbar = box.querySelector('.mx-bandbar');
+    if (bandbar) bandbar.hidden = !curBands;   // 이름표까지 함께 접힌다
+    [].forEach.call(box.querySelectorAll('.mx-pills .pill'), function (p) {
+      var col = p.getAttribute('data-col');
+      var on = !q && !best && (col === cur ||
+        (curBands && [].some.call(curBands.querySelectorAll('.pill'), function (x) {
+          return x.getAttribute('data-col') === col;
+        })));
+      p.classList.toggle('on', !!on);
+    });
+
+    var cnt = box.querySelector('.mx-count');
+    if (cnt) cnt.innerHTML = q ? '총 <b>' + hit + '건</b> 표시 중' : '';
+    return hit;
+  }
+
   /* ===== 상황별 가이드 — 5열 표를 상황·담보 카드로 (doc.view === 'guide') =====
      데이터(_data.js)는 그대로 두고 보여 주는 방식만 바꾼다.
      표 한 행 = 카드 하나. 기본 필요서류 / 추가·대체 서류 / 발급처 / 유의사항으로 나눠 담는다. */
@@ -429,7 +717,7 @@
           thead = '<tr>' + b.head.map(function (h) { return '<th>' + escML(h) + '</th>'; }).join('') + '</tr>';
         }
         return '<div class="blk-table-wrap' + wide + (b.grid ? ' is-grid' : '') +
-          '"><table><thead>' + thead + '</thead><tbody>' +
+          (b.mView ? ' has-mv' : '') + '"><table><thead>' + thead + '</thead><tbody>' +
           b.rows.map(function (r, ri) {
             return '<tr>' + r.map(function (c, i) {
               if (span && b.mergeCol === i) {
@@ -461,7 +749,9 @@
               return '<td' + cls + '>' + escML(c) + '</td>';
             }).join('') + '</tr>';
           }).join('') +
-          '</tbody></table></div>';
+          '</tbody></table></div>' +
+          // 모바일은 같은 데이터를 카드로 세운다 (좁은 화면에서는 표가 숨는다)
+          (b.mView ? (b.mView.kind === 'matrix' ? mxHTML(b) : mvHTML(b, bi)) : '');
       }
       return '';
     }).join('');
@@ -487,9 +777,14 @@
 
   document.title = doc.title + ' · 자료실 · BoBi';
   paintCrumbs(folderId, doc.id, doc.title);
-  // 모바일은 경로 줄 대신 상단바를 쓴다. 상단바에는 '온 곳', 본문에는 '지금 제목'
+  // 모바일은 경로 줄 대신 상단바를 쓴다. 상단바에는 '온 곳', 본문에는 '지금 제목'.
+  // 첫화면에서 폴더를 거치지 않고 바로 연 글(from=index)은 첫화면으로 돌아간다 —
+  // 들러 본 적 없는 폴더로 내보내지 않는다.
   if (window.setDetailTopbar) {
-    window.setDetailTopbar(byId[folderId] ? byId[folderId].name : '자료실', folderHref(folderId));
+    var fromIndex = params.get('from') === 'index';
+    window.setDetailTopbar(
+      fromIndex || !byId[folderId] ? '자료실' : byId[folderId].name,
+      fromIndex ? 'index.html' : folderHref(folderId));
   }
 
   // 모든 게시물은 글이다 — 아이콘은 첨부파일 종류가 아니라 게시물 자체를 나타낸다
@@ -551,6 +846,8 @@
     var grids = [].slice.call(body.querySelectorAll('.ic-grid'));
     var counts = [].slice.call(body.querySelectorAll('.ic-count'));
     var tabRows = [].slice.call(body.querySelectorAll('.ic-tabs'));
+    var mvBoxes = [].slice.call(body.querySelectorAll('.mv'));
+    var mxBoxes = [].slice.call(body.querySelectorAll('.mx'));
     if (!cards.length && !rows.length) { bar.remove(); none.remove(); return; }
 
     cards.concat(rows).forEach(function (el) {
@@ -596,6 +893,9 @@
         r.hidden = !ok;
         if (ok) hit++;
       });
+      // 모바일 카드·구간 보기도 같은 검색어를 받는다 — 표와 같은 데이터다
+      mvBoxes.forEach(function (box) { mvApply(box, q); });
+      mxBoxes.forEach(function (box) { mxApply(box, q); });
 
       // 남은 것이 없는 칸과 그 제목은 접는다
       if (q) {
@@ -613,6 +913,72 @@
 
       none.hidden = !q || hit > 0;
     });
+  })();
+
+  /* 모바일 카드·표 보기 — 보험사 알약. 검색은 위 문서 검색이 함께 건다 */
+  (function () {
+    var boxes = [].slice.call(document.querySelectorAll('.mv, .mx'));
+    if (!boxes.length) return;
+    var input = document.getElementById('doc-q');
+    function apply(box, q) {
+      return box.classList.contains('mx') ? mxApply(box, q) : mvApply(box, q);
+    }
+    boxes.forEach(function (box) {
+      var mx = box.classList.contains('mx');
+      // 알약 줄은 가로로 민다 (mx 는 보험사 줄 + 연령 칩 줄)
+      [].forEach.call(box.querySelectorAll('.mv-pills, .mx-pills, .mx-bands'), function (row) {
+        if (window.bindDragScroll) window.bindDragScroll(row);
+      });
+      box.addEventListener('click', function (e) {
+        var tg = mx && e.target.closest('.mx-tg');
+        if (tg) {
+          box.setAttribute('data-view', tg.classList.contains('on') ? 'co' : 'best');
+          // 보기를 바꾸면 그 보기를 처음부터 본다
+          if (input) { input.value = ''; input.dispatchEvent(new Event('input')); }
+          else apply(box, '');
+          return;
+        }
+        var p = e.target.closest(mx ? '.pill[data-col]' : '.mv-pills .pill');
+        if (!p) return;
+        box.setAttribute('data-cur', p.getAttribute(mx ? 'data-col' : 'data-mvg'));
+        // 보험사를 고른다는 건 그 보험사를 보겠다는 뜻이다 — 1위 보기는 끈다
+        if (mx) box.setAttribute('data-view', 'co');
+        // 고르면 그 칸을 처음부터 본다 — 검색어를 비우고 표까지 되돌린다
+        if (input) { input.value = ''; input.dispatchEvent(new Event('input')); }
+        else boxes.forEach(function (b) { apply(b, ''); });
+      });
+      apply(box, '');
+    });
+  })();
+
+  /* 고정 바 — 상단 바에 붙었을 때만 떠 있는 층으로 보이게 한다.
+     붙기 전에는 본문 흐름의 한 줄이므로 그림자를 깔지 않는다. */
+  (function () {
+    var bars = [].slice.call(document.querySelectorAll('.doc-pick'));
+    if (!bars.length) return;
+    var barTop = 0, tick = false;
+
+    function measure() {
+      var tb = document.querySelector('.m-topbar');
+      // 상단 바가 없는(=데스크탑) 화면에서는 붙을 일이 없다
+      barTop = tb && tb.offsetParent !== null ? tb.getBoundingClientRect().height : -1;
+    }
+    function paint() {
+      tick = false;
+      bars.forEach(function (b) {
+        b.classList.toggle('is-stuck', barTop >= 0 && b.getBoundingClientRect().top <= barTop + 0.5);
+      });
+    }
+    function onScroll() {
+      if (tick) return;
+      tick = true;
+      window.requestAnimationFrame(paint);
+    }
+
+    measure();
+    paint();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { measure(); onScroll(); });
   })();
 
   // 가이드 — 담보 필터와 검색. 담보는 하나씩 보고, 검색은 담보를 넘어 전체를 뒤진다

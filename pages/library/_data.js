@@ -2678,6 +2678,19 @@ window.LIB = {
             "mergeCol": 0,
             "keyCol": 2,
             "keyTone": "blue",
+            "mView": {
+              "kind": "pairs",
+              "group": 0,
+              "name": 1,
+              "nameSuffix": "카드",
+              "lead": 2,
+              "pairs": 3,
+              "groupLabel": "보험사",
+              "unitLabel": "카드사",
+              "leadLabel": "무이자",
+              "pairsLabel": "부분무이자",
+              "pairSuffix": "회차 고객부담"
+            },
             "logos": [
               "icn_blogo_ss_s.png",
               "icn_blogo_ss_s.png",
@@ -3024,6 +3037,13 @@ window.LIB = {
                 "-"
               ]
             ],
+            "mView": {
+              "kind": "matrix",
+              "groupLabel": "보험사",
+              "bandLabel": "연령",
+              "distLabel": "주행거리",
+              "bestLabel": "가장 높은 할인율"
+            },
             "hi": [
               [
                 5

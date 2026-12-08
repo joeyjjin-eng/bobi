@@ -139,6 +139,12 @@
   .cE .doc-body .blk-table-wrap.is-wide table { min-width: 940px; }
   .cE .doc-body th, .cE .doc-body td { vertical-align: top; line-height: 1.6; }
 
+  /* ===== 모바일 카드 보기 (table.mView) =====
+     데스크탑에서는 표를 그대로 읽는다. 카드 묶음은 모바일에서만 쓴다.
+     치수는 styles/mobile-rules.css 한 곳에 있다. */
+  .cE .doc-body .mv,
+  .cE .doc-body .mx { display: none; }
+
   /* ===== 참고 문구 ===== */
   .cE .doc-body .blk-note { font-size: var(--fs-option); color: var(--ink-3); padding-left: 14px; position: relative; }
   .cE .doc-body .blk-note::before { content: '※'; position: absolute; left: 0; color: var(--ink-3); }
