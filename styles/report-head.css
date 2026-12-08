@@ -6,7 +6,7 @@
 html, body { margin: 0; }
 .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 /* ===== 최상단 탭 — 밑줄 탭 (페이지 이동 메뉴) =====
-   글자 17px/700 · 아이콘 · 칸 높이 60px · 칸마다 좌우 여백 같게(28px)
+   글자 19px(--fs-h2)/700 · 아이콘 · 칸 높이 60px · 칸마다 좌우 여백 같게(28px)
    선택: 글자·아이콘·바 모두 --brand-deep 한 색 · 3px 직사각형 바, 칸 전체 폭
    손 올림: 연한 칸 배경(모서리 없음) — 바와 같은 폭, 기준선은 가리지 않음 · 파랑 3칸 / 교통사고 주황
    기준선: 이 탭 줄만 예외로 한 단계 진한 선(--line-strong) */
@@ -24,7 +24,7 @@ html, body { margin: 0; }
   position: relative; flex: none; display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box;
   height: 60px; padding: 0 28px !important; margin: 0 0 1px;   /* 아래 1px 띄움 — 손 올림 배경이 기준선을 가리지 않게 */
   border: none !important; border-radius: 0 !important; background: transparent !important;
-  font-family: inherit; font-size: 17px !important; font-weight: 700 !important; letter-spacing: -0.02em;
+  font-family: inherit; font-size: var(--fs-h2, 19px) !important; font-weight: 700 !important; letter-spacing: -0.02em;
   color: color-mix(in srgb, var(--ink-2, #44545F) 70%, var(--ink-3, #7C8B97)) !important; text-decoration: none; white-space: nowrap; cursor: pointer;
   transition: color .15s ease, background-color .15s ease; -webkit-tap-highlight-color: transparent;
 }
