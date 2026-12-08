@@ -194,7 +194,7 @@
    좌우를 꽉 채우고 탭 폭은 균등, 글자가 길어 모자라면 가로로 스크롤 */
 .cE .cd-tabs { display: flex; gap: 6px; margin-top: 28px; padding: 6px; background: var(--bg-soft); border-radius: var(--r-md); overflow-x: auto; scrollbar-width: none; }
 .cE .cd-tabs::-webkit-scrollbar { display: none; }
-.cE .cd-tab { flex: 1 1 0; min-width: max-content; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 16px; background: none; border: 0; border-radius: var(--r-sm); font-family: inherit; font-size: var(--fs-option); font-weight: 600; line-height: 1.4; color: var(--ink-3); cursor: pointer; white-space: nowrap; transition: color .15s ease, background-color .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color: transparent; }
+.cE .cd-tab { flex: 1 1 0; min-width: max-content; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 16px; background: none; border: 0; border-radius: var(--r-sm); font-family: inherit; font-size: var(--fs-body); font-weight: 600; line-height: 1.4; color: var(--ink-3); cursor: pointer; white-space: nowrap; transition: color .15s ease, background-color .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color: transparent; }
 .cE .cd-tab-ic { width: 18px; height: 18px; display: block; opacity: .55; transition: opacity .15s ease; }
 .cE .cd-tab.on .cd-tab-ic { opacity: 1; }
 .cE .cd-tab:hover { color: var(--ink); }
@@ -233,7 +233,7 @@
 .cE .rec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 16px; }
 .cE .rec-tabs { flex: 1; min-width: 0; display: flex; gap: 6px; padding: 6px; background: var(--bg-soft); border-radius: var(--r-md); overflow-x: auto; scrollbar-width: none; }
 .cE .rec-tabs::-webkit-scrollbar { display: none; }
-.cE .rec-tab { flex: 1 1 0; min-width: max-content; display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; background: none; border: 0; border-radius: var(--r-sm); font-family: inherit; font-size: var(--fs-option); font-weight: 600; line-height: 1.4; color: var(--ink-3); cursor: pointer; white-space: nowrap; transition: color .15s ease, background-color .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color: transparent; }
+.cE .rec-tab { flex: 1 1 0; min-width: max-content; display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; background: none; border: 0; border-radius: var(--r-sm); font-family: inherit; font-size: var(--fs-body); font-weight: 600; line-height: 1.4; color: var(--ink-3); cursor: pointer; white-space: nowrap; transition: color .15s ease, background-color .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color: transparent; }
 .cE .rec-tab:hover { color: var(--ink); }
 .cE .rec-tab.on { background: #fff; color: var(--brand-deep); font-weight: 700; box-shadow: var(--sh-1); }
 .cE .rec-tab:focus { outline: none; }
