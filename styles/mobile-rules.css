@@ -115,7 +115,7 @@
     --m-fs-caption: 12px;  /* 배지 · 캡션 (하한) */
     --m-fs-kpi:     20px;  /* 강조 숫자 */
     --m-fs-btn:     15px;  /* 주요 버튼 */
-    --m-fs-btn-sm:  15px;  /* 보조 버튼 */
+    --m-fs-btn-sm:  14px;  /* 보조 버튼 */
     --m-fs-input:   15px;  /* 입력창 — 타이포를 본문에 맞춘다 (iOS 확대는 감수) */
 
     /* 간격 사다리 — 기준 1-2. 전부 4px 배수. 이 다섯 단계 밖의 값은 쓰지 않는다 */
@@ -845,7 +845,7 @@
   .cA thead th,
   .cA tbody td,
   .cE .raw-table thead th,
-  .cE .raw-table tbody td { font-size: var(--fs-body); padding: 10px; }
+  .cE .raw-table tbody td { font-size: var(--fs-option); padding: 10px; }
   .cE .raw-table tbody td.num { max-width: none; }
 
   /* ---- 자료실 분류·담보 알약 ----

@@ -104,7 +104,7 @@
     border: 1px solid var(--line-strong);
     border-radius: var(--r-pill);
     font-family: inherit;
-    font-size: var(--fs-body);
+    font-size: var(--fs-option);
     font-weight: 600;
     color: var(--ink);
     cursor: pointer;
@@ -221,9 +221,9 @@
   }
   .cE .cd-tabs::-webkit-scrollbar { display: none; }
   .cE .cd-tabs { gap: 4px; padding: 4px; }
-  .cE .cd-tab { height: 40px; padding: 0 12px; font-size: var(--fs-body); }
+  .cE .cd-tab { height: 40px; padding: 0 12px; font-size: 14px; }
   .cE .cd-tab-ic { width: 16px; height: 16px; }
-  .cE .cd-tab-code { font-size: var(--fs-body); }
+  .cE .cd-tab-code { font-size: 14px; }
 
   /* ===== 정렬 칩 — 가로 스크롤 ===== */
   .cE .sort-chips {
