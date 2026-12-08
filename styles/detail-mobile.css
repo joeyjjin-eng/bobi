@@ -221,9 +221,9 @@
   }
   .cE .cd-tabs::-webkit-scrollbar { display: none; }
   .cE .cd-tabs { gap: 4px; padding: 4px; }
-  .cE .cd-tab { height: 40px; padding: 0 12px; font-size: 14px; }
+  .cE .cd-tab { height: 40px; padding: 0 12px; }
   .cE .cd-tab-ic { width: 16px; height: 16px; }
-  .cE .cd-tab-code { font-size: 14px; }
+  .cE .cd-tab-code { font-size: var(--fs-option); }
 
   /* ===== 정렬 칩 — 가로 스크롤 ===== */
   .cE .sort-chips {
