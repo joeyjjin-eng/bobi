@@ -12,7 +12,7 @@ html, body { margin: 0; }
    기준선: 이 탭 줄만 예외로 한 단계 진한 선(--line-strong) */
 .rtabs .rtabs-top {
   display: flex !important; align-items: flex-end; gap: 0 !important;
-  padding: 0 !important; margin: 8px 0 0; box-sizing: border-box;
+  padding: 0 !important; margin: 18px 0 0; box-sizing: border-box;   /* 고객 정보 줄 → 탭 40px (머리 아래 여백 22 + 18) */
   border: none !important; border-radius: 0;
   box-shadow: inset 0 -1px 0 var(--line-strong, #D4DBE2);   /* 기준선 — 예외적으로 한 단계 진하게 */
   background: transparent; overflow-x: auto; scrollbar-width: none;
@@ -47,7 +47,7 @@ html, body { margin: 0; }
 .rtabs .rtabs-top a.rtabs-t:focus-visible { outline: 2px solid var(--brand, #42BAFF); outline-offset: -2px; }
 
 @media (max-width: 960px) {
-  .rtabs .rtabs-top { margin: 4px 0 0; }
+  .rtabs .rtabs-top { margin: 10px 0 0; }   /* 모바일 고객 정보 → 탭 24px */
   .rtabs .rtabs-top a.rtabs-t,
   .rtabs .rtabs-top a.rtabs-t:link,
   .rtabs .rtabs-top a.rtabs-t:visited { flex: 1 1 0; min-width: 0; height: 52px; gap: 4px; padding: 0 4px !important; font-size: 15px !important; letter-spacing: -0.04em; }
@@ -119,7 +119,7 @@ html, body { margin: 0; }
   .cE .rh-host .rep-head .rep-refetch-btn { align-self: flex-start; padding: 8px 12px; }
   .cE .rh-host .rep-head .menu-popover { position: absolute; top: 0; right: 0; }
 
-  .rtabs > .rtabs-actions { position: static; height: auto; margin-top: 12px; }
+  .rtabs > .rtabs-actions { position: static; height: auto; margin-top: 20px; }
   .rtabs > .rtabs-actions > *, .rtabs > .rtabs-actions .disclosure-popover { flex: 1; }
   .rtabs > .rtabs-actions .disclosure-btn, .rtabs > .rtabs-actions .smart-cta { width: 100%; box-sizing: border-box; justify-content: center; }
   .rtabs-sub { margin-top: 12px; gap: 6px; }
@@ -147,16 +147,16 @@ html, body { margin: 0; }
   .cE .emain > * { width: 100%; max-width: 1192px; margin-left: 0; margin-right: 0; }
 }
 
-/* ===== 최상단 탭 아래 여백 — 바로 밑 콘텐츠(하위 칩·안내·본문)와 PC 32px / 모바일 24px ===== */
-.rtabs-sub { margin-top: 32px; }
+/* ===== 최상단 탭 아래 여백 — 바로 밑 콘텐츠(하위 칩·안내·본문)와 PC 28px / 모바일 20px ===== */
+.rtabs-sub { margin-top: 28px; }
 .cE .rh-host .rp-tab-notice { margin: 24px 0 0; }
-.rh-host { padding-bottom: 32px; }
+.rh-host { padding-bottom: 28px; }
 .rh-host + *, .cE .rh-host ~ .cd-tabs { margin-top: 0 !important; }
 .rtabs > .rtabs-actions:empty { display: none; }
-.cE .emain > nav.rtabs + .rp-tab-notice { margin-top: 32px; }
+.cE .emain > nav.rtabs + .rp-tab-notice { margin-top: 28px; }
 @media (max-width: 960px) {
-  .rtabs-sub { margin-top: 24px; }
+  .rtabs-sub { margin-top: 20px; }
   .cE .rh-host .rp-tab-notice { margin-top: 16px; }
-  .rh-host { padding-bottom: 24px; }
-  .cE .emain > nav.rtabs + .rp-tab-notice { margin-top: 24px; }
+  .rh-host { padding-bottom: 20px; }
+  .cE .emain > nav.rtabs + .rp-tab-notice { margin-top: 20px; }
 }
