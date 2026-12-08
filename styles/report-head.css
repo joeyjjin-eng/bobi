@@ -10,8 +10,8 @@ html, body { margin: 0; }
 .rtabs .rtabs-top a.rtabs-t,
 .rtabs .rtabs-top a.rtabs-t:link,
 .rtabs .rtabs-top a.rtabs-t:visited {
-  position: relative; flex: none; display: inline-flex !important; align-items: center; gap: 10px;
-  padding: 14px 24px 16px !important; margin-bottom: -1px;
+  position: relative; flex: none; display: inline-flex !important; align-items: center; gap: 8px; box-sizing: border-box;
+  height: 56px; padding: 0 24px !important; margin-bottom: -1px;
   border: none !important; border-radius: 0 !important; background: transparent !important;
   font-family: inherit; font-size: var(--fs-h2, 20px) !important; font-weight: 800 !important; letter-spacing: -0.02em;
   color: var(--ink-3, #8A96A3) !important; text-decoration: none; white-space: nowrap;
@@ -19,7 +19,10 @@ html, body { margin: 0; }
 }
 .rtabs .rtabs-top a.rtabs-t:hover { color: var(--ink, #15202B) !important; background: transparent !important; }
 .rtabs .rtabs-top a.rtabs-t svg { flex: none; color: currentColor; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.rtabs .rtabs-top a.rtabs-t::after { content: ""; position: absolute; left: 14px !important; right: 14px !important; bottom: -1px !important; height: 3px; border-radius: 3px 3px 0 0; background: transparent !important; transition: background-color .2s ease; }
+.rtabs .rtabs-top a.rtabs-t::after { content: ""; position: absolute; left: 24px !important; right: 24px !important; bottom: -1px !important; height: 3px; border-radius: 3px 3px 0 0; background: transparent !important; transition: background-color .2s ease; }
+/* 첫 탭 글자를 헤더 왼쪽 선에 맞춤 */
+.rtabs .rtabs-top a.rtabs-t:first-child { padding-left: 0 !important; }
+.rtabs .rtabs-top a.rtabs-t:first-child::after { left: 0 !important; }
 .rtabs .rtabs-top a.rtabs-t.on { color: var(--brand-deep, #1C50A1) !important; }
 .rtabs .rtabs-top a.rtabs-t.on::after { background: var(--brand, #42BAFF) !important; }
 /* 교통사고 — 주황 */
@@ -27,18 +30,20 @@ html, body { margin: 0; }
 .rtabs .rtabs-top a.rtabs-t.car.on::after { background: #E67E22 !important; }
 
 @media (max-width: 960px) {
-  .rtabs .rtabs-top { margin-top: 4px; gap: 2px !important; }
+  .rtabs .rtabs-top { margin-top: 4px; margin-left: 0; gap: 0 !important; }
+  .rtabs .rtabs-top a.rtabs-t:first-child { padding-left: 4px !important; }
+  .rtabs .rtabs-top a.rtabs-t:first-child::after { left: 4px !important; }
   .rtabs .rtabs-top a.rtabs-t,
   .rtabs .rtabs-top a.rtabs-t:link,
-  .rtabs .rtabs-top a.rtabs-t:visited { flex: 1 0 auto; justify-content: center; gap: 6px; padding: 12px 6px 14px !important; font-size: var(--fs-body, 15px) !important; letter-spacing: -0.04em; }
-  .rtabs .rtabs-top a.rtabs-t::after { left: 6px !important; right: 6px !important; }
+  .rtabs .rtabs-top a.rtabs-t:visited { flex: 1 0 auto; justify-content: center; gap: 4px; height: 48px; padding: 0 4px !important; font-size: var(--fs-body, 15px) !important; letter-spacing: -0.04em; }
+  .rtabs .rtabs-top a.rtabs-t::after { left: 4px !important; right: 4px !important; }
   .rtabs .rtabs-top a.rtabs-t svg { width: 16px; height: 16px; }
 }
 @media (max-width: 480px) {
   .rtabs .rtabs-top { gap: 0 !important; }
   .rtabs .rtabs-top a.rtabs-t,
   .rtabs .rtabs-top a.rtabs-t:link,
-  .rtabs .rtabs-top a.rtabs-t:visited { flex: 1 1 0; min-width: 0; padding: 12px 2px 14px !important; font-size: 14px !important; letter-spacing: -0.05em; }
+  .rtabs .rtabs-top a.rtabs-t:visited { flex: 1 1 0; min-width: 0; padding: 0 4px !important; font-size: 14px !important; letter-spacing: -0.05em; }
   .rtabs .rtabs-top a.rtabs-t svg { display: none; }   /* 좁은 폰에서는 글자만 — 4칸이 한 줄에 */
   .rtabs .rtabs-top a.rtabs-t::after { left: 4px !important; right: 4px !important; }
 }
@@ -47,7 +52,7 @@ html, body { margin: 0; }
 
 /* ===== 탭 줄 오른쪽 버튼 (알릴의무 보기 · 진단코드 검색 등) ===== */
 .rtabs { position: relative; }
-.rtabs > .rtabs-actions { position: absolute; right: 0; top: 8px; height: 58px; display: flex; align-items: center; gap: 10px; }
+.rtabs > .rtabs-actions { position: absolute; right: 0; top: 0; height: 56px; display: flex; align-items: center; gap: 8px; }
 .rtabs > .rtabs-actions > * { margin: 0 !important; }
 
 /* ===== 하위 칩 (사전확인자료 안: 고지 텍스트 · 건강체 · 간편심사 …) — 조회기간 프리셋과 같은 모양 ===== */
@@ -118,3 +123,12 @@ html, body { margin: 0; }
 .cE .paging ul li { min-width: 34px; height: 34px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink-2); font-size: var(--fs-option); font-weight: 700; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
 .cE .paging ul li.now_page { background: var(--brand); color: #fff; border-color: var(--brand); padding: 0 11px; }
 .cE .paging ul li a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 0 11px; color: inherit; text-decoration: none; box-sizing: border-box; }
+
+/* ===== 리포트 공통 화면 틀 — pages/report/main.html 기준 (전체 폭 · 본문 1192px) =====
+   탭을 옮겨도 헤더·탭이 같은 자리에 있도록 모든 리포트 페이지에 같은 틀을 쓴다. */
+@media (min-width: 961px) {
+  .layout { width: 100%; min-width: 1100px; }
+  .cE { width: 100%; }
+  .cE .emain { display: flex; flex-direction: column; align-items: center; }
+  .cE .emain > * { width: 100%; max-width: 1192px; margin-left: 0; margin-right: 0; }
+}
