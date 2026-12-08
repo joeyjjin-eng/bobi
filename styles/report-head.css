@@ -1,0 +1,120 @@
+/* ============================================================
+   진료기록 리포트 공통 머리 — 고객 머리줄 + 최상단 탭 4개 + 하위 칩
+   (components/report-head.js 가 그린다. 요약 화면 main.html 과 같은 모양)
+   최상단 탭: 진료기록 · 사전확인자료 · 전체진료기록 · 교통사고
+   ============================================================ */
+html, body { margin: 0; }
+.ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rtabs .rtabs-top { display: flex !important; align-items: stretch; gap: 4px !important; padding: 0 !important; margin: 8px 0 0; border-bottom: 1px solid var(--line, #E3E8EE) !important; overflow-x: auto; scrollbar-width: none; }
+.rtabs .rtabs-top::-webkit-scrollbar { display: none; }
+.rtabs .rtabs-top a.rtabs-t,
+.rtabs .rtabs-top a.rtabs-t:link,
+.rtabs .rtabs-top a.rtabs-t:visited {
+  position: relative; flex: none; display: inline-flex !important; align-items: center; gap: 10px;
+  padding: 14px 24px 16px !important; margin-bottom: -1px;
+  border: none !important; border-radius: 0 !important; background: transparent !important;
+  font-family: inherit; font-size: var(--fs-h2, 20px) !important; font-weight: 800 !important; letter-spacing: -0.02em;
+  color: var(--ink-3, #8A96A3) !important; text-decoration: none; white-space: nowrap;
+  transition: color .2s ease; -webkit-tap-highlight-color: transparent;
+}
+.rtabs .rtabs-top a.rtabs-t:hover { color: var(--ink, #15202B) !important; background: transparent !important; }
+.rtabs .rtabs-top a.rtabs-t svg { flex: none; color: currentColor; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rtabs .rtabs-top a.rtabs-t::after { content: ""; position: absolute; left: 14px !important; right: 14px !important; bottom: -1px !important; height: 3px; border-radius: 3px 3px 0 0; background: transparent !important; transition: background-color .2s ease; }
+.rtabs .rtabs-top a.rtabs-t.on { color: var(--brand-deep, #1C50A1) !important; }
+.rtabs .rtabs-top a.rtabs-t.on::after { background: var(--brand, #42BAFF) !important; }
+/* 교통사고 — 주황 */
+.rtabs .rtabs-top a.rtabs-t.car.on { color: #B07816 !important; }
+.rtabs .rtabs-top a.rtabs-t.car.on::after { background: #E67E22 !important; }
+
+@media (max-width: 960px) {
+  .rtabs .rtabs-top { margin-top: 4px; gap: 2px !important; }
+  .rtabs .rtabs-top a.rtabs-t,
+  .rtabs .rtabs-top a.rtabs-t:link,
+  .rtabs .rtabs-top a.rtabs-t:visited { flex: 1 0 auto; justify-content: center; gap: 6px; padding: 12px 6px 14px !important; font-size: var(--fs-body, 15px) !important; letter-spacing: -0.04em; }
+  .rtabs .rtabs-top a.rtabs-t::after { left: 6px !important; right: 6px !important; }
+  .rtabs .rtabs-top a.rtabs-t svg { width: 16px; height: 16px; }
+}
+@media (max-width: 480px) {
+  .rtabs .rtabs-top { gap: 0 !important; }
+  .rtabs .rtabs-top a.rtabs-t,
+  .rtabs .rtabs-top a.rtabs-t:link,
+  .rtabs .rtabs-top a.rtabs-t:visited { flex: 1 1 0; min-width: 0; padding: 12px 2px 14px !important; font-size: 14px !important; letter-spacing: -0.05em; }
+  .rtabs .rtabs-top a.rtabs-t svg { display: none; }   /* 좁은 폰에서는 글자만 — 4칸이 한 줄에 */
+  .rtabs .rtabs-top a.rtabs-t::after { left: 4px !important; right: 4px !important; }
+}
+@media print { .rtabs { display: none !important; } }
+
+
+/* ===== 탭 줄 오른쪽 버튼 (알릴의무 보기 · 진단코드 검색 등) ===== */
+.rtabs { position: relative; }
+.rtabs > .rtabs-actions { position: absolute; right: 0; top: 8px; height: 58px; display: flex; align-items: center; gap: 10px; }
+.rtabs > .rtabs-actions > * { margin: 0 !important; }
+
+/* ===== 하위 칩 (사전확인자료 안: 고지 텍스트 · 건강체 · 간편심사 …) — 조회기간 프리셋과 같은 모양 ===== */
+.rtabs-sub { display: flex; gap: 8px; margin-top: 16px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rtabs-sub::-webkit-scrollbar { display: none; }
+.rtabs-sub a.rtabs-c { flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: var(--r-pill, 999px); border: 1px solid var(--line-strong, #D5DCE3); background: #fff; color: var(--ink-2, #44545F); font-size: var(--fs-option, 14px); font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color .15s ease, color .15s ease; }
+.rtabs-sub a.rtabs-c:hover { background: var(--bg-soft, #F5F7FA); color: var(--ink, #15202B); }
+.rtabs-sub a.rtabs-c.on { background: var(--ink, #15202B); border-color: var(--ink, #15202B); color: #fff; }
+
+/* ===== 안내 박스 (요약 화면 rp-tab-notice 와 같은 모양) ===== */
+.cE .rp-tab-notice { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 4px; padding: 14px 18px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--r-sm); }
+.cE .rp-tab-notice .n-ic { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--brand-pale); color: var(--brand-deep); display: grid; place-items: center; margin-top: 1px; }
+.cE .rp-tab-notice ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.cE .rp-tab-notice li { position: relative; padding-left: 10px; font-size: var(--fs-option); color: var(--ink-2); line-height: 1.4; }
+.cE .rp-tab-notice li::before { content: '·'; position: absolute; left: 0; color: var(--ink-4); font-weight: 700; }
+.cE .rp-tab-notice b { color: var(--ink); font-weight: 700; }
+.rh-host + * { margin-top: 20px; }
+
+/* ===== 고객 머리줄 (요약 화면과 같은 규칙) ===== */
+.cE .rh-host .rep-head { padding: 12px 0 22px; border: none; border-radius: 0; margin-top: 0; }
+.cE .rh-host .rep-head-right { display: flex; align-items: center; gap: 16px; }
+.cE .rh-host .rep-refetch-btn { display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; background: #fff; color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--r-pill); font-family: inherit; font-size: var(--fs-option); font-weight: 700; line-height: 1; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.cE .rh-host .rep-refetch-btn:hover { background: var(--brand-pale); border-color: var(--brand); color: var(--brand-deep); }
+.cE .rh-host .rep-asof { text-align: right; }
+.cE .rh-host .rep-asof-ago { display: block; margin-top: 2px; font-size: var(--fs-option); color: #C92238; font-weight: 600; }
+.cE .rh-host .rep-id .cust-link { color: inherit; text-decoration: none; border-bottom: 2px dashed var(--ink-4); padding-bottom: 1px; }
+.cE .rh-host .rep-id .cust-link:hover { color: var(--brand-deep); border-bottom-color: var(--brand); }
+.cE .rh-host .rep-id a.patient-avatar { cursor: pointer; display: grid; place-items: center; text-decoration: none; }
+.cE .rh-host .rep-toggle { display: none; }
+
+@media (max-width: 960px) {
+  .cE .rh-host .rep-head { position: relative; padding: 4px 44px 14px 0 !important; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .cE .rh-host .rep-id { gap: 12px; align-items: center; width: 100%; }
+  .cE .rh-host .rep-id-body { flex: 1; min-width: 0; }
+  .cA .rh-host .rep-id .patient-avatar { width: 44px; height: 44px; font-size: 22px; }
+  .cE .rh-host .rep-id .cust-link { border-bottom-width: 1px; }
+  .cA .rh-host .rep-id h1 { font-size: var(--fs-h2); line-height: 1.3; margin: 0; }
+  .cE .rh-host .rep-toggle { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 4px 0; background: transparent; border: none; font-family: inherit; font-size: var(--fs-option); font-weight: 600; color: var(--brand-deep); cursor: pointer; }
+  .cE .rh-host .rep-toggle svg { transition: transform .2s ease; }
+  .cE .rh-host .rep-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .cA .rh-host .rep-meta { display: none; gap: 4px 12px; margin-top: 10px; padding: 10px 12px; background: var(--bg-soft); border-radius: var(--r-sm); }
+  .cA .rh-host .rep-meta span { font-size: var(--fs-option); }
+  .cE .rh-host .rep-head.is-expanded .rep-meta { display: flex; flex-wrap: wrap; }
+  .cE .rh-host .rep-head-right { display: contents; }
+  .cE .rh-host .rep-asof { display: none; font-size: var(--fs-option); color: var(--ink-3); margin-top: 6px; align-self: flex-start; text-align: left; }
+  .cE .rh-host .rep-asof br { display: none; }
+  .cE .rh-host .rep-asof b { font-size: var(--fs-option) !important; margin-left: 4px; }
+  .cE .rh-host .rep-asof-ago { display: inline; margin-left: 8px; }
+  .cE .rh-host .rep-head.is-expanded .rep-asof { display: block; }
+  .cE .rh-host .rep-head .rep-refetch-btn { align-self: flex-start; padding: 8px 12px; }
+  .cE .rh-host .rep-head .menu-popover { position: absolute; top: 0; right: 0; }
+
+  .rtabs > .rtabs-actions { position: static; height: auto; margin-top: 12px; }
+  .rtabs > .rtabs-actions > *, .rtabs > .rtabs-actions .disclosure-popover { flex: 1; }
+  .rtabs > .rtabs-actions .disclosure-btn, .rtabs > .rtabs-actions .smart-cta { width: 100%; box-sizing: border-box; justify-content: center; }
+  .rtabs-sub { margin-top: 12px; gap: 6px; }
+  .rtabs-sub a.rtabs-c { height: 36px; padding: 0 13px; }
+}
+
+/* ===== 운영에서 옮긴 화면이 쓰는 작은 부품 — 저장소 규칙으로 ===== */
+.cE .uc-chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.cE .uc-chip { padding: 9px 18px; border-radius: var(--r-pill); font-size: var(--fs-option); font-weight: 700; background: #fff; color: var(--ink-2); border: 1px solid var(--line-strong); cursor: pointer; font-family: inherit; text-decoration: none; }
+.cE .uc-chip:hover:not(.on) { background: var(--bg-soft); color: var(--ink); }
+.cE .uc-chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.cE .cd-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cE .paging { padding: 22px 0 6px; }
+.cE .paging ul { display: flex; justify-content: center; gap: 6px; list-style: none; padding: 0; margin: 0; flex-wrap: wrap; }
+.cE .paging ul li { min-width: 34px; height: 34px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink-2); font-size: var(--fs-option); font-weight: 700; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.cE .paging ul li.now_page { background: var(--brand); color: #fff; border-color: var(--brand); padding: 0 11px; }
+.cE .paging ul li a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 0 11px; color: inherit; text-decoration: none; box-sizing: border-box; }
