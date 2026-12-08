@@ -141,6 +141,13 @@
     .cpm-text{ min-height:200px; max-height:50vh; }
     .cpm-btn{ flex:1; justify-content:center; }
   }
+  /* 알릴의무 질문 분류 탭 */
+  .hc-qtabs{ display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:8px; margin:0 0 20px; }
+  .hc-qtabs button{ height:44px; padding:0 8px; border:0; border-radius:10px; background:var(--bg-soft); color:var(--ink-2); font-family:inherit; font-size:var(--fs-option); font-weight:500; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:background .15s, color .15s; }
+  .hc-qtabs button:hover{ background:#E9EEF3; color:var(--ink); }
+  .hc-qtabs button.on{ background:var(--ink); color:#fff; font-weight:700; }
+  .hc-qtabs button:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
+  @media (max-width:960px){ .hc-qtabs{ display:flex; gap:6px; margin:0 -16px 16px; padding:0 16px; overflow-x:auto; scrollbar-width:none; } .hc-qtabs::-webkit-scrollbar{ display:none; } .hc-qtabs button{ flex:none; height:40px; padding:0 14px; overflow:visible; } }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
 <link rel="stylesheet" href="../../styles/mobile-rules.css" />
@@ -162,6 +169,8 @@
         자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원) · 기준일 2026.12.04            </div>
         <button class="disclosure-btn hc-copy-btn" type="button" id="hc-copy"><svg class="ic-svg" width="16" height="16"><use href="#i-copy"></use></svg> 알릴의무 텍스트</button>
     </div>
+    <div class="hc-qtabs" role="tablist" aria-label="알릴의무 질문"><button type="button" role="tab" id="hcq-t0" aria-controls="hcq-p0" aria-selected="true" class="on">3개월 내 진료</button><button type="button" role="tab" id="hcq-t1" aria-controls="hcq-p1" aria-selected="false">3개월 내 상시 복용</button><button type="button" role="tab" id="hcq-t2" aria-controls="hcq-p2" aria-selected="false">1년 내 추가검사</button><button type="button" role="tab" id="hcq-t3" aria-controls="hcq-p3" aria-selected="false">5년 내 입원·수술·투약</button><button type="button" role="tab" id="hcq-t4" aria-controls="hcq-p4" aria-selected="false">5년 내 11대 질병</button></div>
+    <div class="hc-qpanel" role="tabpanel" id="hcq-p0" aria-labelledby="hcq-t0">
         <div class="sc-q">
         <div class="sc-q-head">
             <span class="sc-q-no">1</span>
@@ -347,6 +356,8 @@
         </tbody></table>
         </details>
                     </div>
+    </div>
+    <div class="hc-qpanel" role="tabpanel" id="hcq-p1" aria-labelledby="hcq-t1" hidden>
         <div class="sc-q">
         <div class="sc-q-head">
             <span class="sc-q-no">2</span>
@@ -385,6 +396,8 @@
         </tbody>
         </table>
                     </div>
+    </div>
+    <div class="hc-qpanel" role="tabpanel" id="hcq-p2" aria-labelledby="hcq-t2" hidden>
         <div class="sc-q">
         <div class="sc-q-head">
             <span class="sc-q-no">3</span>
@@ -407,6 +420,8 @@
         </tbody>
         </table>
                     </div>
+    </div>
+    <div class="hc-qpanel" role="tabpanel" id="hcq-p3" aria-labelledby="hcq-t3" hidden>
         <div class="sc-q">
         <div class="sc-q-head">
             <span class="sc-q-no">4</span>
@@ -1057,6 +1072,8 @@
         </tbody></table>
         </details>
                     </div>
+    </div>
+    <div class="hc-qpanel" role="tabpanel" id="hcq-p4" aria-labelledby="hcq-t4" hidden>
         <div class="sc-q">
         <div class="sc-q-head">
             <span class="sc-q-no">5</span>
@@ -1079,6 +1096,17 @@
         </tbody>
         </table>
                     </div>
+    </div>
+<script>
+(function(){
+    var bar = document.querySelector('.hc-qtabs'); if(!bar){ return; }
+    var btns = bar.querySelectorAll('[role="tab"]');
+    var show = function(i){ btns.forEach(function(b, k){ var on = k === i; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; document.getElementById('hcq-p' + k).hidden = !on; }); };
+    btns.forEach(function(b, i){ b.addEventListener('click', function(){ show(i); }); });
+    bar.addEventListener('keydown', function(e){ var i = [].indexOf.call(btns, document.activeElement); if(i < 0){ return; } var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1; if(n < 0 || n >= btns.length){ return; } e.preventDefault(); show(n); btns[n].focus(); });
+    show(0);
+})();
+</script>
     <p class="sc-note">
         · 일반심사 청약서의 일반적인 알릴의무 질문 기준이며, 문구·기간·질병 범위는 보험사와 상품마다 다릅니다. 실제 청약서 질문을 꼭 확인해 주세요.<br>
         · <b>‘계속하여 7일 이상 치료’</b>는 같은 질병(진단코드 앞 3자리) 진료가 30일 안에 다시 있으면 한 번의 치료로 이어 보고, 통원한 날과 입원 일수를 더해 7일 이상인 것을 보여 줍니다.<br>
