@@ -30,7 +30,7 @@
     padding: 10px 16px;
     background: #fff; color: var(--ink);
     border: 1px solid var(--line-strong); border-radius: var(--r-pill);
-    font-family: inherit; font-size: 14px; font-weight: 700;
+    font-family: inherit; font-size: var(--fs-body); font-weight: 700;
     line-height: 1;
     cursor: pointer; white-space: nowrap;
     transition: background-color .15s ease, border-color .15s ease, color .15s ease;
@@ -149,7 +149,7 @@
       margin-top: 6px;
       padding: 4px 0;
       background: transparent; border: none;
-      font-family: inherit; font-size: 14px; font-weight: 600;
+      font-family: inherit; font-size: var(--fs-body); font-weight: 600;
       color: var(--brand-deep); cursor: pointer;
       transition: color .15s ease;
     }
@@ -192,7 +192,7 @@
     .cE .rep-head .rep-refetch-btn {
       align-self: flex-start;
       padding: 8px 12px;
-      font-size: 14px;
+      font-size: var(--fs-body);
     }
     /* 메뉴 버튼 — 절대 우상단 */
     .cE .rep-head .menu-popover {
@@ -215,7 +215,7 @@
     .cE .period .dateinput input[type="date"] { font-size: var(--fs-option); }
     .cA .dash { display: none; }
     /* 프리셋 — 4개 + 리셋(작은 사각) 한 줄 */
-    .cA .preset { flex: 1 1 0; padding: 8px 0; font-size: 14px; }
+    .cA .preset { flex: 1 1 0; padding: 8px 0; font-size: var(--fs-body); }
     .cA .reset-btn { width: 38px; height: 38px; margin-left: 0 !important; flex: none; }
 
     /* 진료 구성 비중 라디얼 — 2 × 2 그리드로 변경 */
@@ -224,7 +224,7 @@
     .cE .radial svg { width: 58px !important; height: 58px !important; }
     .cE .radial .info { min-width: 0; }
     .cE .radial .info .rv { font-size: var(--fs-body); }
-    .cE .radial .info .rl { font-size: 14px; }
+    .cE .radial .info .rl { font-size: var(--fs-body); }
     /* 금액과 일수는 줄을 나눠 적는다. 가운뎃점은 한 줄일 때만 쓴다 */
     .cE .radial .info .rl { flex-direction: column; align-items: flex-start; row-gap: 2px; }
     .cE .radial .info .rl .sep { display: none; }
