@@ -58,11 +58,12 @@
   .sc-more summary{ padding:10px 14px; font-size:var(--fs-option); font-weight:700; color:var(--brand-deep); cursor:pointer; list-style:none; }
   .sc-more summary::-webkit-details-marker{ display:none; }
   .sc-note{ font-size:var(--fs-option); color:var(--ink-3); line-height:1.7; margin-top:6px; word-break:keep-all; }
-  .disc-rx3 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: #FFF1F1; border: 1px solid #F5C2C7; color: #D12A38 !important; font-size: 13px; font-weight: 500; line-height: 1.45; text-decoration: none !important; }
-  .disc-rx3 svg { flex: none; color: #F04452; }
+  .disc-rx3 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: var(--bg-soft); border: none; color: var(--ink-2) !important; font-size: 13px; font-weight: 500; line-height: 1.45; text-decoration: none !important; }
+  .disc-rx3 svg { flex: none; color: var(--ink-3); }
   .disc-rx3 span { flex: 1; min-width: 0; }
-  .disc-rx3 b { font-weight: 700; }
-  .disc-rx3 em { flex: none; font-style: normal; font-size: 12px; font-weight: 700; padding: 0; background: none; color: #D12A38; white-space: nowrap; }
+  .disc-rx3 b { font-weight: 700; color: var(--ink); }
+  .disc-rx3:hover { background: var(--line); }
+  .disc-rx3 em { flex: none; font-style: normal; font-size: 12px; font-weight: 700; padding: 0; background: none; color: var(--brand-deep); white-space: nowrap; }
   @media (max-width:768px){
     .sc-all{ flex-wrap:wrap; padding:14px 16px; }
     .sc-all .copy{ margin-left:0; width:100%; justify-content:center; }
@@ -126,6 +127,7 @@
   .cpm-btn.success{ background:#16a34a; border-color:#16a34a; }
   .cpm-btn.line{ background:#fff; border-color:var(--line); color:var(--ink); }
   .cpm-btn.line:hover{ background:var(--bg-soft); border-color:var(--line); }
+  .cpm-actions .cpm-jjaept{ margin-right:auto; }   /* 째피티 입력은 왼쪽, 텍스트 복사는 오른쪽 */
   .cpm-btn.line.success{ background:#16a34a; border-color:#16a34a; color:#fff; }
   @media (max-width:768px){
     .cpm{ align-items:flex-end; padding:0; }
@@ -1104,7 +1106,7 @@ function cpm_bind(openerId){
     <div class="cpm-panel">
         <div class="cpm-head">
             <div>
-                <h3 id="cpm-hc-copy-title">알릴의무 텍스트 <span class="cpm-badge">미리보기</span></h3>
+                <h3 id="cpm-hc-copy-title">알릴의무 텍스트</h3>
                 <p class="cpm-desc"><span data-cpm-desc="simple">보험사 <b>알릴의무</b> 사항으로 전달할 수 있는 진단 이력 목록입니다.</span><span data-cpm-desc="detail" hidden>일반심사 알릴의무 질문별 해당 여부와 근거 진료입니다.</span><br>아래 내용을 확인하신 뒤 <b>[텍스트 복사]</b> 버튼을 눌러 사용해 주세요.</p>
             </div>
             <button class="cpm-close" type="button" data-cpm-close=""><svg class="ic-svg" width="14" height="14"><use href="#i-x"></use></svg> 닫기</button>
@@ -1229,6 +1231,7 @@ function cpm_bind(openerId){
    - 2026.09.04 당뇨병 윤당내과의원 / (양방)초기 당뇨병성 신장병증을 동반한 2형 당뇨병(N08.3*)(E11) · 2022.01.21 ~ 2026.09.04 · 통원 45일
 ※ 참고용입니다. 질문 문구는 보험사·상품마다 다르며 최종 가입 여부는 보험사 심사로 정해집니다.</textarea>
         <div class="cpm-actions">
+            <button class="cpm-btn line cpm-jjaept" type="button" data-cpm-jjaept=""><svg class="ic-svg" width="16" height="16"><use href="#i-sparkles"></use></svg> 째피티에 입력하기</button>
             <button class="cpm-btn" type="button" data-cpm-copy=""><svg class="ic-svg" width="16" height="16"><use href="#i-copy"></use></svg> 텍스트 복사</button>
                     </div>
     </div>
