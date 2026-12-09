@@ -23,7 +23,7 @@
     .cE .emain{ display:flex; flex-direction:column; align-items:center; }
     .cE .emain > *{ width:100%; max-width:1192px; margin-left:0; margin-right:0; }
   }
-  .cv-back{ display:inline-flex; align-items:center; gap:4px; margin:24px 0 0; padding:0; border:0; background:none; font:inherit; font-size:var(--fs-body); font-weight:600; color:var(--ink-2); cursor:pointer; }
+  .cv-back{ display:inline-flex; align-items:center; gap:4px; margin:24px 0 0; padding:0; border:0; background:none; font:inherit; font-size:var(--fs-body); font-weight:600; color:var(--ink); cursor:pointer; }
   .cv-back:hover{ color:var(--ink); }
   .cv-back svg{ transform:rotate(180deg); }
 
@@ -36,18 +36,18 @@
     --brand-grad:linear-gradient(135deg, #66E1FF 0%, #42BAFF 45%, #1C50A1 100%); --brand-grad-soft:linear-gradient(135deg, #42BAFF 0%, #1C50A1 100%);
   }
   /* 어느 화면에서든 들어오는 공용 화면이라 메뉴 테마색이 아닌 보비 브랜드색(--bobi-*)을 쓴다 */
-  .cv-code{ display:inline-flex; align-items:center; height:32px; padding:0 12px; border-radius:var(--r-sm, 10px); background:var(--bobi-brand-pale, #EEF9FF); color:var(--bobi-brand-deep, #1C50A1); font-size:var(--fs-h2); font-weight:700; letter-spacing:.01em; }
+  .cv-code{ display:inline-flex; align-items:center; height:32px; padding:0 12px; border-radius:8px; background:var(--bobi-brand-pale, #EEF9FF); color:var(--bobi-brand-deep, #1C50A1); font-size:var(--fs-h2); font-weight:700; letter-spacing:.01em; }
   .cv-title{ margin:12px 0 0; font-size:var(--fs-h1); font-weight:700; color:var(--ink); line-height:1.35; word-break:keep-all; }
-  .cv-sub{ margin:6px 0 0; font-size:var(--fs-body); color:var(--ink-3); line-height:1.5; }
+  .cv-sub{ margin:6px 0 0; font-size:var(--fs-body); color:var(--ink-2); line-height:1.5; }
 
   /* 기간 — 시작일 ~ 종료일 */
   .cv-period{ display:flex; align-items:flex-end; gap:12px; margin:28px 0 0; }
   .cv-df{ display:flex; flex-direction:column; gap:8px; min-width:0; }
   .cv-df label{ padding-left:2px; font-size:var(--fs-option); font-weight:700; color:var(--ink-3); }
-  .cv-di{ position:relative; display:flex; align-items:center; gap:10px; width:200px; box-sizing:border-box; padding:11px 14px; border:1px solid var(--line-strong); border-radius:var(--r-sm, 10px); background:#fff; cursor:pointer; transition:border-color .2s ease; }
+  .cv-di{ position:relative; display:flex; align-items:center; gap:10px; width:200px; height:48px; box-sizing:border-box; padding:0 14px; border:1px solid var(--line-strong); border-radius:12px; background:#fff; cursor:pointer; transition:border-color .2s ease; }
   .cv-di:hover{ border-color:var(--ink-3); }
   .cv-di:focus-within{ border-color:var(--bobi-brand-deep, #1C50A1); }
-  .cv-di svg{ flex:none; color:var(--ink-2); }
+  .cv-di svg{ flex:none; color:var(--ink); }
   .cv-di .v{ font-size:var(--fs-body); color:var(--ink); line-height:1.5; font-variant-numeric:tabular-nums; letter-spacing:.02em; }
   .cv-di .v.ph{ color:var(--ink-4); }
   /* 날짜 표기는 2021-12-04 로 고정하고, 누르면 브라우저 달력이 열리도록 실제 입력은 위에 투명하게 덮는다 */
@@ -57,9 +57,10 @@
 
   /* 구분 탭 — 세그먼트 형태. 표 헤더(회색 면)와 겹쳐 보이지 않게 흰 바탕 + 테두리, 선택은 보비 브랜드색으로 채움.
      상단 탭보다는 가볍고 필터 칩보다는 무겁게. 공용 화면이라 보비 브랜드색 */
-  .cv-tabs{ display:flex; gap:4px; margin:28px 0 0; padding:4px; background:#fff; border:1px solid var(--line-strong); border-radius:var(--r-md, 16px); overflow-x:auto; scrollbar-width:none; }
+  /* 모서리 규칙: 48px 높이 상자(날짜 칸·탭 바)는 12px, 그 안 요소(선택 탭)와 작은 칩(코드)은 12 - 여백 4 = 8px — 겹친 모서리가 같은 중심을 갖게 */
+  .cv-tabs{ display:flex; gap:4px; margin:28px 0 0; padding:4px; background:#fff; border:1px solid var(--line-strong); border-radius:12px; overflow-x:auto; scrollbar-width:none; }
   .cv-tabs::-webkit-scrollbar{ display:none; }
-  .cv-tab{ flex:1 1 0; min-width:max-content; display:inline-flex; align-items:center; justify-content:center; gap:6px; height:40px; padding:0 14px; border:0; border-radius:var(--r-sm, 10px); background:none; font:inherit; font-size:var(--fs-body); font-weight:600; color:var(--ink-2); cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent; transition:color .15s ease, background-color .15s ease; }
+  .cv-tab{ flex:1 1 0; min-width:max-content; display:inline-flex; align-items:center; justify-content:center; gap:6px; height:38px; padding:0 14px; border:0; border-radius:8px; background:none; font:inherit; font-size:var(--fs-body); font-weight:600; color:var(--ink); cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent; transition:color .15s ease, background-color .15s ease; }
   .cv-tab:hover{ background:var(--bg-soft); color:var(--ink); }
   .cv-tab:focus{ outline:none; }
   .cv-tab:focus-visible{ outline:2px solid var(--bobi-brand, #42BAFF); outline-offset:-2px; }
@@ -70,11 +71,13 @@
   /* 표 — 기본 테이블(.card-pad + .raw-table, 전체진료기록과 동일) */
   /* 표를 박스로 감싸지 않는다 — 테두리·안쪽 여백 없이 표가 본문 폭을 꽉 채움 */
   .cE .card-pad.cv-pane{ margin-top:16px !important; padding:0 !important; border:0 !important; border-radius:0 !important; }
-  .cE .cv-pane .raw-table tbody td.it{ color:var(--ink-2); line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+  /* 본문 글자는 모두 검정(--ink), 헤더만 연하게 */
+  .cE .cv-pane .raw-table tbody td{ color:var(--ink); }
+  .cE .cv-pane .raw-table tbody td.it{ color:var(--ink); line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
   .cE .cv-pane .raw-table{ table-layout:fixed; }
   .cE .cv-pane .raw-table tbody td.dt{ white-space:nowrap; }
   .cE .cv-pane .raw-table tbody td.dy{ white-space:nowrap; }
-  .cE .cv-pane .raw-table tbody td.hp{ color:var(--ink-2); word-break:keep-all; }
+  .cE .cv-pane .raw-table tbody td.hp{ color:var(--ink); word-break:keep-all; }
   .cE .cv-pane .raw-table .nil{ color:var(--ink-4); font-weight:400; }
   /* 구분 배지 — 사전확인자료(표준체·유병자) 표의 배지와 같은 색 */
   .cv-pane .ty{ display:inline-block; padding:1px 8px; border-radius:var(--r-pill); font-size:13px; font-weight:700; line-height:1.5; white-space:nowrap; vertical-align:middle; }
@@ -83,8 +86,8 @@
   .cv-pane .ty.t-sg{ background:#F1ECFB; color:#6B3FB5; }
   .cv-pane .ty.t-ex{ background:#E4F5F1; color:#12766A; }
   .cv-pane .ty.t-rx{ background:#FFF2E0; color:#A0570A; }
-  .cv-pane .oth{ display:block; margin-top:4px; font-size:var(--fs-option); color:var(--ink-3); }
-  .cv-pane .oth a{ color:var(--ink-2); font-weight:600; text-decoration:underline; text-decoration-color:var(--ink-4); text-underline-offset:3px; }
+  .cv-pane .oth{ display:block; margin-top:4px; font-size:var(--fs-option); color:var(--ink-2); }
+  .cv-pane .oth a{ color:var(--ink); font-weight:600; text-decoration:underline; text-decoration-color:var(--ink-4); text-underline-offset:3px; }
   .cv-pane .oth a:hover{ color:var(--bobi-brand-deep, #1C50A1); text-decoration-color:var(--bobi-brand-deep, #1C50A1); }
   .cv-empty{ padding:48px 16px; text-align:center; font-size:var(--fs-body); color:var(--ink-3); }
   .cv-foot{ margin:16px 0 40px; font-size:var(--fs-option); color:var(--ink-3); line-height:1.7; }
@@ -97,18 +100,18 @@
     .cv-title{ font-size:var(--fs-h2); }
     .cv-period{ gap:8px; }
     .cv-df{ flex:1 1 0; }
-    .cv-di{ width:100%; padding:11px 12px; gap:8px; }
+    .cv-di{ width:100%; padding:0 12px; gap:8px; }
     .cv-tabs{ margin-top:20px; }
-    .cv-tab{ height:36px; padding:0 10px; font-size:var(--fs-option); }
+    .cv-tab{ padding:0 10px; font-size:var(--fs-option); }
     /* 전체진료기록 모바일 카드 바탕: (날짜 · 구분칩) / 기관 / 내용 / 일수 */
     .cE .cv-pane .raw-scroll{ overflow:visible; margin:0; padding:0; }
     .cE .cv-pane tbody tr{ display:flex !important; flex-wrap:wrap; align-items:center; padding:18px 0 !important; cursor:default !important; }
     .cE .cv-pane tbody tr::after{ display:none !important; }
-    .cE .cv-pane tbody td:nth-child(1){ width:auto !important; margin:0 8px 0 0 !important; }
+    .cE .cv-pane tbody td:nth-child(1){ width:auto !important; margin:0 8px 0 0 !important; color:var(--ink-2) !important; }
     .cE .cv-pane tbody td:nth-child(2){ width:auto !important; margin:0 !important; font-size:inherit !important; }
-    .cE .cv-pane tbody td:nth-child(3){ margin:8px 0 0 !important; font-size:var(--fs-option) !important; font-weight:500 !important; color:var(--ink-3) !important; }
+    .cE .cv-pane tbody td:nth-child(3){ margin:8px 0 0 !important; font-size:var(--fs-option) !important; font-weight:500 !important; color:var(--ink-2) !important; }
     .cE .cv-pane tbody td:nth-child(5){ order:4; margin:4px 0 0 !important; font-size:var(--fs-body) !important; color:var(--ink) !important; }
-    .cE .cv-pane tbody td:nth-child(4){ order:5; margin:6px 0 0 !important; font-size:var(--fs-option) !important; color:var(--ink-3) !important; }
+    .cE .cv-pane tbody td:nth-child(4){ order:5; margin:6px 0 0 !important; font-size:var(--fs-option) !important; color:var(--ink-2) !important; }
     .cE .cv-pane tbody td:nth-child(4)::before{ content:"일수 "; color:var(--ink-4); }
     .cE .cv-pane tbody td:nth-child(4):has(.nil){ display:none !important; }
   }
