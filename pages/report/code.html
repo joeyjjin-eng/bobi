@@ -34,24 +34,12 @@
   .cv-fam input:checked + .cv-sw::after{ transform:translateX(16px); }
   .cv-fam input:focus-visible + .cv-sw{ outline:2px solid var(--brand); outline-offset:2px; }
 
-  /* 기간 */
-  .cv-period{ display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin:28px 0 0; padding:12px 16px; border-radius:var(--r-md, 16px); background:var(--bg-soft); }
-  .cv-period-l{ font-size:var(--fs-option); font-weight:700; color:var(--ink-2); margin-right:4px; }
-  .cv-pre{ display:flex; gap:4px; }
-  .cv-pre button{ height:32px; padding:0 12px; border:0; border-radius:var(--r-pill); background:none; font:inherit; font-size:var(--fs-option); font-weight:600; color:var(--ink-3); cursor:pointer; transition:background-color .15s ease, color .15s ease; }
-  .cv-pre button:hover{ color:var(--ink); }
-  .cv-pre button.on{ background:#fff; color:var(--brand-deep); font-weight:700; box-shadow:var(--sh-1); }
-  .cv-range{ display:inline-flex; align-items:center; gap:6px; margin-left:auto; font-size:var(--fs-option); color:var(--ink-3); }
-  .cv-range input{ height:32px; padding:0 8px; border:1px solid var(--line-strong); border-radius:var(--r-sm, 10px); background:#fff; font:inherit; font-size:var(--fs-option); color:var(--ink); }
+  /* 기간 — 시작일 ~ 종료일 */
+  .cv-period{ display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin:28px 0 0; }
+  .cv-period-l{ font-size:var(--fs-body); font-weight:600; color:var(--ink-2); }
+  .cv-range{ display:inline-flex; align-items:center; gap:8px; font-size:var(--fs-body); color:var(--ink-3); }
+  .cv-range input{ height:40px; padding:0 12px; border:1px solid var(--line-strong); border-radius:var(--r-sm, 10px); background:#fff; font:inherit; font-size:var(--fs-body); color:var(--ink); }
   .cv-range input:focus{ outline:none; border-color:var(--brand-deep); }
-
-  /* 요약 */
-  .cv-kpis{ display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:8px; margin:16px 0 0; }
-  .cv-kpi{ padding:14px 16px; border:1px solid var(--line); border-radius:var(--r-md, 16px); }
-  .cv-kpi .k{ display:block; font-size:var(--fs-option); color:var(--ink-3); }
-  .cv-kpi .v{ display:block; margin-top:6px; font-size:var(--fs-h2); font-weight:700; color:var(--ink); line-height:1.3; white-space:nowrap; }
-  .cv-kpi .v small{ font-size:var(--fs-option); font-weight:600; color:var(--ink-2); margin-left:2px; }
-  .cv-kpi .s{ display:block; margin-top:2px; font-size:var(--fs-option); color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
   /* 구분 탭 — 사전확인자료 하위 탭과 같은 세그먼트 */
   .cv-tabs{ display:flex; gap:6px; margin:28px 0 0; padding:6px; background:var(--bg-soft); border-radius:var(--r-md, 16px); overflow-x:auto; scrollbar-width:none; }
@@ -87,19 +75,11 @@
   .cv-foot li::before{ content:'·'; position:absolute; left:0; font-weight:700; }
   .cv-foot ul{ margin:0; padding:0; }
 
-  @media (max-width:960px){
-    .cv-kpis{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
-    .cv-range{ margin-left:0; }
-  }
   @media (max-width:768px){
     .cv-back{ margin-top:16px; }
     .cv-title{ font-size:var(--fs-h2); }
-    .cv-period{ padding:12px; }
-    .cv-pre{ flex-wrap:wrap; }
-    .cv-kpis{ grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; }
-    .cv-kpi{ padding:10px 12px; border-radius:var(--r-sm, 10px); }
-    .cv-kpi .v{ margin-top:4px; font-size:var(--fs-body); }
-    .cv-kpi .s{ display:none; }
+    .cv-range{ flex:1 1 auto; }
+    .cv-range input{ flex:1 1 0; min-width:0; }
     .cv-tab{ height:36px; padding:0 10px; font-size:var(--fs-option); }
     .cv-tbl thead{ display:none; }
     .cv-tbl, .cv-tbl tbody, .cv-tbl tr, .cv-tbl td{ display:block; width:100%; box-sizing:border-box; }
@@ -114,7 +94,6 @@
   }
 </style>
 <link rel="stylesheet" href="../../styles/mobile-rules.css" />
-<link rel="stylesheet" href="../../styles/report-head.css" />
 <script src="_patient-data.js"></script>
 </head>
 <body class="bobi-page">
@@ -123,8 +102,6 @@
 <div class="cA cE bobi">
   <div id="gnb-host"></div>
   <main class="emain">
-    <div class="rh-host" data-tab="records"></div>
-<script src="../../components/report-head.js"></script>
     <div class="cv">
       <button class="cv-back" type="button" id="cv-back"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg>이전 화면</button>
 
@@ -139,17 +116,8 @@
 
       <div class="cv-period" role="group" aria-label="기간">
         <span class="cv-period-l">기간</span>
-        <div class="cv-pre" id="cv-pre">
-          <button type="button" data-m="0" class="on">전체</button>
-          <button type="button" data-m="3">3개월</button>
-          <button type="button" data-m="12">1년</button>
-          <button type="button" data-m="36">3년</button>
-          <button type="button" data-m="60">5년</button>
-        </div>
         <span class="cv-range"><input type="date" id="cv-from" aria-label="시작일"> ~ <input type="date" id="cv-to" aria-label="종료일"></span>
       </div>
-
-      <div class="cv-kpis" id="cv-kpis"></div>
 
       <div class="cv-tabs" role="tablist" id="cv-tabs"></div>
       <div class="cv-card">
@@ -246,8 +214,8 @@
   }
 
   var LABEL = { op:'통원', ip:'입원', sg:'수술·처치', ex:'검사', rx:'투약' }, ORDER = ['op', 'ip', 'sg', 'ex', 'rx'];
-  var state = { ty: 'all', from: null, to: null, months: 0 };
-  var base = d(prof.to || prof.queriedAt || ds(new Date())), all = [], codesSeen = [];
+  // 기본 기간은 리포트 조회기간 전체 (시작일·종료일을 비우면 그쪽 끝은 제한 없음)
+  var state = { ty: 'all', from: prof.from ? d(prof.from) : null, to: prof.to ? d(prof.to) : null }, all = [], codesSeen = [];
 
   function rebuild(){
     var c = collect(); all = c.rows; codesSeen = c.codes;
@@ -266,21 +234,6 @@
   function inRange(x){ var t = d(x.dt); return (!state.from || t >= state.from) && (!state.to || t <= state.to); }
   function render(){
     var list = all.filter(inRange);
-    // 요약
-    var dates = list.map(function(x){ return x.dt; }).sort();
-    var opDays = list.filter(function(x){ return x.ty === 'op'; }).length;
-    var ipDays = list.filter(function(x){ return x.ty === 'ip'; }).reduce(function(s, x){ return s + (x.days || 0); }, 0);
-    var sgN = list.filter(function(x){ return x.ty === 'sg'; }).length, exN = list.filter(function(x){ return x.ty === 'ex'; }).length;
-    var rx = list.filter(function(x){ return x.ty === 'rx'; }), rxDays = rx.reduce(function(s, x){ return s + (x.days || 0); }, 0);
-    var amt = list.reduce(function(s, x){ return s + (x.amt || 0); }, 0);
-    function kpi(k, v, unit, s){ return '<div class="cv-kpi"><span class="k">' + k + '</span><span class="v">' + v + (unit ? '<small>' + unit + '</small>' : '') + '</span>' + (s ? '<span class="s">' + s + '</span>' : '') + '</div>'; }
-    $('cv-kpis').innerHTML =
-      kpi('첫 진료', dates[0] || '—', '', '') +
-      kpi('마지막 진료', dates[dates.length - 1] || '—', '', '') +
-      kpi('통원', opDays, '일', '') +
-      kpi('입원', ipDays, '일', '') +
-      kpi('수술·처치 · 검사', sgN + exN, '건', '수술·처치 ' + sgN + ' · 검사 ' + exN) +
-      kpi('투약', rx.length, '번', rxDays ? '처방일수 합 ' + rxDays + '일' : '');
     // 탭
     var cnt = { all: list.length }; ORDER.forEach(function(k){ cnt[k] = list.filter(function(x){ return x.ty === k; }).length; });
     if (state.ty !== 'all' && !cnt[state.ty]) state.ty = 'all';
@@ -304,19 +257,10 @@
     $('cv-from').value = state.from ? iso(ds(state.from)) : ''; $('cv-to').value = state.to ? iso(ds(state.to)) : '';
   }
 
-  // 기간 프리셋 · 직접 입력
-  $('cv-pre').addEventListener('click', function(e){
-    var b = e.target.closest('button'); if (!b) return;
-    var m = +b.dataset.m; state.months = m;
-    if (m) { var f = new Date(base); f.setMonth(f.getMonth() - m); f.setDate(f.getDate() + 1); state.from = f; state.to = new Date(base); }
-    else { state.from = null; state.to = null; }
-    this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
-    render();
-  });
+  // 기간 — 시작일 · 종료일
   function custom(){
     var f = $('cv-from').value, t = $('cv-to').value;
     state.from = f ? new Date(f + 'T00:00:00') : null; state.to = t ? new Date(t + 'T00:00:00') : null;
-    $('cv-pre').querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
     render();
   }
   $('cv-from').addEventListener('change', custom); $('cv-to').addEventListener('change', custom);
