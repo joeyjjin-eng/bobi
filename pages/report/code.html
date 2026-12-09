@@ -29,6 +29,12 @@
 
   /* 코드 머리 */
   .cv-head{ margin:16px 0 0; }
+  /* 공용 화면 — 어느 메뉴에서 들어와도 메뉴 테마색이 아닌 보비 브랜드색으로 고정 (GNB와 같은 방식, themes.css 참고) */
+  html[data-menu] .emain, html[data-menu] .dg {
+    --theme:#42BAFF; --theme-bright:#66E1FF; --theme-hover:#2BA4EE; --theme-deep:#1C50A1; --theme-soft:#C2F3FF; --theme-pale:#EEF9FF; --theme-glow:rgba(66,186,255,.32);
+    --brand:#42BAFF; --brand-bright:#66E1FF; --brand-hover:#2BA4EE; --brand-deep:#1C50A1; --brand-soft:#C2F3FF; --brand-pale:#EEF9FF;
+    --brand-grad:linear-gradient(135deg, #66E1FF 0%, #42BAFF 45%, #1C50A1 100%); --brand-grad-soft:linear-gradient(135deg, #42BAFF 0%, #1C50A1 100%);
+  }
   /* 어느 화면에서든 들어오는 공용 화면이라 메뉴 테마색이 아닌 보비 브랜드색(--bobi-*)을 쓴다 */
   .cv-code{ display:inline-flex; align-items:center; height:32px; padding:0 12px; border-radius:var(--r-sm, 10px); background:var(--bobi-brand-pale, #EEF9FF); color:var(--bobi-brand-deep, #1C50A1); font-size:var(--fs-h2); font-weight:700; letter-spacing:.01em; }
   .cv-title{ margin:12px 0 0; font-size:var(--fs-h1); font-weight:700; color:var(--ink); line-height:1.35; word-break:keep-all; }
@@ -49,7 +55,7 @@
   .cv-di input::-webkit-calendar-picker-indicator{ position:absolute; inset:0; width:100%; height:100%; margin:0; cursor:pointer; }
   .cv-dash{ align-self:flex-end; height:48px; line-height:48px; padding:0 2px; color:var(--ink-3); }
 
-  /* 구분 탭 — 세그먼트 형태. 표 헤더(회색 면)와 겹쳐 보이지 않게 흰 바탕 + 테두리, 선택은 브랜드 딥블루로 채움.
+  /* 구분 탭 — 세그먼트 형태. 표 헤더(회색 면)와 겹쳐 보이지 않게 흰 바탕 + 테두리, 선택은 보비 브랜드색으로 채움.
      상단 탭보다는 가볍고 필터 칩보다는 무겁게. 공용 화면이라 보비 브랜드색 */
   .cv-tabs{ display:flex; gap:4px; margin:28px 0 0; padding:4px; background:#fff; border:1px solid var(--line-strong); border-radius:var(--r-md, 16px); overflow-x:auto; scrollbar-width:none; }
   .cv-tabs::-webkit-scrollbar{ display:none; }
@@ -57,9 +63,7 @@
   .cv-tab:hover{ background:var(--bg-soft); color:var(--ink); }
   .cv-tab:focus{ outline:none; }
   .cv-tab:focus-visible{ outline:2px solid var(--bobi-brand, #42BAFF); outline-offset:-2px; }
-  .cv-tab .n{ font-size:var(--fs-option); font-weight:500; color:var(--ink-4); }
-  .cv-tab.on, .cv-tab.on:hover{ background:var(--bobi-brand-deep, #1C50A1); color:#fff; font-weight:700; }
-  .cv-tab.on .n{ color:rgba(255,255,255,.75); font-weight:600; }
+  .cv-tab.on, .cv-tab.on:hover{ background:var(--bobi-brand, #42BAFF); color:#fff; font-weight:700; }
   .cv-tab[disabled]{ color:var(--ink-4); cursor:default; }
   .cv-tab[disabled]:hover{ background:none; color:var(--ink-4); }
 
@@ -255,7 +259,7 @@
     $('cv-tabs').innerHTML = ['all'].concat(ORDER).map(function(k){
       var on = state.ty === k;
       return '<button class="cv-tab' + (on ? ' on' : '') + '" type="button" role="tab" aria-selected="' + on + '" data-k="' + k + '"' + (k !== 'all' && !cnt[k] ? ' disabled' : '') + '>'
-        + (k === 'all' ? '전체' : LABEL[k]) + ' <span class="n">' + cnt[k] + '</span></button>';
+        + (k === 'all' ? '전체' : LABEL[k]) + '</button>';
     }).join('');
     // 표
     var shown = list.filter(function(x){ return state.ty === 'all' || x.ty === state.ty; });
