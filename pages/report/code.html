@@ -35,11 +35,19 @@
   .cv-fam input:focus-visible + .cv-sw{ outline:2px solid var(--brand); outline-offset:2px; }
 
   /* 기간 — 시작일 ~ 종료일 */
-  .cv-period{ display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin:28px 0 0; }
-  .cv-period-l{ font-size:var(--fs-body); font-weight:600; color:var(--ink-2); }
-  .cv-range{ display:inline-flex; align-items:center; gap:8px; font-size:var(--fs-body); color:var(--ink-3); }
-  .cv-range input{ height:40px; padding:0 12px; border:1px solid var(--line-strong); border-radius:var(--r-sm, 10px); background:#fff; font:inherit; font-size:var(--fs-body); color:var(--ink); }
-  .cv-range input:focus{ outline:none; border-color:var(--brand-deep); }
+  .cv-period{ display:flex; align-items:flex-end; gap:12px; margin:28px 0 0; }
+  .cv-df{ display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .cv-df label{ padding-left:2px; font-size:var(--fs-option); font-weight:700; color:var(--ink-3); }
+  .cv-di{ position:relative; display:flex; align-items:center; gap:10px; width:200px; box-sizing:border-box; padding:11px 14px; border:1px solid var(--line-strong); border-radius:var(--r-sm, 10px); background:#fff; cursor:pointer; transition:border-color .2s ease; }
+  .cv-di:hover{ border-color:var(--ink-3); }
+  .cv-di:focus-within{ border-color:var(--brand-deep); }
+  .cv-di svg{ flex:none; color:var(--ink-2); }
+  .cv-di .v{ font-size:var(--fs-body); color:var(--ink); line-height:1.5; font-variant-numeric:tabular-nums; letter-spacing:.02em; }
+  .cv-di .v.ph{ color:var(--ink-4); }
+  /* 날짜 표기는 2021-12-04 로 고정하고, 누르면 브라우저 달력이 열리도록 실제 입력은 위에 투명하게 덮는다 */
+  .cv-di input{ position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0; opacity:0; cursor:pointer; }
+  .cv-di input::-webkit-calendar-picker-indicator{ position:absolute; inset:0; width:100%; height:100%; margin:0; cursor:pointer; }
+  .cv-dash{ align-self:flex-end; height:48px; line-height:48px; padding:0 2px; color:var(--ink-3); }
 
   /* 구분 탭 — 사전확인자료 하위 탭과 같은 세그먼트 */
   .cv-tabs{ display:flex; gap:6px; margin:28px 0 0; padding:6px; background:var(--bg-soft); border-radius:var(--r-md, 16px); overflow-x:auto; scrollbar-width:none; }
@@ -78,8 +86,9 @@
   @media (max-width:768px){
     .cv-back{ margin-top:16px; }
     .cv-title{ font-size:var(--fs-h2); }
-    .cv-range{ flex:1 1 auto; }
-    .cv-range input{ flex:1 1 0; min-width:0; }
+    .cv-period{ gap:8px; }
+    .cv-df{ flex:1 1 0; }
+    .cv-di{ width:100%; padding:11px 12px; gap:8px; }
     .cv-tab{ height:36px; padding:0 10px; font-size:var(--fs-option); }
     .cv-tbl thead{ display:none; }
     .cv-tbl, .cv-tbl tbody, .cv-tbl tr, .cv-tbl td{ display:block; width:100%; box-sizing:border-box; }
@@ -115,8 +124,15 @@
       </div>
 
       <div class="cv-period" role="group" aria-label="기간">
-        <span class="cv-period-l">기간</span>
-        <span class="cv-range"><input type="date" id="cv-from" aria-label="시작일"> ~ <input type="date" id="cv-to" aria-label="종료일"></span>
+        <div class="cv-df">
+          <label for="cv-from">진료시작일</label>
+          <div class="cv-di"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-calendar"/></svg><span class="v" id="cv-from-v"></span><input type="date" id="cv-from"></div>
+        </div>
+        <span class="cv-dash" aria-hidden="true">—</span>
+        <div class="cv-df">
+          <label for="cv-to">진료종료일</label>
+          <div class="cv-di"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-calendar"/></svg><span class="v" id="cv-to-v"></span><input type="date" id="cv-to"></div>
+        </div>
       </div>
 
       <div class="cv-tabs" role="tablist" id="cv-tabs"></div>
@@ -255,6 +271,7 @@
     }).join('');
     $('cv-empty').hidden = shown.length > 0;
     $('cv-from').value = state.from ? iso(ds(state.from)) : ''; $('cv-to').value = state.to ? iso(ds(state.to)) : '';
+    [['cv-from', '처음부터'], ['cv-to', '끝까지']].forEach(function(p){ var v = $(p[0]).value, el = $(p[0] + '-v'); el.textContent = v || p[1]; el.classList.toggle('ph', !v); });
   }
 
   // 기간 — 시작일 · 종료일
