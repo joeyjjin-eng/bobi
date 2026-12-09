@@ -89,6 +89,92 @@
     .sc-q > .sc-q-head .sc-cnt{ margin-left:40px; }
     .sc-q > .sc-q-head .sc-q-tx + .sc-st{ margin-left:40px; }
   }
+
+  /* 구분 배지 색 — 표준체(건강체)와 같음: 통원 · 입원 · 수술 · 검사 · 투약 */
+  .sc-tbl .ty.t-op{ background:#EAF2FD; color:#1F5FAF; }
+  .sc-tbl .ty.t-ip{ background:#FDECEC; color:#C53030; }
+  .sc-tbl .ty.t-sg{ background:#F1ECFB; color:#6B3FB5; }
+  .sc-tbl .ty.t-ex{ background:#E4F5F1; color:#12766A; }
+  .sc-tbl .ty.t-rx{ background:#FFF2E0; color:#A0570A; }
+  /* ── 아래는 표준체(healthcheck.html)와 같은 규칙 ── */
+  /* ── 건강체 정리(2026-12-09): 카드 간격·표 열 너비 통일·보조 정보 줄바꿈 ── */
+  .sc-q{ margin-bottom:20px; }
+  .sc-q-head{ padding:20px 22px 18px; gap:14px; }
+  .sc-q-tx h3{ margin:3px 0 6px; }
+  .sc-tbl{ table-layout:fixed; }
+  .sc-tbl col.c-dt{ width:112px; } .sc-tbl col.c-ty{ width:100px; } .sc-tbl col.c-hp{ width:190px; }
+  .sc-tbl col.c-cd{ width:130px; } .sc-tbl col.c-rm{ width:240px; }
+  .sc-tbl th{ padding:11px 16px; }
+  .sc-tbl td{ padding:13px 16px; line-height:1.5; word-break:keep-all; overflow-wrap:break-word; }
+  .sc-tbl td:first-child{ white-space:nowrap; color:var(--ink-2); }
+  .sc-tbl .dept{ display:block; margin-top:2px; color:var(--ink-3); }
+  .sc-tbl .sc-rep{ display:block; margin:3px 0 0; padding:0; background:none; border-radius:0; font-size:var(--fs-option); font-weight:500; color:var(--ink-3); }
+  .sc-tbl td.cd{ white-space:normal; }
+  .sc-tbl td.cd.none{ color:var(--ink-4); font-weight:400; }
+  .sc-tbl td.mut .pd, .sc-tbl td.mut .rm2{ display:block; }
+  .sc-tbl td.mut .rm2{ margin-top:2px; }
+  .sc-note{ margin-top:8px; padding:16px 20px; background:var(--bg-soft); border-radius:var(--r-md, 12px); }
+  .sc-q-head{ align-items:center; }
+  .sc-q-tx h3{ margin:0; }
+  .sc-cnt{ flex:none; font-size:var(--fs-option); font-weight:700; color:var(--ink-2); white-space:nowrap; }
+  @media (max-width:768px){
+    .sc-q-head{ padding:16px; }
+    .sc-q-head{ align-items:flex-start; row-gap:10px; }
+    .sc-q-tx{ flex:1 1 calc(100% - 42px); }
+    .sc-cnt{ margin-left:42px; align-self:center; }
+    .sc-tbl td:first-child{ color:var(--ink-3); }
+    .sc-note{ padding:14px 16px; }
+    /* 모바일 행: 진단코드 + 구분 한 줄 → 의료기관 → 내용 → 기간 */
+    .cA .sc-tbl tr{ padding:14px 16px; }
+    .cA .sc-tbl td{ border:0; padding:0; font-size:var(--fs-option); }
+    .cA .sc-gtbl td.cd, .cA .sc-gtbl td.tyc{ display:inline-block; width:auto; vertical-align:middle; margin:0 8px 6px 0; }
+    .cA .sc-gtbl td.cd{ color:var(--ink-2); }
+    .cA .sc-gtbl td.cd.none{ display:none; }
+    .cA .sc-gtbl .tyc .ty{ display:inline-block; } .cA .sc-gtbl .tyc .ty + .ty{ margin:0 0 0 4px; }
+    .cA .sc-gtbl td.hpc .dept{ display:inline; margin:0 0 0 6px; }
+    .cA .sc-gtbl td.itc{ margin-top:4px; }
+    .cA .sc-gtbl td.pdc{ margin:0 0 6px; color:var(--ink-2); }
+    .cA .sc-gtbl td.pdc .pd, .cA .sc-gtbl td.pdc .rm2{ display:inline; }
+    .cA .sc-gtbl td.pdc .rm2::before{ content:' · '; }
+  }
+  /* 병·의원별로 묶은 목록(2026-12-09) — 더 보기 없이 한 번에 */
+  .sc-gtbl col.g-cd{ width:150px; } .sc-gtbl col.g-ty{ width:84px; } .sc-gtbl col.g-hp{ width:200px; } .sc-gtbl col.g-pd{ width:120px; }
+  .sc-gtbl .hp{ font-weight:400; color:var(--ink); }
+  .cA .sc-tbl tbody tr:last-child td{ border-bottom:0; }   /* 카드 테두리와 겹치지 않게 마지막 줄 선 제거 */
+  .sc-gtbl td.hpc{ white-space:normal; color:var(--ink); }
+  .sc-gtbl .pd, .sc-gtbl .rm2{ display:block; }
+  .sc-gtbl .rm2{ margin-top:2px; color:var(--ink-3); }
+  .sc-gtbl .proc{ display:block; margin-top:2px; color:var(--ink-3); }
+  .sc-gtbl .note{ display:block; margin-top:4px; font-size:var(--fs-option); color:var(--ink-3); }   /* 기간·처방 횟수 등 주석 */
+  .sc-gtbl .tyc .ty{ display:block; width:max-content; } .sc-gtbl .tyc .ty + .ty{ margin-top:4px; }   /* 같은 날 진단코드로 이어진 진료·투약을 한 줄로 */
+  .sc-gtbl .hpc .proc{ font-weight:400; }
+  .sc-gtbl .sub{ display:block; margin-top:2px; color:var(--ink-3); } .sc-gtbl .sub b{ font-weight:600; color:var(--ink-2); margin-right:4px; }
+  /* 1번: 진단코드 한 줄에 진단명·진료·검사·약(2026-12-09) */
+  .sc-dtbl col.d-cd{ width:120px; } .sc-dtbl col.d-dx{ width:17%; } .sc-dtbl col.d-op{ width:15%; } .sc-dtbl col.d-sm{ width:64px; } .sc-dtbl col.d-gs{ width:10%; } .sc-dtbl col.d-pd{ width:190px; } .sc-dtbl .pd{ white-space:nowrap; }
+  .sc-dtbl td{ white-space:normal; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere; }
+  .sc-dtbl td.dx{ font-weight:600; }
+  .sc-dtbl .hp{ font-weight:400; color:var(--ink); }
+  .sc-dtbl .sub{ display:block; margin-top:2px; color:var(--ink-3); }
+  .sc-dtbl .none{ color:var(--ink-4); }
+  .sc-dtbl .pd, .sc-dtbl .rm2{ display:block; } .sc-dtbl .rm2{ margin-top:2px; color:var(--ink-3); }
+  @media (max-width:768px){
+    .cA .sc-dtbl td{ display:flex; gap:10px; margin-top:4px; }
+    .cA .sc-dtbl td::before{ content:attr(data-l); flex:none; width:52px; color:var(--ink-3); font-weight:600; }
+    .cA .sc-dtbl td:first-child{ margin-top:0; }
+    .cA .sc-dtbl td:has(> .none){ display:none; }
+    .cA .sc-dtbl td > div{ flex:1; min-width:0; }
+    .cA .sc-dtbl td.pdc .pd, .cA .sc-dtbl td.pdc .rm2{ display:inline; margin:0; } .cA .sc-dtbl td.pdc .rm2::before{ content:' · '; }
+  }
+  .cA .sc-tbl thead th{ color:var(--ink-3); }   /* 표 머리 글자는 연한 회색 */
+  /* 표 본문 글자는 모두 검정(회색 안 씀) */
+  .cA .sc-gtbl tbody td, .cA .sc-gtbl tbody td.cd, .cA .sc-gtbl tbody td.cd.none, .cA .sc-gtbl tbody td.pdc,
+  .cA .sc-gtbl .proc, .cA .sc-gtbl .note, .cA .sc-gtbl .rm2, .cA .sc-gtbl .dept, .cA .sc-gtbl .sub{ color:var(--ink); }
+  /* 진단코드 → 진단코드별 진료 모아보기 화면 */
+  .cd-ln{ color:inherit; text-decoration:underline; text-decoration-color:var(--ink-4); text-decoration-thickness:1px; text-underline-offset:3px; transition:color .15s ease, text-decoration-color .15s ease; }
+  .cd-ln:hover{ color:var(--brand-deep); text-decoration-color:var(--brand-deep); }
+  .cd-ln:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; border-radius:3px; }
+  /* 해당 기록이 없는 질문 — 표 대신 한 줄 */
+  .sc-empty{ margin:0; padding:18px 16px; font-size:var(--fs-option); color:var(--ink-3); }
 </style>
 <style>.csm[hidden]{display:none}.csm{position:fixed;inset:0;z-index:1400;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}.csm-dim{position:absolute;inset:0;background:rgba(17,24,39,.45)}.csm-panel{position:relative;width:860px;max-width:100%;height:min(780px,calc(100vh - 32px));background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(17,24,39,.22);display:flex;flex-direction:column;overflow:hidden}.csm-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #E3E8EE}.csm-head b{font-size:17px;font-weight:700;color:#15202B}.csm-head span{font-size:13px;color:#8A96A3;margin-left:8px;font-weight:500}.csm-x{border:0;background:none;font-size:20px;line-height:1;color:#8A96A3;cursor:pointer;padding:4px 6px}.csm-x:hover{color:#15202B}.csm-frame{flex:1;width:100%;border:0;display:block}@media (max-width:768px){.csm{align-items:flex-end;padding:0}.csm-panel{height:92vh;border-radius:18px 18px 0 0}.csm-head span{display:none}}</style>
 <style>
@@ -192,182 +278,49 @@
         <div class="sc-q">
         <div class="sc-q-head">
             <span class="sc-q-no">1</span>
-            <div class="sc-q-tx"><h3>최근 <b>3개월</b> 이내에 의사로부터 <b>입원·수술·추가검사(재검사)가 필요하다는 소견</b>을 받은 적이 있나요?</h3><p>최근 3개월 안에 진료·정밀검사 기록이 있습니다. 이때 입원·수술·추가검사가 필요하다는 말을 들었는지 고객에게 확인해 주세요.</p></div>
+            <div class="sc-q-tx">
+                <h3>최근 <b>3개월</b> 이내에 의사로부터 <b>입원·수술·추가검사(재검사)가 필요하다는 소견</b>을 받은 적이 있나요?</h3>
+            </div>
+            <span class="sc-cnt">4건</span>
             <span class="sc-st check">확인 필요</span>
         </div>
-                <table class="sc-tbl">
-            <thead><tr><th style="width:110px;">날짜</th><th style="width:90px;">구분</th><th>병·의원</th><th>진단명 · 검사명</th><th style="width:120px;">코드</th><th>비고</th></tr></thead>
-            <tbody>                <tr>
-                    <td>2026.09.22</td>
-                    <td><span class="ty 외래">외래</span></td>
-                    <td>한솔병원 <span class="mut">· 정형외과</span></td>
-                    <td>(양방)상세불명의 골다공증, 상세불명 부분 <span class="sc-rep">같은 코드 8번 내원</span></td>
-                    <td class="cd">M81.99</td>
-                    <td class="mut"></td>
-                </tr>
-                        <tr>
-                    <td>2026.09.07</td>
-                    <td><span class="ty 외래">외래</span></td>
-                    <td>예미담치과의원 <span class="mut">· 치과보존과</span></td>
-                    <td>(양방)비가역적 치수염 <span class="sc-rep">같은 코드 20번 내원</span></td>
-                    <td class="cd">K04.01</td>
-                    <td class="mut"></td>
-                </tr>
-                        <tr>
-                    <td>2026.09.04</td>
-                    <td><span class="ty 외래">외래</span></td>
-                    <td>윤당내과의원 <span class="mut">· 내과</span></td>
-                    <td>(양방)초기 당뇨병성 신장병증을 동반한 2형 당뇨병 <span class="sc-rep">같은 코드 45번 내원</span></td>
-                    <td class="cd">E11.20 · N08.3*</td>
-                    <td class="mut"></td>
-                </tr>
-                        <tr>
-                    <td>2026.09.04</td>
-                    <td><span class="ty 외래">외래</span></td>
-                    <td>예미담치과의원 <span class="mut">· 치과보존과</span></td>
-                    <td>(양방)비가역적 치수염 <span class="sc-rep">같은 코드 20번 내원</span></td>
-                    <td class="cd">K04.01</td>
-                    <td class="mut"></td>
-                </tr>
-        </tbody>
-        </table>
-                    </div>
+<table class="sc-tbl sc-gtbl"><colgroup><col class="g-pd"><col class="g-cd"><col class="g-ty"><col class="g-hp"><col></colgroup><thead><tr><th>진료일</th><th>진단코드</th><th>구분</th><th>의료기관</th><th>진단명 · 진료내용</th></tr></thead><tbody>
+                    <tr><td class="pdc"><span class="pd">2026.09.22</span></td><td class="cd">M81.99</td><td class="tyc"><span class="ty t-op">통원</span></td><td class="hpc"><b class="hp">한솔병원</b></td><td class="itc">(양방)상세불명의 골다공증, 상세불명 부분<span class="proc">주사 유드론주, 생리식염수</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.09.07</span></td><td class="cd">K04.01</td><td class="tyc"><span class="ty t-op">통원</span></td><td class="hpc"><b class="hp">예미담치과의원</b></td><td class="itc">(양방)비가역적 치수염<span class="proc">처치 가압근관충전</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.09.04</span></td><td class="cd">E11.20, N08.3*</td><td class="tyc"><span class="ty t-op">통원</span></td><td class="hpc"><b class="hp">윤당내과의원</b></td><td class="itc">(양방)초기 당뇨병성 신장병증을 동반한 2형 당뇨병</td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.09.04</span></td><td class="cd">K04.01</td><td class="tyc"><span class="ty t-op">통원</span></td><td class="hpc"><b class="hp">예미담치과의원</b></td><td class="itc">(양방)비가역적 치수염<span class="proc">처치 근관세척</span></td></tr>
+                </tbody></table>
+            </div>
         <div class="sc-q">
         <div class="sc-q-head">
             <span class="sc-q-no">2</span>
-            <div class="sc-q-tx"><h3>최근 <b>5년</b> 이내에 질병이나 상해로 <b>입원 또는 수술</b>을 받은 적이 있나요?</h3><p>최근 5년 안에 입원·수술 기록이 14건 있습니다.</p></div>
+            <div class="sc-q-tx">
+                <h3>최근 <b>5년</b> 이내에 질병이나 상해로 <b>입원 또는 수술</b>을 받은 적이 있나요?</h3>
+            </div>
+            <span class="sc-cnt">14건</span>
             <span class="sc-st yes">해당 가능</span>
         </div>
-                <table class="sc-tbl">
-            <thead><tr><th style="width:110px;">날짜</th><th style="width:90px;">구분</th><th>병·의원</th><th>진단명 · 검사명</th><th style="width:120px;">코드</th><th>비고</th></tr></thead>
-            <tbody>                <tr>
-                    <td>2026.07.23</td>
-                    <td><span class="ty 수술">수술</span></td>
-                    <td>예미담치과의원 <span class="mut">· 치과보존과</span></td>
-                    <td>(양방)비가역적 치수염 <span class="sc-rep">같은 코드 20번 내원</span></td>
-                    <td class="cd">K04.01</td>
-                    <td class="mut">근관성형[1근관1회당]</td>
-                </tr>
-                        <tr>
-                    <td>2026.07.20</td>
-                    <td><span class="ty 수술">수술</span></td>
-                    <td>예미담치과의원 <span class="mut">· 치과보존과</span></td>
-                    <td>(양방)비가역적 치수염 <span class="sc-rep">같은 코드 20번 내원</span></td>
-                    <td class="cd">K04.01</td>
-                    <td class="mut">근관성형[1근관1회당]</td>
-                </tr>
-                        <tr>
-                    <td>2026.06.25</td>
-                    <td><span class="ty 수술">수술</span></td>
-                    <td>예미담치과의원 <span class="mut">· 치과보존과</span></td>
-                    <td>(양방)비가역적 치수염 <span class="sc-rep">같은 코드 20번 내원</span></td>
-                    <td class="cd">K04.01</td>
-                    <td class="mut">근관성형[1근관1회당]</td>
-                </tr>
-                        <tr>
-                    <td>2026.06.18</td>
-                    <td><span class="ty 수술">수술</span></td>
-                    <td>예미담치과의원 <span class="mut">· 치과보존과</span></td>
-                    <td>(양방)비가역적 치수염 <span class="sc-rep">같은 코드 20번 내원</span></td>
-                    <td class="cd">K04.01</td>
-                    <td class="mut">근관성형[1근관1회당]</td>
-                </tr>
-                        <tr>
-                    <td>2025.05.23</td>
-                    <td><span class="ty 수술">수술</span></td>
-                    <td>한솔병원 <span class="mut">· 정형외과</span></td>
-                    <td>(양방)기타 발가락의 골절, 폐쇄성 <span class="sc-rep">같은 코드 10번 내원</span></td>
-                    <td class="cd">S92.50</td>
-                    <td class="mut">체내고정용금속제거술-골에삽입한금속핀이나 금속정등을근막절개없이 간단히제거한경우</td>
-                </tr>
-                        <tr>
-                    <td>2025.04.16</td>
-                    <td><span class="ty 수술">수술</span></td>
-                    <td>한솔병원 <span class="mut">· 정형외과</span></td>
-                    <td>(양방)기타 발가락의 골절, 폐쇄성 <span class="sc-rep">같은 코드 10번 내원</span></td>
-                    <td class="cd">S92.50</td>
-                    <td class="mut">사지골절정복술[복잡골절포함]-closed pinning[중수골,중족골,지골]</td>
-                </tr>
-                        <tr>
-                    <td>2025.04.16</td>
-                    <td><span class="ty 입원">입원</span></td>
-                    <td>한솔병원 <span class="mut">· 정형외과</span></td>
-                    <td>(양방)기타 발가락의 골절, 폐쇄성 <span class="sc-rep">같은 코드 10번 내원</span></td>
-                    <td class="cd">S92.50</td>
-                    <td class="mut">10일</td>
-                </tr>
-                        <tr>
-                    <td>2025.01.17</td>
-                    <td><span class="ty 수술">수술</span></td>
-                    <td>한솔병원 <span class="mut">· 정형외과</span></td>
-                    <td>(양방)제1늑골을 침범하지 않은 다발골절, 폐쇄성 <span class="sc-rep">같은 코드 2번 내원</span></td>
-                    <td class="cd">S22.460</td>
-                    <td class="mut">늑골골절 비관혈적정복술</td>
-                </tr>
-                        <tr>
-                    <td>2024.11.11</td>
-                    <td><span class="ty 수술">수술</span></td>
-                    <td>한솔병원 <span class="mut">· 정형외과</span></td>
-                    <td>(양방)연조직내의 잔류이물, 손 <span class="sc-rep">같은 코드 8번 내원</span></td>
-                    <td class="cd">M79.54</td>
-                    <td class="mut">피부 및 피하조직, 근육내 이물제거술[봉침, 파편 등]-기타</td>
-                </tr>
-                        <tr>
-                    <td>2024.08.30</td>
-                    <td><span class="ty 수술">수술</span></td>
-                    <td>예미담치과의원 <span class="mut">· 치과보존과</span></td>
-                    <td>(양방)비가역적 치수염 <span class="sc-rep">같은 코드 20번 내원</span></td>
-                    <td class="cd">K04.01</td>
-                    <td class="mut">근관성형[1근관1회당]</td>
-                </tr>
-        </tbody>
-        </table>
-                <details class="sc-more"><summary>나머지 4건 더 보기</summary>
-            <table class="sc-tbl"><tbody>                <tr>
-                    <td>2024.08.29</td>
-                    <td><span class="ty 수술">수술</span></td>
-                    <td>365상쾌한속연합내과의원 <span class="mut">· 내과</span></td>
-                    <td>(양방)상세불명의 고지질혈증 <span class="sc-rep">같은 코드 2번 내원</span></td>
-                    <td class="cd">E78.5</td>
-                    <td class="mut">결장경하 종양 수술-점막절제술 및 점막하종양절제술, 결장경하 종양 수술-폴립 절제술</td>
-                </tr>
-                        <tr>
-                    <td>2024.08.23</td>
-                    <td><span class="ty 수술">수술</span></td>
-                    <td>예미담치과의원 <span class="mut">· 치과보존과</span></td>
-                    <td>(양방)비가역적 치수염 <span class="sc-rep">같은 코드 20번 내원</span></td>
-                    <td class="cd">K04.01</td>
-                    <td class="mut">근관성형[1근관1회당]</td>
-                </tr>
-                        <tr>
-                    <td>2022.02.16</td>
-                    <td><span class="ty 수술">수술</span></td>
-                    <td>예미담치과의원 <span class="mut">· 치과보존과</span></td>
-                    <td>(양방)상아질의 우식 <span class="sc-rep">같은 코드 5번 내원</span></td>
-                    <td class="cd">K02.1</td>
-                    <td class="mut">근관성형[1근관1회당]</td>
-                </tr>
-                        <tr>
-                    <td>2022.02.08</td>
-                    <td><span class="ty 수술">수술</span></td>
-                    <td>예미담치과의원 <span class="mut">· 치과보존과</span></td>
-                    <td>(양방)상아질의 우식 <span class="sc-rep">같은 코드 5번 내원</span></td>
-                    <td class="cd">K02.1</td>
-                    <td class="mut">근관성형[1근관1회당]</td>
-                </tr>
-        </tbody></table>
-        </details>
-                    </div>
+<table class="sc-tbl sc-gtbl"><colgroup><col class="g-pd"><col class="g-cd"><col class="g-ty"><col class="g-hp"><col></colgroup><thead><tr><th>진료일</th><th>진단코드</th><th>구분</th><th>의료기관</th><th>진단명 · 수술명</th></tr></thead><tbody>
+                    <tr><td class="pdc"><span class="pd">2025.04.16</span></td><td class="cd">S92.50</td><td class="tyc"><span class="ty t-ip">입원</span></td><td class="hpc"><b class="hp">한솔병원</b></td><td class="itc">(양방)기타 발가락의 골절, 폐쇄성<span class="note">10일</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2022.02.08</span></td><td class="cd">K04.01, K02.1</td><td class="tyc"><span class="ty t-sg">수술</span></td><td class="hpc"><b class="hp">예미담치과의원</b></td><td class="itc">(양방)비가역적 치수염, (양방)상아질의 우식<span class="proc">근관성형[1근관1회당]</span><span class="note">2022.02.08 ~ 2026.07.23 · 8건</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2024.11.11</span></td><td class="cd">S92.50, S22.460, M79.54</td><td class="tyc"><span class="ty t-sg">수술</span></td><td class="hpc"><b class="hp">한솔병원</b></td><td class="itc">(양방)기타 발가락의 골절, 폐쇄성, (양방)제1늑골을 침범하지 않은 다발골절 외 2종<span class="proc">체내고정용금속제거술-골에삽입한금속핀이나 금속정등을근막절개없이 간단히제거한경우, 사지골절정복술[복잡골절포함]-closed pinning[중수골,중족골,지골] 외 2건</span><span class="note">2024.11.11 ~ 2025.05.23 · 4건</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2024.08.29</span></td><td class="cd">E78.5</td><td class="tyc"><span class="ty t-sg">수술</span></td><td class="hpc"><b class="hp">365상쾌한속연합내과의원</b></td><td class="itc">(양방)상세불명의 고지질혈증<span class="proc">결장경하 종양 수술-점막절제술 및 점막하종양절제술, 결장경하 종양 수술-폴립 절제술</span></td></tr>
+                </tbody></table>
+            </div>
         <div class="sc-q">
         <div class="sc-q-head">
             <span class="sc-q-no">3</span>
-            <div class="sc-q-tx"><h3>최근 <b>5년</b> 이내에 <b>암</b>으로 진단·입원·수술을 받은 적이 있나요?</h3><p>최근 5년 안에 암 관련 진단코드 진료가 없습니다.</p></div>
+            <div class="sc-q-tx">
+                <h3>최근 <b>5년</b> 이내에 <b>암</b>으로 진단·입원·수술을 받은 적이 있나요?</h3>
+            </div>
             <span class="sc-st no">해당 없음</span>
         </div>
+            <p class="sc-empty">최근 5년 안에 암 관련 진단코드로 남은 진료가 없어요.</p>
             </div>
     <p class="sc-note">
         · 일반적인 간편심사(3.N.5) 질문 기준이며, 질문 문구·기간·질병 범위는 보험사와 상품마다 다릅니다. 실제 청약서 질문을 꼭 확인해 주세요.<br>
         · 심평원 진료기록에는 <b>의사 소견·비급여 진료·건강검진 결과</b>가 없습니다. 1번은 기록으로 ‘해당 가능/확인 필요’까지만 알려 드리며, 소견을 들었는지는 고객에게 확인해야 합니다.<br>
+        · 2번 수술은 같은 의료기관에서 받은 수술을 한 줄로 묶어 기간과 건수를 함께 보여 줍니다.<br>
         · 3번은 주진단코드(암 범위)로 찾습니다. 검사 목적의 의심 진단도 같은 코드로 남을 수 있어, 확정 진단이었는지 확인이 필요합니다. 약국 조제 기록은 뺐습니다.<br>
         · 수술은 세부진료의 처치·수술 항목 이름으로 찾은 것이라 작은 시술도 포함될 수 있습니다(사전 확인 자료와 같은 기준).<br>
         · 이 화면은 참고용이며, 최종 가입 여부는 보험사 심사로 정해집니다.
@@ -434,6 +387,16 @@ function cpm_bind(openerId){
     </div>
 </div>
 <script type="text/javascript">cpm_bind("sc-copy");</script>
+<script>
+// 진단코드에 밑줄 → 누르면 그 코드로 남은 진료를 모두 모은 화면(code.html) — 표준체와 같음
+document.querySelectorAll('.sc-gtbl td.cd').forEach(function(td){
+  if (td.children.length || !/[A-Z]\d/.test(td.textContent)) return;
+  td.innerHTML = td.textContent.split(', ').map(function(c){
+    var k = c.replace(/\*/g, '').trim();
+    return /^[A-Z]\d{2}/.test(k) ? '<a class="cd-ln" href="code.html#' + k + '" title="' + k + ' 진료 모아보기">' + c + '</a>' : c;
+  }).join(', ');
+});
+</script>
     </div>
   </main>
 </div>
