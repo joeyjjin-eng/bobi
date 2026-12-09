@@ -177,6 +177,47 @@
   .sc-dz-tt{ margin:0 0 10px; font-size:var(--fs-option); font-weight:700; color:var(--ink-2); }
   .sc-dz-list{ display:flex; flex-wrap:wrap; gap:6px; }
   .sc-dz{ display:inline-flex; align-items:center; height:28px; padding:0 10px; border-radius:var(--r-pill); background:#F3F6FD; color:var(--ink); font-size:var(--fs-option); font-weight:500; line-height:1; white-space:nowrap; }
+
+  /* ===== 약 이름 → 의약품 정보 창 (운영 투약 리스트와 같은 창) ===== */
+  .rx-nm{ display:inline; padding:0; border:0; background:none; font:inherit; color:inherit; cursor:pointer; text-decoration:underline; text-decoration-color:var(--ink-4); text-decoration-thickness:1px; text-underline-offset:3px; transition:color .15s ease, text-decoration-color .15s ease; }
+  .rx-nm:hover{ color:var(--brand-deep); text-decoration-color:var(--brand-deep); }
+  .rx-nm:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; border-radius:3px; }
+  .dg{ position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; background:rgba(14,26,36,.45); font-family:'Pretendard', system-ui, sans-serif; }
+  .dg[hidden]{ display:none; }
+  .dg-panel{ width:680px; max-width:100%; max-height:calc(100vh - 32px); overflow:auto; background:#fff; border-radius:var(--r-lg, 22px); box-shadow:0 20px 50px rgba(17,24,39,.22); box-sizing:border-box; }
+  .dg-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:24px 24px 20px; border-bottom:1px solid var(--line); }
+  .dg-head h3{ margin:0; font-size:var(--fs-h2); font-weight:700; color:var(--ink); line-height:1.4; word-break:keep-all; }
+  .dg-head p{ margin:4px 0 0; font-size:var(--fs-body); color:var(--ink-3); }
+  .dg-x{ flex:none; width:40px; height:40px; display:grid; place-items:center; padding:0; border:0; border-radius:var(--r-sm, 10px); background:var(--bg-soft); color:var(--ink-2); cursor:pointer; transition:background-color .15s ease; }
+  .dg-x:hover{ background:var(--line); }
+  .dg-body{ padding:20px 24px 24px; }
+  .dg-top{ display:flex; gap:20px; align-items:flex-start; }
+  .dg-img{ flex:none; width:188px; height:104px; border-radius:var(--r-sm, 10px); background:var(--bg-soft); display:grid; place-items:center; color:var(--ink-4); overflow:hidden; }
+  .dg-img img{ width:100%; height:100%; object-fit:cover; }
+  .dg-badges{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .dg-b{ display:inline-flex; align-items:center; height:28px; padding:0 10px; border-radius:var(--r-pill); background:var(--bg-soft); color:var(--ink-2); font-size:var(--fs-option); font-weight:700; line-height:1; }
+  .dg-b.pro{ background:#FFF2E0; color:#A0570A; }
+  .dg-b.otc{ background:#E7FAF6; color:#15967F; }
+  .dg-meta{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px; font-size:var(--fs-body); color:var(--ink-3); line-height:1.5; }
+  .dg-meta b{ font-weight:500; color:var(--ink-2); margin-left:4px; }
+  .dg-tabs{ display:flex; margin:24px 0 0; box-shadow:inset 0 -1px 0 var(--line); }
+  .dg-tab{ position:relative; height:44px; padding:0 18px; border:0; background:none; font:inherit; font-size:var(--fs-body); font-weight:600; color:var(--ink-3); cursor:pointer; }
+  .dg-tab:hover{ color:var(--ink); }
+  .dg-tab.on{ color:var(--brand-deep); font-weight:700; }
+  .dg-tab.on::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--brand-deep); }
+  .dg-pane{ margin-top:16px; padding:16px 20px; border-radius:var(--r-md, 16px); background:var(--bg-soft); font-size:var(--fs-body); color:var(--ink-2); line-height:1.7; word-break:keep-all; }
+  .dg-pane.empty{ color:var(--ink-3); }
+  .dg-foot{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; padding:16px 24px; border-top:1px solid var(--line); font-size:var(--fs-option); color:var(--ink-3); }
+  .dg-links{ display:flex; gap:16px; }
+  .dg-links a{ display:inline-flex; align-items:center; gap:2px; color:var(--brand-deep); font-weight:700; text-decoration:none; }
+  .dg-links a:hover{ text-decoration:underline; text-underline-offset:3px; }
+  @media (max-width:768px){
+    .dg{ align-items:flex-end; padding:0; }
+    .dg-panel{ width:100%; max-height:88vh; border-radius:18px 18px 0 0; }
+    .dg-head{ padding:20px 18px 16px; } .dg-body{ padding:16px 18px 20px; } .dg-foot{ padding:14px 18px; }
+    .dg-top{ gap:14px; } .dg-img{ width:96px; height:72px; }
+    .dg-tab{ padding:0 12px; }
+  }
 </style>
 <style>.csm[hidden]{display:none}.csm{position:fixed;inset:0;z-index:1400;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}.csm-dim{position:absolute;inset:0;background:rgba(17,24,39,.45)}.csm-panel{position:relative;width:860px;max-width:100%;height:min(780px,calc(100vh - 32px));background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(17,24,39,.22);display:flex;flex-direction:column;overflow:hidden}.csm-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #E3E8EE}.csm-head b{font-size:17px;font-weight:700;color:#15202B}.csm-head span{font-size:13px;color:#8A96A3;margin-left:8px;font-weight:500}.csm-x{border:0;background:none;font-size:20px;line-height:1;color:#8A96A3;cursor:pointer;padding:4px 6px}.csm-x:hover{color:#15202B}.csm-frame{flex:1;width:100%;border:0;display:block}@media (max-width:768px){.csm{align-items:flex-end;padding:0}.csm-panel{height:92vh;border-radius:18px 18px 0 0}.csm-head span{display:none}}</style>
 <style>
@@ -419,6 +460,80 @@ function cpm_bind(openerId){
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { var b = cur && cur.b; close(); if (b) b.focus(); } });
   window.addEventListener('scroll', close, true);
   window.addEventListener('resize', close);
+})();
+</script>
+<script>
+// ===== 약 이름에 밑줄 → 누르면 의약품 정보 창 =====
+(function(){
+  // 데모: 운영에서는 식약처 의약품안전나라 정보를 불러온다. 여기엔 화면 시안용으로 한 개만 넣어 둠
+  var INFO = {
+    '에어페낙정': { maker:'(주)동구바이오제약', kind:'전문의약품', cls:'해열.진통.소염제', ingr:'아세클로페낙', shape:'흰색의 원형 필름코팅정제',
+      eff:'류마티스관절염, 강직척추염, 골관절염(퇴행관절염) 및 견갑상완골의 관절주위염, 치통, 외상 후 생기는 염증, 요통, 좌골통, 비관절성 류머티즘으로 인한 통증' }
+  };
+  var RX = (window.BOBI_PATIENT && window.BOBI_PATIENT.rx) || [];
+  function base(n){ return String(n).split('_(')[0].replace(/\(.*$/, '').trim(); }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // 투약 행의 약 이름을 하나씩 버튼으로 감싼다 (앞의 '진통소염제 · ' 같은 분류는 그대로 둠)
+  document.querySelectorAll('.sc-gtbl tr').forEach(function(tr){
+    if (!tr.querySelector('.ty.t-rx')) return;
+    var td = tr.querySelector('td.itc'), t = td && td.firstChild;
+    if (!t || t.nodeType !== 3) return;
+    var txt = t.nodeValue, pre = '', cat = '', m = txt.match(/^(.+?) · /);
+    if (m) { pre = m[0]; cat = m[1]; txt = txt.slice(pre.length); }
+    var frag = document.createDocumentFragment();
+    if (pre) frag.appendChild(document.createTextNode(pre));
+    txt.split(', ').forEach(function(n, i){
+      if (i) frag.appendChild(document.createTextNode(', '));
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'rx-nm'; b.textContent = n;
+      b.dataset.drug = n; if (cat) b.dataset.cat = cat; frag.appendChild(b);
+    });
+    td.replaceChild(frag, t);
+  });
+
+  var dg = document.createElement('div'); dg.className = 'dg'; dg.hidden = true;
+  dg.setAttribute('role', 'dialog'); dg.setAttribute('aria-modal', 'true'); dg.setAttribute('aria-labelledby', 'dg-title');
+  document.body.appendChild(dg);
+  var last = null;
+
+  function open(btn){
+    var name = btn.dataset.drug, key = base(name), info = INFO[key] || {};
+    var rows = RX.filter(function(r){ return base(r[2]) === key; });
+    var full = rows[0] ? rows[0][2] : name, ingr = info.ingr || ((full.match(/\(([^)]+)\)/) || [])[1]) || (rows[0] ? rows[0][3].replace(/\+/g, ' ') : '');
+    var dates = rows.map(function(r){ return r[0]; }).sort(), cls = info.cls || btn.dataset.cat || '';
+    var title = key + (ingr ? '(' + ingr + ')' : '');
+    var meta = '';
+    if (ingr) meta += '<li>주성분<b>' + esc(ingr) + '</b></li>';
+    if (info.shape) meta += '<li>모양<b>' + esc(info.shape) + '</b></li>';
+    if (rows.length) meta += '<li>이 고객 처방<b>' + rows.length + '번 · ' + dates[0] + (dates.length > 1 ? ' ~ ' + dates[dates.length - 1] : '') + '</b></li>';
+    var badges = (info.kind ? '<span class="dg-b ' + (info.kind === '전문의약품' ? 'pro' : 'otc') + '">' + esc(info.kind) + '</span>' : '') + (cls ? '<span class="dg-b">' + esc(cls) + '</span>' : '');
+    var q = encodeURIComponent(key);
+    dg.innerHTML = '<div class="dg-panel">'
+      + '<div class="dg-head"><div><h3 id="dg-title">' + esc(title) + '</h3>' + (info.maker ? '<p>' + esc(info.maker) + '</p>' : '') + '</div>'
+      + '<button class="dg-x" type="button" aria-label="닫기"><svg class="ic-svg" width="20" height="20"><use href="#i-x"/></svg></button></div>'
+      + '<div class="dg-body"><div class="dg-top"><div class="dg-img"><svg class="ic-svg" width="36" height="36" aria-hidden="true"><use href="#i-pill"/></svg></div>'
+      + '<div>' + (badges ? '<div class="dg-badges">' + badges + '</div>' : '') + '<ul class="dg-meta">' + meta + '</ul></div></div>'
+      + '<div class="dg-tabs" role="tablist"><button class="dg-tab on" type="button" role="tab" aria-selected="true" data-k="eff">효능·효과</button><button class="dg-tab" type="button" role="tab" aria-selected="false" data-k="use">용법·용량</button><button class="dg-tab" type="button" role="tab" aria-selected="false" data-k="warn">주의사항</button></div>'
+      + '<div class="dg-pane" role="tabpanel"></div></div>'
+      + '<div class="dg-foot"><span>출처: 식품의약품안전처 의약품안전나라</span><div class="dg-links">'
+      + '<a href="https://nedrug.mfds.go.kr/searchDrug?itemName=' + q + '" target="_blank" rel="noopener">의약품안전나라 원문<svg class="ic-svg" width="14" height="14"><use href="#i-arrow-up-right"/></svg></a>'
+      + '<a href="https://www.health.kr/searchDrug/search_total_result.asp?search_value=' + q + '" target="_blank" rel="noopener">약학정보원에서 찾기<svg class="ic-svg" width="14" height="14"><use href="#i-arrow-up-right"/></svg></a>'
+      + '</div></div></div>';
+    var pane = dg.querySelector('.dg-pane');
+    function show(k){
+      dg.querySelectorAll('.dg-tab').forEach(function(t){ var on = t.dataset.k === k; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
+      var v = info[k]; pane.classList.toggle('empty', !v);
+      pane.textContent = v || '시안 화면이라 이 약의 정보는 넣지 않았어요. 운영에서는 의약품안전나라 정보를 불러와 보여줘요.';
+    }
+    dg.querySelectorAll('.dg-tab').forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.k); }); });
+    dg.querySelector('.dg-x').addEventListener('click', close);
+    show('eff');
+    last = btn; dg.hidden = false; document.body.style.overflow = 'hidden'; dg.querySelector('.dg-x').focus();
+  }
+  function close(){ dg.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
+  document.addEventListener('click', function(e){ var b = e.target.closest('.rx-nm'); if (b) open(b); });
+  dg.addEventListener('click', function(e){ if (e.target === dg) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !dg.hidden) close(); });
 })();
 </script>
 <div class="cpm" id="cpm-hc-copy" hidden="" role="dialog" aria-modal="true" aria-labelledby="cpm-hc-copy-title">
