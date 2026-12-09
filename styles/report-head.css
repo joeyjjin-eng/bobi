@@ -165,14 +165,14 @@ html, body { margin: 0; }
 }
 
 /* 자료 출처 줄 + 알릴의무 텍스트 버튼 (건강체·유병자 간편심사, 안내 박스 위) */
-/* 확인 유도 줄 — 바탕 없이 빨간 한 문장 + 채운 버튼, 왼쪽 정렬 (통원 핑크 --c-out 계열) */
-.cE .rh-host .sc-cta{ display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:10px 16px; margin:20px 0 0; }
+/* 확인 유도 줄 — 바탕 없이 빨간(#D4495C) 한 문장 + 텍스트 버튼, 왼쪽 정렬 */
+.cE .rh-host .sc-cta{ display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:6px 12px; margin:20px 0 0; }
 .cE .rh-host .sc-cta-tx{ display:flex; flex-direction:column; gap:4px; min-width:0; }
-.cE .rh-host .sc-cta-t{ font-size:var(--fs-body); font-weight:600; color:#E5505C; line-height:1.4; word-break:keep-all; }
-.sc-cta-btn{ flex:none; display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 14px 0 18px; border:0; border-radius:var(--r-pill); background:var(--c-out, #FF7A85); color:#fff; font-family:inherit; font-size:var(--fs-option); font-weight:700; line-height:1; white-space:nowrap; cursor:pointer; transition:background-color .15s ease; }
-.sc-cta-btn:hover{ background:#F2636F; }
-.sc-cta-btn:active{ background:#E5505C; }
-.sc-cta-btn:focus-visible{ outline:2px solid var(--c-out, #FF7A85); outline-offset:2px; }
+.cE .rh-host .sc-cta-t{ font-size:var(--fs-body); font-weight:600; color:#D4495C; line-height:1.4; word-break:keep-all; }
+.sc-cta-btn{ flex:none; display:inline-flex; align-items:center; gap:4px; height:auto; padding:0; border:0; background:none; color:#D4495C; font-family:inherit; font-size:var(--fs-body); font-weight:700; line-height:1.4; white-space:nowrap; cursor:pointer; text-decoration:underline; text-decoration-color:transparent; text-underline-offset:4px; transition:text-decoration-color .15s ease, color .15s ease; }
+.sc-cta-btn:hover{ text-decoration-color:currentColor; }
+.sc-cta-btn:active{ color:#B83A4C; }
+.sc-cta-btn:focus-visible{ outline:2px solid #D4495C; outline-offset:2px; border-radius:4px; }
 .sc-cta-btn svg{ color:currentColor; transition:transform .15s ease; }
 .sc-cta-btn:hover svg{ transform:translateX(2px); }
 .cE .rh-host .sc-meta--src{ margin:24px 0 0; }
