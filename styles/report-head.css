@@ -165,10 +165,8 @@ html, body { margin: 0; }
 }
 
 /* 자료 출처 줄 + 알릴의무 텍스트 버튼 (건강체·유병자 간편심사, 안내 박스 위) */
-/* 확인 유도 줄 — 바탕 없이 빨간(#D4495C) 한 문장 + 텍스트 버튼, 왼쪽 정렬 */
-.cE .rh-host .sc-cta{ display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:6px 12px; margin:20px 0 0; }
-.cE .rh-host .sc-cta-tx{ display:flex; flex-direction:column; gap:4px; min-width:0; }
-.cE .rh-host .sc-cta-t{ font-size:var(--fs-body); font-weight:600; color:#D4495C; line-height:1.4; word-break:keep-all; }
+/* 알릴의무 텍스트 버튼 — 안내 각주 아래, 빨간(#D4495C) 텍스트 버튼 */
+.cE .rh-host .sc-cta{ display:flex; margin:16px 0 0; }
 .sc-cta-btn{ flex:none; display:inline-flex; align-items:center; gap:4px; height:auto; padding:0; border:0; background:none; color:#D4495C; font-family:inherit; font-size:var(--fs-body); font-weight:700; line-height:1.4; white-space:nowrap; cursor:pointer; text-decoration:underline; text-decoration-color:transparent; text-underline-offset:4px; transition:text-decoration-color .15s ease, color .15s ease; }
 .sc-cta-btn:hover{ text-decoration-color:currentColor; }
 .sc-cta-btn:active{ color:#B83A4C; }
@@ -177,8 +175,7 @@ html, body { margin: 0; }
 .sc-cta-btn:hover svg{ transform:translateX(2px); }
 .cE .rh-host .sc-meta--src{ margin:24px 0 0; }
 .cE .rh-host .sc-meta--src + .rp-tab-notice{ margin-top:6px; }
-@media (max-width:960px){ .cE .rh-host .sc-meta--src{ margin-top:16px; } .cE .rh-host .sc-cta{ margin-top:16px; } }
-@media (max-width:768px){ .cE .rh-host .sc-cta{ flex-direction:column; align-items:flex-start; } }
+@media (max-width:960px){ .cE .rh-host .sc-meta--src{ margin-top:16px; } }
 
 /* 사전확인자료: 안내는 박스 없이 자료 줄 아래 각주로 (위 세그먼트 탭과 회색 면이 겹치지 않게) */
 .cE .rh-host .rp-tab-notice{ display:block; padding:0; background:none; border-radius:0; }

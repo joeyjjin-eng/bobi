@@ -251,23 +251,15 @@
 <script src="../../components/report-head.js"></script>
 <div class="sc-wrap">
     <div class="sc-cta">
-      <div class="sc-cta-tx"><strong class="sc-cta-t">청약서 알릴의무 질문에 해당할 수 있는 진료 기록이 있어요</strong></div>
       <button class="sc-cta-btn" type="button" id="hc-copy">알릴의무 텍스트 확인하기<svg class="ic-svg" width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
     </div>
     <div class="sc-meta sc-meta--src">자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원) · 기준일 2026.12.04</div>
 <script>
 // 자료 출처 줄(+알릴의무 텍스트 버튼)을 안내 박스 위로 옮긴다
 (function(){
-  // 자료 줄은 탭 아래 · 안내 각주 위로, 확인 유도 줄은 안내 각주 아래로
+  // 자료 줄은 탭 아래 · 안내 각주 위로, 알릴의무 텍스트 버튼은 안내 각주 아래로
   var c = document.querySelector('.sc-wrap > .sc-cta'), m = document.querySelector('.sc-wrap > .sc-meta--src'), n = document.querySelector('.rh-host .rp-tab-notice');
   if (c && m && n) { n.parentNode.insertBefore(m, n); n.parentNode.insertBefore(c, n.nextSibling); }
-  // 해당 가능 · 확인 필요 질문 수를 세어 문구에 넣는다 (질문 카드가 다 그려진 뒤)
-  function count(){
-  var yes = document.querySelectorAll('.sc-q .sc-st.yes').length, chk = document.querySelectorAll('.sc-q .sc-st.check').length;
-  var t = c && c.querySelector('.sc-cta-t');
-  if (t) t.textContent = (yes + chk) ? '청약서 알릴의무 질문 ' + (yes + chk) + '개에 해당할 수 있는 진료 기록이 있어요' : '청약서 알릴의무 질문에 해당하는 진료 기록이 없어요';
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', count); else count();
 })();
 </script>
         <div class="sc-q">
