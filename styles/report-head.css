@@ -165,11 +165,11 @@ html, body { margin: 0; }
 }
 
 /* 자료 출처 줄 + 알릴의무 텍스트 버튼 (건강체·유병자 간편심사, 안내 박스 위) */
-/* 알릴의무 텍스트 버튼 — 안내 각주 아래, 빨간(#D4495C) 글자의 연한 알약 버튼 */
+/* 알릴의무 텍스트 버튼 — 안내 각주 아래, 빨간(#D4495C) 테두리·글자의 알약 버튼 */
 .cE .rh-host .sc-cta{ display:flex; margin:16px 0 0; }
-.sc-cta-btn{ flex:none; display:inline-flex; align-items:center; gap:4px; height:36px; padding:0 12px 0 16px; border:0; border-radius:var(--r-pill); background:#FCEDEF; color:#D4495C; font-family:inherit; font-size:var(--fs-option); font-weight:700; line-height:1; white-space:nowrap; cursor:pointer; transition:background-color .15s ease; }
-.sc-cta-btn:hover{ background:#F9DFE3; }
-.sc-cta-btn:active{ background:#F5D0D6; }
+.sc-cta-btn{ flex:none; display:inline-flex; align-items:center; gap:4px; height:40px; padding:0 14px 0 18px; border:1px solid #D4495C; border-radius:var(--r-pill); background:#fff; color:#D4495C; font-family:inherit; font-size:var(--fs-body); font-weight:700; line-height:1; white-space:nowrap; cursor:pointer; transition:background-color .15s ease; }
+.sc-cta-btn:hover{ background:#FDF3F4; }
+.sc-cta-btn:active{ background:#FCEDEF; }
 .sc-cta-btn:focus-visible{ outline:2px solid #D4495C; outline-offset:2px; }
 .sc-cta-btn svg{ color:currentColor; transition:transform .15s ease; }
 .sc-cta-btn:hover svg{ transform:translateX(2px); }
