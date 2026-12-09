@@ -241,8 +241,9 @@
   }
 
   /* ===== 조회 조건 카드 — 미청구보험금 결과(unclaimed/result.html)와 같은 가두리 ===== */
-  .cE .uc-filter{ background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:12px 28px; margin:0 0 20px; }
-  .cE .uc-filter-row{ display:grid; grid-template-columns:132px 1fr; gap:20px; align-items:flex-start; padding:10px 0; }   /* 머리·구분선 없이 */
+  .cE .uc-filter{ background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:4px 28px; margin:0 0 20px; }
+  .cE .uc-filter-row{ display:grid; grid-template-columns:132px 1fr; gap:20px; align-items:flex-start; padding:16px 0; }
+  .cE .uc-filter-row + .uc-filter-row{ border-top:1px solid var(--line); }   /* 두 줄 사이에만 구분선 */
   .cE .uc-filter-l{ display:flex; align-items:center; gap:8px; padding-top:8px; font-size:var(--fs-body); font-weight:700; color:var(--ink); }
   .cE .uc-filter-l svg{ color:var(--ink-4); flex:none; }
   .cE .uc-filter-b{ min-width:0; }
@@ -250,8 +251,8 @@
   .cE .uc-filter .uc-chip:hover:not(.on){ border-color:var(--ink-4); }
   .cE .uc-filter .uc-chip.on{ background:var(--brand-deep); border-color:var(--brand-deep); color:#fff; font-weight:700; }   /* 선택된 칩 — 검정 대신 리포트 색 한 가지로 채움 */
   @media (max-width:768px){
-    .cE .uc-filter{ padding:8px 16px; }
-    .cE .uc-filter-row{ grid-template-columns:minmax(0, 1fr); gap:10px; padding:10px 0; }
+    .cE .uc-filter{ padding:2px 16px; }
+    .cE .uc-filter-row{ grid-template-columns:minmax(0, 1fr); gap:10px; padding:14px 0; }
     .cE .uc-filter-l{ padding-top:0; }
     .cE .uc-filter .uc-chips{ gap:6px; }
     .cE .uc-filter .uc-chip{ padding:8px 14px; }
