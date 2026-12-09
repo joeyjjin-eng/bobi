@@ -49,17 +49,19 @@
   .cv-di input::-webkit-calendar-picker-indicator{ position:absolute; inset:0; width:100%; height:100%; margin:0; cursor:pointer; }
   .cv-dash{ align-self:flex-end; height:48px; line-height:48px; padding:0 2px; color:var(--ink-3); }
 
-  /* 구분 필터 — 디자인 시스템 칩(.sort-chip)과 같은 모양, 왼쪽 정렬. 공용 화면이라 보비 브랜드색 */
-  .cv-tabs{ display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0; }
-  .cv-tab{ display:inline-flex; align-items:center; gap:4px; height:36px; padding:0 14px; border:1px solid var(--line-strong); border-radius:var(--r-pill); background:#fff; font:inherit; font-size:var(--fs-option); font-weight:600; color:var(--ink-2); cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent; transition:background-color .15s ease, color .15s ease, border-color .15s ease; }
-  .cv-tab:hover{ border-color:var(--ink-3); color:var(--ink); }
+  /* 구분 탭 — 세그먼트 형태. 표 헤더(회색 면)와 겹쳐 보이지 않게 흰 바탕 + 테두리, 선택은 브랜드 딥블루로 채움.
+     상단 탭보다는 가볍고 필터 칩보다는 무겁게. 공용 화면이라 보비 브랜드색 */
+  .cv-tabs{ display:flex; gap:4px; margin:28px 0 0; padding:4px; background:#fff; border:1px solid var(--line-strong); border-radius:var(--r-md, 16px); overflow-x:auto; scrollbar-width:none; }
+  .cv-tabs::-webkit-scrollbar{ display:none; }
+  .cv-tab{ flex:1 1 0; min-width:max-content; display:inline-flex; align-items:center; justify-content:center; gap:6px; height:40px; padding:0 14px; border:0; border-radius:var(--r-sm, 10px); background:none; font:inherit; font-size:var(--fs-body); font-weight:600; color:var(--ink-2); cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent; transition:color .15s ease, background-color .15s ease; }
+  .cv-tab:hover{ background:var(--bg-soft); color:var(--ink); }
   .cv-tab:focus{ outline:none; }
-  .cv-tab:focus-visible{ outline:2px solid var(--bobi-brand, #42BAFF); outline-offset:2px; }
-  .cv-tab .n{ font-weight:500; color:var(--ink-4); }
-  .cv-tab.on, .cv-tab.on:hover{ background:var(--bobi-brand, #42BAFF); border-color:var(--bobi-brand, #42BAFF); color:#fff; font-weight:700; }
-  .cv-tab.on .n{ color:rgba(255,255,255,.85); font-weight:600; }
-  .cv-tab[disabled]{ color:var(--ink-4); border-color:var(--line); cursor:default; }
-  .cv-tab[disabled]:hover{ border-color:var(--line); color:var(--ink-4); }
+  .cv-tab:focus-visible{ outline:2px solid var(--bobi-brand, #42BAFF); outline-offset:-2px; }
+  .cv-tab .n{ font-size:var(--fs-option); font-weight:500; color:var(--ink-4); }
+  .cv-tab.on, .cv-tab.on:hover{ background:var(--bobi-brand-deep, #1C50A1); color:#fff; font-weight:700; }
+  .cv-tab.on .n{ color:rgba(255,255,255,.75); font-weight:600; }
+  .cv-tab[disabled]{ color:var(--ink-4); cursor:default; }
+  .cv-tab[disabled]:hover{ background:none; color:var(--ink-4); }
 
   /* 표 — 기본 테이블(.card-pad + .raw-table, 전체진료기록과 동일) */
   /* 표를 박스로 감싸지 않는다 — 테두리·안쪽 여백 없이 표가 본문 폭을 꽉 채움 */
@@ -88,9 +90,8 @@
     .cv-period{ gap:8px; }
     .cv-df{ flex:1 1 0; }
     .cv-di{ width:100%; padding:11px 12px; gap:8px; }
-    .cv-tabs{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:20px -16px 0; padding:0 16px; }
-    .cv-tabs::-webkit-scrollbar{ display:none; }
-    .cv-tab{ flex:none; height:34px; padding:0 12px; }
+    .cv-tabs{ margin-top:20px; }
+    .cv-tab{ height:36px; padding:0 10px; font-size:var(--fs-option); }
     /* 전체진료기록 모바일 카드 바탕: (날짜 · 구분칩) / 기관 / 내용 / 일수 */
     .cE .cv-pane .raw-scroll{ overflow:visible; margin:0; padding:0; }
     .cE .cv-pane tbody tr{ display:flex !important; flex-wrap:wrap; align-items:center; padding:18px 0 !important; cursor:default !important; }
