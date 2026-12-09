@@ -455,6 +455,35 @@
   .cE .rp-tab-notice li { position: relative; padding-left: 10px; font-size: var(--fs-option); color: var(--ink-2); line-height: 1.4; }
   .cE .rp-tab-notice li::before { content: '·'; position: absolute; left: 0; color: var(--ink-4); font-weight: 700; }
   .cE .rp-tab-notice b { color: var(--ink); font-weight: 700; }
+
+  /* ===== 주요 진단코드 (10대 주요질환 자리) ===== */
+  .cE .dx-tbl{ table-layout:fixed; }
+  .dx-tbl col.c-cd{ width:120px; } .dx-tbl col.c-dt{ width:130px; } .dx-tbl col.c-n{ width:90px; }
+  .cE .dx-tbl thead th.r, .cE .dx-tbl tbody td.r{ text-align:right; }
+  .cE .dx-tbl tbody td{ color:var(--ink); }
+  .cE .dx-tbl tbody td.cd{ font-weight:600; white-space:nowrap; }
+  .cE .dx-tbl tbody td.nm{ word-break:keep-all; }
+  .cE .dx-tbl .nil{ color:var(--ink-4); }
+  .cd-ln{ color:inherit; text-decoration:underline; text-decoration-color:var(--ink-4); text-decoration-thickness:1px; text-underline-offset:3px; transition:color .15s ease, text-decoration-color .15s ease; }
+  .cd-ln:hover{ color:var(--bobi-brand-deep, #1C50A1); text-decoration-color:var(--bobi-brand-deep, #1C50A1); }
+  .dx-top{ display:inline-block; margin-left:8px; padding:1px 8px; border-radius:var(--r-pill); background:#FDECEF; color:#C92238; font-size:13px; font-weight:700; line-height:1.5; white-space:nowrap; vertical-align:middle; }
+  .dx-empty{ padding:32px 16px; text-align:center; color:var(--ink-3); }
+  .dx-more{ display:flex; align-items:center; justify-content:center; gap:4px; width:100%; height:44px; margin-top:12px; border:1px solid var(--line-strong); border-radius:var(--r-md); background:#fff; font:inherit; font-size:var(--fs-body); font-weight:600; color:var(--ink); cursor:pointer; }
+  .dx-more:hover{ background:var(--bg-soft); }
+  .dx-more[hidden]{ display:none; }
+  @media (max-width:768px){
+    .cE .dx-tbl thead{ display:none; }
+    .cE .dx-tbl, .cE .dx-tbl tbody, .cE .dx-tbl tr{ display:block; width:100%; }
+    .cE .dx-tbl tbody tr{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; padding:14px 0; border-bottom:1px solid var(--line); }
+    .cE .dx-tbl tbody td{ display:block; padding:0 !important; border:0 !important; font-size:var(--fs-option) !important; }
+    .cE .dx-tbl tbody td.cd{ font-size:var(--fs-body) !important; }
+    .cE .dx-tbl tbody td.nm{ order:-1; flex:1 1 100%; margin-bottom:4px; font-size:var(--fs-body) !important; }
+    .cE .dx-tbl tbody td.dt{ color:var(--ink-2); }
+    .cE .dx-tbl tbody td.dt::before{ content:"최초 "; color:var(--ink-3); }
+    .cE .dx-tbl tbody td.r{ color:var(--ink-2); }
+    .cE .dx-tbl tbody td:nth-child(4)::before{ content:"외래 "; color:var(--ink-3); }
+    .cE .dx-tbl tbody td:nth-child(5)::before{ content:"투약 "; color:var(--ink-3); }
+  }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
 <link rel="stylesheet" href="../../styles/mobile-rules.css" />
@@ -732,10 +761,10 @@
     </div>
 
     <div class="card-pad view-general" data-print="top10">
-      <h2>10대 주요질환<span class="info-popover">
+      <h2>주요 진단코드<span class="info-popover">
         <button class="info-trigger" type="button" aria-expanded="false">
           <svg class="ic-svg" width="15" height="15"><use href="#i-help-circle"/></svg>
-          전체 주요질환
+          10대 주요질환
         </button>
         <div class="info-content" hidden>
           <div class="info-head">
@@ -745,7 +774,7 @@
             </button>
           </div>
           <div class="info-body">
-            <p class="disease-desc">보험 가입·심사 시 참고하는 10가지 주요질환입니다.</p>
+            <p class="disease-desc">보험 가입·심사 시 참고하는 10가지 주요질환입니다. 해당하는 진단코드에는 배지를 달고 목록 맨 위에 보여줘요.</p>
             <table class="disease-list">
               <tr><td class="rk">1</td><td>암</td></tr>
               <tr><td class="rk">2</td><td>백혈병</td></tr>
@@ -761,31 +790,14 @@
           </div>
         </div>
       </span></h2>
-      <div class="dis">
-        <div class="drow">
-          <span class="rank">1</span>
-          <a class="dname dname-link" href="condition.html?tab=endometriosis">난소의 자궁내막증</a>
-          <span class="dstats">
-            <span class="dstat">외래 <b>1회</b></span>
-            <span class="dstat">입원 <b>3일</b></span>
-            <span class="dstat">의료비 <b>858,080원</b></span>
-          </span>
-        </div>
-        <div class="track"><div class="fill" style="width:92%"></div></div>
-        <div class="dfirst">최초진단 2024.09.05 · 진단코드 AN801</div>
-      </div>
-      <div class="dis">
-        <div class="drow">
-          <span class="rank">2</span>
-          <a class="dname dname-link" href="condition.html?tab=cervical">기타 척추증, 경부</a>
-          <span class="dstats">
-            <span class="dstat">외래 <b>4회</b></span>
-            <span class="dstat">투약 <b>11건</b></span>
-            <span class="dstat">의료비 <b>72,900원</b></span>
-          </span>
-        </div>
-        <div class="track"><div class="fill" style="width:55%"></div></div>
-        <div class="dfirst">최초진단 2025.01.24 · 진단코드 AM4782</div>
+      <div class="dx-wrap">
+        <table class="raw-table dx-tbl">
+          <colgroup><col class="c-cd"><col><col class="c-dt"><col class="c-n"><col class="c-n"></colgroup>
+          <thead><tr><th>진단코드</th><th>진단명</th><th>최초 진단일</th><th class="r">외래</th><th class="r">투약</th></tr></thead>
+          <tbody id="dx-rows"></tbody>
+        </table>
+        <div class="dx-empty" id="dx-empty" hidden>조회기간 안에 진단코드가 없어요.</div>
+        <button class="dx-more" type="button" id="dx-more" hidden aria-expanded="false"></button>
       </div>
     </div>
 
@@ -1046,7 +1058,7 @@
         <tr><td><label class="tree-chk"><input type="checkbox" data-print-check value="reexam" /><span class="tree-box" aria-hidden="true"></span><span class="tree-text">재검사소견</span></label></td></tr>
         <tr><td><label class="tree-chk"><input type="checkbox" data-print-check value="precheck" /><span class="tree-box" aria-hidden="true"></span><span class="tree-text">사전확인자료</span></label></td></tr>
         <tr><td><label class="tree-chk"><input type="checkbox" data-print-check value="cost" /><span class="tree-box" aria-hidden="true"></span><span class="tree-text">의료비정보</span></label></td></tr>
-        <tr><td><label class="tree-chk"><input type="checkbox" data-print-check value="top10" /><span class="tree-box" aria-hidden="true"></span><span class="tree-text">10대주요질환</span></label></td></tr>
+        <tr><td><label class="tree-chk"><input type="checkbox" data-print-check value="top10" /><span class="tree-box" aria-hidden="true"></span><span class="tree-text">주요 진단코드</span></label></td></tr>
         <tr>
           <td rowspan="3" class="lv2-empty" aria-hidden="true"></td>
           <td><label class="tree-chk"><input type="checkbox" data-print-check value="records-all" /><span class="tree-box" aria-hidden="true"></span><span class="tree-text">전체진료기록</span></label></td>
@@ -1163,6 +1175,31 @@
       return Math.round(n / 1000) + '천';
     };
 
+    // 진단코드 정리: 'AE1120' → 'E11.20', 'M81.99*' → 'M81.99'
+    const normDx = raw => {
+      let c = String(raw || '').toUpperCase().replace(/\*/g, '').trim();
+      if (/^[AB][A-Z]\d/.test(c)) c = c.slice(1);
+      c = c.replace(/\./g, '');
+      if (!/^[A-Z]\d{2}/.test(c)) return '';
+      return c.length > 3 ? c.slice(0, 3) + '.' + c.slice(3) : c;
+    };
+    // 10대 주요질환 (KCD 범위) — 해당하면 이름을, 아니면 ''
+    const topDx = code => {
+      const L = code[0], n = parseInt(code.slice(1, 3), 10), f = code.slice(0, 5);
+      if (L === 'C') return (n >= 91 && n <= 95) ? '백혈병' : '암';
+      if (L === 'I') {
+        if (n >= 10 && n <= 15) return '고혈압';
+        if (n === 20) return '협심증';
+        if (n === 21 || n === 22 || f === 'I25.2') return '심근경색';
+        if ((n >= 5 && n <= 8) || (n >= 34 && n <= 39)) return '심장판막증';
+        if (n >= 60 && n <= 64) return '뇌졸중';
+      }
+      if (L === 'K' && (n === 74 || f === 'K70.3')) return '간경화증';
+      if (L === 'E' && n >= 10 && n <= 14) return '당뇨병';
+      if ((L === 'B' && n >= 20 && n <= 24) || code.slice(0, 3) === 'Z21') return '에이즈·HIV';
+      return '';
+    };
+
     const startEl = document.getElementById('rp-start');
     const refEl = document.getElementById('rp-ref');
 
@@ -1231,6 +1268,21 @@
         score: (c.outCount + c.inpCount) * 1000 + c.inpDays * 5000 + c.cost / 1000
       })).sort((a,b) => b.score - a.score).slice(0, 2);
 
+      // 주요 진단코드 — 이 고객이 받은 진단코드 전부 (양방·한방 앞글자 A/B는 떼고 같은 코드로 묶음)
+      //   정렬: 10대 주요질환 코드 먼저 → 진단 건수 많은 순 → 진료일 많은 순
+      const dxMap = {};
+      inRange.filter(v => !v.ph && v.c !== '$').forEach(v => {
+        const k = normDx(v.c); if (!k) return;
+        if (!dxMap[k]) dxMap[k] = { code: k, name: v.n, top: topDx(k), n: 0, days: new Set(), out: 0, first: v.d, rx: new Set() };
+        const x = dxMap[k];
+        x.n++; x.days.add(v.d);
+        if (v.t !== '입원') x.out++;
+        if (v.d < x.first) x.first = v.d;
+      });
+      inP(P.medication).forEach(r => { const k = normDx(r[6]); if (dxMap[k]) dxMap[k].rx.add(r[0] + '|' + r[1]); });
+      const dxList = Object.values(dxMap).sort((a, b) =>
+        (b.top ? 1 : 0) - (a.top ? 1 : 0) || b.n - a.n || b.days.size - a.days.size || a.code.localeCompare(b.code));
+
       // 사전 확인 (기준일 기준 중첩 없는 윈도)
       const ref = parseISO(e);
       const offsetMonths = (m) => {
@@ -1266,7 +1318,7 @@
         outpatientDays, outpatientCost, inpatientDays, inpatientCost,
         surgeryCount, surgeryCost, rxCount, rxCost, totalCost,
         avgYearCost, yearCosts, maxYearCost,
-        records, conditions, precheck, composition,
+        records, conditions, dxList, precheck, composition,
       };
     }
 
@@ -1350,26 +1402,29 @@
         else v.innerHTML = '<b>' + item.name + '</b>';
       });
 
-      // 10대 주요질환
-      const allDis = document.querySelectorAll('.dis');
-      const maxCondScore = (st.conditions[0] && st.conditions[0].score) || 1;
-      allDis.forEach((dis, i) => {
-        if (i >= st.conditions.length) { dis.style.display = 'none'; return; }
-        dis.style.display = '';
-        const c = st.conditions[i];
-        dis.querySelector('.rank').textContent = String(i + 1);
-        const dn = dis.querySelector('.dname');
-        dn.textContent = c.name;
-        if (dn.tagName === 'A') dn.setAttribute('href', 'condition.html?code=' + c.code);
-        const stats = dis.querySelectorAll('.dstat');
-        stats[0].innerHTML = '외래 <b>' + c.outCount + '회</b>';
-        if (c.inpDays > 0) stats[1].innerHTML = '입원 <b>' + c.inpDays + '일</b>';
-        else stats[1].innerHTML = '투약 <b>' + (c.outCount * 3 + c.surg * 2) + '건</b>';
-        stats[2].innerHTML = '의료비 <b>' + fmtKRW(c.cost) + '</b>';
-        const fillPct = Math.max(20, Math.min(95, Math.round(c.score / maxCondScore * 95)));
-        dis.querySelector('.fill').style.width = fillPct + '%';
-        dis.querySelector('.dfirst').textContent = '최초진단 ' + fmtDate(c.firstDate) + ' · 진단코드 ' + c.code;
-      });
+      // 주요 진단코드 — 처음엔 10개, 더보기로 전체
+      const dxBody = document.getElementById('dx-rows');
+      if (dxBody) {
+        const DX_N = 10, open = dxBody.dataset.open === '1', list = open ? st.dxList : st.dxList.slice(0, DX_N);
+        dxBody.innerHTML = list.map(x =>
+          '<tr>' +
+            '<td class="cd"><a class="cd-ln" href="code.html#' + x.code + '">' + x.code + '</a></td>' +
+            '<td class="nm">' + x.name + (x.top ? '<span class="dx-top">10대 · ' + x.top + '</span>' : '') + '</td>' +
+            '<td class="dt">' + fmtDate(x.first) + '</td>' +
+            '<td class="r">' + (x.out ? x.out + '회' : '<span class="nil">-</span>') + '</td>' +
+            '<td class="r">' + (x.rx.size ? x.rx.size + '건' : '<span class="nil">-</span>') + '</td>' +
+          '</tr>').join('');
+        document.getElementById('dx-empty').hidden = st.dxList.length > 0;
+        const more = document.getElementById('dx-more');
+        more.hidden = st.dxList.length <= DX_N;
+        more.setAttribute('aria-expanded', open);
+        more.innerHTML = open ? '접기<svg class="ic-svg" width="14" height="14" style="transform:rotate(180deg)"><use href="#i-chevron-down"/></svg>'
+                              : '전체 ' + st.dxList.length + '개 보기<svg class="ic-svg" width="14" height="14"><use href="#i-chevron-down"/></svg>';
+        if (!more.dataset.bound) {
+          more.dataset.bound = '1';
+          more.addEventListener('click', () => { dxBody.dataset.open = dxBody.dataset.open === '1' ? '' : '1'; recalc(); });
+        }
+      }
 
       // 전체 진료기록 테이블
       const tbody = document.querySelector('.rec-pane[data-rec-pane="all"] tbody');
