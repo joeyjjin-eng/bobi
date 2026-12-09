@@ -9,7 +9,11 @@
 <link rel="stylesheet" href="../../styles/concept-a.css" />
 <link rel="stylesheet" href="../../styles/concept-e.css" />
 <link rel="stylesheet" href="../../styles/detail-mobile.css" />
-<style>@supports (-webkit-touch-callout: none){ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select, textarea { font-size: max(16px, 1em) !important; } }</style>
+<style>@supports (-webkit-touch-callout: none){ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select, textarea { font-size: max(16px, 1em) !important; } }  /* 질문 줄에 배경색, 표 머리는 흰 바탕 */
+  .sc-q-head{ background:var(--bg-soft); }
+  .sc-q-head .sc-q-no{ background:#fff; }
+  .sc-tbl th, .cA .sc-tbl thead th{ background:#fff; }
+</style>
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -32,7 +36,8 @@
   .sc-q-head{ display:flex; gap:12px; align-items:flex-start; padding:16px 18px; }
   .sc-q-no{ flex:none; width:28px; height:28px; border-radius:50%; background:var(--bg-soft); color:var(--ink-2); font-weight:700; display:grid; place-items:center; font-size:var(--fs-option); }
   .sc-q-tx{ flex:1; min-width:0; }
-  .sc-q-tx h3{ margin:2px 0 6px; font-size:var(--fs-body); font-weight:700; color:var(--ink); line-height:1.5; word-break:keep-all; }
+  .sc-q-tx h3{ margin:2px 0 6px; font-size:var(--fs-body); font-weight:400; color:var(--ink); line-height:1.5; word-break:keep-all; }
+  .sc-q-tx h3 b{ font-weight:700; }
   .sc-q-tx p{ margin:0; font-size:var(--fs-option); color:var(--ink-2); line-height:1.6; word-break:keep-all; }
   .sc-st{ flex:none; display:inline-block; padding:4px 12px; border-radius:var(--r-pill); font-size:var(--fs-option); font-weight:700; white-space:nowrap; }
   .sc-st.yes{ background:#FDECEC; color:#C53030; } .sc-st.check{ background:#FFF4E4; color:#B07816; } .sc-st.no{ background:#E7FAF6; color:#15967F; }
@@ -165,7 +170,7 @@
         <div class="sc-q">
         <div class="sc-q-head">
             <span class="sc-q-no">1</span>
-            <div class="sc-q-tx"><h3>최근 3개월 이내에 의사로부터 입원·수술·추가검사(재검사)가 필요하다는 소견을 받은 적이 있나요?</h3><p>최근 3개월 안에 진료·정밀검사 기록이 있습니다. 이때 입원·수술·추가검사가 필요하다는 말을 들었는지 고객에게 확인해 주세요.</p></div>
+            <div class="sc-q-tx"><h3>최근 <b>3개월</b> 이내에 의사로부터 <b>입원·수술·추가검사(재검사)가 필요하다는 소견</b>을 받은 적이 있나요?</h3><p>최근 3개월 안에 진료·정밀검사 기록이 있습니다. 이때 입원·수술·추가검사가 필요하다는 말을 들었는지 고객에게 확인해 주세요.</p></div>
             <span class="sc-st check">확인 필요</span>
         </div>
                 <table class="sc-tbl">
@@ -208,7 +213,7 @@
         <div class="sc-q">
         <div class="sc-q-head">
             <span class="sc-q-no">2</span>
-            <div class="sc-q-tx"><h3>최근 5년 이내에 질병이나 상해로 입원 또는 수술을 받은 적이 있나요?</h3><p>최근 5년 안에 입원·수술 기록이 14건 있습니다.</p></div>
+            <div class="sc-q-tx"><h3>최근 <b>5년</b> 이내에 질병이나 상해로 <b>입원 또는 수술</b>을 받은 적이 있나요?</h3><p>최근 5년 안에 입원·수술 기록이 14건 있습니다.</p></div>
             <span class="sc-st yes">해당 가능</span>
         </div>
                 <table class="sc-tbl">
@@ -334,7 +339,7 @@
         <div class="sc-q">
         <div class="sc-q-head">
             <span class="sc-q-no">3</span>
-            <div class="sc-q-tx"><h3>최근 5년 이내에 암으로 진단·입원·수술을 받은 적이 있나요?</h3><p>최근 5년 안에 암 관련 진단코드 진료가 없습니다.</p></div>
+            <div class="sc-q-tx"><h3>최근 <b>5년</b> 이내에 <b>암</b>으로 진단·입원·수술을 받은 적이 있나요?</h3><p>최근 5년 안에 암 관련 진단코드 진료가 없습니다.</p></div>
             <span class="sc-st no">해당 없음</span>
         </div>
             </div>

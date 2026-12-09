@@ -9,7 +9,11 @@
 <link rel="stylesheet" href="../../styles/concept-a.css" />
 <link rel="stylesheet" href="../../styles/concept-e.css" />
 <link rel="stylesheet" href="../../styles/detail-mobile.css" />
-<style>@supports (-webkit-touch-callout: none){ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select, textarea { font-size: max(16px, 1em) !important; } }</style>
+<style>@supports (-webkit-touch-callout: none){ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select, textarea { font-size: max(16px, 1em) !important; } }  /* 질문 줄에 배경색, 표 머리는 흰 바탕 */
+  .sc-q-head{ background:var(--bg-soft); }
+  .sc-q-head .sc-q-no{ background:#fff; }
+  .sc-tbl th, .cA .sc-tbl thead th{ background:#fff; }
+</style>
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
