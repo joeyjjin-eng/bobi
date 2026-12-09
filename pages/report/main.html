@@ -456,6 +456,8 @@
   .cE .rp-tab-notice li::before { content: '·'; position: absolute; left: 0; color: var(--ink-4); font-weight: 700; }
   .cE .rp-tab-notice b { color: var(--ink); font-weight: 700; }
 
+  @media screen { .cE .rec-print-only{ display:none !important; } }
+
   /* ===== 주요 진단코드 (10대 주요질환 자리) — 카드 모양은 styles/dx-card.css (진단코드 전체 화면과 공용) ===== */
   .cE .dx-head{ align-items:flex-start; }
   .cE .dx-head h2{ margin-bottom:0; }
@@ -774,7 +776,8 @@
       <div class="dx-empty" id="dx-empty" hidden>조회기간 안에 진단코드가 없어요.</div>
     </div>
 
-    <div class="card-pad print-host view-general">
+    <!-- 전체 진료기록 — 화면에서는 뺀다(리포트 머리의 '전체진료기록' 탭에서 본다). 인쇄 항목으로만 남김 -->
+    <div class="card-pad print-host view-general rec-print-only">
       <div class="rec-head">
         <div class="rec-tabs" role="tablist">
           <button class="rec-tab on" type="button" role="tab" aria-selected="true" data-rec="all">전체 진료기록</button>
