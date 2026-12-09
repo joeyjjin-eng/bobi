@@ -44,7 +44,7 @@
   .cv-period{ display:flex; align-items:flex-end; gap:12px; margin:28px 0 0; }
   /* 검색 — 날짜 칸과 같은 48px · 12px 상자, 기간 줄 오른쪽 끝 */
   .cv-sf{ margin-left:auto; width:360px; }
-  .cv-si{ display:flex; align-items:center; gap:10px; height:48px; box-sizing:border-box; padding:0 8px 0 14px; border:1px solid var(--line-strong); border-radius:12px; background:#fff; transition:border-color .2s ease; }
+  .cv-si{ display:flex; align-items:center; gap:10px; height:48px; box-sizing:border-box; padding:0 8px 0 14px; border:1px solid var(--line-strong); border-radius:var(--r-md); background:#fff; transition:border-color .2s ease; }
   .cv-si:hover{ border-color:var(--ink-3); }
   .cv-si:focus-within{ border-color:var(--bobi-brand-deep, #1C50A1); }
   .cv-si > svg{ flex:none; color:var(--ink); }
@@ -57,7 +57,7 @@
   .cv-pane mark{ background:#FFF3B0; color:inherit; border-radius:2px; padding:0 1px; }
   .cv-df{ display:flex; flex-direction:column; gap:8px; min-width:0; }
   .cv-df label{ padding-left:2px; font-size:var(--fs-option); font-weight:700; color:var(--ink-3); }
-  .cv-di{ position:relative; display:flex; align-items:center; gap:10px; width:200px; height:48px; box-sizing:border-box; padding:0 14px; border:1px solid var(--line-strong); border-radius:12px; background:#fff; cursor:pointer; transition:border-color .2s ease; }
+  .cv-di{ position:relative; display:flex; align-items:center; gap:10px; width:200px; height:48px; box-sizing:border-box; padding:0 14px; border:1px solid var(--line-strong); border-radius:var(--r-md); background:#fff; cursor:pointer; transition:border-color .2s ease; }
   .cv-di:hover{ border-color:var(--ink-3); }
   .cv-di:focus-within{ border-color:var(--bobi-brand-deep, #1C50A1); }
   .cv-di svg{ flex:none; color:var(--ink); }
@@ -70,10 +70,10 @@
 
   /* 구분 탭 — 세그먼트 형태. 표 헤더(회색 면)와 겹쳐 보이지 않게 흰 바탕 + 테두리, 선택은 보비 브랜드색으로 채움.
      상단 탭보다는 가볍고 필터 칩보다는 무겁게. 공용 화면이라 보비 브랜드색 */
-  /* 모서리 규칙: 큰 상자(날짜 칸·검색 칸·탭 바)는 12px, 그 안 요소(선택 탭)와 작은 칩(코드)은 12 - 여백 4 = 8px — 겹친 모서리가 같은 중심을 갖게 */
-  .cv-tabs{ display:flex; gap:4px; margin:28px 0 0; padding:4px; background:#fff; border:1px solid var(--line-strong); border-radius:12px; overflow-x:auto; scrollbar-width:none; }
+  /* 모서리 규칙 — 목록 화면 검색바·필터바와 같게: 상자(날짜 칸·검색 칸·탭 바)는 --r-md, 안의 버튼(선택 탭)은 알약(--r-pill) */
+  .cv-tabs{ display:flex; gap:4px; margin:28px 0 0; padding:6px; background:#fff; border:1px solid var(--line-strong); border-radius:var(--r-md); overflow-x:auto; scrollbar-width:none; }
   .cv-tabs::-webkit-scrollbar{ display:none; }
-  .cv-tab{ flex:1 1 0; min-width:max-content; display:inline-flex; align-items:center; justify-content:center; gap:6px; height:44px; padding:0 14px; border:0; border-radius:8px; background:none; font:inherit; font-size:var(--fs-body); font-weight:600; color:var(--ink); cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent; transition:color .15s ease, background-color .15s ease; }
+  .cv-tab{ flex:1 1 0; min-width:max-content; display:inline-flex; align-items:center; justify-content:center; gap:6px; height:42px; padding:0 14px; border:0; border-radius:var(--r-pill); background:none; font:inherit; font-size:var(--fs-body); font-weight:600; color:var(--ink); cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent; transition:color .15s ease, background-color .15s ease; }
   .cv-tab:hover{ background:var(--bg-soft); color:var(--ink); }
   .cv-tab:focus{ outline:none; }
   .cv-tab:focus-visible{ outline:2px solid var(--bobi-brand, #42BAFF); outline-offset:-2px; }
