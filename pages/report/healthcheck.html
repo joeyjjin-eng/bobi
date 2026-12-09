@@ -166,6 +166,17 @@
     .sc-q > .sc-q-head .sc-cnt{ margin-left:40px; }
     .sc-q > .sc-q-head .sc-q-tx + .sc-st{ margin-left:40px; }
   }
+
+  /* 11대 질병 — 밑줄 친 낱말을 누르면 낱말 아래에 항목 칩 토스트가 뜸 */
+  .sc-q-tx h3 .sc-dz-tg{ display:inline; padding:0; border:0; background:none; font:inherit; font-weight:700; color:inherit; cursor:pointer; text-decoration:underline; text-decoration-color:var(--ink-4); text-decoration-thickness:1px; text-underline-offset:4px; transition:text-decoration-color .15s ease, color .15s ease; }
+  .sc-q-tx h3 .sc-dz-tg:hover, .sc-q-tx h3 .sc-dz-tg[aria-expanded="true"]{ color:var(--brand-deep); text-decoration-color:var(--brand-deep); }
+  .sc-q-tx h3 .sc-dz-tg:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; border-radius:4px; }
+  .sc-dz-pop{ position:fixed; z-index:60; font-family:'Pretendard', system-ui, sans-serif; letter-spacing:normal; text-align:left; width:max-content; max-width:min(360px, calc(100vw - 32px)); padding:14px 16px 16px; border-radius:var(--r-md, 16px); background:#fff; box-shadow:var(--sh-2); border:1px solid var(--line); box-sizing:border-box; animation:scDzIn .15s ease; }
+  .sc-dz-pop[hidden]{ display:none; }
+  @keyframes scDzIn{ from{ opacity:0; transform:translateY(-4px); } to{ opacity:1; transform:none; } }
+  .sc-dz-tt{ margin:0 0 10px; font-size:var(--fs-option); font-weight:700; color:var(--ink-2); }
+  .sc-dz-list{ display:flex; flex-wrap:wrap; gap:6px; }
+  .sc-dz{ display:inline-flex; align-items:center; height:28px; padding:0 10px; border-radius:var(--r-pill); background:#F3F6FD; color:var(--ink); font-size:var(--fs-option); font-weight:500; line-height:1; white-space:nowrap; }
 </style>
 <style>.csm[hidden]{display:none}.csm{position:fixed;inset:0;z-index:1400;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}.csm-dim{position:absolute;inset:0;background:rgba(17,24,39,.45)}.csm-panel{position:relative;width:860px;max-width:100%;height:min(780px,calc(100vh - 32px));background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(17,24,39,.22);display:flex;flex-direction:column;overflow:hidden}.csm-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #E3E8EE}.csm-head b{font-size:17px;font-weight:700;color:#15202B}.csm-head span{font-size:13px;color:#8A96A3;margin-left:8px;font-weight:500}.csm-x{border:0;background:none;font-size:20px;line-height:1;color:#8A96A3;cursor:pointer;padding:4px 6px}.csm-x:hover{color:#15202B}.csm-frame{flex:1;width:100%;border:0;display:block}@media (max-width:768px){.csm{align-items:flex-end;padding:0}.csm-panel{height:92vh;border-radius:18px 18px 0 0}.csm-head span{display:none}}</style>
 <style>
@@ -349,7 +360,8 @@
         <div class="sc-q-head">
             <span class="sc-q-no">5</span>
             <div class="sc-q-tx">
-                <h3>최근 <b>5년</b> 이내에 아래 <b>11대 질병</b>으로 진단확정·치료·입원·수술·투약을 받은 적이 있나요? (암, 백혈병, 고혈압, 협심증, 심근경색, 심장판막증, 간경화증, 뇌졸중증, 당뇨병, 에이즈 및 HIV 보균, 직장 또는 항문 질환)</h3>
+                <h3>최근 <b>5년</b> 이내에 <button class="sc-dz-tg" type="button" aria-expanded="false" aria-controls="sc-dz-11">11대 질병</button>으로 진단확정·치료·입원·수술·투약을 받은 적이 있나요?</h3>
+                <div class="sc-dz-pop" id="sc-dz-11" role="dialog" aria-label="11대 질병" hidden><p class="sc-dz-tt">11대 질병</p><div class="sc-dz-list"><span class="sc-dz">암</span><span class="sc-dz">백혈병</span><span class="sc-dz">고혈압</span><span class="sc-dz">협심증</span><span class="sc-dz">심근경색</span><span class="sc-dz">심장판막증</span><span class="sc-dz">간경화증</span><span class="sc-dz">뇌졸중증</span><span class="sc-dz">당뇨병</span><span class="sc-dz">에이즈 및 HIV 보균</span><span class="sc-dz">직장 또는 항문 질환</span></div></div>
             </div>
             <span class="sc-cnt">1건</span>
             <span class="sc-st yes">해당 가능</span>
@@ -385,6 +397,29 @@ function cpm_bind(openerId){
         else { fallback(); }
     });
 }
+</script>
+<script>
+// 11대 질병 토스트 — 낱말 아래에 띄우고, 바깥을 누르거나 Esc·스크롤하면 닫힘
+(function(){
+  var cur = null;
+  function close(){ if (!cur) return; cur.b.setAttribute('aria-expanded', 'false'); cur.p.hidden = true; cur = null; }
+  function place(b, p){
+    // 낱말 왼쪽에 맞추고, 질문 문장 전체 아래에 띄워 문장을 가리지 않게
+    var r = b.getBoundingClientRect(), h = (b.closest('h3') || b).getBoundingClientRect(), w = p.offsetWidth, vw = document.documentElement.clientWidth;
+    p.style.left = Math.max(16, Math.min(r.left, vw - w - 16)) + 'px';
+    p.style.top = (h.bottom + 8) + 'px';
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.sc-dz-tg');
+    if (b) { var p = document.getElementById(b.getAttribute('aria-controls')); if (!p) return;
+      if (cur && cur.b === b) { close(); return; }
+      close(); document.body.appendChild(p); p.hidden = false; place(b, p); b.setAttribute('aria-expanded', 'true'); cur = { b: b, p: p }; return; }
+    if (cur && !cur.p.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { var b = cur && cur.b; close(); if (b) b.focus(); } });
+  window.addEventListener('scroll', close, true);
+  window.addEventListener('resize', close);
+})();
 </script>
 <div class="cpm" id="cpm-hc-copy" hidden="" role="dialog" aria-modal="true" aria-labelledby="cpm-hc-copy-title">
     <div class="cpm-dim" data-cpm-close=""></div>
