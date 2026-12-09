@@ -49,12 +49,21 @@
       if (r[4] !== '입원') x.out++;
       if (d < x.first) x.first = d;
     });
+    // 입원 — 입원 이력의 주상병코드 기준, 입원일수 합계 / 수술 — 수술 이력의 진단코드 기준 건수
+    (P.inpatient || []).forEach(function(r){
+      var d = iso(r[0]); if (!inR(d)) return;
+      var x = map[norm(r[4])]; if (x) { x.ipN = (x.ipN || 0) + 1; x.ipDays = (x.ipDays || 0) + (parseInt(String(r[2]).replace(/[^0-9]/g, ''), 10) || 0); }
+    });
+    (P.surgery || []).forEach(function(r){
+      var d = iso(r[0]); if (!inR(d)) return;
+      var x = map[norm(r[4])]; if (x) x.sgN = (x.sgN || 0) + 1;
+    });
     (P.medication || []).forEach(function(r){
       var d = iso(r[0]); if (!inR(d)) return;
       var x = map[norm(r[6])]; if (x) x.rx[d + '|' + r[1]] = 1;
     });
     return Object.keys(map).map(function(k){
-      var x = map[k]; x.dayN = Object.keys(x.days).length; x.rxN = Object.keys(x.rx).length; return x;
+      var x = map[k]; x.ipN = x.ipN || 0; x.ipDays = x.ipDays || 0; x.sgN = x.sgN || 0; x.dayN = Object.keys(x.days).length; x.rxN = Object.keys(x.rx).length; return x;
     }).sort(function(a, b){
       return (b.top ? 1 : 0) - (a.top ? 1 : 0) || b.n - a.n || b.dayN - a.dayN || a.code.localeCompare(b.code);
     });
@@ -74,7 +83,7 @@
       '<div class="dx-row">' +
         '<span class="dx-code">' + hl(x.code, q) + '</span>' +
         '<span class="dx-nm"><span class="t">' + hl(x.name, q) + '</span>' + (x.top ? '<span class="dx-top">10대 주요질환 · ' + x.top + '</span>' : '') + '</span>' +
-        '<span class="dx-sts">' + stat('외래', x.out, '회') + stat('투약', x.rxN, '건') + '</span>' +
+        '<span class="dx-sts">' + stat('외래', x.out, '회') + stat('입원', x.ipDays, '일') + stat('수술', x.sgN, '건') + stat('투약', x.rxN, '건') + '</span>' +
         '<svg class="ic-svg dx-go" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg>' +
       '</div>' +
       '<div class="dx-first">최초진단 ' + x.first.replace(/-/g, '.') + ' · 진료일 ' + x.dayN + '일</div>' +

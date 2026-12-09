@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>BoBi · 주요 진단코드 전체</title>
+<title>BoBi · 전체 진단코드</title>
 <link rel="stylesheet" href="../../styles/tokens.css" />
 <link rel="stylesheet" href="../../styles/themes.css" />
 <link rel="stylesheet" href="../../styles/concept-a.css" />
@@ -79,7 +79,7 @@
   .cE .cs-pane .raw-table tbody tr:last-child td{ border-bottom:0; }
   .cE .cs-pane td.nm{ word-break:keep-all; overflow-wrap:anywhere; }
   .cE .cs-pane td.dt{ white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .cE .cs-pane td.ou, .cE .cs-pane td.rx{ font-weight:700; }
+  .cE .cs-pane td.ou, .cE .cs-pane td.ip, .cE .cs-pane td.sg, .cE .cs-pane td.rx{ font-weight:700; }
   .cE .cs-pane .nil{ color:var(--ink-4); font-weight:400; }
   .cE .cs-pane .raw-table tbody td.go{ color:var(--ink-4); }
   .cE .cs-pane td.go svg{ display:block; margin-left:auto; transition:color .12s ease, transform .12s ease; }
@@ -117,7 +117,11 @@
     .cE .cs-pane tbody td.dt::before{ content:'최초진단 '; color:var(--ink-4); }
     .cE .cs-pane tbody td.ou{ order:4; }
     .cE .cs-pane tbody td.ou::before{ content:'외래 '; color:var(--ink-4); }
-    .cE .cs-pane tbody td.rx{ order:5; }
+    .cE .cs-pane tbody td.ip{ order:5; }
+    .cE .cs-pane tbody td.ip::before{ content:'입원 '; color:var(--ink-4); font-weight:400; }
+    .cE .cs-pane tbody td.sg{ order:6; }
+    .cE .cs-pane tbody td.sg::before{ content:'수술 '; color:var(--ink-4); font-weight:400; }
+    .cE .cs-pane tbody td.rx{ order:7; }
     .cE .cs-pane tbody td.rx::before{ content:'투약 '; color:var(--ink-4); font-weight:400; }
     .cE .cs-pane tbody td.ou::before{ font-weight:400; }
     .cE .cs-pane tbody td.go{ display:none; }
@@ -139,7 +143,7 @@
       <button class="cv-back" type="button" id="cv-back"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg>이전 화면</button>
 
       <div class="cv-head">
-        <h1 class="cv-title">주요 진단코드</h1>
+        <h1 class="cv-title">전체 진단코드</h1>
         <p class="cv-sub" id="cv-sub"></p>
       </div>
 
@@ -162,8 +166,8 @@
       <div class="card-pad cs-pane">
         <div class="raw-scroll">
         <table class="raw-table">
-          <colgroup><col style="width:148px"><col><col style="width:150px"><col style="width:100px"><col style="width:100px"><col style="width:66px"></colgroup>
-          <thead><tr><th>진단코드</th><th>진단명</th><th>최초 진단일</th><th class="ctr">외래</th><th class="ctr">투약</th><th></th></tr></thead>
+          <colgroup><col style="width:148px"><col><col style="width:150px"><col style="width:92px"><col style="width:92px"><col style="width:92px"><col style="width:92px"><col style="width:66px"></colgroup>
+          <thead><tr><th>진단코드</th><th>진단명</th><th>최초 진단일</th><th class="ctr">외래</th><th class="ctr">입원</th><th class="ctr">수술</th><th class="ctr">투약</th><th></th></tr></thead>
           <tbody id="dx-rows"></tbody>
         </table>
         </div>
@@ -172,8 +176,8 @@
 
       <div class="cv-foot"><ul>
         <li>10대 주요질환 코드를 먼저, 그다음 진단 건수 · 진료일이 많은 순으로 보여줘요.</li>
-        <li>양방·한방으로 나뉜 같은 진단코드는 하나로 묶었어요. 약국 조제는 진단 건수에서 빼고 투약 건수로 셌어요.</li>
-        <li>진단코드를 누르면 그 코드로 받은 진료 · 입원 · 수술 · 검사 · 투약을 모아 볼 수 있어요.</li>
+        <li>양방·한방으로 나뉜 같은 진단코드는 하나로 묶었어요. 입원은 입원일수 합계, 수술·투약은 건수예요. 약국 조제는 투약 건수로 셌어요.</li>
+        <li>진단코드를 누르면 그 코드로 받은 진료 · 입원 · 수술 · 검사 · 투약 기록을 모아 볼 수 있어요.</li>
       </ul></div>
     </div>
   </main>
@@ -214,6 +218,8 @@
         '<td class="nm">' + hl(x.name, state.q) + badge(x, 'd') + '</td>' +
         '<td class="dt">' + x.first.replace(/-/g, '.') + '</td>' +
         '<td class="ctr ou">' + num(x.out, '회') + '</td>' +
+        '<td class="ctr ip">' + num(x.ipDays, '일') + '</td>' +
+        '<td class="ctr sg">' + num(x.sgN, '건') + '</td>' +
         '<td class="ctr rx">' + num(x.rxN, '건') + '</td>' +
         '<td class="go"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-chevron-right"/></svg></td>' +
       '</tr>';
