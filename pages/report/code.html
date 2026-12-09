@@ -63,7 +63,9 @@
   /* 표 — 기본 테이블(.card-pad + .raw-table, 전체진료기록과 동일) */
   .cv-pane{ margin-top:12px !important; }
   .cE .cv-pane .raw-table tbody td.it{ color:var(--ink-2); line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+  .cE .cv-pane .raw-table{ table-layout:fixed; }
   .cE .cv-pane .raw-table tbody td.dt{ white-space:nowrap; }
+  .cE .cv-pane .raw-table tbody td.hp{ color:var(--ink-2); word-break:keep-all; }
   .cE .cv-pane .raw-table .nil{ color:var(--ink-4); font-weight:400; }
   .cE .cv-pane .typechip{ white-space:nowrap; }
   .cE .typechip.out{ background:var(--c-out-bg); color:#E5485A; }
@@ -84,18 +86,17 @@
     .cv-df{ flex:1 1 0; }
     .cv-di{ width:100%; padding:11px 12px; gap:8px; }
     .cv-tab{ height:36px; padding:0 10px; font-size:var(--fs-option); }
-    /* 전체진료기록 모바일 카드와 같은 배치: 날짜 · 기관 · 내용 · (구분칩 · 일수) · 의료비 우상단 */
+    /* 전체진료기록 모바일 카드 바탕: (날짜 · 구분칩) / 기관 / 내용 / 일수 */
     .cE .cv-pane .raw-scroll{ overflow:visible; margin:0; padding:0; }
-    .cE .cv-pane tbody tr{ padding:18px 110px 18px 0 !important; cursor:default !important; }
+    .cE .cv-pane tbody tr{ display:flex !important; flex-wrap:wrap; align-items:center; padding:18px 0 !important; cursor:default !important; }
     .cE .cv-pane tbody tr::after{ display:none !important; }
-    .cE .cv-pane tbody td.num{ max-width:none !important; }
-    .cE .cv-pane tbody td:nth-child(1){ margin-bottom:8px !important; }
-    .cE .cv-pane tbody td:nth-child(2){ margin-bottom:6px !important; }
-    .cE .cv-pane tbody td:nth-child(3){ font-size:var(--fs-option) !important; color:var(--ink-2) !important; font-weight:500 !important; margin-bottom:8px !important; }
-    .cE .cv-pane tbody td:nth-child(4), .cE .cv-pane tbody td:nth-child(5){ display:inline-block !important; width:auto !important; font-size:var(--fs-option) !important; color:var(--ink-3) !important; font-weight:500 !important; margin:6px 4px 0 0 !important; vertical-align:middle; }
-    .cE .cv-pane tbody td:nth-child(5)::before{ content:"· "; color:var(--ink-4); margin-right:2px; }
-    .cE .cv-pane tbody td:nth-child(5):has(.nil){ display:none !important; }
-    .cE .cv-pane tbody td.amt:has(.nil){ display:none !important; }
+    .cE .cv-pane tbody td:nth-child(1){ width:auto !important; margin:0 8px 0 0 !important; }
+    .cE .cv-pane tbody td:nth-child(2){ width:auto !important; margin:0 !important; font-size:inherit !important; }
+    .cE .cv-pane tbody td:nth-child(3){ margin:8px 0 0 !important; font-size:var(--fs-option) !important; font-weight:500 !important; color:var(--ink-3) !important; }
+    .cE .cv-pane tbody td:nth-child(5){ order:4; margin:4px 0 0 !important; font-size:var(--fs-body) !important; color:var(--ink) !important; }
+    .cE .cv-pane tbody td:nth-child(4){ order:5; margin:6px 0 0 !important; font-size:var(--fs-option) !important; color:var(--ink-3) !important; }
+    .cE .cv-pane tbody td:nth-child(4)::before{ content:"일수 "; color:var(--ink-4); }
+    .cE .cv-pane tbody td:nth-child(4):has(.nil){ display:none !important; }
   }
 </style>
 <link rel="stylesheet" href="../../styles/mobile-rules.css" />
@@ -133,7 +134,8 @@
       <div class="card-pad cd-pane cv-pane">
         <div class="raw-scroll">
         <table class="raw-table">
-          <thead><tr><th>진료일</th><th>병·의원·약국</th><th class="wrap">진단명 · 진료내용 · 검사명 · 약품명</th><th class="ctr">구분</th><th class="ctr">일수</th><th class="amt">의료비</th></tr></thead>
+          <colgroup><col style="width:128px"><col style="width:104px"><col style="width:200px"><col style="width:96px"><col></colgroup>
+          <thead><tr><th>진료일</th><th class="ctr">구분</th><th>병·의원·약국</th><th class="ctr">일수</th><th class="wrap">진단명 · 진료내용 · 검사명 · 약품명</th></tr></thead>
           <tbody id="cv-rows"></tbody>
         </table>
         </div>
@@ -253,16 +255,17 @@
     var shown = list.filter(function(x){ return state.ty === 'all' || x.ty === state.ty; });
     $('cv-rows').innerHTML = shown.map(function(x){
       var CHIP = { op:'out', ip:'in', sg:'pres', ex:'ex', rx:'' };
-      var days = x.ty === 'op' ? '1일' : x.ty === 'ip' ? (x.days || 1) + '일' : x.ty === 'rx' && x.days ? x.days + '일분' : '';
+      // 일수: 통원은 늘 1일이라 표시하지 않고, 입원일수·처방일수만 (알릴의무 '7일 이상 치료 · 30일 이상 투약' 판단용)
+      var days = x.ty === 'ip' ? (x.days || 1) + '일' : x.ty === 'rx' && x.days ? x.days + '일분' : '';
       var others = (x.codes || []).filter(function(c){ return c !== code; });
       var nil = '<span class="nil">-</span>';
       return '<tr><td class="dt">' + String(x.dt).replace(/\./g, '-') + '</td>'
-        + '<td class="num">' + esc(x.hp) + '</td>'
+        + '<td class="ctr"><span class="typechip ' + CHIP[x.ty] + '">' + LABEL[x.ty] + '</span></td>'
+        + '<td class="hp">' + esc(x.hp) + '</td>'
+        + '<td class="ctr">' + (days || nil) + '</td>'
         + '<td class="it">' + (x.ty === 'rx' ? (x.items || [x.it]).map(function(n){ return '<button class="rx-nm" type="button" data-drug="' + esc(n) + '">' + esc(n) + '</button>'; }).join(', ') : esc(x.it)) + (x.dept ? '(' + esc(x.dept) + ')' : '')
         + (others.length ? '<span class="oth">함께 적힌 코드 ' + others.map(function(c){ return '<a href="code.html#' + c + '">' + c + '</a>'; }).join(', ') + '</span>' : '')
-        + '</td><td class="ctr"><span class="typechip ' + CHIP[x.ty] + '">' + LABEL[x.ty] + '</span></td>'
-        + '<td class="ctr">' + (days || nil) + '</td>'
-        + '<td class="amt">' + (x.amtT || nil) + '</td></tr>';
+        + '</td></tr>';
     }).join('');
     $('cv-empty').hidden = shown.length > 0;
     $('cv-from').value = state.from ? iso(ds(state.from)) : ''; $('cv-to').value = state.to ? iso(ds(state.to)) : '';
