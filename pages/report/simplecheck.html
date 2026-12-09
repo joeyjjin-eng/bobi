@@ -239,6 +239,26 @@
     .cpm-text{ min-height:200px; max-height:50vh; }
     .cpm-btn{ flex:1; justify-content:center; }
   }
+
+  /* ===== 조회 조건 카드 — 미청구보험금 결과(unclaimed/result.html)와 같은 가두리 ===== */
+  .cE .uc-filter{ background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:4px 28px 14px; margin:0 0 20px; }
+  .cE .uc-filter-cap{ display:flex; align-items:center; gap:7px; padding:18px 0 14px; font-size:var(--fs-option); font-weight:700; color:var(--ink-3); }
+  .cE .uc-filter-row{ display:grid; grid-template-columns:132px 1fr; gap:20px; align-items:flex-start; padding:18px 0; border-top:1px solid var(--line); }
+  .cE .uc-filter-row:last-of-type{ padding-bottom:8px; }
+  .cE .uc-filter-l{ display:flex; align-items:center; gap:8px; padding-top:8px; font-size:var(--fs-body); font-weight:700; color:var(--ink); }
+  .cE .uc-filter-l svg{ color:var(--ink-4); flex:none; }
+  .cE .uc-filter-b{ min-width:0; }
+  .cE .uc-filter .uc-chip{ padding:10px 22px; font-weight:500; transition:background-color .15s ease, color .15s ease, border-color .15s ease; }
+  .cE .uc-filter .uc-chip:hover:not(.on){ border-color:var(--ink-4); }
+  .cE .uc-filter .uc-chip.on{ background:var(--brand-deep); border-color:var(--brand-deep); color:#fff; font-weight:700; }   /* 선택된 칩 — 검정 대신 리포트 색 한 가지로 채움 */
+  @media (max-width:768px){
+    .cE .uc-filter{ padding:4px 16px 14px; }
+    .cE .uc-filter-cap{ padding:14px 0 10px; }
+    .cE .uc-filter-row{ grid-template-columns:minmax(0, 1fr); gap:10px; padding:14px 0; }
+    .cE .uc-filter-l{ padding-top:0; }
+    .cE .uc-filter .uc-chips{ gap:6px; }
+    .cE .uc-filter .uc-chip{ padding:8px 14px; }
+  }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
 <link rel="stylesheet" href="../../styles/mobile-rules.css" />
@@ -255,14 +275,19 @@
     <div class="rh-host" data-tab="precheck" data-sub="simplecheck"></div>
 <script src="../../components/report-head.js"></script>
 <div class="sc-wrap">
-    <div class="sc-opts">
-        <span class="lab">상품 유형</span>
-        <a class="uc-chip" href="simplecheck.html">3.0.5</a><a class="uc-chip" href="simplecheck.html">3.1.5</a><a class="uc-chip" href="simplecheck.html">3.2.5</a><a class="uc-chip" href="simplecheck.html">3.3.5</a><a class="uc-chip" href="simplecheck.html">3.4.5</a><a class="uc-chip on" href="simplecheck.html">3.5.5</a><a class="uc-chip" href="simplecheck.html">3.10.5</a>    </div>
-    <div class="sc-opts">
-        <span class="lab">3번 질문</span>
-        <a class="uc-chip on" href="simplecheck.html">암</a>
-        <a class="uc-chip" href="simplecheck.html">암·심장·뇌·간·신장</a>
-    </div>
+    <!-- 조회 조건 — 미청구보험금 결과 화면의 조회 조건 카드와 같은 모양 -->
+    <section class="uc-filter">
+      <div class="uc-filter-cap"><svg class="ic-svg" width="14" height="14"><use href="#i-search"/></svg>조회 조건</div>
+      <div class="uc-filter-row">
+        <div class="uc-filter-l"><svg class="ic-svg" width="17" height="17"><use href="#i-layers"/></svg>상품 유형</div>
+        <div class="uc-filter-b"><div class="uc-chips"><a class="uc-chip" href="simplecheck.html">3.0.5</a><a class="uc-chip" href="simplecheck.html">3.1.5</a><a class="uc-chip" href="simplecheck.html">3.2.5</a><a class="uc-chip" href="simplecheck.html">3.3.5</a><a class="uc-chip" href="simplecheck.html">3.4.5</a><a class="uc-chip on" href="simplecheck.html">3.5.5</a><a class="uc-chip" href="simplecheck.html">3.10.5</a></div></div>
+      </div>
+      <div class="uc-filter-row">
+        <div class="uc-filter-l"><svg class="ic-svg" width="17" height="17"><use href="#i-help-circle"/></svg>3번 질문</div>
+        <div class="uc-filter-b"><div class="uc-chips"><a class="uc-chip on" href="simplecheck.html">암</a>
+        <a class="uc-chip" href="simplecheck.html">암·심장·뇌·간·신장</a></div></div>
+      </div>
+    </section>
     <div class="sc-cta">
       <button class="sc-cta-btn" type="button" id="sc-copy">알릴의무 텍스트 확인하기<svg class="ic-svg" width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
     </div>
