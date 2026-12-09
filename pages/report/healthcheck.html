@@ -250,11 +250,34 @@
     <div class="rh-host" data-tab="precheck" data-sub="healthcheck"></div>
 <script src="../../components/report-head.js"></script>
 <div class="sc-wrap">
-    <div class="sc-meta sc-meta--bar"><span>자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원) · 기준일 2026.12.04</span><button class="txt-copy-btn" type="button" id="hc-copy"><svg class="ic-svg" width="14" height="14"><use href="#i-copy"></use></svg>알릴의무 텍스트</button></div>
+    <div class="sc-cta">
+      <div class="sc-cta-tx"><strong class="sc-cta-t">고객에게 확인할 질문이 <b class="sc-cta-n">N개</b> 있어요</strong><span class="sc-cta-s">질문별 진료 내용을 알릴의무 텍스트로 정리해 뒀어요.</span></div>
+      <button class="sc-cta-btn" type="button" id="hc-copy">알릴의무 텍스트 확인하기<svg class="ic-svg" width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+    </div>
+    <div class="sc-meta sc-meta--src">자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원) · 기준일 2026.12.04</div>
 <script>
 // 자료 출처 줄(+알릴의무 텍스트 버튼)을 안내 박스 위로 옮긴다
-(function(){ var m = document.querySelector('.sc-wrap > .sc-meta--bar'), n = document.querySelector('.rh-host .rp-tab-notice');
-  if (m && n) { n.parentNode.insertBefore(m, n); } })();
+(function(){
+  // 확인 유도 줄 · 자료 줄을 탭 아래, 안내 각주 위로
+  var c = document.querySelector('.sc-wrap > .sc-cta'), m = document.querySelector('.sc-wrap > .sc-meta--src'), n = document.querySelector('.rh-host .rp-tab-notice');
+  if (c && m && n) { n.parentNode.insertBefore(c, n); n.parentNode.insertBefore(m, n); }
+  // 해당 가능 · 확인 필요 질문 수를 세어 문구에 넣는다 (질문 카드가 다 그려진 뒤)
+  function count(){
+  var yes = document.querySelectorAll('.sc-q .sc-st.yes').length, chk = document.querySelectorAll('.sc-q .sc-st.check').length;
+  var t = c && c.querySelector('.sc-cta-t'), sub = c && c.querySelector('.sc-cta-s');
+  if (t) {
+    if (yes + chk) {
+      t.innerHTML = '고객에게 확인할 질문이 <b class="sc-cta-n">' + (yes + chk) + '개</b> 있어요';
+      var parts = []; if (yes) parts.push('해당 가능 ' + yes); if (chk) parts.push('확인 필요 ' + chk);
+      sub.textContent = parts.join(' · ') + ' — 질문별 진료 내용을 알릴의무 텍스트로 정리해 뒀어요.';
+    } else {
+      t.textContent = '해당하는 질문이 없어요';
+      sub.textContent = '그래도 알릴의무 텍스트로 한 번 더 확인해 보세요.';
+    }
+  }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', count); else count();
+})();
 </script>
         <div class="sc-q">
         <div class="sc-q-head">
