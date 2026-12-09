@@ -66,7 +66,25 @@
   .cv-head{ margin:16px 0 0; }
   .cv-title{ margin:0; }
   .cv-sub b{ color:var(--ink); font-weight:700; }
-  .dx-list{ margin-top:28px; }
+  /* 목록 — 기본 테이블(.card-pad + .raw-table). 진단코드별 진료 모아보기 표와 같은 둘레: 둥근 테두리, 흰 헤더, 여백 없음 */
+  .cE .card-pad.cs-pane{ margin-top:28px !important; padding:0 !important; border:1px solid var(--line-strong) !important; border-radius:var(--r-md) !important; box-shadow:none !important; overflow:hidden; }
+  .cE .cs-pane .raw-table{ table-layout:fixed; }
+  .cE .cs-pane .raw-table thead th{ background:#fff; }
+  .cE .cs-pane .raw-table tbody td{ color:var(--ink); }
+  .cE .cs-pane .raw-table tbody tr{ cursor:pointer; }
+  .cE .cs-pane .raw-table tbody tr:last-child td{ border-bottom:0; }
+  .cE .cs-pane .raw-table thead th:first-child, .cE .cs-pane .raw-table tbody td:first-child{ padding-left:24px; }
+  .cE .cs-pane .raw-table thead th:last-child, .cE .cs-pane .raw-table tbody td:last-child{ padding-right:24px; }
+  .cE .cs-pane td.nm{ word-break:keep-all; overflow-wrap:anywhere; }
+  .cE .cs-pane td.dt{ white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .cE .cs-pane .nil{ color:var(--ink-4); }
+  /* 진단코드 — 진료 모아보기 화면의 코드 칩과 같은 색(보비 브랜드) */
+  .cs-code{ display:inline-flex; align-items:center; height:28px; padding:0 10px; border-radius:8px; background:var(--bobi-brand-pale, #EEF9FF); color:var(--bobi-brand-deep, #1C50A1); font-size:var(--fs-option); font-weight:700; letter-spacing:.02em; text-decoration:none; font-variant-numeric:tabular-nums; }
+  .cs-pane tr:hover .cs-code{ background:var(--bobi-brand-deep, #1C50A1); color:#fff; }
+  .cs-top{ display:inline-flex; align-items:center; height:22px; margin-left:8px; padding:0 8px; border-radius:var(--r-pill); background:#FDECEF; color:#C92238; font-size:12px; font-weight:700; white-space:nowrap; vertical-align:1px; }
+  .cs-top.m{ display:none; }
+  .cs-pane mark{ background:#FFF3B0; color:inherit; border-radius:2px; padding:0 1px; }
+  .cs-empty{ padding:48px 16px; text-align:center; font-size:var(--fs-body); color:var(--ink-3); }
   .cv-foot{ margin:20px 0 40px; font-size:var(--fs-option); color:var(--ink-3); line-height:1.7; }
   .cv-foot ul{ margin:0; padding:0; }
   .cv-foot li{ list-style:none; position:relative; padding-left:10px; }
@@ -79,11 +97,26 @@
     .cv-df.cv-sf{ order:5; flex:1 1 100%; width:auto; margin:4px 0 0; }
     .cv-df{ flex:1 1 0; }
     .cv-di{ width:100%; padding:0 12px; gap:8px; }
-    .dx-list{ margin-top:20px; }
+    .cE .card-pad.cs-pane{ margin-top:20px !important; }
+    /* 모바일 — 한 줄씩 카드: (코드 · 배지) / 진단명 / 최초진단 · 외래 · 투약 */
+    .cE .cs-pane thead{ display:none; }
+    .cE .cs-pane .raw-table, .cE .cs-pane tbody{ display:block; }
+    .cE .cs-pane tbody tr{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:16px; border-bottom:1px solid var(--line); }
+    .cE .cs-pane tbody tr:last-child{ border-bottom:0; }
+    .cE .cs-pane tbody td{ display:block; padding:0 !important; border:0 !important; font-size:var(--fs-option) !important; color:var(--ink-2) !important; }
+    .cE .cs-pane tbody td.nm{ order:2; flex:1 1 100%; font-size:var(--fs-body) !important; color:var(--ink) !important; }
+    .cE .cs-pane tbody td.cd{ order:1; }
+    .cE .cs-pane tbody td.dt{ order:3; }
+    .cE .cs-pane tbody td.dt::before{ content:'최초진단 '; color:var(--ink-4); }
+    .cE .cs-pane tbody td.ou{ order:4; }
+    .cE .cs-pane tbody td.ou::before{ content:'외래 '; color:var(--ink-4); }
+    .cE .cs-pane tbody td.rx{ order:5; }
+    .cE .cs-pane tbody td.rx::before{ content:'투약 '; color:var(--ink-4); }
+    .cE .cs-pane tbody td.nm .cs-top.d{ display:none; }
+    .cE .cs-pane tbody td.cd .cs-top.m{ display:inline-flex; }
   }
 </style>
 <link rel="stylesheet" href="../../styles/mobile-rules.css" />
-<link rel="stylesheet" href="../../styles/dx-card.css" />
 <script src="_patient-data.js"></script>
 <script src="../../components/dx-codes.js"></script>
 </head>
@@ -117,8 +150,16 @@
         </div>
       </div>
 
-      <div class="dx-list" id="dx-rows"></div>
-      <div class="dx-empty" id="dx-empty" hidden></div>
+      <div class="card-pad cs-pane">
+        <div class="raw-scroll">
+        <table class="raw-table">
+          <colgroup><col style="width:148px"><col><col style="width:150px"><col style="width:110px"><col style="width:110px"></colgroup>
+          <thead><tr><th>진단코드</th><th>진단명</th><th>최초 진단일</th><th class="ctr">외래</th><th class="ctr">투약</th></tr></thead>
+          <tbody id="dx-rows"></tbody>
+        </table>
+        </div>
+        <div class="cs-empty" id="dx-empty" hidden></div>
+      </div>
 
       <div class="cv-foot"><ul>
         <li>10대 주요질환 코드를 먼저, 그다음 진단 건수 · 진료일이 많은 순으로 보여줘요.</li>
@@ -145,12 +186,28 @@
     var hay = (x.code + ' ' + x.code.replace('.', '') + ' ' + x.name + ' ' + (x.top ? '10대 주요질환 ' + x.top : '')).toLowerCase();
     return q.toLowerCase().split(/\s+/).filter(Boolean).every(function(w){ return hay.indexOf(w) > -1; });
   }
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function hl(t, q){
+    t = esc(t); if (!q) return t;
+    q.split(/\s+/).filter(Boolean).forEach(function(w){ t = t.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); });
+    return t;
+  }
   function render(){
     var all = window.BobiDx.list(state.from, state.to), list = all.filter(function(x){ return match(x, state.q); });
     var topN = all.filter(function(x){ return x.top; }).length;
     $('cv-sub').innerHTML = '진단코드 <b>' + all.length + '개</b>' + (topN ? ' · 10대 주요질환 <b>' + topN + '개</b>' : '') +
       (state.q ? ' · 검색 결과 <b>' + list.length + '개</b>' : '');
-    $('dx-rows').innerHTML = list.map(function(x){ return window.BobiDx.card(x, state.q); }).join('');
+    var badge = function(x, cls){ return x.top ? '<span class="cs-top ' + cls + '">10대 주요질환 · ' + x.top + '</span>' : ''; };
+    var num = function(v, u){ return v ? v + u : '<span class="nil">-</span>'; };
+    $('dx-rows').innerHTML = list.map(function(x){
+      return '<tr data-href="code.html#' + x.code + '">' +
+        '<td class="cd"><a class="cs-code" href="code.html#' + x.code + '" title="' + x.code + ' 진료 모아보기">' + hl(x.code, state.q) + '</a>' + badge(x, 'm') + '</td>' +
+        '<td class="nm">' + hl(x.name, state.q) + badge(x, 'd') + '</td>' +
+        '<td class="dt">' + x.first.replace(/-/g, '.') + '</td>' +
+        '<td class="ctr ou">' + num(x.out, '회') + '</td>' +
+        '<td class="ctr rx">' + num(x.rxN, '건') + '</td>' +
+      '</tr>';
+    }).join('');
     $('dx-empty').hidden = list.length > 0;
     $('dx-empty').textContent = state.q ? '‘' + state.q + '’ 검색 결과가 없어요.' : '이 기간에는 진단코드가 없어요.';
   }
@@ -160,6 +217,7 @@
   var qT;
   $('cv-q').addEventListener('input', function(){ var v = this.value.trim(); $('cv-qx').hidden = !this.value; clearTimeout(qT); qT = setTimeout(function(){ state.q = v; render(); }, 120); });
   $('cv-qx').addEventListener('click', function(){ $('cv-q').value = ''; this.hidden = true; state.q = ''; render(); $('cv-q').focus(); });
+  $('dx-rows').addEventListener('click', function(e){ var tr = e.target.closest('tr[data-href]'); if (tr && !e.target.closest('a')) location.href = tr.dataset.href; });
   $('cv-back').addEventListener('click', function(){ if (history.length > 1) history.back(); else location.href = 'main.html'; });
   render();
 })();
