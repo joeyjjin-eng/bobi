@@ -42,6 +42,19 @@
 
   /* 기간 — 시작일 ~ 종료일 */
   .cv-period{ display:flex; align-items:flex-end; gap:12px; margin:28px 0 0; }
+  /* 검색 — 날짜 칸과 같은 48px · 12px 상자, 기간 줄 오른쪽 끝 */
+  .cv-sf{ margin-left:auto; width:360px; }
+  .cv-si{ display:flex; align-items:center; gap:10px; height:48px; box-sizing:border-box; padding:0 8px 0 14px; border:1px solid var(--line-strong); border-radius:12px; background:#fff; transition:border-color .2s ease; }
+  .cv-si:hover{ border-color:var(--ink-3); }
+  .cv-si:focus-within{ border-color:var(--bobi-brand-deep, #1C50A1); }
+  .cv-si > svg{ flex:none; color:var(--ink); }
+  .cv-si input{ flex:1; min-width:0; height:100%; padding:0; border:0; outline:none; background:transparent; font:inherit; font-size:var(--fs-body); color:var(--ink); }
+  .cv-si input::placeholder{ color:var(--ink-4); }
+  .cv-si input::-webkit-search-cancel-button{ display:none; }
+  .cv-sx{ flex:none; width:28px; height:28px; display:grid; place-items:center; padding:0; border:0; border-radius:50%; background:var(--bg-soft); color:var(--ink-2); cursor:pointer; }
+  .cv-sx:hover{ background:var(--line); color:var(--ink); }
+  .cv-sx[hidden]{ display:none; }
+  .cv-pane mark{ background:#FFF3B0; color:inherit; border-radius:2px; padding:0 1px; }
   .cv-df{ display:flex; flex-direction:column; gap:8px; min-width:0; }
   .cv-df label{ padding-left:2px; font-size:var(--fs-option); font-weight:700; color:var(--ink-3); }
   .cv-di{ position:relative; display:flex; align-items:center; gap:10px; width:200px; height:48px; box-sizing:border-box; padding:0 14px; border:1px solid var(--line-strong); border-radius:12px; background:#fff; cursor:pointer; transition:border-color .2s ease; }
@@ -98,7 +111,8 @@
   @media (max-width:768px){
     .cv-back{ margin-top:16px; }
     .cv-title{ font-size:var(--fs-h2); }
-    .cv-period{ gap:8px; }
+    .cv-period{ gap:8px; flex-wrap:wrap; }
+    .cv-df.cv-sf{ order:5; flex:1 1 100%; width:auto; margin:4px 0 0; }
     .cv-df{ flex:1 1 0; }
     .cv-di{ width:100%; padding:0 12px; gap:8px; }
     .cv-tabs{ margin-top:20px; }
@@ -144,6 +158,10 @@
         <div class="cv-df">
           <label for="cv-to">진료종료일</label>
           <div class="cv-di"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-calendar"/></svg><span class="v" id="cv-to-v"></span><input type="date" id="cv-to"></div>
+        </div>
+        <div class="cv-df cv-sf">
+          <label for="cv-q">검색</label>
+          <div class="cv-si"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="cv-q" placeholder="병원 · 진단명 · 검사명 · 약품명" autocomplete="off"><button class="cv-sx" type="button" id="cv-qx" aria-label="검색어 지우기" hidden><svg class="ic-svg" width="14" height="14"><use href="#i-x"/></svg></button></div>
         </div>
       </div>
 
@@ -243,7 +261,7 @@
 
   var LABEL = { op:'통원', ip:'입원', sg:'수술·처치', ex:'검사', rx:'투약' }, ORDER = ['op', 'ip', 'sg', 'ex', 'rx'];
   // 기본 기간은 리포트 조회기간 전체 (시작일·종료일을 비우면 그쪽 끝은 제한 없음)
-  var state = { ty: 'all', from: prof.from ? d(prof.from) : null, to: prof.to ? d(prof.to) : null }, all = [], codesSeen = [];
+  var state = { ty: 'all', q: '', from: prof.from ? d(prof.from) : null, to: prof.to ? d(prof.to) : null }, all = [], codesSeen = [];
 
   function rebuild(){
     var c = collect(); all = c.rows; codesSeen = c.codes;
@@ -257,9 +275,23 @@
     render();
   }
 
+  // 검색: 병원 · 진료과 · 진단명/검사명/약품명 · 함께 적힌 코드 · 구분
+  function match(x){
+    if (!state.q) return true;
+    var hay = [x.hp, x.dept, x.it, (x.items || []).join(' '), (x.codes || []).join(' '), LABEL[x.ty]].join(' ').toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).every(function(w){ return hay.indexOf(w) > -1; });
+  }
+  function hl(t){
+    t = esc(t); if (!state.q) return t;
+    state.q.split(/\s+/).filter(Boolean).forEach(function(w){
+      var re = new RegExp('(' + esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      t = t.replace(/(<[^>]*>)|([^<]+)/g, function(m, tag, txt){ return tag || txt.replace(re, '<mark>$1</mark>'); });
+    });
+    return t;
+  }
   function inRange(x){ var t = d(x.dt); return (!state.from || t >= state.from) && (!state.to || t <= state.to); }
   function render(){
-    var list = all.filter(inRange);
+    var list = all.filter(inRange).filter(match);
     // 탭
     var cnt = { all: list.length }; ORDER.forEach(function(k){ cnt[k] = list.filter(function(x){ return x.ty === k; }).length; });
     if (state.ty !== 'all' && !cnt[state.ty]) state.ty = 'all';
@@ -277,13 +309,14 @@
       var nil = '<span class="nil">-</span>';
       return '<tr><td class="dt">' + String(x.dt).replace(/\./g, '-') + '</td>'
         + '<td class="ctr"><span class="ty t-' + x.ty + '">' + LABEL[x.ty] + '</span></td>'
-        + '<td class="hp">' + esc(x.hp) + '</td>'
+        + '<td class="hp">' + hl(x.hp) + '</td>'
         + '<td class="dy">' + (days || nil) + '</td>'
-        + '<td class="it">' + (x.ty === 'rx' ? (x.items || [x.it]).map(function(n){ return '<button class="rx-nm" type="button" data-drug="' + esc(n) + '">' + esc(n) + '</button>'; }).join(', ') : esc(x.it)) + (x.dept ? '(' + esc(x.dept) + ')' : '')
+        + '<td class="it">' + (x.ty === 'rx' ? (x.items || [x.it]).map(function(n){ return '<button class="rx-nm" type="button" data-drug="' + esc(n) + '">' + hl(n) + '</button>'; }).join(', ') : hl(x.it)) + (x.dept ? '(' + hl(x.dept) + ')' : '')
         + (others.length ? '<span class="oth">함께 적힌 코드 ' + others.map(function(c){ return '<a href="code.html#' + c + '">' + c + '</a>'; }).join(', ') + '</span>' : '')
         + '</td></tr>';
     }).join('');
     $('cv-empty').hidden = shown.length > 0;
+    $('cv-empty').textContent = state.q ? '‘' + state.q + '’ 검색 결과가 없어요.' : '이 기간에는 이 진단코드로 남은 기록이 없어요.';
     $('cv-from').value = state.from ? iso(ds(state.from)) : ''; $('cv-to').value = state.to ? iso(ds(state.to)) : '';
     [['cv-from', '처음부터'], ['cv-to', '끝까지']].forEach(function(p){ var v = $(p[0]).value, el = $(p[0] + '-v'); el.textContent = v || p[1]; el.classList.toggle('ph', !v); });
   }
@@ -294,10 +327,13 @@
     state.from = f ? new Date(f + 'T00:00:00') : null; state.to = t ? new Date(t + 'T00:00:00') : null;
     render();
   }
+  var qT;
+  $('cv-q').addEventListener('input', function(){ var v = this.value.trim(); $('cv-qx').hidden = !this.value; clearTimeout(qT); qT = setTimeout(function(){ state.q = v; render(); }, 120); });
+  $('cv-qx').addEventListener('click', function(){ $('cv-q').value = ''; this.hidden = true; state.q = ''; render(); $('cv-q').focus(); });
   $('cv-from').addEventListener('change', custom); $('cv-to').addEventListener('change', custom);
   $('cv-tabs').addEventListener('click', function(e){ var b = e.target.closest('.cv-tab'); if (!b || b.disabled) return; state.ty = b.dataset.k; render(); });
   $('cv-back').addEventListener('click', function(){ if (history.length > 1) history.back(); else location.href = 'healthcheck.html'; });
-  window.addEventListener('hashchange', function(){ code = norm(decodeURIComponent(location.hash.slice(1))) || code; state.ty = 'all'; rebuild(); scrollTo(0, 0); });
+  window.addEventListener('hashchange', function(){ code = norm(decodeURIComponent(location.hash.slice(1))) || code; state.ty = 'all'; state.q = ''; $('cv-q').value = ''; $('cv-qx').hidden = true; rebuild(); scrollTo(0, 0); });
   $('cv-src').textContent = (prof.from || '') + ' ~ ' + (prof.to || '');
   rebuild();
 })();
