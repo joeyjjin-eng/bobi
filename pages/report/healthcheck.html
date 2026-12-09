@@ -125,6 +125,23 @@
   .sc-gtbl .tyc .ty{ display:block; width:max-content; } .sc-gtbl .tyc .ty + .ty{ margin-top:4px; }   /* 같은 날 진단코드로 이어진 진료·투약을 한 줄로 */
   .sc-gtbl .hpc .proc{ font-weight:400; }
   .sc-gtbl .sub{ display:block; margin-top:2px; color:var(--ink-3); } .sc-gtbl .sub b{ font-weight:600; color:var(--ink-2); margin-right:4px; }
+  /* 1번: 진단코드 한 줄에 진단명·진료·검사·약(2026-12-09) */
+  .sc-dtbl col.d-cd{ width:130px; } .sc-dtbl col.d-dx{ width:20%; } .sc-dtbl col.d-jr{ width:16%; } .sc-dtbl col.d-gs{ width:11%; } .sc-dtbl col.d-pd{ width:200px; } .sc-dtbl .pd{ white-space:nowrap; }
+  .sc-dtbl td{ white-space:normal; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere; }
+  .sc-dtbl td.dx{ font-weight:600; }
+  .sc-dtbl .hp{ font-weight:700; color:var(--ink); } .sc-dtbl .dept{ display:block; margin-top:2px; color:var(--ink-3); }
+  .sc-dtbl .sub{ display:block; margin-top:2px; color:var(--ink-3); }
+  .sc-dtbl .none{ color:var(--ink-4); }
+  .sc-dtbl .pd, .sc-dtbl .rm2{ display:block; } .sc-dtbl .rm2{ margin-top:2px; color:var(--ink-3); }
+  @media (max-width:768px){
+    .cA .sc-dtbl td{ display:flex; gap:10px; margin-top:4px; }
+    .cA .sc-dtbl td::before{ content:attr(data-l); flex:none; width:52px; color:var(--ink-3); font-weight:600; }
+    .cA .sc-dtbl td:first-child{ margin-top:0; }
+    .cA .sc-dtbl td:has(> .none){ display:none; }
+    .cA .sc-dtbl td > div{ flex:1; min-width:0; }
+    .cA .sc-dtbl td.pdc .pd, .cA .sc-dtbl td.pdc .rm2{ display:inline; margin:0; } .cA .sc-dtbl td.pdc .rm2::before{ content:' · '; }
+    .cA .sc-dtbl .dept{ display:inline; margin-left:6px; }
+  }
   /* 자료 출처 줄 — 안내 박스 위 */
   .cE .rh-host .sc-meta--top{ margin:24px 0 0; }
   .cE .rh-host .sc-meta--top + .rp-tab-notice{ margin-top:8px; }
@@ -233,15 +250,15 @@
             <span class="sc-cnt">21건</span>
             <span class="sc-st yes">해당 가능</span>
         </div>
-                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-cd"><col class="g-ty"><col class="g-hp"><col><col class="g-pd"></colgroup><thead><tr><th>진단코드</th><th>구분</th><th>의료기관</th><th>진료 내용</th><th>기간</th></tr></thead><tbody>
-                    <tr class="lnk"><td class="cd">M81.99</td><td class="tyc"><span class="ty">진료</span><span class="ty">주사</span></td><td class="hpc"><b class="hp">한솔병원</b><span class="dept">정형외과</span></td><td class="itc">(양방)상세불명의 골다공증, 상세불명 부분<span class="sub"><b>주사</b> 유드론주(이반드론산나트륨일수화물), 대한멸균생리식염수</span></td><td class="pdc"><span class="pd">2026.09.22</span></td></tr>
-                    <tr class="lnk"><td class="cd">K04.01</td><td class="tyc"><span class="ty">진료</span><span class="ty">처치</span><span class="ty">검사</span></td><td class="hpc"><b class="hp">예미담치과의원</b><span class="dept">치과보존과</span></td><td class="itc">(양방)비가역적 치수염<span class="sub"><b>처치</b> 가압근관충전</span><span class="sub"><b>검사</b> 치근단 촬영 1매</span></td><td class="pdc"><span class="pd">2026.09.07</span></td></tr>
-                    <tr class="lnk"><td class="cd">E11.20, N08.3*</td><td class="tyc"><span class="ty">진료</span><span class="ty">검사</span><span class="ty">투약</span></td><td class="hpc"><b class="hp">윤당내과의원</b><span class="dept">내과</span><span class="proc">조제 우리약국</span></td><td class="itc">(양방)초기 당뇨병성 신장병증을 동반한 2형 당뇨병<span class="sub"><b>검사</b> 당검사</span><span class="sub"><b>투약</b> 코발맥정, 테네필플러스서방정20/1000밀리그램, 대웅피오글리타존정15밀리그램, 제뉴원에제티브정10밀리그램, 트윈베타정40/5밀리그램</span></td><td class="pdc"><span class="pd">2026.09.04</span><span class="rm2">33일분</span></td></tr>
-                    <tr class="lnk"><td class="cd">K04.01</td><td class="tyc"><span class="ty">진료</span><span class="ty">처치</span></td><td class="hpc"><b class="hp">예미담치과의원</b><span class="dept">치과보존과</span></td><td class="itc">(양방)비가역적 치수염<span class="sub"><b>처치</b> 근관세척</span></td><td class="pdc"><span class="pd">2026.09.04</span></td></tr>
-                    <tr><td class="cd none">–</td><td class="tyc"><span class="ty">투약</span></td><td class="hpc"><b class="hp">한솔병원</b></td><td class="itc">에어페낙정, 에스타렌투엑스정, 세크라캡슐250밀리그램 외 8종</td><td class="pdc"><span class="pd">2026.10.15 ~ 2026.12.01</span><span class="rm2">11건</span></td></tr>
-                    <tr><td class="cd none">–</td><td class="tyc"><span class="ty">투약</span></td><td class="hpc"><b class="hp">윤당내과의원</b></td><td class="itc">테네필플러스서방정20/1000밀리그램, 코발맥정, 트윈베타정40/5밀리그램 외 2종</td><td class="pdc"><span class="pd">2026.10.06 ~ 2026.11.13</span><span class="rm2">2건</span></td></tr>
-                    <tr><td class="cd none">–</td><td class="tyc"><span class="ty">투약</span></td><td class="hpc"><b class="hp">튼튼약국</b></td><td class="itc">가모시드정5밀리그램, 인데놀정10mg(프로프라놀롤염산염)</td><td class="pdc"><span class="pd">2026.09.29</span><span class="rm2">3일분</span></td></tr>
-                    <tr><td class="cd none">–</td><td class="tyc"><span class="ty">투약</span></td><td class="hpc"><b class="hp">경대연합속내과의원</b></td><td class="itc">데파스정0.5밀리그람, 가모시드정5밀리그램</td><td class="pdc"><span class="pd">2026.10.02</span><span class="rm2">7일분</span></td></tr>
+                <table class="sc-tbl sc-dtbl"><colgroup><col class="d-cd"><col class="d-dx"><col class="d-jr"><col class="d-gs"><col><col class="d-pd"></colgroup><thead><tr><th>진단코드</th><th>진단명</th><th>진료</th><th>검사</th><th>약</th><th>날짜</th></tr></thead><tbody>
+                    <tr><td class="cd" data-l="진단코드"><div>M81.99</div></td><td class="dx" data-l="진단명"><div>(양방)상세불명의 골다공증, 상세불명 부분</div></td><td data-l="진료"><div><b class="hp">한솔병원</b><span class="dept">정형외과</span><span class="sub">주사 유드론주, 생리식염수</span></div></td><td data-l="검사"><span class="none">–</span></td><td data-l="약"><span class="none">–</span></td><td class="pdc" data-l="날짜"><div><span class="pd">2026.09.22</span></div></td></tr>
+                    <tr><td class="cd" data-l="진단코드"><div>K04.01</div></td><td class="dx" data-l="진단명"><div>(양방)비가역적 치수염</div></td><td data-l="진료"><div><b class="hp">예미담치과의원</b><span class="dept">치과보존과</span><span class="sub">처치 가압근관충전</span></div></td><td data-l="검사"><div>치근단 촬영 1매</div></td><td data-l="약"><span class="none">–</span></td><td class="pdc" data-l="날짜"><div><span class="pd">2026.09.07</span></div></td></tr>
+                    <tr><td class="cd" data-l="진단코드"><div>E11.20, N08.3*</div></td><td class="dx" data-l="진단명"><div>(양방)초기 당뇨병성 신장병증을 동반한 2형 당뇨병</div></td><td data-l="진료"><div><b class="hp">윤당내과의원</b><span class="dept">내과</span></div></td><td data-l="검사"><div>당검사</div></td><td data-l="약"><div>코발맥정, 테네필플러스서방정20/1000밀리그램, 대웅피오글리타존정15밀리그램, 제뉴원에제티브정10밀리그램, 트윈베타정40/5밀리그램<span class="sub">33일분 · 우리약국 조제</span></div></td><td class="pdc" data-l="날짜"><div><span class="pd">2026.09.04</span></div></td></tr>
+                    <tr><td class="cd" data-l="진단코드"><div>K04.01</div></td><td class="dx" data-l="진단명"><div>(양방)비가역적 치수염</div></td><td data-l="진료"><div><b class="hp">예미담치과의원</b><span class="dept">치과보존과</span><span class="sub">처치 근관세척</span></div></td><td data-l="검사"><span class="none">–</span></td><td data-l="약"><span class="none">–</span></td><td class="pdc" data-l="날짜"><div><span class="pd">2026.09.04</span></div></td></tr>
+                    <tr><td class="cd none" data-l="진단코드"><span class="none">–</span></td><td class="dx" data-l="진단명"><span class="none">–</span></td><td data-l="진료"><span class="none">–</span></td><td data-l="검사"><span class="none">–</span></td><td data-l="약"><div><b class="hp">한솔병원</b><span class="sub">에어페낙정, 에스타렌투엑스정, 세크라캡슐250밀리그램 외 8종</span></div></td><td class="pdc" data-l="날짜"><div><span class="pd">2026.10.15 ~ 2026.12.01</span><span class="rm2">11건</span></div></td></tr>
+                    <tr><td class="cd none" data-l="진단코드"><span class="none">–</span></td><td class="dx" data-l="진단명"><span class="none">–</span></td><td data-l="진료"><span class="none">–</span></td><td data-l="검사"><span class="none">–</span></td><td data-l="약"><div><b class="hp">윤당내과의원</b><span class="sub">테네필플러스서방정20/1000밀리그램, 코발맥정, 트윈베타정40/5밀리그램 외 2종</span></div></td><td class="pdc" data-l="날짜"><div><span class="pd">2026.10.06 ~ 2026.11.13</span><span class="rm2">2건</span></div></td></tr>
+                    <tr><td class="cd none" data-l="진단코드"><span class="none">–</span></td><td class="dx" data-l="진단명"><span class="none">–</span></td><td data-l="진료"><span class="none">–</span></td><td data-l="검사"><span class="none">–</span></td><td data-l="약"><div><b class="hp">튼튼약국</b><span class="sub">가모시드정5밀리그램, 인데놀정10mg(프로프라놀롤염산염)</span></div></td><td class="pdc" data-l="날짜"><div><span class="pd">2026.09.29</span><span class="rm2">3일분</span></div></td></tr>
+                    <tr><td class="cd none" data-l="진단코드"><span class="none">–</span></td><td class="dx" data-l="진단명"><span class="none">–</span></td><td data-l="진료"><span class="none">–</span></td><td data-l="검사"><span class="none">–</span></td><td data-l="약"><div><b class="hp">경대연합속내과의원</b><span class="sub">데파스정0.5밀리그람, 가모시드정5밀리그램</span></div></td><td class="pdc" data-l="날짜"><div><span class="pd">2026.10.02</span><span class="rm2">7일분</span></div></td></tr>
                 </tbody></table>
             </div>
         <div class="sc-q">
