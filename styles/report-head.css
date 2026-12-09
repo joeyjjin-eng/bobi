@@ -165,11 +165,10 @@ html, body { margin: 0; }
 }
 
 /* 자료 출처 줄 + 알릴의무 텍스트 버튼 (건강체·유병자 간편심사, 안내 박스 위) */
-/* 확인 유도 줄 — 한 문장 + 채운 버튼, 통원 핑크(--c-out) 계열 (사전확인자료에서 가장 먼저 눈에 들어오게) */
-.cE .rh-host .sc-cta{ display:flex; align-items:center; justify-content:space-between; gap:12px 20px; margin:24px 0 0; padding:12px 12px 12px 20px; border-radius:var(--r-md, 16px); background:var(--c-out-bg, #FFF0F1); }
+/* 확인 유도 줄 — 바탕 없이 빨간 한 문장 + 채운 버튼, 왼쪽 정렬 (통원 핑크 --c-out 계열) */
+.cE .rh-host .sc-cta{ display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:10px 16px; margin:24px 0 0; }
 .cE .rh-host .sc-cta-tx{ display:flex; flex-direction:column; gap:4px; min-width:0; }
-.cE .rh-host .sc-cta-t{ font-size:var(--fs-body); font-weight:600; color:var(--ink); line-height:1.4; }
-.cE .rh-host .sc-cta-t b{ font-weight:700; color:#E5505C; }
+.cE .rh-host .sc-cta-t{ font-size:var(--fs-body); font-weight:600; color:#E5505C; line-height:1.4; word-break:keep-all; }
 .sc-cta-btn{ flex:none; display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 14px 0 18px; border:0; border-radius:var(--r-pill); background:var(--c-out, #FF7A85); color:#fff; font-family:inherit; font-size:var(--fs-option); font-weight:700; line-height:1; white-space:nowrap; cursor:pointer; transition:background-color .15s ease; }
 .sc-cta-btn:hover{ background:#F2636F; }
 .sc-cta-btn:active{ background:#E5505C; }
@@ -179,7 +178,7 @@ html, body { margin: 0; }
 .cE .rh-host .sc-meta--src{ margin:16px 0 0; }
 .cE .rh-host .sc-meta--src + .rp-tab-notice{ margin-top:6px; }
 @media (max-width:960px){ .cE .rh-host .sc-cta{ margin-top:16px; } }
-@media (max-width:768px){ .cE .rh-host .sc-cta{ flex-direction:column; align-items:stretch; padding:16px; } .sc-cta-btn{ justify-content:center; height:44px; } }
+@media (max-width:768px){ .cE .rh-host .sc-cta{ flex-direction:column; align-items:flex-start; } }
 
 /* 사전확인자료: 안내는 박스 없이 자료 줄 아래 각주로 (위 세그먼트 탭과 회색 면이 겹치지 않게) */
 .cE .rh-host .rp-tab-notice{ display:block; padding:0; background:none; border-radius:0; }
@@ -190,3 +189,9 @@ html, body { margin: 0; }
 .cE .rh-host .ms-meta{ margin:24px 0 0; }
 .cE .rh-host .ms-meta + .rp-tab-notice{ margin-top:8px; }
 @media (max-width:960px){ .cE .rh-host .ms-meta{ margin-top:16px; } }
+/* 기본 안내를 질문 목록 아래로 옮겼을 때 (표준체·유병자) */
+.cE .rp-tab-notice.rp-tab-notice--foot{ display:block; margin:24px 0 0; padding:0; background:none; border-radius:0; }
+.cE .rp-tab-notice--foot ul{ gap:2px; }
+.cE .rp-tab-notice--foot li, .cE .rp-tab-notice--foot li::before{ color:var(--ink-3); }
+.cE .rp-tab-notice--foot b{ color:var(--ink-2); font-weight:600; }
+.cE .rp-tab-notice--foot + .sc-note{ margin-top:12px; }
