@@ -101,23 +101,23 @@
     .sc-cnt{ margin-left:42px; align-self:center; }
     .sc-tbl td:first-child{ color:var(--ink-3); }
     .sc-note{ padding:14px 16px; }
-    /* 모바일 행: 병·의원 + 구분 한 줄 → 기간 → 내용 → 코드 */
+    /* 모바일 행: 진단코드 + 구분 한 줄 → 의료기관 → 내용 → 기간 */
     .cA .sc-tbl tr{ padding:14px 16px; }
     .cA .sc-tbl td{ border:0; padding:0; font-size:var(--fs-option); }
-    .cA .sc-gtbl td:nth-child(1), .cA .sc-gtbl td:nth-child(2){ display:inline-block; width:auto; vertical-align:middle; margin:0 8px 6px 0; }
-    .cA .sc-gtbl td:nth-child(1) .dept{ display:inline; margin:0 0 0 6px; }
-    .cA .sc-gtbl td:nth-child(3) .pd, .cA .sc-gtbl td:nth-child(3) .rm2{ display:inline; }
-    .cA .sc-gtbl td:nth-child(3) .rm2::before{ content:' · '; }
-    .cA .sc-gtbl td:nth-child(3){ color:var(--ink-2); }
-    .cA .sc-gtbl td:nth-child(4){ margin-top:4px; }
-    .cA .sc-gtbl td.cd{ margin-top:4px; }
+    .cA .sc-gtbl td.cd, .cA .sc-gtbl td.tyc{ display:inline-block; width:auto; vertical-align:middle; margin:0 8px 6px 0; }
+    .cA .sc-gtbl td.cd{ color:var(--ink-2); }
     .cA .sc-gtbl td.cd.none{ display:none; }
+    .cA .sc-gtbl td.hpc .dept{ display:inline; margin:0 0 0 6px; }
+    .cA .sc-gtbl td.itc{ margin-top:4px; }
+    .cA .sc-gtbl td.pdc{ margin-top:4px; color:var(--ink-2); }
+    .cA .sc-gtbl td.pdc .pd, .cA .sc-gtbl td.pdc .rm2{ display:inline; }
+    .cA .sc-gtbl td.pdc .rm2::before{ content:' · '; }
   }
   /* 병·의원별로 묶은 목록(2026-12-09) — 더 보기 없이 한 번에 */
-  .sc-gtbl col.g-hp{ width:220px; } .sc-gtbl col.g-ty{ width:104px; } .sc-gtbl col.g-pd{ width:230px; } .sc-gtbl col.g-cd{ width:170px; }
+  .sc-gtbl col.g-cd{ width:150px; } .sc-gtbl col.g-ty{ width:104px; } .sc-gtbl col.g-hp{ width:200px; } .sc-gtbl col.g-pd{ width:230px; }
   .sc-gtbl .hp{ font-weight:700; color:var(--ink); }
   .cA .sc-tbl tbody tr:last-child td{ border-bottom:0; }   /* 카드 테두리와 겹치지 않게 마지막 줄 선 제거 */
-  .sc-gtbl td:first-child{ white-space:normal; color:var(--ink); }
+  .sc-gtbl td.hpc{ white-space:normal; color:var(--ink); }
   .sc-gtbl .pd, .sc-gtbl .rm2{ display:block; }
   .sc-gtbl .rm2{ margin-top:2px; color:var(--ink-3); }
   .sc-gtbl .proc{ display:block; margin-top:2px; color:var(--ink-3); }
@@ -229,15 +229,15 @@
             <span class="sc-cnt">21건</span>
             <span class="sc-st yes">해당 가능</span>
         </div>
-                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-hp"><col class="g-ty"><col class="g-pd"><col><col class="g-cd"></colgroup><thead><tr><th>의료기관</th><th>구분</th><th>기간</th><th>진료 내용</th><th>진단코드</th></tr></thead><tbody>
-                    <tr><td><b class="hp">한솔병원</b></td><td><span class="ty">투약</span></td><td><span class="pd">2026.10.15 ~ 2026.12.01</span><span class="rm2">11건</span></td><td>에어페낙정, 에스타렌투엑스정, 세크라캡슐250밀리그램 외 8종</td><td class="cd none">–</td></tr>
-                    <tr><td><b class="hp">윤당내과의원</b></td><td><span class="ty">투약</span></td><td><span class="pd">2026.09.04 ~ 2026.11.13</span><span class="rm2">3건</span></td><td>테네필플러스서방정20/1000밀리그램, 코발맥정</td><td class="cd">E11.20</td></tr>
-                    <tr><td><b class="hp">예미담치과의원</b><span class="dept">치과보존과</span></td><td><span class="ty">외래</span></td><td><span class="pd">2026.09.04 ~ 2026.09.07</span><span class="rm2">2건</span></td><td>(양방)비가역적 치수염</td><td class="cd">K04.01</td></tr>
-                    <tr><td><b class="hp">윤당내과의원</b><span class="dept">내과</span></td><td><span class="ty">외래</span></td><td><span class="pd">2026.09.04</span></td><td>(양방)초기 당뇨병성 신장병증을 동반한 2형 당뇨병</td><td class="cd">E11.20, N08.3*</td></tr>
-                    <tr><td><b class="hp">우리약국</b></td><td><span class="ty">투약</span></td><td><span class="pd">2026.09.04</span><span class="rm2">33일분</span></td><td>테네필플러스서방정20/1000밀리그램, 제뉴원에제티브정10밀리그램</td><td class="cd">E11.20, K04.01</td></tr>
-                    <tr><td><b class="hp">한솔병원</b><span class="dept">정형외과</span></td><td><span class="ty">외래</span></td><td><span class="pd">2026.09.22</span></td><td>(양방)상세불명의 골다공증, 상세불명 부분</td><td class="cd">M81.99</td></tr>
-                    <tr><td><b class="hp">튼튼약국</b></td><td><span class="ty">투약</span></td><td><span class="pd">2026.09.29</span><span class="rm2">3일분</span></td><td>가모시드정5밀리그램, 인데놀정10mg(프로프라놀롤염산염)</td><td class="cd none">–</td></tr>
-                    <tr><td><b class="hp">경대연합속내과의원</b></td><td><span class="ty">투약</span></td><td><span class="pd">2026.10.02</span><span class="rm2">7일분</span></td><td>데파스정0.5밀리그람, 가모시드정5밀리그램</td><td class="cd none">–</td></tr>
+                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-cd"><col class="g-ty"><col class="g-hp"><col><col class="g-pd"></colgroup><thead><tr><th>진단코드</th><th>구분</th><th>의료기관</th><th>진료 내용</th><th>기간</th></tr></thead><tbody>
+                    <tr><td class="cd none">–</td><td class="tyc"><span class="ty">투약</span></td><td class="hpc"><b class="hp">한솔병원</b></td><td class="itc">에어페낙정, 에스타렌투엑스정, 세크라캡슐250밀리그램 외 8종</td><td class="pdc"><span class="pd">2026.10.15 ~ 2026.12.01</span><span class="rm2">11건</span></td></tr>
+                    <tr><td class="cd">E11.20</td><td class="tyc"><span class="ty">투약</span></td><td class="hpc"><b class="hp">윤당내과의원</b></td><td class="itc">테네필플러스서방정20/1000밀리그램, 코발맥정</td><td class="pdc"><span class="pd">2026.09.04 ~ 2026.11.13</span><span class="rm2">3건</span></td></tr>
+                    <tr><td class="cd">K04.01</td><td class="tyc"><span class="ty">외래</span></td><td class="hpc"><b class="hp">예미담치과의원</b><span class="dept">치과보존과</span></td><td class="itc">(양방)비가역적 치수염</td><td class="pdc"><span class="pd">2026.09.04 ~ 2026.09.07</span><span class="rm2">2건</span></td></tr>
+                    <tr><td class="cd">E11.20, N08.3*</td><td class="tyc"><span class="ty">외래</span></td><td class="hpc"><b class="hp">윤당내과의원</b><span class="dept">내과</span></td><td class="itc">(양방)초기 당뇨병성 신장병증을 동반한 2형 당뇨병</td><td class="pdc"><span class="pd">2026.09.04</span></td></tr>
+                    <tr><td class="cd">E11.20, K04.01</td><td class="tyc"><span class="ty">투약</span></td><td class="hpc"><b class="hp">우리약국</b></td><td class="itc">테네필플러스서방정20/1000밀리그램, 제뉴원에제티브정10밀리그램</td><td class="pdc"><span class="pd">2026.09.04</span><span class="rm2">33일분</span></td></tr>
+                    <tr><td class="cd">M81.99</td><td class="tyc"><span class="ty">외래</span></td><td class="hpc"><b class="hp">한솔병원</b><span class="dept">정형외과</span></td><td class="itc">(양방)상세불명의 골다공증, 상세불명 부분</td><td class="pdc"><span class="pd">2026.09.22</span></td></tr>
+                    <tr><td class="cd none">–</td><td class="tyc"><span class="ty">투약</span></td><td class="hpc"><b class="hp">튼튼약국</b></td><td class="itc">가모시드정5밀리그램, 인데놀정10mg(프로프라놀롤염산염)</td><td class="pdc"><span class="pd">2026.09.29</span><span class="rm2">3일분</span></td></tr>
+                    <tr><td class="cd none">–</td><td class="tyc"><span class="ty">투약</span></td><td class="hpc"><b class="hp">경대연합속내과의원</b></td><td class="itc">데파스정0.5밀리그람, 가모시드정5밀리그램</td><td class="pdc"><span class="pd">2026.10.02</span><span class="rm2">7일분</span></td></tr>
                 </tbody></table>
             </div>
         <div class="sc-q">
@@ -249,10 +249,10 @@
             <span class="sc-cnt">3종류</span>
             <span class="sc-st check">확인 필요</span>
         </div>
-                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-hp"><col class="g-ty"><col class="g-pd"><col><col class="g-cd"></colgroup><thead><tr><th>의료기관</th><th>구분</th><th>기간</th><th>처방약</th><th>진단코드</th></tr></thead><tbody>
-                    <tr><td><b class="hp">메디약국, 뉴한솔약국</b></td><td><span class="ty">투약</span></td><td><span class="pd">2022.03.15 ~ 2026.11.05</span><span class="rm2">총 180일 · 27번 처방</span></td><td>진통소염제 · 펜세타정(아세트아미노펜제피세립)_(0.325g/1정), 슈퍼셋세미정_(1정)</td><td class="cd">M25.54, M72.2</td></tr>
-                    <tr><td><b class="hp">우리약국, 성서까치약국</b></td><td><span class="ty">투약</span></td><td><span class="pd">2022.01.21 ~ 2026.12.12</span><span class="rm2">총 1479일 · 44번 처방</span></td><td>고혈압(혈압강하제) · 트윈베타정40/5밀리그램_(1정), 트윈액트정40/5밀리그램_(1정)</td><td class="cd">E11.20, M72.2</td></tr>
-                    <tr><td><b class="hp">유민약국, 온누리안일약국</b></td><td><span class="ty">투약</span></td><td><span class="pd">2023.08.21 ~ 2026.12.07</span><span class="rm2">총 154일 · 27번 처방</span></td><td>진통소염제 · 아클펜정(아세클로페낙)_(0.1g/1정), 페노클정(아세클로페낙)_(0.1g/1정)</td><td class="cd">M25.54, M54.22</td></tr>
+                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-cd"><col class="g-ty"><col class="g-hp"><col><col class="g-pd"></colgroup><thead><tr><th>진단코드</th><th>구분</th><th>의료기관</th><th>처방약</th><th>기간</th></tr></thead><tbody>
+                    <tr><td class="cd">M25.54, M72.2</td><td class="tyc"><span class="ty">투약</span></td><td class="hpc"><b class="hp">메디약국, 뉴한솔약국</b></td><td class="itc">진통소염제 · 펜세타정(아세트아미노펜제피세립)_(0.325g/1정), 슈퍼셋세미정_(1정)</td><td class="pdc"><span class="pd">2022.03.15 ~ 2026.11.05</span><span class="rm2">총 180일 · 27번 처방</span></td></tr>
+                    <tr><td class="cd">E11.20, M72.2</td><td class="tyc"><span class="ty">투약</span></td><td class="hpc"><b class="hp">우리약국, 성서까치약국</b></td><td class="itc">고혈압(혈압강하제) · 트윈베타정40/5밀리그램_(1정), 트윈액트정40/5밀리그램_(1정)</td><td class="pdc"><span class="pd">2022.01.21 ~ 2026.12.12</span><span class="rm2">총 1479일 · 44번 처방</span></td></tr>
+                    <tr><td class="cd">M25.54, M54.22</td><td class="tyc"><span class="ty">투약</span></td><td class="hpc"><b class="hp">유민약국, 온누리안일약국</b></td><td class="itc">진통소염제 · 아클펜정(아세클로페낙)_(0.1g/1정), 페노클정(아세클로페낙)_(0.1g/1정)</td><td class="pdc"><span class="pd">2023.08.21 ~ 2026.12.07</span><span class="rm2">총 154일 · 27번 처방</span></td></tr>
                 </tbody></table>
             </div>
         <div class="sc-q">
@@ -264,8 +264,8 @@
             <span class="sc-cnt">1건</span>
             <span class="sc-st check">확인 필요</span>
         </div>
-                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-hp"><col class="g-ty"><col class="g-pd"><col><col class="g-cd"></colgroup><thead><tr><th>의료기관</th><th>구분</th><th>기간</th><th>검사명</th><th>진단코드</th></tr></thead><tbody>
-                    <tr><td><b class="hp">한국건강관리협회+건강증진의원</b></td><td><span class="ty">정밀검사</span></td><td><span class="pd">2026.08.28</span></td><td>복부-복부 초음파-간·담낭·담도·비장·췌장-일반</td><td class="cd none">–</td></tr>
+                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-cd"><col class="g-ty"><col class="g-hp"><col><col class="g-pd"></colgroup><thead><tr><th>진단코드</th><th>구분</th><th>의료기관</th><th>검사명</th><th>기간</th></tr></thead><tbody>
+                    <tr><td class="cd none">–</td><td class="tyc"><span class="ty">정밀검사</span></td><td class="hpc"><b class="hp">한국건강관리협회+건강증진의원</b></td><td class="itc">복부-복부 초음파-간·담낭·담도·비장·췌장-일반</td><td class="pdc"><span class="pd">2026.08.28</span></td></tr>
                 </tbody></table>
             </div>
         <div class="sc-q">
@@ -277,27 +277,27 @@
             <span class="sc-cnt">79건</span>
             <span class="sc-st yes">해당 가능</span>
         </div>
-                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-hp"><col class="g-ty"><col class="g-pd"><col><col class="g-cd"></colgroup><thead><tr><th>의료기관</th><th>구분</th><th>기간</th><th>진료 내용</th><th>진단코드</th></tr></thead><tbody>
-                    <tr><td><b class="hp">한솔병원</b><span class="dept">정형외과</span></td><td><span class="ty hot">입원</span></td><td><span class="pd">2025.04.16</span><span class="rm2">10일</span></td><td>(양방)기타 발가락의 골절, 폐쇄성</td><td class="cd">S92.50</td></tr>
-                    <tr><td><b class="hp">예미담치과의원</b><span class="dept">치과보존과</span></td><td><span class="ty hot">수술</span></td><td><span class="pd">2022.02.08 ~ 2026.07.23</span><span class="rm2">8건</span></td><td>(양방)비가역적 치수염, (양방)상아질의 우식<span class="proc">근관성형[1근관1회당]</span></td><td class="cd">K04.01, K02.1</td></tr>
-                    <tr><td><b class="hp">한솔병원</b><span class="dept">정형외과</span></td><td><span class="ty hot">수술</span></td><td><span class="pd">2024.11.11 ~ 2025.05.23</span><span class="rm2">4건</span></td><td>(양방)기타 발가락의 골절, 폐쇄성, (양방)제1늑골을 침범하지 않은 다발골절 외 2종<span class="proc">체내고정용금속제거술-골에삽입한금속핀이나 금속정등을근막절개없이 간단히제거한경우, 사지골절정복술[복잡골절포함]-closed pinning[중수골,중족골,지골] 외 2건</span></td><td class="cd">S92.50, S22.460, M79.54</td></tr>
-                    <tr><td><b class="hp">365상쾌한속연합내과의원</b><span class="dept">내과</span></td><td><span class="ty hot">수술</span></td><td><span class="pd">2024.08.29</span></td><td>(양방)상세불명의 고지질혈증<span class="proc">결장경하 종양 수술-점막절제술 및 점막하종양절제술, 결장경하 종양 수술-폴립 절제술</span></td><td class="cd">E78.5</td></tr>
-                    <tr><td><b class="hp">서재강수한의원</b><span class="dept">침구과</span></td><td><span class="ty">7일 치료</span></td><td><span class="pd">2025.03.05 ~ 2026.06.23</span><span class="rm2">2건</span></td><td>(한방)기타 명시된 관절염, 발목 및 발, (한방)어깨의 유착성 관절낭염</td><td class="cd">M13.87, M75.0</td></tr>
-                    <tr><td><b class="hp">기찬마취통증의학과의원</b><span class="dept">가정의학과</span></td><td><span class="ty">7일 치료</span></td><td><span class="pd">2024.02.19 ~ 2024.04.26</span><span class="rm2">통원 8일</span></td><td>(양방)발바닥근막성 섬유종증</td><td class="cd">M72.2</td></tr>
-                    <tr><td><b class="hp">행복한마취통증의학과의원</b><span class="dept">재활의학과</span></td><td><span class="ty">7일 치료</span></td><td><span class="pd">2024.09.27 ~ 2024.10.21</span><span class="rm2">통원 7일</span></td><td>(양방)경추통, 경부</td><td class="cd">M54.22</td></tr>
-                    <tr><td><b class="hp">한솔병원</b><span class="dept">정형외과</span></td><td><span class="ty">7일 치료</span></td><td><span class="pd">2025.04.12 ~ 2025.05.30</span><span class="rm2">통원 9일 · 입원 10일</span></td><td>(양방)기타 발가락의 골절, 폐쇄성</td><td class="cd">S92.50</td></tr>
-                    <tr><td><b class="hp">의료법인명문의료재단+대구기독병원</b><span class="dept">신경외과</span></td><td><span class="ty">7일 치료</span></td><td><span class="pd">2026.03.03 ~ 2026.03.23</span><span class="rm2">통원 7일</span></td><td>(양방)요추의 염좌 및 긴장</td><td class="cd">S33.50</td></tr>
-                    <tr><td><b class="hp">예미담치과의원</b><span class="dept">치과보존과</span></td><td><span class="ty">7일 치료</span></td><td><span class="pd">2026.06.18 ~ 2026.09.07</span><span class="rm2">통원 15일</span></td><td>(양방)비가역적 치수염</td><td class="cd">K04.01</td></tr>
-                    <tr><td><b class="hp">우리약국</b></td><td><span class="ty hot">30일 투약</span></td><td><span class="pd">2022.01.21 ~ 2026.04.24</span><span class="rm2">30건</span></td><td>대웅바이오알티옥트산정(알티옥트산트로메타민염), 트윈베타정40/5밀리그램_(1정), 대웅피오글리타존정15밀리그램 외 6종</td><td class="cd">E11.20, M19.91, M75.0 외 3</td></tr>
-                    <tr><td><b class="hp">윤당내과의원</b></td><td><span class="ty hot">30일 투약</span></td><td><span class="pd">2026.02.26 ~ 2026.12.12</span><span class="rm2">6건</span></td><td>트윈베타정40/5밀리그램, 대웅피오글리타존정15밀리그램, 테네필플러스서방정20/1000밀리그램 외 2종</td><td class="cd">E11.20</td></tr>
-                    <tr><td><b class="hp">한솔약국</b></td><td><span class="ty hot">30일 투약</span></td><td><span class="pd">2026.04.14 ~ 2026.09.07</span><span class="rm2">5건</span></td><td>두셀라캡슐30밀리그램(둘록세틴염산염), 베라스트정(베라프로스트나트륨), 에나폰정10밀리그램(아미트리프틸린염산염) 외 2종</td><td class="cd">M79.27</td></tr>
-                    <tr><td><b class="hp">튼튼약국</b></td><td><span class="ty hot">30일 투약</span></td><td><span class="pd">2022.05.02 ~ 2022.06.05</span><span class="rm2">4건</span></td><td>베라졸정(라베프라졸나트륨)_(10mg/1정), 가베스판연질캡슐_(1캡슐), 가모시드정5밀리그램 외 1종</td><td class="cd">K21.0, E11.20</td></tr>
-                    <tr><td><b class="hp">우리약국, 윤당내과의원</b></td><td><span class="ty hot">30일 투약</span></td><td><span class="pd">2025.12.26 ~ 2026.11.04</span><span class="rm2">4건</span></td><td>트윈베타정40/5밀리그램_(1정), 대웅피오글리타존정15밀리그램, 테네필플러스서방정20/1000밀리그램 외 1종</td><td class="cd">E11.20, M79.27</td></tr>
-                    <tr><td><b class="hp">우리약국, 성서까치약국</b></td><td><span class="ty hot">30일 투약</span></td><td><span class="pd">2024.06.27 ~ 2025.02.24</span><span class="rm2">3건</span></td><td>트윈베타정40/5밀리그램_(1정), 테네필플러스서방정20/1000밀리그램, 피타스틴정2밀리그램(피타바스타틴칼슘)</td><td class="cd">E11.20, M54.22</td></tr>
-                    <tr><td><b class="hp">뉴한솔약국</b></td><td><span class="ty hot">30일 투약</span></td><td><span class="pd">2025.05.07 ~ 2026.09.19</span><span class="rm2">3건</span></td><td>카비드츄어블정_(1정), 안토원캡슐(포도엽건조엑스)</td><td class="cd">M81.99, M17.1, S92.50</td></tr>
-                    <tr><td><b class="hp">뉴한솔약국, 튼튼약국</b></td><td><span class="ty hot">30일 투약</span></td><td><span class="pd">2022.04.29 ~ 2022.06.16</span><span class="rm2">49일 · 5번 처방 · 처방일수 합 49일</span></td><td>에스타렌정(애엽95%에탄올연조엑스(20→1)</td><td class="cd">K21.0, M17.0</td></tr>
-                    <tr><td><b class="hp">뉴한솔약국, 온누리안일약국</b></td><td><span class="ty hot">30일 투약</span></td><td><span class="pd">2023.08.12 ~ 2023.09.26</span><span class="rm2">46일 · 5번 처방 · 처방일수 합 33일</span></td><td>에페라정(에페리손염산염)_(50mg/1정)</td><td class="cd">M72.2, M17.1</td></tr>
-                    <tr><td><b class="hp">더블유병원</b></td><td><span class="ty hot">30일 투약</span></td><td><span class="pd">2026.05.29 ~ 2026.09.07</span><span class="rm2">102일 · 3번 처방 · 처방일수 합 104일</span></td><td>뉴론틴캡슐100밀리그램</td><td class="cd">M79.27</td></tr>
+                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-cd"><col class="g-ty"><col class="g-hp"><col><col class="g-pd"></colgroup><thead><tr><th>진단코드</th><th>구분</th><th>의료기관</th><th>진료 내용</th><th>기간</th></tr></thead><tbody>
+                    <tr><td class="cd">S92.50</td><td class="tyc"><span class="ty hot">입원</span></td><td class="hpc"><b class="hp">한솔병원</b><span class="dept">정형외과</span></td><td class="itc">(양방)기타 발가락의 골절, 폐쇄성</td><td class="pdc"><span class="pd">2025.04.16</span><span class="rm2">10일</span></td></tr>
+                    <tr><td class="cd">K04.01, K02.1</td><td class="tyc"><span class="ty hot">수술</span></td><td class="hpc"><b class="hp">예미담치과의원</b><span class="dept">치과보존과</span></td><td class="itc">(양방)비가역적 치수염, (양방)상아질의 우식<span class="proc">근관성형[1근관1회당]</span></td><td class="pdc"><span class="pd">2022.02.08 ~ 2026.07.23</span><span class="rm2">8건</span></td></tr>
+                    <tr><td class="cd">S92.50, S22.460, M79.54</td><td class="tyc"><span class="ty hot">수술</span></td><td class="hpc"><b class="hp">한솔병원</b><span class="dept">정형외과</span></td><td class="itc">(양방)기타 발가락의 골절, 폐쇄성, (양방)제1늑골을 침범하지 않은 다발골절 외 2종<span class="proc">체내고정용금속제거술-골에삽입한금속핀이나 금속정등을근막절개없이 간단히제거한경우, 사지골절정복술[복잡골절포함]-closed pinning[중수골,중족골,지골] 외 2건</span></td><td class="pdc"><span class="pd">2024.11.11 ~ 2025.05.23</span><span class="rm2">4건</span></td></tr>
+                    <tr><td class="cd">E78.5</td><td class="tyc"><span class="ty hot">수술</span></td><td class="hpc"><b class="hp">365상쾌한속연합내과의원</b><span class="dept">내과</span></td><td class="itc">(양방)상세불명의 고지질혈증<span class="proc">결장경하 종양 수술-점막절제술 및 점막하종양절제술, 결장경하 종양 수술-폴립 절제술</span></td><td class="pdc"><span class="pd">2024.08.29</span></td></tr>
+                    <tr><td class="cd">M13.87, M75.0</td><td class="tyc"><span class="ty">7일 치료</span></td><td class="hpc"><b class="hp">서재강수한의원</b><span class="dept">침구과</span></td><td class="itc">(한방)기타 명시된 관절염, 발목 및 발, (한방)어깨의 유착성 관절낭염</td><td class="pdc"><span class="pd">2025.03.05 ~ 2026.06.23</span><span class="rm2">2건</span></td></tr>
+                    <tr><td class="cd">M72.2</td><td class="tyc"><span class="ty">7일 치료</span></td><td class="hpc"><b class="hp">기찬마취통증의학과의원</b><span class="dept">가정의학과</span></td><td class="itc">(양방)발바닥근막성 섬유종증</td><td class="pdc"><span class="pd">2024.02.19 ~ 2024.04.26</span><span class="rm2">통원 8일</span></td></tr>
+                    <tr><td class="cd">M54.22</td><td class="tyc"><span class="ty">7일 치료</span></td><td class="hpc"><b class="hp">행복한마취통증의학과의원</b><span class="dept">재활의학과</span></td><td class="itc">(양방)경추통, 경부</td><td class="pdc"><span class="pd">2024.09.27 ~ 2024.10.21</span><span class="rm2">통원 7일</span></td></tr>
+                    <tr><td class="cd">S92.50</td><td class="tyc"><span class="ty">7일 치료</span></td><td class="hpc"><b class="hp">한솔병원</b><span class="dept">정형외과</span></td><td class="itc">(양방)기타 발가락의 골절, 폐쇄성</td><td class="pdc"><span class="pd">2025.04.12 ~ 2025.05.30</span><span class="rm2">통원 9일 · 입원 10일</span></td></tr>
+                    <tr><td class="cd">S33.50</td><td class="tyc"><span class="ty">7일 치료</span></td><td class="hpc"><b class="hp">의료법인명문의료재단+대구기독병원</b><span class="dept">신경외과</span></td><td class="itc">(양방)요추의 염좌 및 긴장</td><td class="pdc"><span class="pd">2026.03.03 ~ 2026.03.23</span><span class="rm2">통원 7일</span></td></tr>
+                    <tr><td class="cd">K04.01</td><td class="tyc"><span class="ty">7일 치료</span></td><td class="hpc"><b class="hp">예미담치과의원</b><span class="dept">치과보존과</span></td><td class="itc">(양방)비가역적 치수염</td><td class="pdc"><span class="pd">2026.06.18 ~ 2026.09.07</span><span class="rm2">통원 15일</span></td></tr>
+                    <tr><td class="cd">E11.20, M19.91, M75.0 외 3</td><td class="tyc"><span class="ty hot">30일 투약</span></td><td class="hpc"><b class="hp">우리약국</b></td><td class="itc">대웅바이오알티옥트산정(알티옥트산트로메타민염), 트윈베타정40/5밀리그램_(1정), 대웅피오글리타존정15밀리그램 외 6종</td><td class="pdc"><span class="pd">2022.01.21 ~ 2026.04.24</span><span class="rm2">30건</span></td></tr>
+                    <tr><td class="cd">E11.20</td><td class="tyc"><span class="ty hot">30일 투약</span></td><td class="hpc"><b class="hp">윤당내과의원</b></td><td class="itc">트윈베타정40/5밀리그램, 대웅피오글리타존정15밀리그램, 테네필플러스서방정20/1000밀리그램 외 2종</td><td class="pdc"><span class="pd">2026.02.26 ~ 2026.12.12</span><span class="rm2">6건</span></td></tr>
+                    <tr><td class="cd">M79.27</td><td class="tyc"><span class="ty hot">30일 투약</span></td><td class="hpc"><b class="hp">한솔약국</b></td><td class="itc">두셀라캡슐30밀리그램(둘록세틴염산염), 베라스트정(베라프로스트나트륨), 에나폰정10밀리그램(아미트리프틸린염산염) 외 2종</td><td class="pdc"><span class="pd">2026.04.14 ~ 2026.09.07</span><span class="rm2">5건</span></td></tr>
+                    <tr><td class="cd">K21.0, E11.20</td><td class="tyc"><span class="ty hot">30일 투약</span></td><td class="hpc"><b class="hp">튼튼약국</b></td><td class="itc">베라졸정(라베프라졸나트륨)_(10mg/1정), 가베스판연질캡슐_(1캡슐), 가모시드정5밀리그램 외 1종</td><td class="pdc"><span class="pd">2022.05.02 ~ 2022.06.05</span><span class="rm2">4건</span></td></tr>
+                    <tr><td class="cd">E11.20, M79.27</td><td class="tyc"><span class="ty hot">30일 투약</span></td><td class="hpc"><b class="hp">우리약국, 윤당내과의원</b></td><td class="itc">트윈베타정40/5밀리그램_(1정), 대웅피오글리타존정15밀리그램, 테네필플러스서방정20/1000밀리그램 외 1종</td><td class="pdc"><span class="pd">2025.12.26 ~ 2026.11.04</span><span class="rm2">4건</span></td></tr>
+                    <tr><td class="cd">E11.20, M54.22</td><td class="tyc"><span class="ty hot">30일 투약</span></td><td class="hpc"><b class="hp">우리약국, 성서까치약국</b></td><td class="itc">트윈베타정40/5밀리그램_(1정), 테네필플러스서방정20/1000밀리그램, 피타스틴정2밀리그램(피타바스타틴칼슘)</td><td class="pdc"><span class="pd">2024.06.27 ~ 2025.02.24</span><span class="rm2">3건</span></td></tr>
+                    <tr><td class="cd">M81.99, M17.1, S92.50</td><td class="tyc"><span class="ty hot">30일 투약</span></td><td class="hpc"><b class="hp">뉴한솔약국</b></td><td class="itc">카비드츄어블정_(1정), 안토원캡슐(포도엽건조엑스)</td><td class="pdc"><span class="pd">2025.05.07 ~ 2026.09.19</span><span class="rm2">3건</span></td></tr>
+                    <tr><td class="cd">K21.0, M17.0</td><td class="tyc"><span class="ty hot">30일 투약</span></td><td class="hpc"><b class="hp">뉴한솔약국, 튼튼약국</b></td><td class="itc">에스타렌정(애엽95%에탄올연조엑스(20→1)</td><td class="pdc"><span class="pd">2022.04.29 ~ 2022.06.16</span><span class="rm2">49일 · 5번 처방 · 처방일수 합 49일</span></td></tr>
+                    <tr><td class="cd">M72.2, M17.1</td><td class="tyc"><span class="ty hot">30일 투약</span></td><td class="hpc"><b class="hp">뉴한솔약국, 온누리안일약국</b></td><td class="itc">에페라정(에페리손염산염)_(50mg/1정)</td><td class="pdc"><span class="pd">2023.08.12 ~ 2023.09.26</span><span class="rm2">46일 · 5번 처방 · 처방일수 합 33일</span></td></tr>
+                    <tr><td class="cd">M79.27</td><td class="tyc"><span class="ty hot">30일 투약</span></td><td class="hpc"><b class="hp">더블유병원</b></td><td class="itc">뉴론틴캡슐100밀리그램</td><td class="pdc"><span class="pd">2026.05.29 ~ 2026.09.07</span><span class="rm2">102일 · 3번 처방 · 처방일수 합 104일</span></td></tr>
                 </tbody></table>
             </div>
         <div class="sc-q">
@@ -309,8 +309,8 @@
             <span class="sc-cnt">1종류</span>
             <span class="sc-st yes">해당 가능</span>
         </div>
-                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-hp"><col class="g-ty"><col class="g-pd"><col><col class="g-cd"></colgroup><thead><tr><th>의료기관</th><th>구분</th><th>기간</th><th>진단명</th><th>진단코드</th></tr></thead><tbody>
-                    <tr><td><b class="hp">윤당내과의원</b><span class="dept">내과</span></td><td><span class="ty">당뇨병</span></td><td><span class="pd">2022.01.21 ~ 2026.09.04</span><span class="rm2">통원 45일</span></td><td>(양방)초기 당뇨병성 신장병증을 동반한 2형 당뇨병</td><td class="cd">E11.20, N08.3*</td></tr>
+                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-cd"><col class="g-ty"><col class="g-hp"><col><col class="g-pd"></colgroup><thead><tr><th>진단코드</th><th>구분</th><th>의료기관</th><th>진단명</th><th>기간</th></tr></thead><tbody>
+                    <tr><td class="cd">E11.20, N08.3*</td><td class="tyc"><span class="ty">당뇨병</span></td><td class="hpc"><b class="hp">윤당내과의원</b><span class="dept">내과</span></td><td class="itc">(양방)초기 당뇨병성 신장병증을 동반한 2형 당뇨병</td><td class="pdc"><span class="pd">2022.01.21 ~ 2026.09.04</span><span class="rm2">통원 45일</span></td></tr>
                 </tbody></table>
             </div>
     <p class="sc-note">
