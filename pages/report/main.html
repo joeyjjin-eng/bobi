@@ -456,33 +456,34 @@
   .cE .rp-tab-notice li::before { content: '·'; position: absolute; left: 0; color: var(--ink-4); font-weight: 700; }
   .cE .rp-tab-notice b { color: var(--ink); font-weight: 700; }
 
-  /* ===== 주요 진단코드 (10대 주요질환 자리) ===== */
-  .cE .dx-tbl{ table-layout:fixed; }
-  .dx-tbl col.c-cd{ width:120px; } .dx-tbl col.c-dt{ width:130px; } .dx-tbl col.c-n{ width:90px; }
-  .cE .dx-tbl thead th.r, .cE .dx-tbl tbody td.r{ text-align:right; }
-  .cE .dx-tbl tbody td{ color:var(--ink); }
-  .cE .dx-tbl tbody td.cd{ font-weight:600; white-space:nowrap; }
-  .cE .dx-tbl tbody td.nm{ word-break:keep-all; }
-  .cE .dx-tbl .nil{ color:var(--ink-4); }
-  .cd-ln{ color:inherit; text-decoration:underline; text-decoration-color:var(--ink-4); text-decoration-thickness:1px; text-underline-offset:3px; transition:color .15s ease, text-decoration-color .15s ease; }
-  .cd-ln:hover{ color:var(--bobi-brand-deep, #1C50A1); text-decoration-color:var(--bobi-brand-deep, #1C50A1); }
-  .dx-top{ display:inline-block; margin-left:8px; padding:1px 8px; border-radius:var(--r-pill); background:#FDECEF; color:#C92238; font-size:13px; font-weight:700; line-height:1.5; white-space:nowrap; vertical-align:middle; }
+  /* ===== 주요 진단코드 (10대 주요질환 자리) — 코드 카드 그리드 =====
+     카드 전체가 그 코드의 진료 모아보기(code.html)로 가는 링크. 10대 주요질환은 붉은 배지 + 붉은 테두리로 먼저 보이게 */
+  .dx-grid{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
+  .dx-card{ position:relative; display:flex; flex-direction:column; gap:12px; padding:18px 20px; border:1px solid var(--line); border-radius:var(--r-md); background:#fff; color:var(--ink); text-decoration:none; transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+  .dx-card:hover{ border-color:var(--bobi-brand, #42BAFF); box-shadow:var(--sh-1); transform:translateY(-1px); }
+  .dx-card:focus-visible{ outline:2px solid var(--bobi-brand, #42BAFF); outline-offset:2px; }
+  .dx-card.top{ border-color:#F4C7CF; background:linear-gradient(180deg, #FFF7F8 0%, #fff 70%); }
+  .dx-card.top:hover{ border-color:#E8909E; }
+  .dx-hd{ display:flex; align-items:center; gap:8px; }
+  .dx-code{ display:inline-flex; align-items:center; height:28px; padding:0 10px; border-radius:var(--r-pill); background:var(--bobi-brand-pale, #EEF9FF); color:var(--bobi-brand-deep, #1C50A1); font-size:var(--fs-option); font-weight:700; letter-spacing:.02em; }
+  .dx-top{ display:inline-flex; align-items:center; height:24px; padding:0 9px; border-radius:var(--r-pill); background:#FDECEF; color:#C92238; font-size:12px; font-weight:700; white-space:nowrap; }
+  .dx-go{ margin-left:auto; color:var(--ink-4); transition:color .15s ease, transform .15s ease; }
+  .dx-card:hover .dx-go{ color:var(--bobi-brand-deep, #1C50A1); transform:translateX(2px); }
+  .dx-nm{ margin:0; font-size:var(--fs-body); font-weight:600; line-height:1.45; color:var(--ink); word-break:keep-all; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .dx-st{ display:flex; gap:0; margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--line); }
+  .dx-st > div{ flex:1 1 0; min-width:0; }
+  .dx-st > div + div{ padding-left:14px; border-left:1px solid var(--line); margin-left:14px; }
+  .dx-st dt{ font-size:12px; color:var(--ink-3); }
+  .dx-st dd{ margin:2px 0 0; font-size:var(--fs-body); font-weight:700; color:var(--ink); white-space:nowrap; }
+  .dx-st dd small{ margin-left:1px; font-size:var(--fs-option); font-weight:600; color:var(--ink-2); }
+  .dx-st dd.nil{ color:var(--ink-4); font-weight:500; }
   .dx-empty{ padding:32px 16px; text-align:center; color:var(--ink-3); }
   .dx-more{ display:flex; align-items:center; justify-content:center; gap:4px; width:100%; height:44px; margin-top:12px; border:1px solid var(--line-strong); border-radius:var(--r-md); background:#fff; font:inherit; font-size:var(--fs-body); font-weight:600; color:var(--ink); cursor:pointer; }
   .dx-more:hover{ background:var(--bg-soft); }
   .dx-more[hidden]{ display:none; }
   @media (max-width:768px){
-    .cE .dx-tbl thead{ display:none; }
-    .cE .dx-tbl, .cE .dx-tbl tbody, .cE .dx-tbl tr{ display:block; width:100%; }
-    .cE .dx-tbl tbody tr{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; padding:14px 0; border-bottom:1px solid var(--line); }
-    .cE .dx-tbl tbody td{ display:block; padding:0 !important; border:0 !important; font-size:var(--fs-option) !important; }
-    .cE .dx-tbl tbody td.cd{ font-size:var(--fs-body) !important; }
-    .cE .dx-tbl tbody td.nm{ order:-1; flex:1 1 100%; margin-bottom:4px; font-size:var(--fs-body) !important; }
-    .cE .dx-tbl tbody td.dt{ color:var(--ink-2); }
-    .cE .dx-tbl tbody td.dt::before{ content:"최초 "; color:var(--ink-3); }
-    .cE .dx-tbl tbody td.r{ color:var(--ink-2); }
-    .cE .dx-tbl tbody td:nth-child(4)::before{ content:"외래 "; color:var(--ink-3); }
-    .cE .dx-tbl tbody td:nth-child(5)::before{ content:"투약 "; color:var(--ink-3); }
+    .dx-grid{ grid-template-columns:1fr; gap:10px; }
+    .dx-card{ padding:16px 16px; gap:8px; }
   }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
@@ -791,11 +792,7 @@
         </div>
       </span></h2>
       <div class="dx-wrap">
-        <table class="raw-table dx-tbl">
-          <colgroup><col class="c-cd"><col><col class="c-dt"><col class="c-n"><col class="c-n"></colgroup>
-          <thead><tr><th>진단코드</th><th>진단명</th><th>최초 진단일</th><th class="r">외래</th><th class="r">투약</th></tr></thead>
-          <tbody id="dx-rows"></tbody>
-        </table>
+        <div class="dx-grid" id="dx-rows"></div>
         <div class="dx-empty" id="dx-empty" hidden>조회기간 안에 진단코드가 없어요.</div>
         <button class="dx-more" type="button" id="dx-more" hidden aria-expanded="false"></button>
       </div>
@@ -1405,15 +1402,15 @@
       // 주요 진단코드 — 처음엔 10개, 더보기로 전체
       const dxBody = document.getElementById('dx-rows');
       if (dxBody) {
-        const DX_N = 10, open = dxBody.dataset.open === '1', list = open ? st.dxList : st.dxList.slice(0, DX_N);
+        const DX_N = 8, open = dxBody.dataset.open === '1', list = open ? st.dxList : st.dxList.slice(0, DX_N);
+        const stat = (k, v, u) => '<div><dt>' + k + '</dt>' + (v ? '<dd>' + v + '<small>' + u + '</small></dd>' : '<dd class="nil">-</dd>') + '</div>';
         dxBody.innerHTML = list.map(x =>
-          '<tr>' +
-            '<td class="cd"><a class="cd-ln" href="code.html#' + x.code + '">' + x.code + '</a></td>' +
-            '<td class="nm">' + x.name + (x.top ? '<span class="dx-top">10대 · ' + x.top + '</span>' : '') + '</td>' +
-            '<td class="dt">' + fmtDate(x.first) + '</td>' +
-            '<td class="r">' + (x.out ? x.out + '회' : '<span class="nil">-</span>') + '</td>' +
-            '<td class="r">' + (x.rx.size ? x.rx.size + '건' : '<span class="nil">-</span>') + '</td>' +
-          '</tr>').join('');
+          '<a class="dx-card' + (x.top ? ' top' : '') + '" href="code.html#' + x.code + '" title="' + x.code + ' 진료 모아보기">' +
+            '<div class="dx-hd"><span class="dx-code">' + x.code + '</span>' + (x.top ? '<span class="dx-top">10대 주요질환 · ' + x.top + '</span>' : '') +
+            '<svg class="ic-svg dx-go" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg></div>' +
+            '<p class="dx-nm">' + x.name.replace(/\([A-Z]\d{2}[0-9.]*\*\)\s*$/, '') + '</p>' +
+            '<dl class="dx-st">' + stat('최초 진단', fmtDate(x.first), '') + stat('외래', x.out, '회') + stat('투약', x.rx.size, '건') + '</dl>' +
+          '</a>').join('');
         document.getElementById('dx-empty').hidden = st.dxList.length > 0;
         const more = document.getElementById('dx-more');
         more.hidden = st.dxList.length <= DX_N;
