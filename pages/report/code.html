@@ -88,6 +88,9 @@
   .cE .cv-pane .raw-table tbody td{ color:var(--ink); }
   .cE .cv-pane .raw-table tbody td.it{ color:var(--ink); line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
   .cE .cv-pane .raw-table{ table-layout:fixed; }
+  /* 표가 박스 없이 꽉 차므로 양 끝 칸은 안쪽 여백을 넉넉히 — 글자가 헤더 면·줄 끝에 붙지 않게 */
+  .cE .cv-pane .raw-table thead th:first-child, .cE .cv-pane .raw-table tbody td:first-child{ padding-left:24px; }
+  .cE .cv-pane .raw-table thead th:last-child, .cE .cv-pane .raw-table tbody td:last-child{ padding-right:24px; }
   .cE .cv-pane .raw-table tbody td.dt{ white-space:nowrap; }
   .cE .cv-pane .raw-table tbody td.dy{ white-space:nowrap; }
   .cE .cv-pane .raw-table tbody td.hp{ color:var(--ink); word-break:keep-all; }
@@ -169,7 +172,7 @@
       <div class="card-pad cd-pane cv-pane">
         <div class="raw-scroll">
         <table class="raw-table">
-          <colgroup><col style="width:128px"><col style="width:104px"><col style="width:176px"><col style="width:88px"><col></colgroup>
+          <colgroup><col style="width:140px"><col style="width:104px"><col style="width:176px"><col style="width:88px"><col></colgroup>
           <thead><tr><th>진료일</th><th class="ctr">구분</th><th>병·의원·약국</th><th>일수</th><th class="wrap">진단명 · 진료내용 · 검사명 · 약품명</th></tr></thead>
           <tbody id="cv-rows"></tbody>
         </table>
