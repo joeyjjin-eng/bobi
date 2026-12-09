@@ -74,7 +74,7 @@
     tabs += '<div class="rtabs-sub">' + SUBS.map(function (s) {
       return '<a class="rtabs-c' + (s.key === sub ? ' on' : '') + '"' + (s.key === sub ? ' aria-current="page"' : '') + ' href="' + s.href + '">' + s.label + '</a>';
     }).join('') + '</div>'
-      + '<div class="rp-tab-notice"><span class="n-ic"><svg class="ic-svg" width="12" height="12"><use href="#i-alert"/></svg></span><ul>'
+      + '<div class="rp-tab-notice"><ul>'
       + '<li><b>건강보험 급여 진료</b>만 나와요. 비급여 진료와 부진단은 확인되지 않아요.</li>'
       + '<li>참고용이에요. 최종 가입 여부는 <b>보험사 심사</b>로 정해져요.</li></ul></div>';
   }
