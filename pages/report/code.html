@@ -61,7 +61,8 @@
 
   /* 표 — 사전확인자료 표와 같은 모양 */
   /* 표 — 기본 테이블(.card-pad + .raw-table, 전체진료기록과 동일) */
-  .cv-pane{ margin-top:12px !important; }
+  /* 표를 박스로 감싸지 않는다 — 테두리·안쪽 여백 없이 표가 본문 폭을 꽉 채움 */
+  .cE .card-pad.cv-pane{ margin-top:12px !important; padding:0 !important; border:0 !important; border-radius:0 !important; }
   .cE .cv-pane .raw-table tbody td.it{ color:var(--ink-2); line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
   .cE .cv-pane .raw-table{ table-layout:fixed; }
   .cE .cv-pane .raw-table tbody td.dt{ white-space:nowrap; }
