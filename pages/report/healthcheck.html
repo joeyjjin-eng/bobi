@@ -116,7 +116,7 @@
   }
   /* 병·의원별로 묶은 목록(2026-12-09) — 더 보기 없이 한 번에 */
   .sc-gtbl col.g-cd{ width:150px; } .sc-gtbl col.g-ty{ width:104px; } .sc-gtbl col.g-hp{ width:200px; } .sc-gtbl col.g-pd{ width:120px; }
-  .sc-gtbl .hp{ font-weight:700; color:var(--ink); }
+  .sc-gtbl .hp{ font-weight:400; color:var(--ink); }
   .cA .sc-tbl tbody tr:last-child td{ border-bottom:0; }   /* 카드 테두리와 겹치지 않게 마지막 줄 선 제거 */
   .sc-gtbl td.hpc{ white-space:normal; color:var(--ink); }
   .sc-gtbl .pd, .sc-gtbl .rm2{ display:block; }
@@ -130,7 +130,7 @@
   .sc-dtbl col.d-cd{ width:120px; } .sc-dtbl col.d-dx{ width:17%; } .sc-dtbl col.d-op{ width:15%; } .sc-dtbl col.d-sm{ width:64px; } .sc-dtbl col.d-gs{ width:10%; } .sc-dtbl col.d-pd{ width:190px; } .sc-dtbl .pd{ white-space:nowrap; }
   .sc-dtbl td{ white-space:normal; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere; }
   .sc-dtbl td.dx{ font-weight:600; }
-  .sc-dtbl .hp{ font-weight:700; color:var(--ink); }
+  .sc-dtbl .hp{ font-weight:400; color:var(--ink); }
   .sc-dtbl .sub{ display:block; margin-top:2px; color:var(--ink-3); }
   .sc-dtbl .none{ color:var(--ink-4); }
   .sc-dtbl .pd, .sc-dtbl .rm2{ display:block; } .sc-dtbl .rm2{ margin-top:2px; color:var(--ink-3); }
@@ -142,6 +142,9 @@
     .cA .sc-dtbl td > div{ flex:1; min-width:0; }
     .cA .sc-dtbl td.pdc .pd, .cA .sc-dtbl td.pdc .rm2{ display:inline; margin:0; } .cA .sc-dtbl td.pdc .rm2::before{ content:' · '; }
   }
+  /* 표 본문 글자는 모두 검정(회색 안 씀) */
+  .cA .sc-gtbl tbody td, .cA .sc-gtbl tbody td.cd, .cA .sc-gtbl tbody td.cd.none, .cA .sc-gtbl tbody td.pdc,
+  .cA .sc-gtbl .proc, .cA .sc-gtbl .note, .cA .sc-gtbl .rm2, .cA .sc-gtbl .dept, .cA .sc-gtbl .ty, .cA .sc-gtbl .sub{ color:var(--ink); }
   /* 자료 출처 줄 — 안내 박스 위 */
   .cE .rh-host .sc-meta--top{ margin:24px 0 0; }
   .cE .rh-host .sc-meta--top + .rp-tab-notice{ margin-top:8px; }
