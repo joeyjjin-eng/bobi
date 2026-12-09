@@ -22,7 +22,7 @@
     { key: 'car',      label: '교통사고',     href: 'main.html#car',    icon: 'i-car', cls: ' car' }
   ];
   var SUBS = [
-    { key: 'healthcheck', label: '건강체(일반심사)', href: 'healthcheck.html' },
+    { key: 'healthcheck', label: '표준체 일반심사', href: 'healthcheck.html' },
     { key: 'simplecheck', label: '유병자 간편심사',  href: 'simplecheck.html' },
     { key: 'medsummary',  label: '장기투약',         href: 'medsummary.html' }
   ];
