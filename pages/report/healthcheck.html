@@ -1150,6 +1150,19 @@
         </tbody>
         </table>
                     </div>
+
+<script>
+// '더 보기'를 누르면 나머지 행을 바로 위 표에 이어 붙이고 버튼은 없앤다 — 목록이 중간에 끊기지 않게
+document.querySelectorAll('.sc-wrap details.sc-more').forEach(function (d) {
+  d.querySelector('summary').addEventListener('click', function (e) {
+    e.preventDefault();
+    var prev = d.previousElementSibling, body = prev && prev.tagName === 'TABLE' ? prev.tBodies[0] : null;
+    if (!body) { d.open = true; return; }
+    d.querySelectorAll('tbody tr').forEach(function (tr) { body.appendChild(tr); });
+    d.remove();
+  });
+});
+</script>
     <p class="sc-note">
         · 일반심사 청약서의 일반적인 알릴의무 질문 기준이며, 문구·기간·질병 범위는 보험사와 상품마다 다릅니다. 실제 청약서 질문을 꼭 확인해 주세요.<br>
         · <b>‘계속하여 7일 이상 치료’</b>는 같은 질병(진단코드 앞 3자리) 진료가 30일 안에 다시 있으면 한 번의 치료로 이어 보고, 통원한 날과 입원 일수를 더해 7일 이상인 것을 보여 줍니다.<br>
