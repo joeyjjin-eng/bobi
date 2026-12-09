@@ -172,3 +172,13 @@ html, body { margin: 0; }
 .txt-copy-btn:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
 .txt-copy-btn svg{ color:currentColor; }
 @media (max-width:960px){ .cE .rh-host .sc-meta--bar{ margin-top:16px; } .txt-copy-btn{ margin-left:auto; } }
+
+/* 사전확인자료: 안내는 박스 없이 자료 줄 아래 각주로 (위 세그먼트 탭과 회색 면이 겹치지 않게) */
+.cE .rh-host .rp-tab-notice{ display:block; padding:0; background:none; border-radius:0; }
+.cE .rh-host .rp-tab-notice ul{ gap:2px; }
+.cE .rh-host .rp-tab-notice li{ color:var(--ink-3); }
+.cE .rh-host .rp-tab-notice li::before{ color:var(--ink-3); }
+.cE .rh-host .rp-tab-notice b{ color:var(--ink-2); font-weight:600; }
+.cE .rh-host .ms-meta{ margin:24px 0 0; }
+.cE .rh-host .ms-meta + .rp-tab-notice{ margin-top:8px; }
+@media (max-width:960px){ .cE .rh-host .ms-meta{ margin-top:16px; } }

@@ -130,6 +130,11 @@
 <script src="../../components/report-head.js"></script>
 <div class="ms-wrap">
     <div class="ms-meta">자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원 처방조제·투약) · 기준일 2026.12.04</div>
+<script>
+// 자료 줄을 탭 아래, 안내 각주 위로 (표준체·유병자 화면과 같은 순서)
+(function(){ var m = document.querySelector('.ms-wrap > .ms-meta'), n = document.querySelector('.rh-host .rp-tab-notice');
+  if (m && n) { n.parentNode.insertBefore(m, n); } })();
+</script>
     <div class="ms-sum">
         <div class="ms-kpi"><span class="k">장기·반복 복용 약</span><span class="v"><b>41</b>종</span><span class="s">총 90일·한 번 30일·3번 이상 중 하나</span></div>
         <div class="ms-kpi"><span class="k">최근 3개월 복용 중(추정)</span><span class="v"><b>23</b>종</span><span class="s">장기·반복 약 중 처방 기간이 최근 3개월에 걸친 약</span></div>
