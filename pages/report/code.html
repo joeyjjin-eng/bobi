@@ -76,9 +76,13 @@
   .cE .cv-pane .raw-table tbody td.dy{ white-space:nowrap; }
   .cE .cv-pane .raw-table tbody td.hp{ color:var(--ink-2); word-break:keep-all; }
   .cE .cv-pane .raw-table .nil{ color:var(--ink-4); font-weight:400; }
-  .cE .cv-pane .typechip{ white-space:nowrap; }
-  .cE .typechip.out{ background:var(--c-out-bg); color:#E5485A; }
-  .cE .typechip.ex{ background:var(--bg-soft); color:var(--ink-2); }
+  /* 구분 배지 — 사전확인자료(표준체·유병자) 표의 배지와 같은 색 */
+  .cv-pane .ty{ display:inline-block; padding:1px 8px; border-radius:var(--r-pill); font-size:13px; font-weight:700; line-height:1.5; white-space:nowrap; vertical-align:middle; }
+  .cv-pane .ty.t-op{ background:#EAF2FD; color:#1F5FAF; }
+  .cv-pane .ty.t-ip{ background:#FDECEC; color:#C53030; }
+  .cv-pane .ty.t-sg{ background:#F1ECFB; color:#6B3FB5; }
+  .cv-pane .ty.t-ex{ background:#E4F5F1; color:#12766A; }
+  .cv-pane .ty.t-rx{ background:#FFF2E0; color:#A0570A; }
   .cv-pane .oth{ display:block; margin-top:4px; font-size:var(--fs-option); color:var(--ink-3); }
   .cv-pane .oth a{ color:var(--ink-2); font-weight:600; text-decoration:underline; text-decoration-color:var(--ink-4); text-underline-offset:3px; }
   .cv-pane .oth a:hover{ color:var(--bobi-brand-deep, #1C50A1); text-decoration-color:var(--bobi-brand-deep, #1C50A1); }
@@ -264,13 +268,12 @@
     // 표
     var shown = list.filter(function(x){ return state.ty === 'all' || x.ty === state.ty; });
     $('cv-rows').innerHTML = shown.map(function(x){
-      var CHIP = { op:'out', ip:'in', sg:'pres', ex:'ex', rx:'' };
       // 일수: 통원은 늘 1일이라 표시하지 않고, 입원일수·처방일수만 (알릴의무 '7일 이상 치료 · 30일 이상 투약' 판단용)
       var days = x.ty === 'ip' ? (x.days || 1) + '일' : x.ty === 'rx' && x.days ? x.days + '일분' : '';
       var others = (x.codes || []).filter(function(c){ return c !== code; });
       var nil = '<span class="nil">-</span>';
       return '<tr><td class="dt">' + String(x.dt).replace(/\./g, '-') + '</td>'
-        + '<td class="ctr"><span class="typechip ' + CHIP[x.ty] + '">' + LABEL[x.ty] + '</span></td>'
+        + '<td class="ctr"><span class="ty t-' + x.ty + '">' + LABEL[x.ty] + '</span></td>'
         + '<td class="hp">' + esc(x.hp) + '</td>'
         + '<td class="dy">' + (days || nil) + '</td>'
         + '<td class="it">' + (x.ty === 'rx' ? (x.items || [x.it]).map(function(n){ return '<button class="rx-nm" type="button" data-drug="' + esc(n) + '">' + esc(n) + '</button>'; }).join(', ') : esc(x.it)) + (x.dept ? '(' + esc(x.dept) + ')' : '')
