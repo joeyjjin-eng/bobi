@@ -29,7 +29,8 @@
 
   /* 코드 머리 */
   .cv-head{ margin:16px 0 0; }
-  .cv-code{ display:inline-flex; align-items:center; height:32px; padding:0 12px; border-radius:var(--r-sm, 10px); background:#F3F6FD; color:var(--brand-deep); font-size:var(--fs-h2); font-weight:700; letter-spacing:.01em; }
+  /* 어느 화면에서든 들어오는 공용 화면이라 메뉴 테마색이 아닌 보비 브랜드색(--bobi-*)을 쓴다 */
+  .cv-code{ display:inline-flex; align-items:center; height:32px; padding:0 12px; border-radius:var(--r-sm, 10px); background:var(--bobi-brand-pale, #EEF9FF); color:var(--bobi-brand-deep, #1C50A1); font-size:var(--fs-h2); font-weight:700; letter-spacing:.01em; }
   .cv-title{ margin:12px 0 0; font-size:var(--fs-h1); font-weight:700; color:var(--ink); line-height:1.35; word-break:keep-all; }
   .cv-sub{ margin:6px 0 0; font-size:var(--fs-body); color:var(--ink-3); line-height:1.5; }
 
@@ -39,7 +40,7 @@
   .cv-df label{ padding-left:2px; font-size:var(--fs-option); font-weight:700; color:var(--ink-3); }
   .cv-di{ position:relative; display:flex; align-items:center; gap:10px; width:200px; box-sizing:border-box; padding:11px 14px; border:1px solid var(--line-strong); border-radius:var(--r-sm, 10px); background:#fff; cursor:pointer; transition:border-color .2s ease; }
   .cv-di:hover{ border-color:var(--ink-3); }
-  .cv-di:focus-within{ border-color:var(--brand-deep); }
+  .cv-di:focus-within{ border-color:var(--bobi-brand-deep, #1C50A1); }
   .cv-di svg{ flex:none; color:var(--ink-2); }
   .cv-di .v{ font-size:var(--fs-body); color:var(--ink); line-height:1.5; font-variant-numeric:tabular-nums; letter-spacing:.02em; }
   .cv-di .v.ph{ color:var(--ink-4); }
@@ -54,8 +55,8 @@
   .cv-tab{ flex:1 1 0; min-width:max-content; display:inline-flex; align-items:center; justify-content:center; gap:6px; height:40px; padding:0 14px; border:0; border-radius:var(--r-sm, 10px); background:none; font:inherit; font-size:var(--fs-body); font-weight:600; color:var(--ink-3); cursor:pointer; white-space:nowrap; transition:color .15s ease, background-color .15s ease, box-shadow .15s ease; }
   .cv-tab:hover{ color:var(--ink); }
   .cv-tab .n{ font-size:var(--fs-option); font-weight:500; color:var(--ink-4); }
-  .cv-tab.on{ background:#fff; color:var(--brand-deep); font-weight:700; box-shadow:var(--sh-1); }
-  .cv-tab.on .n{ color:var(--brand-deep); font-weight:600; }
+  .cv-tab.on{ background:#fff; color:var(--bobi-brand-deep, #1C50A1); font-weight:700; box-shadow:var(--sh-1); }
+  .cv-tab.on .n{ color:var(--bobi-brand-deep, #1C50A1); font-weight:600; }
   .cv-tab[disabled]{ opacity:.45; cursor:default; }
 
   /* 표 — 사전확인자료 표와 같은 모양 */
@@ -69,7 +70,7 @@
   .cE .typechip.ex{ background:var(--bg-soft); color:var(--ink-2); }
   .cv-pane .oth{ display:block; margin-top:4px; font-size:var(--fs-option); color:var(--ink-3); }
   .cv-pane .oth a{ color:var(--ink-2); font-weight:600; text-decoration:underline; text-decoration-color:var(--ink-4); text-underline-offset:3px; }
-  .cv-pane .oth a:hover{ color:var(--brand-deep); text-decoration-color:var(--brand-deep); }
+  .cv-pane .oth a:hover{ color:var(--bobi-brand-deep, #1C50A1); text-decoration-color:var(--bobi-brand-deep, #1C50A1); }
   .cv-empty{ padding:48px 16px; text-align:center; font-size:var(--fs-body); color:var(--ink-3); }
   .cv-foot{ margin:16px 0 40px; font-size:var(--fs-option); color:var(--ink-3); line-height:1.7; }
   .cv-foot li{ list-style:none; position:relative; padding-left:10px; }
