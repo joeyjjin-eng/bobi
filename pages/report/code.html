@@ -65,6 +65,7 @@
   .cE .cv-pane .raw-table tbody td.it{ color:var(--ink-2); line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
   .cE .cv-pane .raw-table{ table-layout:fixed; }
   .cE .cv-pane .raw-table tbody td.dt{ white-space:nowrap; }
+  .cE .cv-pane .raw-table tbody td.dy{ white-space:nowrap; }
   .cE .cv-pane .raw-table tbody td.hp{ color:var(--ink-2); word-break:keep-all; }
   .cE .cv-pane .raw-table .nil{ color:var(--ink-4); font-weight:400; }
   .cE .cv-pane .typechip{ white-space:nowrap; }
@@ -134,8 +135,8 @@
       <div class="card-pad cd-pane cv-pane">
         <div class="raw-scroll">
         <table class="raw-table">
-          <colgroup><col style="width:128px"><col style="width:104px"><col style="width:200px"><col style="width:96px"><col></colgroup>
-          <thead><tr><th>진료일</th><th class="ctr">구분</th><th>병·의원·약국</th><th class="ctr">일수</th><th class="wrap">진단명 · 진료내용 · 검사명 · 약품명</th></tr></thead>
+          <colgroup><col style="width:128px"><col style="width:104px"><col style="width:176px"><col style="width:88px"><col></colgroup>
+          <thead><tr><th>진료일</th><th class="ctr">구분</th><th>병·의원·약국</th><th>일수</th><th class="wrap">진단명 · 진료내용 · 검사명 · 약품명</th></tr></thead>
           <tbody id="cv-rows"></tbody>
         </table>
         </div>
@@ -262,7 +263,7 @@
       return '<tr><td class="dt">' + String(x.dt).replace(/\./g, '-') + '</td>'
         + '<td class="ctr"><span class="typechip ' + CHIP[x.ty] + '">' + LABEL[x.ty] + '</span></td>'
         + '<td class="hp">' + esc(x.hp) + '</td>'
-        + '<td class="ctr">' + (days || nil) + '</td>'
+        + '<td class="dy">' + (days || nil) + '</td>'
         + '<td class="it">' + (x.ty === 'rx' ? (x.items || [x.it]).map(function(n){ return '<button class="rx-nm" type="button" data-drug="' + esc(n) + '">' + esc(n) + '</button>'; }).join(', ') : esc(x.it)) + (x.dept ? '(' + esc(x.dept) + ')' : '')
         + (others.length ? '<span class="oth">함께 적힌 코드 ' + others.map(function(c){ return '<a href="code.html#' + c + '">' + c + '</a>'; }).join(', ') + '</span>' : '')
         + '</td></tr>';
