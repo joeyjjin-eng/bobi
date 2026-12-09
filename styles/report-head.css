@@ -160,3 +160,12 @@ html, body { margin: 0; }
   .rh-host { padding-bottom: 20px; }
   .cE .emain > nav.rtabs + .rp-tab-notice { margin-top: 20px; }
 }
+
+/* 자료 출처 줄 + 알릴의무 텍스트 버튼 (건강체·유병자 간편심사, 안내 박스 위) */
+.cE .rh-host .sc-meta--bar{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 12px; margin:24px 0 0; }
+.cE .rh-host .sc-meta--bar + .rp-tab-notice{ margin-top:8px; }
+.txt-copy-btn{ flex:none; display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border:0; border-radius:var(--r-pill); background:var(--brand-pale); color:var(--brand-deep); font-family:inherit; font-size:var(--fs-option); font-weight:600; line-height:1; white-space:nowrap; cursor:pointer; transition:background-color .15s ease; }
+.txt-copy-btn:hover{ background:#DDF1FF; }
+.txt-copy-btn:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
+.txt-copy-btn svg{ color:currentColor; }
+@media (max-width:960px){ .cE .rh-host .sc-meta--bar{ margin-top:16px; } .txt-copy-btn{ margin-left:auto; } }

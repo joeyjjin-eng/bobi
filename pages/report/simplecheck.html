@@ -156,8 +156,12 @@
         <a class="uc-chip on" href="simplecheck.html">암</a>
         <a class="uc-chip" href="simplecheck.html">암·심장·뇌·간·신장</a>
     </div>
-    <div class="sc-meta">
-        자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원) · 기준일 2026.12.04            </div>
+    <div class="sc-meta sc-meta--bar"><span>자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원) · 기준일 2026.12.04</span><button class="txt-copy-btn" type="button" id="sc-copy"><svg class="ic-svg" width="14" height="14"><use href="#i-copy"></use></svg>알릴의무 텍스트</button></div>
+<script>
+// 자료 출처 줄(+알릴의무 텍스트 버튼)을 안내 박스 위로 옮긴다
+(function(){ var m = document.querySelector('.sc-wrap > .sc-meta--bar'), n = document.querySelector('.rh-host .rp-tab-notice');
+  if (m && n) { n.parentNode.insertBefore(m, n); } })();
+</script>
         <div class="sc-q">
         <div class="sc-q-head">
             <span class="sc-q-no">1</span>
