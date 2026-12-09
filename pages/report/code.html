@@ -98,6 +98,7 @@
   }
 </style>
 <link rel="stylesheet" href="../../styles/mobile-rules.css" />
+<link rel="stylesheet" href="../../styles/drug-modal.css" />
 <script src="_patient-data.js"></script>
 </head>
 <body class="bobi-page">
@@ -256,7 +257,7 @@
       var nil = '<span class="nil">-</span>';
       return '<tr><td class="dt">' + String(x.dt).replace(/\./g, '-') + '</td>'
         + '<td class="num">' + esc(x.hp) + '</td>'
-        + '<td class="it">' + esc(x.it) + (x.dept ? '(' + esc(x.dept) + ')' : '')
+        + '<td class="it">' + (x.ty === 'rx' ? (x.items || [x.it]).map(function(n){ return '<button class="rx-nm" type="button" data-drug="' + esc(n) + '">' + esc(n) + '</button>'; }).join(', ') : esc(x.it)) + (x.dept ? '(' + esc(x.dept) + ')' : '')
         + (others.length ? '<span class="oth">함께 적힌 코드 ' + others.map(function(c){ return '<a href="code.html#' + c + '">' + c + '</a>'; }).join(', ') + '</span>' : '')
         + '</td><td class="ctr"><span class="typechip ' + CHIP[x.ty] + '">' + LABEL[x.ty] + '</span></td>'
         + '<td class="ctr">' + (days || nil) + '</td>'
@@ -281,6 +282,7 @@
   rebuild();
 })();
 </script>
+<script src="../../components/drug-modal.js"></script>
 <script src="../../components/layout.js"></script>
 <script>injectShell('report');</script>
 </body>
