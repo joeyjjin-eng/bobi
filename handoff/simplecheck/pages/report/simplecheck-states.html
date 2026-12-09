@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BoBi · 유병자 간편심사 상태 정의서</title>
+<link rel="stylesheet" href="../../styles/tokens.css" />
+<link rel="stylesheet" href="../../styles/themes.css" />
+<link rel="stylesheet" href="../../styles/concept-a.css" />
+<link rel="stylesheet" href="../../styles/concept-e.css" />
+<link rel="stylesheet" href="../../styles/report-head.css" />
+<link rel="stylesheet" href="../../styles/simplecheck.css" />
+<style>
+  /* ===== 정의서 틀 (이 문서에만 쓰는 모양) ===== */
+  body { background: var(--bg-warm); }
+  .doc { max-width: 1192px; margin: 0 auto; padding: var(--s8) var(--s6) var(--s10); color: var(--ink); }
+  .doc-top { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s4); padding-bottom: var(--s6); border-bottom: 1px solid var(--line-strong); }
+  .doc-top h1 { margin: 0 0 var(--s2); font-size: var(--fs-h1); font-weight: 700; letter-spacing: -0.02em; }
+  .doc-top p { margin: 0; font-size: var(--fs-option); color: var(--ink-3); line-height: 1.6; }
+  .doc-top a { flex: none; }
+  .btn-ln { display: inline-flex; align-items: center; gap: var(--s1); height: 36px; padding: 0 var(--s4); border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: #fff; color: var(--ink-2); font-size: var(--fs-option); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .btn-ln:hover { background: var(--bg-soft); color: var(--ink); }
+  .toc { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s5) 0 0; padding: 0; list-style: none; }
+  .toc a { display: inline-block; padding: var(--s1) var(--s3); border-radius: var(--r-pill); background: #fff; border: 1px solid var(--line); color: var(--ink-2); font-size: var(--fs-option); font-weight: 600; text-decoration: none; }
+  .toc a:hover { border-color: var(--ink-4); color: var(--ink); }
+
+  .sec { margin-top: var(--s9); scroll-margin-top: var(--s5); }
+  .sec > h2 { margin: 0 0 var(--s2); font-size: var(--fs-h2); font-weight: 700; letter-spacing: -0.02em; }
+  .sec > h2 small { margin-left: var(--s2); font-size: var(--fs-option); font-weight: 600; color: var(--ink-3); }
+  .sec > p.lead { margin: 0 0 var(--s5); font-size: var(--fs-body); color: var(--ink-2); line-height: 1.6; word-break: keep-all; }
+
+  .spec { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; font-size: var(--fs-option); }
+  .spec th, .spec td { padding: var(--s3) var(--s4); text-align: left; vertical-align: top; border-top: 1px solid var(--line); line-height: 1.55; word-break: keep-all; }
+  .spec thead th { border-top: 0; background: var(--bg-soft); color: var(--ink-3); font-weight: 700; }
+  .spec td b { font-weight: 700; }
+  .spec code, .st-meta code, .doc li code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 1px 6px; border-radius: 6px; background: var(--bg-soft); color: var(--ink-2); }
+  .spec a { color: var(--brand-deep); font-weight: 600; }
+
+  /* 상태 한 칸: 왼쪽 설명 · 오른쪽 실제 카드 */
+  .st { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--s6); padding: var(--s6); margin-top: var(--s4); background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .st-meta h3 { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; margin: 0 0 var(--s3); font-size: var(--fs-body); font-weight: 700; }
+  .st-meta dl { margin: 0; font-size: var(--fs-option); line-height: 1.6; }
+  .st-meta dt { margin-top: var(--s3); color: var(--ink-3); font-weight: 700; }
+  .st-meta dd { margin: 2px 0 0; color: var(--ink); word-break: keep-all; }
+  .st-meta .ex { display: inline-block; margin-top: var(--s2); padding: 2px var(--s2); border-radius: 6px; background: #FFF4E4; color: #B07816; font-size: 12px; font-weight: 700; }
+  .st-meta .btn-ln { margin-top: var(--s4); }
+  .st-view { min-width: 0; }
+  .st-view .sc-q { margin: 0; }
+  .st-view details { margin-top: var(--s3); }
+  .st-view summary { cursor: pointer; font-size: var(--fs-option); font-weight: 700; color: var(--ink-3); }
+  .st-view pre { margin: var(--s2) 0 0; padding: var(--s3) var(--s4); background: var(--bg-soft); border-radius: var(--r-sm); font-family: inherit; font-size: var(--fs-option); line-height: 1.7; color: var(--ink); white-space: pre-wrap; word-break: keep-all; }
+
+  .badges { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .chip-demo .uc-chip.is-hover { border-color: var(--ink-4); background: var(--bg-soft); color: var(--ink); }
+  .frames { display: flex; gap: var(--s6); flex-wrap: wrap; }
+  .frames figure { margin: 0; }
+  .frames figcaption { margin-bottom: var(--s2); font-size: var(--fs-option); font-weight: 700; color: var(--ink-2); }
+  .frames iframe { width: 390px; height: 760px; border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: #fff; }
+  .todo li { margin: var(--s2) 0; font-size: var(--fs-body); line-height: 1.6; word-break: keep-all; }
+
+  @media (max-width: 960px) {
+    .doc { padding: var(--s6) var(--s4) var(--s9); }
+    .doc-top { flex-direction: column; align-items: flex-start; }
+    .st { grid-template-columns: minmax(0, 1fr); padding: var(--s4); }
+    .frames iframe { width: 100%; max-width: 390px; }
+  }
+</style>
+</head>
+<body>
+<div class="cA cE bobi">
+<div class="doc">
+
+  <header class="doc-top">
+    <div>
+      <h1>유병자 간편심사(3.N.5) · 상태 정의서</h1>
+      <p>사전확인자료 › 유병자 간편심사 화면에서 나올 수 있는 모든 경우를 실제 화면 부품으로 그렸습니다.<br>
+         카드·표·배지는 실제 화면과 같은 코드(<code>components/simplecheck.js</code>, <code>styles/simplecheck.css</code>)로 그려서 모양과 문구가 같습니다. 질문 문구는 운영 화면 기준(2026-12-09 확인).</p>
+    </div>
+    <a class="btn-ln" href="simplecheck.html">실제 화면 열기 →</a>
+  </header>
+  <ul class="toc">
+    <li><a href="#s-rule">1. 유형 규칙</a></li>
+    <li><a href="#s-filter">2. 조회 조건</a></li>
+    <li><a href="#s-badge">3. 판정 배지</a></li>
+    <li><a href="#s-q1">4. 1번 질문</a></li>
+    <li><a href="#s-q2">5. 2번 질문</a></li>
+    <li><a href="#s-q3">6. 3번 질문</a></li>
+    <li><a href="#s-row">7. 표 행 규칙</a></li>
+    <li><a href="#s-mobile">8. 모바일</a></li>
+    <li><a href="#s-open">9. 미정 사항</a></li>
+  </ul>
+
+  <!-- 1. 유형 규칙 -->
+  <section class="sec" id="s-rule">
+    <h2>1. 상품 유형 규칙 <small>3.N.5</small></h2>
+    <p class="lead">숫자 세 개는 질문 1·2·3의 기간입니다. 앞의 3(3개월)과 뒤의 5(5년)는 모든 유형이 같고, 가운데 N만 유형마다 바뀝니다. 진료기록(심평원)은 최대 5년치라서, N이 5보다 크면 2번 질문은 기록만으로 "해당 없음"이라고 할 수 없습니다.</p>
+    <table class="spec">
+      <thead><tr><th style="width:90px">유형</th><th>1번 질문</th><th>2번 질문</th><th>3번 질문</th><th style="width:150px">미리 보기</th></tr></thead>
+      <tbody id="rule-body"></tbody>
+    </table>
+  </section>
+
+  <!-- 2. 조회 조건 -->
+  <section class="sec" id="s-filter">
+    <h2>2. 조회 조건 카드</h2>
+    <p class="lead">상품 유형 7개 중 하나, 3번 질문 범위 2개 중 하나를 고릅니다. 고르면 주소가 <code>?n=유형&amp;q3=범위</code>로 바뀌고 질문 카드·요약 텍스트·각주가 다시 그려집니다. 아무것도 없으면 3.5.5 · 암.</p>
+    <div class="st">
+      <div class="st-meta">
+        <h3>칩 상태</h3>
+        <dl>
+          <dt>기본</dt><dd>흰 바탕 · <code>--line-strong</code> 테두리 · <code>--ink-2</code> 글자 500</dd>
+          <dt>마우스 올림</dt><dd>테두리 <code>--ink-4</code></dd>
+          <dt>선택</dt><dd><code>--ink</code> 채움 · 흰 글자 700 (블루는 최상단 탭에만 씀)</dd>
+          <dt>크기</dt><dd>안쪽 여백 <code>--s2</code> <code>--s5</code> · 글자 <code>--fs-option</code> · 줄 여백 <code>--s3</code></dd>
+        </dl>
+      </div>
+      <div class="st-view">
+        <section class="uc-filter chip-demo">
+          <div class="uc-filter-row">
+            <div class="uc-filter-l"><svg class="ic-svg" width="17" height="17" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>상품 유형</div>
+            <div class="uc-filter-b"><div class="uc-chips"><span class="uc-chip">기본</span><span class="uc-chip is-hover">마우스 올림</span><span class="uc-chip on">선택</span></div></div>
+          </div>
+          <div class="uc-filter-row">
+            <div class="uc-filter-l"><svg class="ic-svg" width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>3번 질문</div>
+            <div class="uc-filter-b"><div class="uc-chips"><span class="uc-chip on">암</span><span class="uc-chip">암·심장·뇌·간·신장</span></div></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 배지 -->
+  <section class="sec" id="s-badge">
+    <h2>3. 판정 배지</h2>
+    <p class="lead">질문 카드 오른쪽 위에 하나만 붙습니다. 근거 기록이 있을 때만 배지 앞에 건수(<b>N건</b>)를 글자로 붙입니다.</p>
+    <table class="spec">
+      <thead><tr><th style="width:120px">배지</th><th style="width:200px">색 (배경 / 글자)</th><th>뜻</th><th>나오는 곳</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sc-st yes">해당 가능</span></td><td><code>#FDECEC</code> / <code>#C53030</code></td><td>기간 안에 근거 기록이 있음. 고지 대상일 가능성이 높음</td><td>2번 · 3번</td></tr>
+        <tr><td><span class="sc-st check">확인 필요</span></td><td><code>#FFF4E4</code> / <code>#B07816</code></td><td>기록만으로 단정할 수 없음. 고객에게 직접 확인</td><td>1번(기록 있음) · 2번(3.10.5, 기록 없음)</td></tr>
+        <tr><td><span class="sc-st no">해당 없음</span></td><td><code>#E7FAF6</code> / <code>#15967F</code></td><td>기간 안에 근거 기록이 없음</td><td>1번 · 2번 · 3번</td></tr>
+        <tr><td><span class="sc-st na">질문 없음</span></td><td><code>--bg-soft</code> / <code>--ink-4</code></td><td>이 유형에는 질문이 없음</td><td>2번(3.0.5)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 4~6. 질문별 상태 (스크립트로 채움) -->
+  <section class="sec" id="s-q1">
+    <h2>4. 1번 질문 <small>최근 3개월 소견 · 모든 유형 같음</small></h2>
+    <p class="lead">진료기록에는 의사 소견이 없어서 "해당 가능"은 내지 않습니다. 3개월 안에 진료가 있으면 "확인 필요"로 근거 진료를 보여 주고, 소견을 들었는지는 고객에게 확인하게 합니다.</p>
+    <div id="q1-states"></div>
+  </section>
+  <section class="sec" id="s-q2">
+    <h2>5. 2번 질문 <small>최근 N년 입원·수술</small></h2>
+    <p class="lead">유형의 N에 따라 기간이 바뀝니다. 같은 의료기관·같은 구분(입원/수술)은 한 줄로 묶습니다(7번 참고).</p>
+    <div id="q2-states"></div>
+  </section>
+  <section class="sec" id="s-q3">
+    <h2>6. 3번 질문 <small>최근 5년 · 암 / 암·심장·뇌·간·신장</small></h2>
+    <p class="lead">주진단코드가 질환 범위에 들면 "해당 가능". 범위는 조회 조건에서 고릅니다. 약국 조제 기록은 뺍니다.</p>
+    <div id="q3-states"></div>
+  </section>
+
+  <!-- 7. 표 행 규칙 -->
+  <section class="sec" id="s-row">
+    <h2>7. 근거 표 한 줄 규칙</h2>
+    <table class="spec">
+      <thead><tr><th style="width:140px">칸</th><th>규칙</th></tr></thead>
+      <tbody>
+        <tr><td><b>묶음</b></td><td>2번 질문만. 같은 의료기관 + 같은 구분(입원 / 수술)이면 한 줄. 묶음 순서는 가장 최근 진료가 있는 묶음부터.</td></tr>
+        <tr><td><b>진료일</b></td><td>묶음의 첫 진료일. 2건 이상이면 맨 아래에 <code>첫 진료일 ~ 마지막 진료일 · N건</code>.</td></tr>
+        <tr><td><b>진단코드</b></td><td>많이 나온 코드부터 쉼표로. 누르면 그 코드 진료 모아보기(<code>code.html#코드</code>). 밑줄은 <code>--ink-4</code>, 마우스 올리면 <code>--brand-deep</code>.</td></tr>
+        <tr><td><b>구분</b></td><td>통원 <span class="sc-tbl" style="display:inline;border:0"><span class="ty t-op">통원</span></span> · 입원 <span class="sc-tbl" style="display:inline;border:0"><span class="ty t-ip">입원</span></span> · 수술 <span class="sc-tbl" style="display:inline;border:0"><span class="ty t-sg">수술</span></span> (표준체 화면과 같은 색)</td></tr>
+        <tr><td><b>진단명</b></td><td>다른 진단명이 3개 이상이면 앞의 2개 + <code>외 N종</code>.</td></tr>
+        <tr><td><b>진료내용·수술명</b></td><td>진단명 아래 한 줄. 3개 이상이면 앞의 2개 + <code>외 N건</code>. 입원은 수술명 대신 입원 일수(<code>10일</code>).</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. 모바일 -->
+  <section class="sec" id="s-mobile">
+    <h2>8. 모바일 <small>390px</small></h2>
+    <p class="lead">768px 이하에서 표 머리를 숨기고 한 줄을 카드처럼 쌓습니다: 진단코드 + 구분 → 의료기관 → 진단명·진료내용 → 기간. 아래는 실제 화면을 390px로 띄운 것입니다.</p>
+    <div class="frames">
+      <figure><figcaption>3.5.5 · 해당 가능</figcaption><iframe src="simplecheck.html?n=5&amp;q3=cancer" title="모바일 3.5.5"></iframe></figure>
+      <figure><figcaption>3.10.5 · 기록 없음 → 확인 필요</figcaption><iframe src="simplecheck.html?n=10&amp;q3=cancer&amp;demo=empty" title="모바일 3.10.5 기록 없음"></iframe></figure>
+    </div>
+  </section>
+
+  <!-- 9. 미정 -->
+  <section class="sec" id="s-open">
+    <h2>9. 미정 사항</h2>
+    <ul class="todo">
+      <li><b>3번 넓은 범위의 진단코드 범위</b> — 운영 화면에서 확인하지 못해 일반적인 범위로 가정했습니다(예: 간 K70~K77). 데모의 지방간(K76.0)이 "해당 가능"으로 잡히는 것도 이 가정 때문입니다. 운영 기준 확정 필요.</li>
+      <li><b>3.10.5 기록 없음 → 확인 필요</b> — 이 정의서에서 새로 정한 규칙입니다. 운영 화면은 지금 "해당 없음"으로 단정하고 있어 맞춰야 합니다.</li>
+    </ul>
+  </section>
+
+</div>
+</div>
+
+<script src="../../components/simplecheck.js"></script>
+<script>
+(function(){
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function link(q){ return 'simplecheck.html?' + q; }
+
+  // 1. 유형 규칙 표
+  document.getElementById('rule-body').innerHTML = SC.TYPES.map(function(n){
+    var q2 = n === 0 ? '<span class="sc-st na">질문 없음</span>'
+      : '최근 <b>' + n + '년</b> 이내 입원·수술' + (n > SC.DATA_YEARS ? '<br><span style="color:#B07816">기록 없으면 "확인 필요"</span>' : '');
+    return '<tr><td><b>3.' + n + '.5</b></td><td>최근 <b>3개월</b> 이내 입원·수술·추가검사 소견</td><td>' + q2 + '</td><td>최근 <b>5년</b> 이내 암 / 암·심장·뇌·간·신장</td>'
+      + '<td><a href="' + link('n=' + n + '&q3=cancer') + '">기록 있음</a> · <a href="' + link('n=' + n + '&q3=cancer&demo=empty') + '">없음</a></td></tr>';
+  }).join('');
+
+  // 상태 한 칸
+  function state(o){
+    return '<div class="st"><div class="st-meta"><h3>' + o.title + ' <span class="sc-st ' + o.r.state + '">' + SC.STATUS[o.r.state] + '</span></h3>'
+      + '<dl><dt>나오는 조건</dt><dd>' + o.when + '</dd>' + (o.note ? '<dt>비고</dt><dd>' + o.note + '</dd>' : '') + '</dl>'
+      + (o.example ? '<span class="ex">예시 데이터 — 데모 고객에게 없는 경우</span><br>' : '')
+      + (o.q ? '<a class="btn-ln" href="' + link(o.q) + '">실제 화면에서 보기 →</a>' : '') + '</div>'
+      + '<div class="st-view"><div class="sc-q">' + o.r.html + '</div>'
+      + '<details><summary>요약 텍스트(알릴의무 텍스트)에 들어가는 내용</summary><pre>' + esc(o.r.text) + '</pre></details></div></div>';
+  }
+
+  // 4. 1번
+  document.getElementById('q1-states').innerHTML = [
+    { title:'진료 있음', r: SC.q1(SC.Q1), when:'기준일로부터 3개월 안에 진료 기록이 1건 이상', note:'건수 + 근거 표(진료일 · 진단코드 · 구분 · 의료기관 · 진단명·진료내용). 묶지 않고 한 건씩.', q:'n=5&q3=cancer' },
+    { title:'진료 없음', r: SC.q1([]), when:'3개월 안에 진료 기록이 없음', note:'표 대신 한 줄 안내.', q:'n=5&q3=cancer&demo=empty' }
+  ].map(state).join('');
+
+  // 5. 2번
+  document.getElementById('q2-states').innerHTML = [
+    { title:'기록 있음 (짧은 기간)', r: SC.q2(1, SC.rowsQ2(1)), when:'N년 안에 입원·수술이 있음 — 예: 3.1.5', note:'같은 의료기관 수술 4건이 한 줄로 묶이고 아래에 기간·건수.', q:'n=1&q3=cancer' },
+    { title:'기록 있음 (입원 포함)', r: SC.q2(5, SC.rowsQ2(5)), when:'N년 안에 입원·수술이 있음 — 예: 3.5.5', note:'입원은 수술과 따로 한 줄. 진료내용 칸에 입원 일수.', q:'n=5&q3=cancer' },
+    { title:'기록 없음 (N ≤ 5)', r: SC.q2(3, []), when:'3.1.5 ~ 3.5.5에서 N년 안에 입원·수술이 없음', q:'n=3&q3=cancer&demo=empty' },
+    { title:'기록 없음 (N > 5)', r: SC.q2(10, []), when:'3.10.5에서 5년 안에 입원·수술이 없음', note:'진료기록이 5년치뿐이라 "해당 없음"으로 단정하지 않음. 5~10년 전은 고객 확인.', q:'n=10&q3=cancer&demo=empty' },
+    { title:'3.10.5 기록 있음', r: SC.q2(10, SC.rowsQ2(10)), when:'3.10.5에서 5년 안에 입원·수술이 있음', note:'기록이 있으면 10년 안에 있는 것이 확실하므로 그대로 "해당 가능".', q:'n=10&q3=cancer' },
+    { title:'질문 없음', r: SC.q2(0, []), when:'3.0.5', note:'질문 번호는 그대로 2번으로 두고 회색 배지.', q:'n=0&q3=cancer' }
+  ].map(state).join('');
+
+  // 6. 3번
+  var EX = [['2024.03.15', '예시병원', '통원', 'C73', '(양방)갑상선의 악성 신생물', '암']];
+  document.getElementById('q3-states').innerHTML = [
+    { title:'암 · 기록 없음', r: SC.q3('cancer', SC.rowsQ3('cancer')), when:'범위 "암"에서 5년 안에 암 진단코드 진료가 없음', q:'n=5&q3=cancer' },
+    { title:'암 · 기록 있음', r: SC.q3('cancer', EX), when:'범위 "암"에서 5년 안에 암 진단코드(C00~C97, D00~D09) 진료가 있음', example:true },
+    { title:'넓은 범위 · 기록 있음', r: SC.q3('wide', SC.rowsQ3('wide')), when:'범위 "암·심장·뇌·간·신장"에서 5년 안에 해당 진단코드 진료가 있음', note:'진료내용 칸에 어느 질환 범위에 걸렸는지 표시.', q:'n=5&q3=wide' },
+    { title:'넓은 범위 · 기록 없음', r: SC.q3('wide', []), when:'범위 "암·심장·뇌·간·신장"에서 5년 안에 해당 진료가 없음', q:'n=5&q3=wide&demo=empty' }
+  ].map(state).join('');
+})();
+</script>
+</body>
+</html>

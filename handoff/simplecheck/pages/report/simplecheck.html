@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko" data-menu="report">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BoBi · 사전확인자료 · 유병자 간편심사</title>
+<link rel="stylesheet" href="../../styles/tokens.css" />
+<link rel="stylesheet" href="../../styles/themes.css" />
+<link rel="stylesheet" href="../../styles/concept-a.css" />
+<link rel="stylesheet" href="../../styles/concept-e.css" />
+<link rel="stylesheet" href="../../styles/detail-mobile.css" />
+<link rel="stylesheet" href="../../styles/simplecheck.css" />
+<style>@supports (-webkit-touch-callout: none){ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select, textarea { font-size: max(16px, 1em) !important; } }</style>
+<style>.csm[hidden]{display:none}.csm{position:fixed;inset:0;z-index:1400;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}.csm-dim{position:absolute;inset:0;background:rgba(17,24,39,.45)}.csm-panel{position:relative;width:860px;max-width:100%;height:min(780px,calc(100vh - 32px));background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(17,24,39,.22);display:flex;flex-direction:column;overflow:hidden}.csm-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #E3E8EE}.csm-head b{font-size:17px;font-weight:700;color:#15202B}.csm-head span{font-size:13px;color:#8A96A3;margin-left:8px;font-weight:500}.csm-x{border:0;background:none;font-size:20px;line-height:1;color:#8A96A3;cursor:pointer;padding:4px 6px}.csm-x:hover{color:#15202B}.csm-frame{flex:1;width:100%;border:0;display:block}@media (max-width:768px){.csm{align-items:flex-end;padding:0}.csm-panel{height:92vh;border-radius:18px 18px 0 0}.csm-head span{display:none}}</style>
+<style>
+.qm-modal{ position:fixed; inset:0; background:rgba(15,23,42,0.5); z-index:2000; display:flex; align-items:center; justify-content:center; padding:24px; font-family:'Pretendard',system-ui,sans-serif; }
+.qm-modal[hidden]{ display:none; }
+.qm-card{ position:relative; background:#fff; border-radius:20px; padding:32px 32px 24px; max-width:460px; width:100%; box-shadow:0 24px 60px rgba(0,0,0,0.25); box-sizing:border-box; animation:qmPop .24s cubic-bezier(0.16,1,0.3,1) both; }
+@keyframes qmPop{ from{ opacity:0; transform:scale(0.94) translateY(8px); } to{ opacity:1; transform:scale(1) translateY(0); } }
+.qm-close{ position:absolute; top:14px; right:14px; background:none; border:none; padding:8px; cursor:pointer; color:var(--ink-3); display:inline-flex; border-radius:8px; }
+.qm-close:hover{ color:var(--ink); background:var(--bg-soft); }
+.qm-close svg{ fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.qm-ic{ width:56px; height:56px; border-radius:50%; background:#FFF0F1; color:#C92238; display:grid; place-items:center; margin-bottom:16px; }
+.qm-ic svg{ fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.qm-title{ font-size:var(--fs-h2); font-weight:700; color:var(--ink); letter-spacing:-0.02em; margin:0 0 8px; line-height:1.4; }
+.qm-desc{ font-size:var(--fs-body); color:var(--ink-2); line-height:1.6; margin:0 0 18px; }
+.qm-desc b{ color:var(--ink); font-weight:700; }
+.qm-status{ display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--bg-soft); border-radius:var(--r-md); padding:12px 16px; margin-bottom:18px; }
+.qm-status-l{ font-size:var(--fs-option); color:var(--ink-3); font-weight:700; }
+.qm-status-v{ font-size:var(--fs-body); font-weight:700; color:var(--ink); }
+.qm-status-v b{ color:#C92238; }
+.qm-actions{ display:flex; flex-direction:column; gap:8px; }
+.qm-btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; height:46px; padding:0 20px; border-radius:var(--r-pill); font-family:inherit; font-size:var(--fs-body); font-weight:700; cursor:pointer; letter-spacing:-0.01em; border:1px solid transparent; text-decoration:none; transition:filter .15s ease, background-color .15s ease, border-color .15s ease; }
+.qm-btn.primary{ background:var(--brand-grad); color:#fff; box-shadow:var(--sh-brand); }
+.qm-btn.primary:hover{ filter:brightness(1.05); }
+.qm-btn.ghost{ background:#fff; color:var(--ink-2); border-color:var(--line-strong); }
+.qm-btn.ghost:hover{ background:var(--bg-soft); color:var(--ink); }
+.qm-btn.extra{ background:#fff; color:var(--brand-deep); border-color:var(--brand-soft); }
+.qm-btn.extra:hover{ background:var(--brand-pale); }
+.qm-btn.extra b{ margin:0 4px; }
+.qm-btn[disabled]{ opacity:.6; cursor:default; }
+.qm-btn[hidden]{ display:none !important; }   /* hidden 속성이 display:inline-flex 보다 우선하도록 */
+</style>
+<style>
+  .cpm[hidden]{ display:none; }
+  .cpm{ position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; }
+  .cpm-dim{ position:absolute; inset:0; background:rgba(17,24,39,.45); }
+  .cpm-panel{ position:relative; width:600px; max-width:100%; max-height:calc(100vh - 32px); overflow:auto; padding:22px 24px 20px; background:#fff; border:1px solid var(--line); border-radius:var(--r-md, 14px); box-shadow:0 20px 50px rgba(17,24,39,.22); box-sizing:border-box; }
+  .cpm-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:14px; }
+  .cpm-head h3{ margin:0 0 6px; font-size:var(--fs-body); font-weight:700; color:var(--ink); letter-spacing:-0.02em; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .cpm-badge{ display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; background:#FFF0F1; color:#C92238; font-size:var(--fs-option); font-weight:700; letter-spacing:0; }
+  .cpm-desc{ font-size:var(--fs-option); color:var(--ink-3); margin:0; line-height:1.55; font-weight:400; }
+  .cpm-close{ display:inline-flex; align-items:center; gap:4px; background:none; border:none; padding:0; font-family:inherit; font-size:var(--fs-option); font-weight:600; color:var(--ink-3); cursor:pointer; white-space:nowrap; }
+  .cpm-close:hover{ color:var(--ink); }
+  .cpm-text{ width:100%; display:block; min-height:240px; max-height:52vh; padding:14px 16px; border:1px solid var(--line); border-radius:10px; font-family:inherit; font-size:var(--fs-option); line-height:1.7; color:var(--ink); background:var(--bg-soft); resize:none; color-scheme:light; white-space:pre; box-sizing:border-box; }
+  .cpm-text:focus{ outline:none; border-color:var(--line-strong); }
+  .cpm-text::-webkit-scrollbar{ width:12px; }
+  .cpm-text::-webkit-scrollbar-track{ background:transparent; margin:6px 0; }
+  .cpm-text::-webkit-scrollbar-thumb{ background:var(--line-strong); border-radius:12px; border:4px solid transparent; background-clip:padding-box; }
+  .cpm-text::-webkit-scrollbar-thumb:hover{ background-color:#B5C0CB; }
+  .cpm-text::-webkit-scrollbar-button{ display:none; }
+  @supports not selector(::-webkit-scrollbar){ .cpm-text{ scrollbar-width:thin; scrollbar-color:var(--line-strong) transparent; } }
+  .cpm-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:14px; }
+  .cpm-btn{ display:inline-flex; align-items:center; gap:6px; padding:10px 20px; border-radius:var(--r-pill, 999px); font-family:inherit; font-weight:700; font-size:var(--fs-option); cursor:pointer; border:1px solid var(--brand); background:var(--brand); color:#fff; }
+  .cpm-btn:hover{ background:var(--brand-hover, var(--brand)); border-color:var(--brand-hover, var(--brand)); }
+  .cpm-btn.success{ background:#16a34a; border-color:#16a34a; }
+  .cpm-btn.line{ background:#fff; border-color:var(--line); color:var(--ink); }
+  .cpm-btn.line:hover{ background:var(--bg-soft); border-color:var(--line); }
+  .cpm-actions .cpm-jjaept{ margin-right:auto; }   /* 째피티 입력은 왼쪽, 텍스트 복사는 오른쪽 */
+  .cpm-btn.line.success{ background:#16a34a; border-color:#16a34a; color:#fff; }
+  @media (max-width:768px){
+    .cpm{ align-items:flex-end; padding:0; }
+    .cpm-panel{ width:100%; max-height:88vh; border-radius:18px 18px 0 0; padding:20px 18px 18px; }
+    .cpm-text{ min-height:200px; max-height:50vh; }
+    .cpm-btn{ flex:1; justify-content:center; }
+  }
+
+</style>
+<!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
+<link rel="stylesheet" href="../../styles/mobile-rules.css" />
+<link rel="stylesheet" href="../../styles/report-head.css" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body class="bobi-page">
+<div id="icons-host"></div>
+<div class="layout">
+<div class="cA cE bobi">
+  <div id="gnb-host"></div>
+  <main class="emain">
+    <div class="rh-host" data-tab="precheck" data-sub="simplecheck"></div>
+<script src="../../components/report-head.js"></script>
+<div class="sc-wrap">
+    <!-- 조회 조건 — 미청구보험금 결과 화면의 조회 조건 카드와 같은 모양 -->
+    <section class="uc-filter">
+      <div class="uc-filter-row">
+        <div class="uc-filter-l"><svg class="ic-svg" width="17" height="17"><use href="#i-layers"/></svg>상품 유형</div>
+        <div class="uc-filter-b"><div class="uc-chips" id="sc-type-chips"><a class="uc-chip" data-n="0" href="simplecheck.html?n=0">3.0.5</a><a class="uc-chip" data-n="1" href="simplecheck.html?n=1">3.1.5</a><a class="uc-chip" data-n="2" href="simplecheck.html?n=2">3.2.5</a><a class="uc-chip" data-n="3" href="simplecheck.html?n=3">3.3.5</a><a class="uc-chip" data-n="4" href="simplecheck.html?n=4">3.4.5</a><a class="uc-chip" data-n="5" href="simplecheck.html?n=5">3.5.5</a><a class="uc-chip" data-n="10" href="simplecheck.html?n=10">3.10.5</a></div></div>
+      </div>
+      <div class="uc-filter-row">
+        <div class="uc-filter-l"><svg class="ic-svg" width="17" height="17"><use href="#i-help-circle"/></svg>3번 질문</div>
+        <div class="uc-filter-b"><div class="uc-chips" id="sc-q3-chips"><a class="uc-chip" data-q3="cancer" href="simplecheck.html?q3=cancer">암</a><a class="uc-chip" data-q3="wide" href="simplecheck.html?q3=wide">암·심장·뇌·간·신장</a></div></div>
+      </div>
+    </section>
+    <div class="sc-cta">
+      <button class="sc-cta-btn" type="button" id="sc-copy">알릴의무 텍스트 확인하기<svg class="ic-svg" width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+    </div>
+    <div class="sc-meta sc-meta--src">자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원) · 기준일 2026.12.04</div>
+<script>
+// 자료 출처 줄(+알릴의무 텍스트 버튼)을 안내 박스 위로 옮긴다
+(function(){
+  // 자료 줄은 탭 아래 · 안내 각주 위로, 알릴의무 텍스트 버튼은 안내 각주 아래로
+  var c = document.querySelector('.sc-wrap > .sc-cta'), m = document.querySelector('.sc-wrap > .sc-meta--src'), n = document.querySelector('.rh-host .rp-tab-notice');
+  if (c && m && n) { n.parentNode.insertBefore(m, n); n.parentNode.insertBefore(c, n.nextSibling); }
+})();
+</script>
+        <div class="sc-q" id="sc-q1"></div>
+        <div class="sc-q" id="sc-q2"></div>
+        <div class="sc-q" id="sc-q3"></div>
+    <p class="sc-note">
+        · 일반적인 간편심사(3.N.5) 질문 기준이며, 질문 문구·기간·질병 범위는 보험사와 상품마다 다릅니다. 실제 청약서 질문을 꼭 확인해 주세요.<br>
+        · 심평원 진료기록에는 <b>의사 소견·비급여 진료·건강검진 결과</b>가 없습니다. 1번은 기록으로 ‘해당 가능/확인 필요’까지만 알려 드리며, 소견을 들었는지는 고객에게 확인해야 합니다.<br>
+        · 2번 수술은 같은 의료기관에서 받은 수술을 한 줄로 묶어 기간과 건수를 함께 보여 줍니다.<br>
+        · 3번은 주진단코드(<span id="sc-q3-scope">암</span> 범위)로 찾습니다. 검사 목적의 의심 진단도 같은 코드로 남을 수 있어, 확정 진단이었는지 확인이 필요합니다. 약국 조제 기록은 뺐습니다.<br>
+        · 수술은 세부진료의 처치·수술 항목 이름으로 찾은 것이라 작은 시술도 포함될 수 있습니다(사전 확인 자료와 같은 기준).<br>
+        · 이 화면은 참고용이며, 최종 가입 여부는 보험사 심사로 정해집니다.
+    </p>
+<script type="text/javascript">
+function cpm_bind(openerId){
+    var m = document.getElementById('cpm-' + openerId), b = document.getElementById(openerId);
+    if(!m || !b){ return; }
+    var t = m.querySelector('.cpm-text'), c = m.querySelector('.cpm-btn[data-cpm-copy]'), label = c.innerHTML, j = m.querySelector('[data-cpm-jjaept]');
+    if(j){ j.addEventListener('click', function(){ jjaept_send(t.value); }); }
+    var open = function(){ m.hidden = false; document.body.style.overflow = 'hidden'; setTimeout(function(){ t.scrollTop = 0; t.focus(); t.setSelectionRange(0, 0); }, 30); };
+    var close = function(){ m.hidden = true; document.body.style.overflow = ''; c.classList.remove('success'); c.innerHTML = label; b.focus(); };
+    b.addEventListener('click', open);
+    m.querySelectorAll('[data-cpm-close]').forEach(function(x){ x.addEventListener('click', close); });
+    document.addEventListener('keydown', function(ev){ if(!m.hidden && ev.key === 'Escape'){ close(); } });
+    c.addEventListener('click', function(){
+        var done = function(){ c.classList.add('success'); c.textContent = '복사되었습니다'; setTimeout(function(){ c.classList.remove('success'); c.innerHTML = label; }, 1800); };
+        var fallback = function(){ t.focus(); t.select(); try{ document.execCommand('copy'); }catch(e){} t.setSelectionRange(0, 0); done(); };
+        if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t.value).then(done, fallback); }
+        else { fallback(); }
+    });
+}
+</script>
+<div class="cpm" id="cpm-sc-copy" hidden="" role="dialog" aria-modal="true" aria-labelledby="cpm-sc-copy-title">
+    <div class="cpm-dim" data-cpm-close=""></div>
+    <div class="cpm-panel">
+        <div class="cpm-head">
+            <div>
+                <h3 id="cpm-sc-copy-title">간편심사 요약 텍스트</h3>
+                <p class="cpm-desc">간편심사(<span id="sc-type-desc">3.5.5</span>) 질문별 해당 여부와 근거 진료 요약입니다.<br>아래 내용을 확인하신 뒤 <b>[텍스트 복사]</b> 버튼을 눌러 사용해 주세요.</p>
+            </div>
+            <button class="cpm-close" type="button" data-cpm-close=""><svg class="ic-svg" width="14" height="14"><use href="#i-x"></use></svg> 닫기</button>
+        </div>
+        <a class="disc-rx3" href="treatment.html?tab=medication" title="2026.09.04 ~ 2026.12.04"><svg class="ic-svg" width="16" height="16"><use href="#i-pill"></use></svg><span><b>3개월 이내 투약 정보가 있습니다.</b> 별도로 확인하시기 바랍니다.</span><em>확인하기 →</em></a>        <textarea class="cpm-text" readonly="" style=""></textarea>
+        <div class="cpm-actions">
+            <button class="cpm-btn line cpm-jjaept" type="button" data-cpm-jjaept=""><svg class="ic-svg" width="16" height="16"><use href="#i-sparkles"></use></svg> 째피티에 입력하기</button>
+            <button class="cpm-btn" type="button" data-cpm-copy=""><svg class="ic-svg" width="16" height="16"><use href="#i-copy"></use></svg> 텍스트 복사</button>        </div>
+    </div>
+</div>
+<script type="text/javascript">cpm_bind("sc-copy");</script>
+<script src="../../components/simplecheck.js"></script>
+<script>
+// 상품 유형(?n=0~10) · 3번 범위(?q3=cancer|wide) 로 질문 카드를 그린다. ?demo=empty 는 근거 기록이 없는 경우를 미리 보기
+(function(){
+  var qs = new URLSearchParams(location.search);
+  var n = parseInt(qs.get('n'), 10); if (SC.TYPES.indexOf(n) < 0) n = 5;
+  var q3 = qs.get('q3') === 'wide' ? 'wide' : 'cancer';
+  var none = qs.get('demo') === 'empty';
+  function url(nn, qq){ return 'simplecheck.html?n=' + nn + '&q3=' + qq + (none ? '&demo=empty' : ''); }
+  document.querySelectorAll('#sc-type-chips .uc-chip').forEach(function(a){ var v = +a.dataset.n; a.href = url(v, q3); a.classList.toggle('on', v === n); });
+  document.querySelectorAll('#sc-q3-chips .uc-chip').forEach(function(a){ var v = a.dataset.q3; a.href = url(n, v); a.classList.toggle('on', v === q3); });
+  document.getElementById('sc-type-desc').textContent = '3.' + n + '.5';
+  document.getElementById('sc-q3-scope').textContent = SC.SCOPE[q3].label;
+  var parts = [
+    SC.q1(none ? [] : SC.Q1),
+    SC.q2(n, none ? [] : SC.rowsQ2(n)),
+    SC.q3(q3, none ? [] : SC.rowsQ3(q3))
+  ];
+  ['sc-q1','sc-q2','sc-q3'].forEach(function(id, i){ document.getElementById(id).innerHTML = parts[i].html; });
+  var P = (window.BOBI_PATIENT && window.BOBI_PATIENT.profile) || {};
+  var ta = document.querySelector('#cpm-sc-copy .cpm-text');
+  if (ta) ta.value = SC.copyText(n, P.name || '홍길동', parts);
+})();
+</script>
+<script>
+// 진단코드에 밑줄 → 누르면 그 코드로 남은 진료를 모두 모은 화면(code.html) — 표준체와 같음
+document.querySelectorAll('.sc-gtbl td.cd').forEach(function(td){
+  if (td.children.length || !/[A-Z]\d/.test(td.textContent)) return;
+  td.innerHTML = td.textContent.split(', ').map(function(c){
+    var k = c.replace(/\*/g, '').trim();
+    return /^[A-Z]\d{2}/.test(k) ? '<a class="cd-ln" href="code.html#' + k + '" title="' + k + ' 진료 모아보기">' + c + '</a>' : c;
+  }).join(', ');
+});
+</script>
+    </div>
+  </main>
+</div>
+<div id="footer-host"></div>
+</div>
+<script>
+  // 째피티로 보내기 — 데모에서는 째피티 화면으로 이동
+  window.jjaept_send = function (text) { try { sessionStorage.setItem('jjaept-prefill', text || ''); } catch (e) {} location.href = '../jjaepity/index.html'; };
+</script>
+<script src="../../components/layout.js"></script>
+<script>injectShell('report');</script>
+</body>
+</html>
