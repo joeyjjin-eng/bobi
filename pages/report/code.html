@@ -49,20 +49,21 @@
   .cv-di input::-webkit-calendar-picker-indicator{ position:absolute; inset:0; width:100%; height:100%; margin:0; cursor:pointer; }
   .cv-dash{ align-self:flex-end; height:48px; line-height:48px; padding:0 2px; color:var(--ink-3); }
 
-  /* 구분 탭 — 사전확인자료 하위 탭과 같은 세그먼트 */
-  .cv-tabs{ display:flex; gap:6px; margin:28px 0 0; padding:6px; background:var(--bg-soft); border-radius:var(--r-md, 16px); overflow-x:auto; scrollbar-width:none; }
-  .cv-tabs::-webkit-scrollbar{ display:none; }
-  .cv-tab{ flex:1 1 0; min-width:max-content; display:inline-flex; align-items:center; justify-content:center; gap:6px; height:40px; padding:0 14px; border:0; border-radius:var(--r-sm, 10px); background:none; font:inherit; font-size:var(--fs-body); font-weight:600; color:var(--ink-3); cursor:pointer; white-space:nowrap; transition:color .15s ease, background-color .15s ease, box-shadow .15s ease; }
-  .cv-tab:hover{ color:var(--ink); }
-  .cv-tab .n{ font-size:var(--fs-option); font-weight:500; color:var(--ink-4); }
-  .cv-tab.on{ background:#fff; color:var(--bobi-brand-deep, #1C50A1); font-weight:700; box-shadow:var(--sh-1); }
-  .cv-tab.on .n{ color:var(--bobi-brand-deep, #1C50A1); font-weight:600; }
-  .cv-tab[disabled]{ opacity:.45; cursor:default; }
+  /* 구분 필터 — 디자인 시스템 칩(.sort-chip)과 같은 모양, 왼쪽 정렬. 공용 화면이라 보비 브랜드색 */
+  .cv-tabs{ display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0; }
+  .cv-tab{ display:inline-flex; align-items:center; gap:4px; height:36px; padding:0 14px; border:1px solid var(--line-strong); border-radius:var(--r-pill); background:#fff; font:inherit; font-size:var(--fs-option); font-weight:600; color:var(--ink-2); cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent; transition:background-color .15s ease, color .15s ease, border-color .15s ease; }
+  .cv-tab:hover{ border-color:var(--ink-3); color:var(--ink); }
+  .cv-tab:focus{ outline:none; }
+  .cv-tab:focus-visible{ outline:2px solid var(--bobi-brand, #42BAFF); outline-offset:2px; }
+  .cv-tab .n{ font-weight:500; color:var(--ink-4); }
+  .cv-tab.on, .cv-tab.on:hover{ background:var(--bobi-brand, #42BAFF); border-color:var(--bobi-brand, #42BAFF); color:#fff; font-weight:700; }
+  .cv-tab.on .n{ color:rgba(255,255,255,.85); font-weight:600; }
+  .cv-tab[disabled]{ color:var(--ink-4); border-color:var(--line); cursor:default; }
+  .cv-tab[disabled]:hover{ border-color:var(--line); color:var(--ink-4); }
 
-  /* 표 — 사전확인자료 표와 같은 모양 */
   /* 표 — 기본 테이블(.card-pad + .raw-table, 전체진료기록과 동일) */
   /* 표를 박스로 감싸지 않는다 — 테두리·안쪽 여백 없이 표가 본문 폭을 꽉 채움 */
-  .cE .card-pad.cv-pane{ margin-top:12px !important; padding:0 !important; border:0 !important; border-radius:0 !important; }
+  .cE .card-pad.cv-pane{ margin-top:16px !important; padding:0 !important; border:0 !important; border-radius:0 !important; }
   .cE .cv-pane .raw-table tbody td.it{ color:var(--ink-2); line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
   .cE .cv-pane .raw-table{ table-layout:fixed; }
   .cE .cv-pane .raw-table tbody td.dt{ white-space:nowrap; }
@@ -87,7 +88,9 @@
     .cv-period{ gap:8px; }
     .cv-df{ flex:1 1 0; }
     .cv-di{ width:100%; padding:11px 12px; gap:8px; }
-    .cv-tab{ height:36px; padding:0 10px; font-size:var(--fs-option); }
+    .cv-tabs{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:20px -16px 0; padding:0 16px; }
+    .cv-tabs::-webkit-scrollbar{ display:none; }
+    .cv-tab{ flex:none; height:34px; padding:0 12px; }
     /* 전체진료기록 모바일 카드 바탕: (날짜 · 구분칩) / 기관 / 내용 / 일수 */
     .cE .cv-pane .raw-scroll{ overflow:visible; margin:0; padding:0; }
     .cE .cv-pane tbody tr{ display:flex !important; flex-wrap:wrap; align-items:center; padding:18px 0 !important; cursor:default !important; }
