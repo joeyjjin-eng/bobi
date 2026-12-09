@@ -34,10 +34,10 @@ html, body { margin: 0; }
   border-radius: 0; background: transparent; transition: background-color .15s ease;
 }
 /* 손 올림 — 리포트·사전확인자료·전체진료기록은 파랑, 교통사고는 주황 (모서리 없음) */
-.rtabs .rtabs-top a.rtabs-t:hover { color: var(--brand-deep, #1C50A1) !important; background: #EDF2FF !important; }
-.rtabs .rtabs-top a.rtabs-t:active { background: #DCE5FB !important; }
+.rtabs .rtabs-top a.rtabs-t:hover { color: var(--brand-deep, #1C50A1) !important; background: #F3F6FD !important; }
+.rtabs .rtabs-top a.rtabs-t:active { background: #E2E9F9 !important; }
 .rtabs .rtabs-top a.rtabs-t.on { color: var(--brand-deep, #1C50A1) !important; }
-.rtabs .rtabs-top a.rtabs-t.on:hover { background: #EDF2FF !important; }
+.rtabs .rtabs-top a.rtabs-t.on:hover { background: #F3F6FD !important; }
 .rtabs .rtabs-top a.rtabs-t.on::after { background: var(--brand-deep, #1C50A1); }
 /* 교통사고 — 선택 시 글자·바 모두 같은 주황 */
 .rtabs .rtabs-top a.rtabs-t.car.on { color: #B07816 !important; }
@@ -164,8 +164,8 @@ html, body { margin: 0; }
 /* 자료 출처 줄 + 알릴의무 텍스트 버튼 (건강체·유병자 간편심사, 안내 박스 위) */
 .cE .rh-host .sc-meta--bar{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 12px; margin:24px 0 0; }
 .cE .rh-host .sc-meta--bar + .rp-tab-notice{ margin-top:8px; }
-.txt-copy-btn{ flex:none; display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border:0; border-radius:var(--r-pill); background:#EDF2FF; color:var(--brand-deep); font-family:inherit; font-size:var(--fs-option); font-weight:600; line-height:1; white-space:nowrap; cursor:pointer; transition:background-color .15s ease; }
-.txt-copy-btn:hover{ background:#DCE5FB; }
+.txt-copy-btn{ flex:none; display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border:0; border-radius:var(--r-pill); background:#F3F6FD; color:var(--brand-deep); font-family:inherit; font-size:var(--fs-option); font-weight:600; line-height:1; white-space:nowrap; cursor:pointer; transition:background-color .15s ease; }
+.txt-copy-btn:hover{ background:#E2E9F9; }
 .txt-copy-btn:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
 .txt-copy-btn svg{ color:currentColor; }
 @media (max-width:960px){ .cE .rh-host .sc-meta--bar{ margin-top:16px; } .txt-copy-btn{ margin-left:auto; } }
