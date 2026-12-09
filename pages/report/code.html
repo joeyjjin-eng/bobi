@@ -22,17 +22,10 @@
   .cv-back svg{ transform:rotate(180deg); }
 
   /* 코드 머리 */
-  .cv-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px 24px; flex-wrap:wrap; margin:16px 0 0; }
+  .cv-head{ margin:16px 0 0; }
   .cv-code{ display:inline-flex; align-items:center; height:32px; padding:0 12px; border-radius:var(--r-sm, 10px); background:#F3F6FD; color:var(--brand-deep); font-size:var(--fs-h2); font-weight:700; letter-spacing:.01em; }
   .cv-title{ margin:12px 0 0; font-size:var(--fs-h1); font-weight:700; color:var(--ink); line-height:1.35; word-break:keep-all; }
   .cv-sub{ margin:6px 0 0; font-size:var(--fs-body); color:var(--ink-3); line-height:1.5; }
-  .cv-fam{ display:inline-flex; align-items:center; gap:8px; margin-top:4px; font-size:var(--fs-option); font-weight:600; color:var(--ink-2); cursor:pointer; user-select:none; white-space:nowrap; }
-  .cv-fam input{ position:absolute; opacity:0; pointer-events:none; }
-  .cv-sw{ position:relative; width:36px; height:20px; border-radius:var(--r-pill); background:var(--line-strong); transition:background-color .15s ease; }
-  .cv-sw::after{ content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(14,26,36,.2); transition:transform .15s ease; }
-  .cv-fam input:checked + .cv-sw{ background:var(--brand-deep); }
-  .cv-fam input:checked + .cv-sw::after{ transform:translateX(16px); }
-  .cv-fam input:focus-visible + .cv-sw{ outline:2px solid var(--brand); outline-offset:2px; }
 
   /* 기간 — 시작일 ~ 종료일 */
   .cv-period{ display:flex; align-items:flex-end; gap:12px; margin:28px 0 0; }
@@ -111,12 +104,9 @@
       <button class="cv-back" type="button" id="cv-back"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg>이전 화면</button>
 
       <div class="cv-head">
-        <div>
-          <span class="cv-code" id="cv-code">—</span>
-          <h1 class="cv-title" id="cv-title">진단코드를 찾고 있어요</h1>
-          <p class="cv-sub" id="cv-sub"></p>
-        </div>
-        <label class="cv-fam" id="cv-fam-l"><input type="checkbox" id="cv-fam"><span class="cv-sw" aria-hidden="true"></span><span id="cv-fam-t">같은 계열 함께 보기</span></label>
+        <span class="cv-code" id="cv-code">—</span>
+        <h1 class="cv-title" id="cv-title">진단코드를 찾고 있어요</h1>
+        <p class="cv-sub" id="cv-sub"></p>
       </div>
 
       <div class="cv-period" role="group" aria-label="기간">
@@ -166,9 +156,7 @@
     return c.length > 3 ? c.slice(0, 3) + '.' + c.slice(3) : c;
   }
   var code = norm(decodeURIComponent((location.hash || '').slice(1))) || 'E11.20';
-  var fam = code.slice(0, 3);
-  var famOn = false;
-  function hit(c){ c = norm(c); return !!c && (famOn ? c.slice(0, 3) === fam : c === code); }
+  function hit(c){ c = norm(c); return !!c && c === code; }
   function namesCodes(name){ var out = [], m, re = /\(([A-Z]\d{2}\.?\d*)\*?\)/g; while ((m = re.exec(name))) out.push(m[1]); return out; }
   function splitName(n){ var m = String(n).match(/^(.*)\(([^()]*)\)$/); return m ? { nm: m[1], dept: m[2] } : { nm: n, dept: '' }; }
   function cleanNm(n){ return String(n).replace(/\(([A-Z]\d{2}\.?\d*)\*?\)/g, '').trim(); }
@@ -233,14 +221,12 @@
   function rebuild(){
     var c = collect(); all = c.rows; codesSeen = c.codes;
     var ref = all.find(function(x){ return x.ty === 'op' || x.ty === 'ip'; });
-    $('cv-code').textContent = famOn ? fam + ' 계열' : code;
+    $('cv-code').textContent = code;
     $('cv-title').textContent = ref ? ref.it.replace(/^\((양방|한방)\)/, '') : '이 진단코드로 남은 진료가 없어요';
     var hps = []; all.forEach(function(x){ if ((x.ty === 'op' || x.ty === 'ip') && hps.indexOf(x.hp) < 0) hps.push(x.hp); });
     var depts = []; all.forEach(function(x){ if (x.dept && depts.indexOf(x.dept) < 0) depts.push(x.dept); });
-    $('cv-sub').textContent = [hps.length ? hps[0] + (hps.length > 1 ? ' 외 ' + (hps.length - 1) + '곳' : '') : '', depts.join('·'),
-      famOn && codesSeen.length > 1 ? '포함 코드 ' + codesSeen.join(', ') : ''].filter(Boolean).join(' · ');
-    $('cv-fam-t').textContent = fam + ' 계열 함께 보기';
-    document.title = 'BoBi · ' + (famOn ? fam + ' 계열' : code) + ' 진료 모아보기';
+    $('cv-sub').textContent = [hps.length ? hps[0] + (hps.length > 1 ? ' 외 ' + (hps.length - 1) + '곳' : '') : '', depts.join('·')].filter(Boolean).join(' · ');
+    document.title = 'BoBi · ' + code + ' 진료 모아보기';
     render();
   }
 
@@ -260,7 +246,7 @@
     $('cv-rows').innerHTML = shown.map(function(x){
       var CHIP = { op:'out', ip:'in', sg:'pres', ex:'ex', rx:'' };
       var days = x.ty === 'op' ? '1일' : x.ty === 'ip' ? (x.days || 1) + '일' : x.ty === 'rx' && x.days ? x.days + '일분' : '';
-      var others = (x.codes || []).filter(function(c){ return c !== code && !(famOn && c.slice(0, 3) === fam); });
+      var others = (x.codes || []).filter(function(c){ return c !== code; });
       var nil = '<span class="nil">-</span>';
       return '<tr><td class="dt">' + String(x.dt).replace(/\./g, '-') + '</td>'
         + '<td class="num">' + esc(x.hp) + '</td>'
@@ -283,9 +269,8 @@
   }
   $('cv-from').addEventListener('change', custom); $('cv-to').addEventListener('change', custom);
   $('cv-tabs').addEventListener('click', function(e){ var b = e.target.closest('.cv-tab'); if (!b || b.disabled) return; state.ty = b.dataset.k; render(); });
-  $('cv-fam').addEventListener('change', function(){ famOn = this.checked; rebuild(); });
   $('cv-back').addEventListener('click', function(){ if (history.length > 1) history.back(); else location.href = 'healthcheck.html'; });
-  window.addEventListener('hashchange', function(){ code = norm(decodeURIComponent(location.hash.slice(1))) || code; fam = code.slice(0, 3); famOn = false; $('cv-fam').checked = false; state.ty = 'all'; rebuild(); scrollTo(0, 0); });
+  window.addEventListener('hashchange', function(){ code = norm(decodeURIComponent(location.hash.slice(1))) || code; state.ty = 'all'; rebuild(); scrollTo(0, 0); });
   $('cv-src').textContent = (prof.from || '') + ' ~ ' + (prof.to || '');
   rebuild();
 })();
