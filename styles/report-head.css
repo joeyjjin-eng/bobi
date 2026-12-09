@@ -69,12 +69,15 @@ html, body { margin: 0; }
 .rtabs > .rtabs-actions { position: absolute; right: 0; top: 0; height: 60px; display: flex; align-items: center; gap: 8px; }
 .rtabs > .rtabs-actions > * { margin: 0 !important; }
 
-/* ===== 하위 칩 (사전확인자료 안: 고지 텍스트 · 건강체 · 간편심사 …) — 조회기간 프리셋과 같은 모양 ===== */
-.rtabs-sub { display: flex; gap: 8px; margin-top: 16px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+/* ===== 하위 탭 (사전확인자료 안: 건강체 · 유병자 · 장기투약) — 전체진료기록 cd-tabs 와 같은 세그먼트 모양 ===== */
+.rtabs-sub { display: flex; gap: 6px; margin-top: 24px; padding: 6px; background: var(--bg-soft, #F4F7FA); border-radius: var(--r-md, 16px); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .rtabs-sub::-webkit-scrollbar { display: none; }
-.rtabs-sub a.rtabs-c { flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: var(--r-pill, 999px); border: 1px solid var(--line-strong, #D5DCE3); background: #fff; color: var(--ink-2, #44545F); font-size: var(--fs-option, 14px); font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color .15s ease, color .15s ease; }
-.rtabs-sub a.rtabs-c:hover { background: var(--bg-soft, #F5F7FA); color: var(--ink, #15202B); }
-.rtabs-sub a.rtabs-c.on { background: var(--ink, #15202B); border-color: var(--ink, #15202B); color: #fff; }
+.rtabs-sub a.rtabs-c { flex: 1 1 0; min-width: max-content; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-sm, 10px); background: none; color: var(--ink-3, #7C8B97); font-size: var(--fs-body, 15px); font-weight: 600; line-height: 1.4; text-decoration: none; white-space: nowrap; transition: color .15s ease, background-color .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color: transparent; }
+.rtabs-sub a.rtabs-c:hover { color: var(--ink, #0E1A24); }
+.rtabs-sub a.rtabs-c.on { background: #fff; color: var(--brand-deep, #1C50A1); font-weight: 700; box-shadow: var(--sh-1); }
+.rtabs-sub a.rtabs-c:focus { outline: none; }
+.rtabs-sub a.rtabs-c:focus-visible { outline: 2px solid var(--brand, #42BAFF); outline-offset: -2px; }
+@media (max-width: 768px) { .rtabs-sub { margin-top: 16px; } .rtabs-sub a.rtabs-c { height: 40px; padding: 0 12px; font-size: var(--fs-option, 13px); } }
 
 /* ===== 안내 박스 (요약 화면 rp-tab-notice 와 같은 모양) ===== */
 .cE .rp-tab-notice { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 4px; padding: 14px 18px; background: var(--bg-soft); border-radius: var(--r-sm); }

@@ -23,7 +23,8 @@
   ];
   var SUBS = [
     { key: 'healthcheck', label: '건강체(일반심사)', href: 'healthcheck.html' },
-    { key: 'simplecheck', label: '유병자 간편심사',  href: 'simplecheck.html' }
+    { key: 'simplecheck', label: '유병자 간편심사',  href: 'simplecheck.html' },
+    { key: 'medsummary',  label: '장기투약',         href: 'medsummary.html' }
   ];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ago() {
@@ -71,8 +72,9 @@
       }).join('')
     + '</div><div class="rtabs-actions"></div>';
   if (tab === 'precheck') {
-    tabs += '<div class="rtabs-sub">' + SUBS.map(function (s) {
-      return '<a class="rtabs-c' + (s.key === sub ? ' on' : '') + '"' + (s.key === sub ? ' aria-current="page"' : '') + ' href="' + s.href + '">' + s.label + '</a>';
+    tabs += '<div class="rtabs-sub" role="tablist">' + SUBS.map(function (s) {
+      var on = s.key === sub;
+      return '<a class="rtabs-c' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '"' + (on ? ' aria-current="page"' : '') + ' href="' + s.href + '">' + s.label + '</a>';
     }).join('') + '</div>'
       + '<div class="rp-tab-notice"><ul>'
       + '<li><b>건강보험 급여 진료</b>만 나와요. 비급여 진료와 부진단은 확인되지 않아요.</li>'
