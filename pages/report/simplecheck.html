@@ -10,8 +10,12 @@
 <link rel="stylesheet" href="../../styles/concept-e.css" />
 <link rel="stylesheet" href="../../styles/detail-mobile.css" />
 <style>@supports (-webkit-touch-callout: none){ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select, textarea { font-size: max(16px, 1em) !important; } }  /* 질문 줄에 배경색, 표 머리는 흰 바탕 */
-  .sc-q-head{ background:var(--brand-pale); }   /* 안내 박스(회색)와 구분되게 연한 하늘색 */
-  .sc-q-head .sc-q-no{ background:#fff; }
+  /* 질문 줄: 진료기록 테마색(--brand-deep #1C50A1)을 연하게 깐 바탕 + 어울리게 맞춘 번호·건수·상태 배지 */
+  .sc-q-head{ background:#E8EEF8; border-bottom:1px solid #D3DEF0; }
+  .sc-q-head .sc-q-no{ background:var(--brand-deep); color:#fff; }
+  .sc-q-head .sc-cnt{ color:var(--brand-deep); }
+  .sc-q .sc-q-head .sc-st{ background:#fff; }
+  .sc-q-head .sc-st.yes{ color:#C53030; box-shadow:inset 0 0 0 1px #F3C4C4; } .sc-q-head .sc-st.check{ color:#B07816; box-shadow:inset 0 0 0 1px #F1D6A6; } .sc-q-head .sc-st.no{ color:#15967F; box-shadow:inset 0 0 0 1px #B9E6DA; }
   .sc-tbl th, .cA .sc-tbl thead th{ background:#fff; }
 </style>
 <style>
