@@ -72,7 +72,7 @@
 
   /* 질문 카드 머리(2026-12-09) — 카드 안쪽에 둥글게 들어간 아주 연한 테마색 판.
      번호·건수는 같은 블루 계열 한 단계 진하게, 상태 배지는 자기 색 틴트. 칩 높이·모서리를 맞추고, 판 안쪽 시작선을 표 글자 시작선(16px)에 맞춤 */
-  .sc-q > .sc-q-head{ margin:8px 8px 0; padding:14px 6px; border:0; border-radius:12px; background:#F5F8FD; align-items:center; gap:12px; }
+  .sc-q > .sc-q-head{ margin:8px; padding:16px 16px 16px 14px; border:0; border-radius:12px; background:#F5F8FD; align-items:center; gap:12px; }
   .sc-q > .sc-q-head .sc-q-no{ width:28px; height:28px; background:#E3EAF7; color:var(--brand-deep); }
   .sc-q > .sc-q-head .sc-q-tx h3{ margin:0; }
   .sc-q > .sc-q-head .sc-q-tx h3 + p{ margin-top:4px; }
@@ -80,9 +80,11 @@
   .sc-q > .sc-q-head .sc-cnt{ background:#E3EAF7; color:var(--brand-deep); }
   .sc-q > .sc-q-head .sc-cnt + .sc-st{ margin-left:-6px; }
   .cA .sc-q .sc-tbl thead th{ background:#fff; border-bottom:1px solid var(--line); }
+  .sc-q > .sc-tbl{ border-top:0; }   /* 판이 이미 구분해 주므로 표 위 선은 없앰 */
+  @media (max-width:768px){ .cA .sc-q > .sc-tbl tbody tr:first-child{ border-top:0; } }
   .cA .sc-q .sc-tbl tbody tr:hover{ background:var(--bg-warm); }   /* 마우스 오버: 다른 리포트 표와 같은 아주 연한 색 — 질문 판·배지 색과 겹치지 않게 */
   @media (max-width:768px){
-    .sc-q > .sc-q-head{ padding:12px 8px; align-items:flex-start; flex-wrap:wrap; row-gap:8px; }
+    .sc-q > .sc-q-head{ padding:14px 14px 14px 12px; align-items:flex-start; flex-wrap:wrap; row-gap:8px; }
     .sc-q > .sc-q-head .sc-q-tx{ flex:1 1 calc(100% - 40px); align-self:center; }
     .sc-q > .sc-q-head .sc-cnt{ margin-left:40px; }
     .sc-q > .sc-q-head .sc-q-tx + .sc-st{ margin-left:40px; }
