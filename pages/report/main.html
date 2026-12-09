@@ -459,9 +459,13 @@
   @media screen { .cE .rec-print-only{ display:none !important; } }
 
   /* ===== 주요 진단코드 (10대 주요질환 자리) — 카드 모양은 styles/dx-card.css (진단코드 전체 화면과 공용) ===== */
-  .cE .dx-head{ align-items:flex-start; }
+  .cE .dx-head{ align-items:center; margin-bottom:16px; }
   .cE .dx-head h2{ margin-bottom:0; }
-  .cE .dx-head .more{ flex:none; margin-top:4px; }
+  /* 전체보기 — 글자 링크가 작아 보여 테두리 알약 버튼으로 (진단코드 전체 화면으로 넘어감) */
+  .cE .dx-head .dx-all{ flex:none; display:inline-flex; align-items:center; gap:2px; height:38px; padding:0 12px 0 16px; box-sizing:border-box; border:1px solid var(--line-strong); border-radius:var(--r-pill); background:#fff; font-size:var(--fs-body); font-weight:600; color:var(--ink); text-decoration:none; transition:border-color .15s ease, color .15s ease; }
+  .cE .dx-head .dx-all:hover{ border-color:var(--brand); color:var(--brand-deep); }
+  .cE .dx-head .dx-all[hidden]{ display:none; }
+  @media (max-width:768px){ .cE .dx-head .dx-all{ height:34px; padding:0 10px 0 14px; font-size:var(--fs-option); } }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
 <link rel="stylesheet" href="../../styles/mobile-rules.css" />
@@ -770,7 +774,7 @@
           </div>
         </div>
       </span></h2>
-        <a class="more" id="dx-viewall" href="codes.html">전체보기 ›</a>
+        <a class="dx-all" id="dx-viewall" href="codes.html">전체보기<svg class="ic-svg" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
       </div>
       <div class="dx-list" id="dx-rows"></div>
       <div class="dx-empty" id="dx-empty" hidden>조회기간 안에 진단코드가 없어요.</div>
