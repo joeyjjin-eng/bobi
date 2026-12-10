@@ -53,13 +53,19 @@ html, body { margin: 0; }
   .rtabs .rtabs-top a.rtabs-t:visited { flex: 1 1 0; min-width: 0; height: 52px; gap: 4px; padding: 0 4px !important; font-size: 15px !important; letter-spacing: -0.04em; }
   .rtabs .rtabs-top a.rtabs-t svg { width: 16px; height: 16px; }
 }
-@media (max-width: 480px) {
-  .rtabs .rtabs-top a.rtabs-t svg { display: none; }   /* 좁은 폰은 4칸이 한 줄에 들어가도록 글자만 */
-}
-@media (max-width: 380px) {
+.rtabs .rtabs-top a.rtabs-t .t-s { display: none; }
+/* 모바일 — 화면 너비를 꽉 채운 4칸 격자. 짧은 이름 · 위아래와 칸 사이 모두 선 · 아이콘 없음 */
+@media (max-width: 768px) {
+  .rtabs .rtabs-top { margin: var(--s3) calc(50% - 50vw) 0; width: 100vw; overflow: visible;
+    box-shadow: none; border-top: 1px solid var(--line-strong) !important; border-bottom: 1px solid var(--line-strong) !important; }
   .rtabs .rtabs-top a.rtabs-t,
   .rtabs .rtabs-top a.rtabs-t:link,
-  .rtabs .rtabs-top a.rtabs-t:visited { font-size: 14px !important; }
+  .rtabs .rtabs-top a.rtabs-t:visited { height: 48px; margin: 0; padding: 0 var(--s1) !important; font-size: var(--fs-body) !important; letter-spacing: -0.02em; }
+  .rtabs .rtabs-top a.rtabs-t + a.rtabs-t { border-left: 1px solid var(--line-strong) !important; }
+  .rtabs .rtabs-top a.rtabs-t svg { display: none; }
+  .rtabs .rtabs-top a.rtabs-t .t-l { display: none; }
+  .rtabs .rtabs-top a.rtabs-t .t-s { display: inline; }
+  .rtabs .rtabs-top a.rtabs-t::after { bottom: -1px; }
 }
 @media print { .rtabs { display: none !important; } }
 

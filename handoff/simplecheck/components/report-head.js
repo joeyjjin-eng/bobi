@@ -17,8 +17,8 @@
 
   var TABS = [
     { key: 'report',   label: '리포트',       href: 'main.html',        icon: 'i-file-text' },
-    { key: 'precheck', label: '사전확인자료', href: 'healthcheck.html', icon: 'i-shield' },
-    { key: 'records',  label: '전체진료기록', href: 'records.html',     icon: 'i-layers' },
+    { key: 'precheck', label: '사전확인자료', short: '사전확인', href: 'healthcheck.html', icon: 'i-shield' },
+    { key: 'records',  label: '전체진료기록', short: '전체기록', href: 'records.html',     icon: 'i-layers' },
     { key: 'car',      label: '교통사고',     href: 'main.html#car',    icon: 'i-car', cls: ' car' }
   ];
   var SUBS = [
@@ -68,7 +68,7 @@
     + TABS.map(function (t) {
         var on = t.key === tab;
         return '<a class="rtabs-t' + (t.cls || '') + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" href="' + t.href + '">'
-          + '<svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#' + t.icon + '"/></svg>' + t.label + '</a>';
+          + '<svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#' + t.icon + '"/></svg>' + (t.short ? '<span class="t-l">' + t.label + '</span><span class="t-s">' + t.short + '</span>' : t.label) + '</a>';
       }).join('')
     + '</div><div class="rtabs-actions"></div>';
   if (tab === 'precheck') {
