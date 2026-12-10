@@ -197,7 +197,7 @@ html, body { margin: 0; }
 .cE .cd-tab.on .cd-tab-code { color: var(--ink-3); font-weight: 500; }
 
 /* 사전 확인 자료 질문 카드 — 구분 건수 배지를 필터로.
-   색은 표의 구분 배지와 같게(통원·입원·수술·검사·투약), 선택 = 3단계 칩처럼 잉크 채움, 0건 = 비활성 회색. 크기는 표 구분 배지(.ty)와 같게(1px 8px · 13/700 · 행간 20px = 높이 22) */
+   색은 표의 구분 배지와 같게(통원·입원·수술·검사·투약), 선택 = 리포트 테마색 채움, 0건 = 비활성 회색. 크기는 표 구분 배지(.ty)와 같게(1px 8px · 13/700 · 행간 20px = 높이 22) */
 .cE .q-flt{ display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s2); }
 .cE .q-flt-chip{ display:inline-flex; align-items:center; gap:var(--s1); padding:1px 8px; border:0; border-radius:var(--r-pill); background:var(--bg-soft); color:var(--ink-2); font-family:inherit; font-size:var(--fs-option); font-weight:700; line-height:20px; white-space:nowrap; cursor:pointer; transition:background-color .15s ease, color .15s ease; }
 .cE .q-flt-chip[data-cat=""]:not(.on){ background:#fff; }   /* 판(연한 블루) 위에서 보이게 */
@@ -208,7 +208,7 @@ html, body { margin: 0; }
 .cE .q-flt-chip.t-rx{ background:#FFF2E0; color:#A0570A; }
 .cE .q-flt-chip .n{ font-variant-numeric:tabular-nums; }
 .cE .q-flt-chip:hover:not(.on):not(:disabled){ filter:brightness(.96); }
-.cE .q-flt-chip.on{ background:var(--ink); color:#fff; }
+.cE .q-flt-chip.on, .cE .q-flt-chip[data-cat=""].on{ background:var(--g-report-deep); color:#fff; }
 .cE .q-flt-chip:disabled{ cursor:default; background:var(--bg-soft); color:var(--ink-4); }
 .cE .q-flt-chip:focus{ outline:none; } .cE .q-flt-chip:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
 .cE .sc-gtbl tbody tr[hidden]{ display:none !important; }
