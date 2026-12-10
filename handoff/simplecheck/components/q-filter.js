@@ -37,5 +37,12 @@
       rows.forEach(function (r) { r.hidden = !!k && r.getAttribute('data-cats').indexOf('|' + k + '|') < 0; });
     });
   }
-  w.qFilter = function (root) { (root || document).querySelectorAll('.sc-q').forEach(build); };
+  // 판정(해당 가능·확인 필요·해당 없음)은 필터 배지와 헷갈리지 않게 알약 대신 아이콘 + 글자
+  var STI = { yes: 'i-alert', check: 'i-help-circle', no: 'i-check-circle', unknown: 'i-help-circle', na: 'i-minus-circle' };
+  function stIcon(el) {
+    if (el.querySelector('svg')) return;
+    var k = Object.keys(STI).filter(function (c) { return el.classList.contains(c); })[0]; if (!k) return;
+    el.insertAdjacentHTML('afterbegin', '<svg class="ic-svg" width="16" height="16" aria-hidden="true"><use href="#' + STI[k] + '"></use></svg>');
+  }
+  w.qFilter = function (root) { root = root || document; root.querySelectorAll('.sc-q').forEach(build); root.querySelectorAll('.sc-q-head .sc-st').forEach(stIcon); };
 })(window);

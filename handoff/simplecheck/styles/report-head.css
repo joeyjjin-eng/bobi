@@ -212,3 +212,7 @@ html, body { margin: 0; }
 .cE .q-flt-chip:disabled{ cursor:default; background:var(--bg-soft); color:var(--ink-4); }
 .cE .q-flt-chip:focus{ outline:none; } .cE .q-flt-chip:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
 .cE .sc-gtbl tbody tr[hidden]{ display:none !important; }
+
+/* 질문 카드 판정 — 알약 배지 대신 아이콘 + 글자(필터 배지와 구분) */
+.cE .sc-q > .sc-q-head .sc-st{ height:auto; padding:0; gap:var(--s1); background:none; border-radius:0; font-size:var(--fs-option); font-weight:700; line-height:20px; }
+.cE .sc-q > .sc-q-head .sc-st svg{ flex:none; }
