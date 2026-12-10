@@ -140,7 +140,8 @@
   .sc-gtbl .note{ display:block; margin-top:4px; font-size:var(--fs-option); color:var(--ink-3); }   /* 기간·처방 횟수 등 주석 */
   .sc-gtbl .tyc .ty{ display:block; width:max-content; } .sc-gtbl .tyc .ty + .ty{ margin-top:4px; }   /* 같은 날 진단코드로 이어진 진료·투약을 한 줄로 */
   .sc-gtbl .hpc .proc{ font-weight:400; }
-  .sc-gtbl .sub{ display:block; margin-top:2px; color:var(--ink-3); } .sc-gtbl .sub b{ font-weight:600; color:var(--ink-2); margin-right:4px; }
+  .sc-gtbl .sub{ display:flex; gap:var(--s2); margin-top:var(--s1); color:var(--ink-3); }
+  .sc-gtbl .sub b{ flex:none; font-weight:700; color:var(--ink-3); }   /* 이름표: 주사·처치·수술·범위 */
   /* 1번: 진단코드 한 줄에 진단명·진료·검사·약(2026-12-09) */
   .sc-dtbl col.d-cd{ width:120px; } .sc-dtbl col.d-dx{ width:17%; } .sc-dtbl col.d-op{ width:15%; } .sc-dtbl col.d-sm{ width:64px; } .sc-dtbl col.d-gs{ width:10%; } .sc-dtbl col.d-pd{ width:190px; } .sc-dtbl .pd{ white-space:nowrap; }
   .sc-dtbl td{ white-space:normal; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere; }

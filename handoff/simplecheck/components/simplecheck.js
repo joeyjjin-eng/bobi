@@ -80,6 +80,8 @@
     return '<tr><td class="pdc"><span class="pd">' + date + '</span></td><td class="cd">' + cdLinks(codes) + '</td>'
       + '<td class="tyc"><span class="ty ' + TYC[type] + '">' + type + '</span></td><td class="hpc"><b class="hp">' + esc(hosp) + '</b></td><td class="itc">' + cell + '</td></tr>';
   }
+  // 진단명 아래 둘째 줄 — 앞에 이름표(주사·처치·수술·범위)를 붙여 진단명이 줄바꿈된 것처럼 보이지 않게
+  function subLine(label, text) { return '<span class="sub"><b>' + esc(label) + '</b>' + esc(text) + '</span>'; }
   function empty(t) { return '<p class="sc-empty">' + t + '</p>'; }
 
   /* ----- 기록 고르기 ----- */
@@ -94,7 +96,7 @@
     return {
       state: 'check',
       html: head(1, h3, rows.length, 'check') + table('진단명 · 진료내용', rows.map(function (r) {
-        return row(r[0], r[3].split(', '), r[2], r[1], esc(r[4]) + (r[5] ? '<span class="proc">' + esc(r[5]) + '</span>' : ''));
+        return row(r[0], r[3].split(', '), r[2], r[1], esc(r[4]) + (r[5] ? subLine(r[5].split(' ')[0], r[5].slice(r[5].indexOf(' ') + 1)) : ''));
       }).join('')),
       text: q + '   → 확인 필요 · 최근 3개월 안에 진료·정밀검사 기록이 있습니다. 이때 입원·수술·추가검사가 필요하다는 말을 들었는지 고객에게 확인해 주세요.\n'
         + rows.slice().reverse().map(function (r) { return '   - ' + r[0] + ' 외래 ' + r[1] + ' / ' + r[4] + '(' + code3(r[3]) + ')'; }).join('\n')
@@ -131,7 +133,7 @@
       var names = uniq(L.map(function (r) { return r[4]; }));
       var sub = L[0][2] === '입원'
         ? '<span class="note">' + esc(L.map(function (r) { return r[5]; }).join(', ')) + '</span>'
-        : '<span class="proc">' + esc(more(uniq([].concat.apply([], L.map(function (r) { return r[5].split('|'); }))), 2, '건')) + '</span>';
+        : subLine('수술', more(uniq([].concat.apply([], L.map(function (r) { return r[5].split('|'); }))), 2, '건'));
       var range = L.length > 1 ? '<span class="note">' + first + ' ~ ' + last + ' · ' + L.length + '건</span>' : '';
       return row(first, codes, L[0][2], L[0][1], esc(more(names, 2, '종')) + sub + range);
     }).join('');
@@ -156,7 +158,7 @@
     return {
       state: 'yes',
       html: head(3, h3, rows.length, 'yes') + table('진단명', rows.map(function (r) {
-        return row(r[0], r[3].split(', '), r[2], r[1], esc(r[4]) + '<span class="proc">' + esc(r[5]) + ' 질환 범위</span>');
+        return row(r[0], r[3].split(', '), r[2], r[1], esc(r[4]) + subLine('범위', r[5] + ' 질환'));
       }).join('')),
       text: q + '   → 해당 가능 · 최근 5년 안에 ' + lab + ' 관련 진단코드 진료가 ' + rows.length + '건 있습니다.\n'
         + rows.map(function (r) { return '   - ' + r[0] + ' ' + (r[2] === '통원' ? '외래' : r[2]) + ' ' + r[1] + ' / ' + r[4] + '(' + code3(r[3]) + ')'; }).join('\n')
