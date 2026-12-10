@@ -196,14 +196,19 @@ html, body { margin: 0; }
 .cE .cd-tab.on { color: var(--ink); }
 .cE .cd-tab.on .cd-tab-code { color: var(--ink-3); font-weight: 500; }
 
-/* 사전 확인 자료 질문 카드 — 구분 건수 배지를 그대로 필터로. 있음=붉은 틴트, 0건=회색, 선택=진하게 채움 */
+/* 사전 확인 자료 질문 카드 — 구분 건수 배지를 필터로.
+   색은 표의 구분 배지와 같게(통원·입원·수술·검사·투약), 선택 = 3단계 칩처럼 잉크 채움, 0건 = 비활성 회색. 높이 22 · 세로 중앙은 장기투약 배지(.ms-q2)와 같은 보정 */
 .cE .q-flt{ display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s2); }
-.cE .q-flt-chip{ display:inline-flex; align-items:center; gap:var(--s1); padding:3px 10px; border:0; border-radius:var(--r-pill); background:var(--st-bad-bg); color:var(--st-bad); font-family:inherit; font-size:var(--fs-option); font-weight:700; line-height:1.4; white-space:nowrap; cursor:pointer; transition:background-color .15s ease, color .15s ease; }
-.cE .q-flt-chip[data-cat=""]{ background:var(--bg-soft); color:var(--ink-2); }
+.cE .q-flt-chip{ display:inline-flex; align-items:center; gap:var(--s1); height:22px; box-sizing:border-box; padding:1px 9px 0; border:0; border-radius:var(--r-pill); background:var(--bg-soft); color:var(--ink-2); font-family:inherit; font-size:var(--fs-option); font-weight:700; line-height:1.4; white-space:nowrap; cursor:pointer; transition:background-color .15s ease, color .15s ease; }
+.cE .q-flt-chip[data-cat=""]:not(.on){ background:#fff; }   /* 판(연한 블루) 위에서 보이게 */
+.cE .q-flt-chip.t-op{ background:#EAF2FD; color:#1F5FAF; }
+.cE .q-flt-chip.t-ip{ background:#FDECEC; color:#C53030; }
+.cE .q-flt-chip.t-sg{ background:#F1ECFB; color:#6B3FB5; }
+.cE .q-flt-chip.t-ex{ background:#E4F5F1; color:#12766A; }
+.cE .q-flt-chip.t-rx{ background:#FFF2E0; color:#A0570A; }
 .cE .q-flt-chip .n{ font-variant-numeric:tabular-nums; }
-.cE .q-flt-chip:hover:not(.on):not(:disabled){ filter:brightness(.97); }
-.cE .q-flt-chip.on{ background:var(--st-bad); color:#fff; box-shadow:none; }
-.cE .q-flt-chip[data-cat=""].on{ background:var(--ink); color:#fff; }
-.cE .q-flt-chip:disabled{ cursor:default; background:var(--bg-soft); color:var(--ink-3); }
+.cE .q-flt-chip:hover:not(.on):not(:disabled){ filter:brightness(.96); }
+.cE .q-flt-chip.on{ background:var(--ink); color:#fff; }
+.cE .q-flt-chip:disabled{ cursor:default; background:var(--bg-soft); color:var(--ink-4); }
 .cE .q-flt-chip:focus{ outline:none; } .cE .q-flt-chip:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
 .cE .sc-gtbl tbody tr[hidden]{ display:none !important; }

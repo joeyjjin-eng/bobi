@@ -3,19 +3,20 @@
    카드에 data-cats="입원,수술" 처럼 적으면 기록이 없는 구분도 0건 칩으로 보여 준다. 구분이 하나뿐이면 만들지 않는다. */
 (function (w) {
   var ORDER = ['통원', '검사', '정밀검사', '입원', '수술', '7일 치료', '30일 투약', '투약'];
+  var TC = { '통원': 't-op', '검사': 't-ex', '정밀검사': 't-ex', '입원': 't-ip', '수술': 't-sg', '7일 치료': 't-sg', '30일 투약': 't-rx', '투약': 't-rx' };   // 표 구분 배지와 같은 색
   function rank(k) { var i = ORDER.indexOf(k); return i < 0 ? 99 : i; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function chip(k, label, n) {
-    return '<button type="button" class="q-flt-chip' + (k === '' ? ' on' : '') + '" data-cat="' + esc(k) + '"' + (n ? '' : ' disabled')
+  function chip(k, label, n, tc) {
+    return '<button type="button" class="q-flt-chip' + (tc ? ' ' + tc : '') + (k === '' ? ' on' : '') + '" data-cat="' + esc(k) + '"' + (n ? '' : ' disabled')
       + ' aria-pressed="' + (k === '' ? 'true' : 'false') + '">' + esc(label) + '<span class="n">' + n + '건</span></button>';
   }
   function build(q) {
     var tb = q.querySelector('.sc-gtbl tbody'), tx = q.querySelector('.sc-q-tx');
     if (!tb || !tx || q.querySelector('.q-flt')) return;
-    var rows = [].slice.call(tb.rows), cnt = {};
+    var rows = [].slice.call(tb.rows), cnt = {}, tcs = {};
     rows.forEach(function (r) {
       var s = [];
-      r.querySelectorAll('.tyc .ty').forEach(function (t) { var k = t.textContent.trim(); if (s.indexOf(k) < 0) s.push(k); });
+      r.querySelectorAll('.tyc .ty').forEach(function (t) { var k = t.textContent.trim(), m = t.className.match(/\bt-\w+/); if (m) tcs[k] = m[0]; if (s.indexOf(k) < 0) s.push(k); });
       r.setAttribute('data-cats', '|' + s.join('|') + '|');
       s.forEach(function (k) { cnt[k] = (cnt[k] || 0) + 1; });
     });
@@ -26,7 +27,7 @@
     bar.className = 'q-flt';
     bar.setAttribute('role', 'group');
     bar.setAttribute('aria-label', '구분으로 거르기');
-    bar.innerHTML = chip('', '전체', rows.length) + cats.map(function (k) { return chip(k, k, cnt[k]); }).join('');
+    bar.innerHTML = chip('', '전체', rows.length) + cats.map(function (k) { return chip(k, k, cnt[k], tcs[k] || TC[k]); }).join('');
     tx.appendChild(bar);
     var c = q.querySelector('.sc-q-head .sc-cnt'); if (c) c.remove();   // 건수는 '전체' 칩이 대신 보여 준다
     bar.addEventListener('click', function (e) {
