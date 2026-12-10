@@ -33,7 +33,7 @@
   .sc-tbl{ width:100%; border-collapse:collapse; border-top:1px solid var(--line); }
   .sc-tbl th{ font-size:var(--fs-option); font-weight:700; color:var(--ink-3); text-align:left; padding:10px 14px; background:var(--bg-soft); }
   .sc-tbl td{ font-size:var(--fs-option); color:var(--ink); padding:10px 14px; border-top:1px solid var(--line); vertical-align:top; }
-  .sc-tbl .ty{ display:inline-block; padding:1px 8px; border-radius:var(--r-pill); font-size:13px; font-weight:700; background:var(--bg-soft); color:var(--ink-2); white-space:nowrap; }
+  .sc-tbl .ty{ display:inline-block; padding:1px 8px; line-height:20px; border-radius:var(--r-pill); font-size:13px; font-weight:700; background:var(--bg-soft); color:var(--ink-2); white-space:nowrap; }
   .sc-tbl .ty.입원, .sc-tbl .ty.수술{ background:#FDECEC; color:#C53030; }
   .sc-tbl .mut{ color:var(--ink-3); }
   .sc-tbl td.mut{ color:var(--ink); }   /* 비고 칸은 검은 글자 */
