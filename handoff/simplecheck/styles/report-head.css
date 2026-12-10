@@ -131,8 +131,8 @@ html, body { margin: 0; }
   .rtabs > .rtabs-actions { position: static; height: auto; margin-top: 20px; }
   .rtabs > .rtabs-actions > *, .rtabs > .rtabs-actions .disclosure-popover { flex: 1; }
   .rtabs > .rtabs-actions .disclosure-btn, .rtabs > .rtabs-actions .smart-cta { width: 100%; box-sizing: border-box; justify-content: center; }
-  .rtabs-sub { margin-top: 12px; gap: 6px; }
-  .rtabs-sub a.rtabs-c { height: 36px; padding: 0 13px; }
+  .rtabs-sub { margin-top: 16px; gap: 6px; }
+  .rtabs-sub a.rtabs-c { height: 40px; padding: 0 12px; }   /* 2단계 탭 모바일 규격 — 40 · 13px · 판 안쪽 6 */
 }
 
 /* ===== 운영에서 옮긴 화면이 쓰는 작은 부품 — 저장소 규칙으로 ===== */

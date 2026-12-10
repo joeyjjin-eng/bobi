@@ -220,8 +220,8 @@
     margin-top: 18px;
   }
   .cE .cd-tabs::-webkit-scrollbar { display: none; }
-  .cE .cd-tabs { gap: 4px; padding: 4px; }
-  .cE .cd-tab { height: 40px; padding: 0 12px; }
+  .cE .cd-tabs { gap: 6px; padding: 6px; }
+  .cE .cd-tab { height: 40px; padding: 0 12px; font-size: var(--fs-option); }   /* 2단계 탭 모바일 규격 */
   .cE .cd-tab-ic { width: 16px; height: 16px; }
   .cE .cd-tab-code { font-size: var(--fs-option); }
 

@@ -198,11 +198,11 @@
 .cE .cd-tab-ic { width: 18px; height: 18px; display: block; opacity: .55; transition: opacity .15s ease; }
 .cE .cd-tab.on .cd-tab-ic { opacity: 1; }
 .cE .cd-tab:hover { color: var(--ink); }
-.cE .cd-tab.on { background: #fff; color: var(--brand-deep); font-weight: 700; box-shadow: var(--sh-1); }
+.cE .cd-tab.on { background: #fff; color: var(--ink); font-weight: 700; box-shadow: var(--sh-1); }   /* 2단계 탭 — 선택은 검정 글자(사전확인 하위 탭과 같음) */
 .cE .cd-tab:focus { outline: none; }
 .cE .cd-tab:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
 .cE .cd-tab-code { font-size: var(--fs-option); color: var(--ink-4); font-weight: 500; }
-.cE .cd-tab.on .cd-tab-code { color: var(--brand); font-weight: 600; }
+.cE .cd-tab.on .cd-tab-code { color: var(--ink-3); font-weight: 500; }
 .cE .cd-pane[hidden] { display: none; }
 
 /* ===== 사전 확인 자료 — 병명별 세부 (Depth 3) ===== */
