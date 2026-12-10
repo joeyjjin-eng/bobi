@@ -184,9 +184,6 @@ html, body { margin: 0; }
 .cE .rh-host .rp-tab-notice li{ color:var(--ink-3); }
 .cE .rh-host .rp-tab-notice li::before{ color:var(--ink-3); }
 .cE .rh-host .rp-tab-notice b{ color:var(--ink-2); font-weight:600; }
-.cE .rh-host .ms-meta{ margin:24px 0 0; }
-.cE .rh-host .ms-meta + .rp-tab-notice{ margin-top:8px; }
-@media (max-width:960px){ .cE .rh-host .ms-meta{ margin-top:16px; } }
 
 /* ===== 2단계 탭 선택 색(2026-12-09) =====
    크기·면적은 위 기본 규칙 그대로. 선택 색만 브랜드 블루 → 진회색(1단계 밑줄 탭·3단계 칩과 구분) */
