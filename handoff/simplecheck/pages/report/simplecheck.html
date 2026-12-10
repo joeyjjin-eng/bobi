@@ -114,7 +114,7 @@
 })();
 </script>
         <div class="sc-q" id="sc-q1"></div>
-        <div class="sc-q" id="sc-q2"></div>
+        <div class="sc-q" id="sc-q2" data-cats="입원,수술"></div>
         <div class="sc-q" id="sc-q3"></div>
     <p class="sc-note">
         · 일반적인 간편심사(3.N.5) 질문 기준이며, 질문 문구·기간·질병 범위는 보험사와 상품마다 다릅니다. 실제 청약서 질문을 꼭 확인해 주세요.<br>
@@ -161,6 +161,7 @@ function cpm_bind(openerId){
 </div>
 <script type="text/javascript">cpm_bind("sc-copy");</script>
 <script src="../../components/simplecheck.js"></script>
+<script src="../../components/q-filter.js"></script>
 <script>
 // 상품 유형(?n=0~10) · 3번 범위(?q3=cancer|wide) 로 질문 카드를 그린다. ?demo=empty 는 근거 기록이 없는 경우를 미리 보기
 (function(){
@@ -179,6 +180,7 @@ function cpm_bind(openerId){
     SC.q3(q3, none ? [] : SC.rowsQ3(q3))
   ];
   ['sc-q1','sc-q2','sc-q3'].forEach(function(id, i){ document.getElementById(id).innerHTML = parts[i].html; });
+  qFilter(document);
   var P = (window.BOBI_PATIENT && window.BOBI_PATIENT.profile) || {};
   var ta = document.querySelector('#cpm-sc-copy .cpm-text');
   if (ta) ta.value = SC.copyText(n, P.name || '홍길동', parts);

@@ -195,3 +195,15 @@ html, body { margin: 0; }
 .cE .cd-tab:hover { color: var(--ink-2); }
 .cE .cd-tab.on { color: var(--ink); }
 .cE .cd-tab.on .cd-tab-code { color: var(--ink-3); font-weight: 500; }
+
+/* 사전 확인 자료 질문 카드 — 구분 칩 필터(3단계 칩) */
+.cE .q-flt{ display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s3); }
+.cE .q-flt-chip{ display:inline-flex; align-items:center; gap:var(--s1); height:32px; padding:0 var(--s3); border:1px solid var(--line-strong); border-radius:var(--r-pill); background:#fff; color:var(--ink-2); font-family:inherit; font-size:var(--fs-option); font-weight:500; line-height:1; white-space:nowrap; cursor:pointer; transition:background-color .15s ease, border-color .15s ease, color .15s ease; }
+.cE .q-flt-chip .n{ font-weight:500; color:var(--ink-3); font-variant-numeric:tabular-nums; }
+.cE .q-flt-chip:hover:not(.on):not(:disabled){ border-color:var(--ink-4); color:var(--ink); }
+.cE .q-flt-chip.on{ background:var(--ink); border-color:var(--ink); color:#fff; font-weight:700; }
+.cE .q-flt-chip.on .n{ color:rgba(255,255,255,.7); }
+.cE .q-flt-chip:disabled{ cursor:default; color:var(--ink-4); background:#fff; }
+.cE .q-flt-chip:disabled .n{ color:var(--ink-4); }
+.cE .q-flt-chip:focus{ outline:none; } .cE .q-flt-chip:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
+.cE .sc-gtbl tbody tr[hidden]{ display:none !important; }
