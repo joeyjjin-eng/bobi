@@ -14,7 +14,7 @@ html, body { margin: 0; }
   display: flex !important; align-items: flex-end; gap: 0 !important;
   padding: 0 !important; margin: 18px 0 0; box-sizing: border-box;   /* 고객 정보 줄 → 탭 40px (머리 아래 여백 22 + 18) */
   border: none !important; border-radius: 0;
-  box-shadow: inset 0 -1px 0 #BCC5CF;   /* 기준선 — --line-strong보다 진하게 */
+  box-shadow: none;   /* 기준선 없음 — 선택 탭 밑줄만 (2026-12-10) */
   background: transparent; overflow-x: auto; scrollbar-width: none;
 }
 .rtabs .rtabs-top::-webkit-scrollbar { display: none; }
@@ -191,3 +191,7 @@ html, body { margin: 0; }
    크기·면적은 위 기본 규칙 그대로. 선택 색만 브랜드 블루 → 진회색(1단계 밑줄 탭·3단계 칩과 구분) */
 .rtabs-sub a.rtabs-c:hover { color: var(--ink-2); }
 .rtabs-sub a.rtabs-c.on { color: var(--ink); }
+/* 진료기록 탭(cd-tab)도 사전확인자료 하위 탭과 같은 선택 색 — 2026-12-10 */
+.cE .cd-tab:hover { color: var(--ink-2); }
+.cE .cd-tab.on { color: var(--ink); }
+.cE .cd-tab.on .cd-tab-code { color: var(--ink-3); font-weight: 500; }
