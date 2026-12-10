@@ -200,16 +200,16 @@ html, body { margin: 0; }
    색은 표의 구분 배지와 같게(통원·입원·수술·검사·투약), 선택 = 리포트 테마색 채움, 0건 = 비활성 회색. 크기는 표 구분 배지(.ty)와 같게(1px 8px · 13/700 · 행간 20px = 높이 22) */
 .cE .q-flt{ display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s2); }
 .cE .q-flt-chip{ display:inline-flex; align-items:center; gap:var(--s1); padding:1px 8px; border:0; border-radius:var(--r-pill); background:var(--bg-soft); color:var(--ink-2); font-family:inherit; font-size:var(--fs-option); font-weight:700; line-height:20px; white-space:nowrap; cursor:pointer; transition:background-color .15s ease, color .15s ease; }
-.cE .q-flt-chip[data-cat=""]:not(.on){ background:#fff; }   /* 판(연한 블루) 위에서 보이게 */
-.cE .q-flt-chip.t-op{ background:#EAF2FD; color:#1F5FAF; }
-.cE .q-flt-chip.t-ip{ background:#FDECEC; color:#C53030; }
-.cE .q-flt-chip.t-sg{ background:#F1ECFB; color:#6B3FB5; }
-.cE .q-flt-chip.t-ex{ background:#E4F5F1; color:#12766A; }
-.cE .q-flt-chip.t-rx{ background:#FFF2E0; color:#A0570A; }
+.cE .q-flt-chip[data-cat=""]:not(.on){ background:#fff; box-shadow:inset 0 0 0 1px var(--line); }   /* 판(연한 블루) 위에서 보이게 */
+.cE .q-flt-chip.t-op{ background:#EAF2FD; color:#1F5FAF; box-shadow:inset 0 0 0 1px #D3E2F7; }
+.cE .q-flt-chip.t-ip{ background:#FDECEC; color:#C53030; box-shadow:inset 0 0 0 1px #F7D4D4; }
+.cE .q-flt-chip.t-sg{ background:#F1ECFB; color:#6B3FB5; box-shadow:inset 0 0 0 1px #E1D6F5; }
+.cE .q-flt-chip.t-ex{ background:#E4F5F1; color:#12766A; box-shadow:inset 0 0 0 1px #CBEAE2; }
+.cE .q-flt-chip.t-rx{ background:#FFF2E0; color:#A0570A; box-shadow:inset 0 0 0 1px #FADFBB; }
 .cE .q-flt-chip .n{ font-variant-numeric:tabular-nums; }
 .cE .q-flt-chip:hover:not(.on):not(:disabled){ filter:brightness(.96); }
-.cE .q-flt-chip.on, .cE .q-flt-chip[data-cat=""].on{ background:var(--g-report-deep); color:#fff; }
-.cE .q-flt-chip:disabled{ cursor:default; background:var(--bg-soft); color:var(--ink-4); }
+.cE .q-flt-chip.on, .cE .q-flt-chip[data-cat=""].on{ background:var(--g-report-deep); color:#fff; box-shadow:none; }
+.cE .q-flt-chip:disabled{ cursor:default; background:var(--bg-soft); color:var(--ink-4); box-shadow:inset 0 0 0 1px var(--line); }
 .cE .q-flt-chip:focus{ outline:none; } .cE .q-flt-chip:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
 .cE .sc-gtbl tbody tr[hidden]{ display:none !important; }
 
