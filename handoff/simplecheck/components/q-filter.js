@@ -7,7 +7,7 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function chip(k, label, n) {
     return '<button type="button" class="q-flt-chip' + (k === '' ? ' on' : '') + '" data-cat="' + esc(k) + '"' + (n ? '' : ' disabled')
-      + ' aria-pressed="' + (k === '' ? 'true' : 'false') + '">' + esc(label) + '<span class="n">' + n + '</span></button>';
+      + ' aria-pressed="' + (k === '' ? 'true' : 'false') + '">' + esc(label) + '<span class="n">' + n + '건</span></button>';
   }
   function build(q) {
     var tb = q.querySelector('.sc-gtbl tbody'), tx = q.querySelector('.sc-q-tx');
