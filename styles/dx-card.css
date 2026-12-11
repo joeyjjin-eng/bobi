@@ -1,0 +1,32 @@
+/* 주요 진단코드 카드 — 리포트 메인 · 진단코드 전체 화면 공용
+   예전 10대 주요질환 행(.cA .dis)과 같은 틀: 연회색 면 · 큰 라운드 · 왼쪽 색 박스(순위 대신 진단코드) · 오른쪽 수치 · 아래 최초진단 */
+.dx-list{ display:flex; flex-direction:column; gap:12px; }
+.dx-card{ display:block; padding:22px 24px; border-radius:var(--r-md); background:var(--bg-soft); color:var(--ink); text-decoration:none; transition:background-color .15s ease, box-shadow .15s ease; }
+.dx-card:hover{ background:#EBEEF2; }
+.dx-card:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
+.dx-row{ display:flex; align-items:center; gap:16px; }
+.dx-code{ flex:none; display:grid; place-items:center; width:76px; height:30px; padding:0; box-sizing:border-box; border-radius:9px; background:var(--brand); color:#fff; font-size:var(--fs-label); font-weight:700; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
+.dx-nm{ flex:1 1 auto; min-width:0; display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; }
+.dx-nm .t{ font-size:var(--fs-sub); font-weight:700; line-height:1.4; color:var(--ink); word-break:keep-all; border-bottom:1px dashed var(--ink-3); transition:color .15s ease, border-color .15s ease; }
+.dx-card:hover .dx-nm .t{ color:var(--brand-deep); border-bottom-color:var(--brand-deep); }
+.dx-top{ display:inline-flex; align-items:center; height:24px; padding:0 9px; border-radius:var(--r-pill); background:#FDECEF; color:#C92238; font-size:12px; font-weight:700; white-space:nowrap; }
+.dx-sts{ flex:none; display:flex; gap:22px; margin-left:auto; }
+.dx-st{ font-size:var(--fs-label); color:var(--ink-2); white-space:nowrap; }
+.dx-st b{ color:var(--ink); font-weight:700; }
+.dx-st b.nil{ color:var(--ink-4); font-weight:500; }
+.dx-go{ flex:none; color:var(--ink-4); transition:color .15s ease, transform .15s ease; }
+.dx-card:hover .dx-go{ color:var(--brand-deep); transform:translateX(2px); }
+.dx-first{ margin-top:10px; padding-left:92px; font-size:var(--fs-label); color:var(--ink-3); }
+.dx-card mark{ background:#FFF3B0; color:inherit; border-radius:2px; padding:0 1px; }
+.dx-empty{ padding:40px 16px; text-align:center; font-size:var(--fs-body); color:var(--ink-3); }
+@media (max-width:768px){
+  .dx-list{ gap:10px; }
+  .dx-card{ padding:16px 18px; }
+  .dx-row{ flex-wrap:wrap; gap:10px; }
+  .dx-nm{ flex:1 1 0; }
+  .dx-nm .t{ font-size:var(--fs-body); }
+  .dx-go{ display:none; }
+  .dx-sts{ order:5; width:100%; gap:14px; margin:0; }
+  .dx-st{ font-size:var(--fs-option); }
+  .dx-first{ margin-top:6px; padding-left:0; font-size:var(--fs-option); }
+}

@@ -40,7 +40,7 @@
     flex: 1; min-width: 0;
     text-align: center;
     font-size: var(--fs-body);
-    font-weight: 800; color: var(--ink); line-height: 1.2;
+    font-weight: 700; color: var(--ink); line-height: 1.2;
     padding: 0 4px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
@@ -178,7 +178,7 @@
   /* ===== 필터 시트 내부 스타일 — 크게, 터치 편하게 ===== */
   .cE .tr-filter-h {
     display: block !important;
-    font-size: var(--fs-body) !important; font-weight: 800 !important;
+    font-size: var(--fs-body) !important; font-weight: 700 !important;
     margin: 8px 0 16px !important; color: var(--ink);
   }
   .cE .tr-filter .dlabel,
@@ -220,8 +220,9 @@
     margin-top: 18px;
   }
   .cE .cd-tabs::-webkit-scrollbar { display: none; }
-  .cE .cd-tab { padding: 12px 12px; font-size: var(--fs-body); flex: none; white-space: nowrap; gap: 8px; }
-  .cE .cd-tab-ic { width: 26px; height: 26px; }
+  .cE .cd-tabs { gap: 6px; padding: 6px; }
+  .cE .cd-tab { height: 40px; padding: 0 12px; font-size: var(--fs-option); }   /* 2단계 탭 모바일 규격 */
+  .cE .cd-tab-ic { width: 16px; height: 16px; }
   .cE .cd-tab-code { font-size: var(--fs-option); }
 
   /* ===== 정렬 칩 — 가로 스크롤 ===== */
@@ -350,7 +351,7 @@
   .tr-detail-head-t { min-width: 0; }
   .tr-detail-head h3 {
     margin: 0; font-size: var(--fs-body);
-    font-weight: 800;
+    font-weight: 700;
     color: var(--ink);
   }
   .tr-detail-head .tr-detail-sub {
@@ -392,7 +393,7 @@
     word-break: keep-all;
     flex: 1;
   }
-  .tr-detail-v.em { font-weight: 800; color: var(--brand-deep); }
+  .tr-detail-v.em { font-weight: 700; color: var(--brand-deep); }
   .tr-detail-v .typechip { display: inline-block; }
   body.tr-modal-open { overflow: hidden; }
 }

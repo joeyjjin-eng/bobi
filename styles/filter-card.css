@@ -1,0 +1,56 @@
+/* ===== 조회 카드 통일 — 조회기간(메인 .period) · 조회 조건(.tr-filter) 같은 치수 (PC) =====
+   제목 15/700 · 라벨 13/600 ink-2 · 칸 높이 44 · 카드 패딩 24 · 간격 토큰만 */
+@media (min-width: 961px){
+  .cA.cE .card-pad:has(> .period),
+  .cA.cE :is(.tr-filter,.car-filter){ padding: var(--s5); }
+  .cA.cE .card-pad:has(> .period) > h2,
+  .cA.cE :is(.tr-filter,.car-filter) .tr-filter-h{ font-size: var(--fs-body); font-weight: 700; line-height: 20px; margin: 0 0 var(--s3); color: var(--ink); }
+  .cA.cE .card-pad:has(> .period) > h2 .hint{ font-size: var(--fs-option); font-weight: 500; color: var(--ink-3); }
+  .cA.cE .period,
+  .cA.cE .tr-filter-row{ gap: var(--s2); }
+  .cA.cE .period .date-field,
+  .cA.cE :is(.tr-filter,.car-filter) .date-field,
+  .cA.cE :is(.tr-filter,.car-filter) .search-field{ gap: var(--s2); }
+  .cA.cE .period .dlabel,
+  .cA.cE :is(.tr-filter,.car-filter) .dlabel{ font-size: var(--fs-option); font-weight: 600; color: var(--ink-3); line-height: 16px; padding-left: 0; margin: 0; }
+  .cA.cE .period .dateinput,
+  .cA.cE :is(.tr-filter,.car-filter) .dateinput,
+  .cA.cE :is(.tr-filter,.car-filter) .searchinput{ height: 40px; box-sizing: border-box; padding: 0 var(--s4); gap: var(--s2); }
+  .cA.cE .period .dash,
+  .cA.cE .tr-filter-row .dash{ line-height: 40px; }
+  .cA.cE .period .preset{ height: 40px; box-sizing: border-box; padding: 0 var(--s4); font-size: var(--fs-body); }
+  .cA.cE .period .reset-btn,
+  .cA.cE :is(.tr-filter,.car-filter) .reset-btn{ width: 40px; height: 40px; }
+  .cA.cE :is(.period,.tr-filter,.car-filter) .search-btn{ height: 40px; box-sizing: border-box; padding: 0 var(--s7); }
+  .cA.cE .tr-filter-meta{ margin-top: var(--s3); }
+}
+
+/* 조회 버튼 — 어느 카드든 검정 한 가지 */
+.cA.cE :is(.period,.tr-filter,.car-filter) .search-btn{ background: var(--ink); color: #fff; box-shadow: none; border-radius: var(--r-pill); font-size: var(--fs-body); font-weight: 700; }
+.cA.cE .period .reset-btn{ margin-left: auto; }
+@media (max-width: 960px){
+  .cA.cE .period .search-btn{ flex: 1 0 100%; height: 44px; margin-left: 0; }
+}
+
+/* ===== 상세 화면 머리 ~ 표 간격 (제목+설명 머리: 주요정보 상세 · 재검사소견) — PC ===== */
+@media (min-width: 961px){
+  .cA.cE .etop:has(h1 + .sub){ margin-bottom: var(--s6); align-items: flex-start; }
+  .cA.cE .etop:has(h1 + .sub) h1{ margin: var(--s6) 0 0; line-height: 32px; }
+  .cA.cE .etop:has(h1 + .sub) .sub{ margin-top: var(--s2); font-size: var(--fs-body); line-height: 24px; color: var(--ink-2); }
+  .cA.cE .etop:has(h1 + .sub) ~ .tr-filter{ margin-top: 0; }
+  .cA.cE .etop:has(h1 + .sub) ~ .cd-tabs,
+  .cA.cE .etop:has(h1 + .sub) ~ .kw-tabs{ margin-top: var(--s6); }
+  .cA.cE .etop:has(h1 + .sub) ~ .cd-pane{ margin-top: var(--s6); }
+  .cA.cE .etop:has(h1 + .sub) ~ * .rec-toolbar{ margin-bottom: var(--s4); }
+  .cA.cE .etop:has(h1 + .sub) ~ * .sort-chips{ margin: 0 0 var(--s4); padding-bottom: 0; }
+}
+/* 정렬 칩 켜짐 — 3차 칩 규칙(검정 채움) */
+.cA.cE .sort-chip.on,
+.cA.cE .sort-chip.on:hover{ background: var(--ink); border-color: var(--ink); color: #fff; }
+/* 재검사소견 — 표 겉 박스 없음(주요정보 상세와 같게), 칩 탭 → 정렬 칩 24 */
+.cA.cE #kw-panes .cd-pane.card-pad,
+.cA.cE .kw-tabs ~ .cd-pane.card-pad{ padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+@media (min-width: 961px){
+  .cA.cE .etop:has(h1 + .sub) ~ .kw-tabs{ margin-bottom: 0; }
+  .cA.cE .kw-tabs ~ * .cd-pane.card-pad, .cA.cE .kw-tabs ~ .cd-pane.card-pad{ margin-top: var(--s6); }
+}

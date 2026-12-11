@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ko" data-menu="report">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BoBi · 사전확인자료 · 건강체(일반심사)</title>
+<link rel="stylesheet" href="../../styles/tokens.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/themes.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-a.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-e.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211e" />
+<style>@supports (-webkit-touch-callout: none){ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select, textarea { font-size: max(16px, 1em) !important; } }</style>
+<style>
+  html, body { margin: 0; background: #fff; }
+  .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sc-wrap{ max-width:1100px; }
+  .sc-meta{ font-size:var(--fs-option); color:var(--ink-3); margin:4px 0 16px; line-height:1.6; }
+  .sc-meta .warn{ color:#B07816; font-weight:700; }
+  .sc-all{ display:flex; align-items:center; gap:14px; padding:16px 20px; border-radius:var(--r-md, 12px); margin-bottom:18px; border:1px solid; }
+  .sc-all .ic{ flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; }
+  .sc-all b{ display:block; font-size:var(--fs-body); font-weight:700; }
+  .sc-all span{ font-size:var(--fs-option); color:var(--ink-2); }
+  .sc-all.yes{ background:#FFF5F5; border-color:#F5C2C7; } .sc-all.yes .ic{ background:#FDECEC; color:#C53030; }
+  .sc-all.check{ background:#FFF8EC; border-color:#F6D9A8; } .sc-all.check .ic{ background:#FFE7C2; color:#B07816; }
+  .sc-all.no{ background:#F0FBF8; border-color:#BDEBDF; } .sc-all.no .ic{ background:#D7F5EC; color:#15967F; }
+  .sc-all .copy{ flex:none; display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 16px; border-radius:var(--r-pill); border:1px solid var(--line-strong); background:#fff; color:var(--ink-2); font-family:inherit; font-size:var(--fs-option); font-weight:700; cursor:pointer; text-decoration:none; }
+  .sc-all > div{ flex:1; min-width:0; }
+  .sc-all .copy:hover{ background:var(--bg-soft); }
+  .sc-q{ border:1px solid var(--line); border-radius:var(--r-md, 12px); background:#fff; margin-bottom:14px; overflow:hidden; }
+  .sc-q-head{ display:flex; gap:12px; align-items:flex-start; padding:16px 18px; }
+  .sc-q-no{ flex:none; width:28px; height:28px; border-radius:50%; background:var(--bg-soft); color:var(--ink-2); font-weight:700; display:grid; place-items:center; font-size:var(--fs-option); }
+  .sc-q-tx{ flex:1; min-width:0; }
+  .sc-q-tx h3{ margin:2px 0 6px; font-size:var(--fs-body); font-weight:500; color:var(--ink); line-height:1.5; word-break:keep-all; }
+  .sc-q-tx h3 b{ font-weight:700; }
+  .sc-q-tx p{ margin:0; font-size:var(--fs-option); color:var(--ink-2); line-height:1.6; word-break:keep-all; }
+  .sc-q-sum{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .sc-q-sum span{ padding:2px 10px; border-radius:var(--r-pill); background:var(--bg-soft); font-size:13px; font-weight:700; color:var(--ink-2); }
+  .sc-q-sum span.on{ background:#FDECEC; color:#C53030; }
+  .sc-st{ flex:none; display:inline-block; padding:4px 12px; border-radius:var(--r-pill); font-size:var(--fs-option); font-weight:700; white-space:nowrap; }
+  .sc-st.yes{ background:#FDECEC; color:#C53030; } .sc-st.check{ background:#FFF4E4; color:#B07816; } .sc-st.no{ background:#E7FAF6; color:#15967F; }
+  .sc-st.unknown{ background:var(--bg-soft); color:var(--ink-2); } .sc-st.na{ background:var(--bg-soft); color:var(--ink-4); }
+  .sc-tbl{ width:100%; border-collapse:collapse; border-top:1px solid var(--line); }
+  .sc-tbl th{ font-size:var(--fs-option); font-weight:700; color:var(--ink-3); text-align:left; padding:10px 14px; background:var(--bg-soft); }
+  .sc-tbl td{ font-size:var(--fs-option); color:var(--ink); padding:10px 14px; border-top:1px solid var(--line); vertical-align:top; }
+  .sc-tbl .ty{ display:inline-block; padding:1px 8px; line-height:20px; border-radius:var(--r-pill); font-size:13px; font-weight:700; background:var(--bg-soft); color:var(--ink-2); white-space:nowrap; }
+  .sc-tbl .ty.hot{ background:#FDECEC; color:#C53030; }
+  /* 구분 배지 색: 통원 · 입원 · 수술(7일 치료) · 검사 · 투약(30일 투약) */
+  .sc-tbl .ty.t-op{ background:#EAF2FD; color:#1F5FAF; }
+  .sc-tbl .ty.t-ip{ background:#FDECEC; color:#C53030; }
+  .sc-tbl .ty.t-sg{ background:#F1ECFB; color:#6B3FB5; }
+  .sc-tbl .ty.t-ex{ background:#E4F5F1; color:#12766A; }
+  .sc-tbl .ty.t-rx{ background:#FFF2E0; color:#A0570A; }
+  .sc-tbl .mut{ color:var(--ink-3); }
+  .sc-tbl td.mut{ color:var(--ink); }   /* 비고 칸은 검은 글자 */
+  .sc-tbl td.cd{ color:var(--ink-2); font-weight:600; white-space:nowrap; }   /* 진단코드 칸(2026-11-25) */
+  .sc-tbl .sc-rep{ display:inline-block; margin-left:4px; padding:1px 8px; border-radius:var(--r-pill); font-size:12px; font-weight:700; color:#B07816; background:#FFF4E4; white-space:nowrap; }   /* 같은 코드 N번 내원(2026-11-18) */
+  .sc-more{ border-top:1px solid var(--line); }
+  .sc-more summary{ padding:10px 14px; font-size:var(--fs-option); font-weight:700; color:var(--brand-deep); cursor:pointer; list-style:none; }
+  .sc-more summary::-webkit-details-marker{ display:none; }
+  .sc-note{ font-size:var(--fs-option); color:var(--ink-3); line-height:1.7; margin-top:6px; word-break:keep-all; }
+  .disc-rx3 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: #FEF6F7; border: none; color: #D12A38 !important; font-size: 13px; font-weight: 500; line-height: 1.45; text-decoration: none !important; }
+  .disc-rx3 svg { flex: none; color: #D12A38; }
+  .disc-rx3 span { flex: 1; min-width: 0; }
+  .disc-rx3 b { font-weight: 700; }
+  .disc-rx3:hover { background: #FDEEF0; }
+  .disc-rx3 em { flex: none; font-style: normal; font-size: 12px; font-weight: 700; padding: 0; background: none; color: #D12A38; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  @media (max-width:768px){
+    .sc-all{ flex-wrap:wrap; padding:14px 16px; }
+    .sc-all .copy{ margin-left:0; width:100%; justify-content:center; }
+    .sc-q-head{ flex-wrap:wrap; padding:14px; }
+    .sc-tbl thead{ display:none; }
+    .sc-tbl, .sc-tbl tbody, .sc-tbl tr, .sc-tbl td{ display:block; width:100%; box-sizing:border-box; }
+    .sc-tbl tr{ border-top:1px solid var(--line); padding:10px 14px; }
+    .sc-tbl td{ border:0; padding:2px 0; }
+  }
+  /* ── 건강체 정리(2026-12-09): 카드 간격·표 열 너비 통일·보조 정보 줄바꿈 ── */
+  .sc-q{ margin-bottom:20px; }
+  .sc-q-head{ padding:20px 22px 18px; gap:14px; }
+  .sc-q-tx h3{ margin:3px 0 6px; }
+  .sc-tbl{ table-layout:fixed; }
+  .sc-tbl col.c-dt{ width:112px; } .sc-tbl col.c-ty{ width:100px; } .sc-tbl col.c-hp{ width:190px; }
+  .sc-tbl col.c-cd{ width:130px; } .sc-tbl col.c-rm{ width:240px; }
+  .sc-tbl th{ padding:11px 16px; }
+  .sc-tbl td{ padding:13px 16px; line-height:1.5; word-break:keep-all; overflow-wrap:break-word; }
+  .sc-tbl td:first-child{ white-space:nowrap; color:var(--ink-2); }
+  .sc-tbl .dept{ display:block; margin-top:2px; color:var(--ink-3); }
+  .sc-tbl .sc-rep{ display:block; margin:3px 0 0; padding:0; background:none; border-radius:0; font-size:var(--fs-option); font-weight:500; color:var(--ink-3); }
+  .sc-tbl td.cd{ white-space:normal; }
+  .sc-tbl td.cd.none{ color:var(--ink-4); font-weight:400; }
+  .sc-tbl td.mut .pd, .sc-tbl td.mut .rm2{ display:block; }
+  .sc-tbl td.mut .rm2{ margin-top:2px; }
+  .sc-note{ margin-top:8px; padding:16px 20px; background:var(--bg-soft); border-radius:var(--r-md, 12px); }
+  .sc-q-head{ align-items:center; }
+  .sc-q-tx h3{ margin:0; }
+  .sc-cnt{ flex:none; font-size:var(--fs-option); font-weight:700; color:var(--ink-2); white-space:nowrap; }
+  @media (max-width:768px){
+    .sc-q-head{ padding:16px; }
+    .sc-q-head{ align-items:flex-start; row-gap:10px; }
+    .sc-q-tx{ flex:1 1 calc(100% - 42px); }
+    .sc-cnt{ margin-left:42px; align-self:center; }
+    .sc-tbl td:first-child{ color:var(--ink-3); }
+    .sc-note{ padding:14px 16px; }
+    /* 모바일 행: 진단코드 + 구분 한 줄 → 의료기관 → 내용 → 기간 */
+    .cA .sc-tbl tr{ padding:14px 16px; }
+    .cA .sc-tbl td{ border:0; padding:0; font-size:var(--fs-option); }
+    .cA .sc-gtbl td.cd, .cA .sc-gtbl td.tyc{ display:inline-block; width:auto; vertical-align:middle; margin:0 8px 6px 0; }
+    .cA .sc-gtbl td.cd{ color:var(--ink-2); }
+    .cA .sc-gtbl td.cd.none{ display:none; }
+    .cA .sc-gtbl .tyc .ty{ display:inline-block; } .cA .sc-gtbl .tyc .ty + .ty{ margin:0 0 0 4px; }
+    .cA .sc-gtbl td.hpc .dept{ display:inline; margin:0 0 0 6px; }
+    .cA .sc-gtbl td.itc{ margin-top:4px; }
+    .cA .sc-gtbl td.pdc{ margin:0 0 6px; color:var(--ink-2); }
+    .cA .sc-gtbl td.pdc .pd, .cA .sc-gtbl td.pdc .rm2{ display:inline; }
+    .cA .sc-gtbl td.pdc .rm2::before{ content:' · '; }
+  }
+  /* 병·의원별로 묶은 목록(2026-12-09) — 더 보기 없이 한 번에 */
+  .sc-gtbl col.g-cd{ width:150px; } .sc-gtbl col.g-ty{ width:104px; } .sc-gtbl col.g-hp{ width:200px; } .sc-gtbl col.g-pd{ width:120px; }
+  .sc-gtbl .hp{ font-weight:400; color:var(--ink); }
+  .cA .sc-tbl tbody tr:last-child td{ border-bottom:0; }   /* 카드 테두리와 겹치지 않게 마지막 줄 선 제거 */
+  .sc-gtbl td.hpc{ white-space:normal; color:var(--ink); }
+  .sc-gtbl .pd, .sc-gtbl .rm2{ display:block; }
+  .sc-gtbl .rm2{ margin-top:2px; color:var(--ink-3); }
+  .sc-gtbl .proc{ display:block; margin-top:2px; color:var(--ink-3); }
+  .sc-gtbl .note{ display:block; margin-top:4px; font-size:var(--fs-option); color:var(--ink-3); }   /* 기간·처방 횟수 등 주석 */
+  .sc-gtbl .tyc .ty{ display:block; width:max-content; } .sc-gtbl .tyc .ty + .ty{ margin-top:4px; }   /* 같은 날 진단코드로 이어진 진료·투약을 한 줄로 */
+  .sc-gtbl .hpc .proc{ font-weight:400; }
+  .sc-gtbl .sub{ display:block; margin-top:2px; color:var(--ink-3); } .sc-gtbl .sub b{ font-weight:600; color:var(--ink-2); margin-right:4px; }
+  /* 1번: 진단코드 한 줄에 진단명·진료·검사·약(2026-12-09) */
+  .sc-dtbl col.d-cd{ width:120px; } .sc-dtbl col.d-dx{ width:17%; } .sc-dtbl col.d-op{ width:15%; } .sc-dtbl col.d-sm{ width:64px; } .sc-dtbl col.d-gs{ width:10%; } .sc-dtbl col.d-pd{ width:190px; } .sc-dtbl .pd{ white-space:nowrap; }
+  .sc-dtbl td{ white-space:normal; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere; }
+  .sc-dtbl td.dx{ font-weight:600; }
+  .sc-dtbl .hp{ font-weight:400; color:var(--ink); }
+  .sc-dtbl .sub{ display:block; margin-top:2px; color:var(--ink-3); }
+  .sc-dtbl .none{ color:var(--ink-4); }
+  .sc-dtbl .pd, .sc-dtbl .rm2{ display:block; } .sc-dtbl .rm2{ margin-top:2px; color:var(--ink-3); }
+  @media (max-width:768px){
+    .cA .sc-dtbl td{ display:flex; gap:10px; margin-top:4px; }
+    .cA .sc-dtbl td::before{ content:attr(data-l); flex:none; width:52px; color:var(--ink-3); font-weight:600; }
+    .cA .sc-dtbl td:first-child{ margin-top:0; }
+    .cA .sc-dtbl td:has(> .none){ display:none; }
+    .cA .sc-dtbl td > div{ flex:1; min-width:0; }
+    .cA .sc-dtbl td.pdc .pd, .cA .sc-dtbl td.pdc .rm2{ display:inline; margin:0; } .cA .sc-dtbl td.pdc .rm2::before{ content:' · '; }
+  }
+  .cA .sc-tbl thead th{ color:var(--ink-3); }   /* 표 머리 글자는 연한 회색 */
+  /* 표 본문 글자는 모두 검정(회색 안 씀) */
+  .cA .sc-gtbl tbody td, .cA .sc-gtbl tbody td.cd, .cA .sc-gtbl tbody td.cd.none, .cA .sc-gtbl tbody td.pdc,
+  .cA .sc-gtbl .proc, .cA .sc-gtbl .note, .cA .sc-gtbl .rm2, .cA .sc-gtbl .dept, .cA .sc-gtbl .sub{ color:var(--ink); }
+  /* 자료 출처 줄 — 안내 박스 위 */
+
+  /* 질문 카드 머리(2026-12-09) — 카드 안쪽에 둥글게 들어간 아주 연한 테마색 판.
+     번호·건수는 같은 블루 계열 한 단계 진하게, 상태 배지는 자기 색 틴트. 칩 높이·모서리를 맞추고, 판 안쪽 시작선을 표 글자 시작선(16px)에 맞춤 */
+  .sc-q > .sc-q-head{ margin:0; padding:16px; border:0; border-radius:calc(var(--r-md, 12px) - 1px) calc(var(--r-md, 12px) - 1px) 0 0; background:#F3F6FD; align-items:center; gap:12px; }
+  .sc-q > .sc-q-head .sc-q-no{ width:28px; height:28px; background:#E2E9F9; color:var(--brand-deep); }
+  .sc-q > .sc-q-head .sc-q-tx h3{ margin:0; }
+  .sc-q > .sc-q-head .sc-q-tx h3 + p{ margin-top:4px; }
+  .sc-q > .sc-q-head .sc-st{ display:inline-flex; align-items:center; height:26px; padding:0 10px; border-radius:var(--r-pill); font-size:var(--fs-option); font-weight:700; line-height:1; box-sizing:border-box; box-shadow:none; }
+  .sc-q > .sc-q-head .sc-cnt{ padding:0; background:none; border-radius:0; font-size:var(--fs-option); font-weight:600; color:var(--brand-deep); }   /* 건수는 배지 아닌 글자 */
+  .sc-q > .sc-q-head .sc-cnt + .sc-st{ margin-left:2px; }
+  .cA .sc-q .sc-tbl thead th{ background:#fff; border-bottom:1px solid #B4BEC8; }
+  .sc-q > .sc-tbl{ border-top:0; }   /* 판이 이미 구분해 주므로 표 위 선은 없앰 */
+  @media (max-width:768px){ .cA .sc-q > .sc-tbl tbody tr:first-child{ border-top:0; } }
+  .cA .sc-q .sc-tbl tbody tr:hover{ background:var(--bg-warm); }   /* 마우스 오버: 다른 리포트 표와 같은 아주 연한 색 — 질문 판·배지 색과 겹치지 않게 */
+  @media (max-width:768px){
+    .sc-q > .sc-q-head{ padding:14px 16px; align-items:flex-start; flex-wrap:wrap; row-gap:8px; }
+    .sc-q > .sc-q-head .sc-q-tx{ flex:1 1 calc(100% - 40px); align-self:center; }
+    .sc-q > .sc-q-head .sc-cnt{ margin-left:40px; }
+    .sc-q > .sc-q-head .sc-q-tx + .sc-st{ margin-left:40px; }
+  }
+
+  /* 11대 질병 — 밑줄 친 낱말을 누르면 낱말 아래에 항목 칩 토스트가 뜸 */
+  .sc-q-tx h3 .sc-dz-tg{ display:inline; padding:0; border:0; background:none; font:inherit; font-weight:700; color:inherit; cursor:pointer; text-decoration:underline; text-decoration-color:var(--ink-4); text-decoration-thickness:1px; text-underline-offset:4px; transition:text-decoration-color .15s ease, color .15s ease; }
+  .sc-q-tx h3 .sc-dz-tg:hover, .sc-q-tx h3 .sc-dz-tg[aria-expanded="true"]{ color:var(--brand-deep); text-decoration-color:var(--brand-deep); }
+  .sc-q-tx h3 .sc-dz-tg:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; border-radius:4px; }
+  .sc-dz-pop{ position:fixed; z-index:60; font-family:'Pretendard', system-ui, sans-serif; letter-spacing:normal; text-align:left; width:max-content; max-width:min(360px, calc(100vw - 32px)); padding:14px 16px 16px; border-radius:var(--r-md, 16px); background:#fff; box-shadow:var(--sh-2); border:1px solid var(--line); box-sizing:border-box; animation:scDzIn .15s ease; }
+  .sc-dz-pop[hidden]{ display:none; }
+  @keyframes scDzIn{ from{ opacity:0; transform:translateY(-4px); } to{ opacity:1; transform:none; } }
+  .sc-dz-tt{ margin:0 0 10px; font-size:var(--fs-option); font-weight:700; color:var(--ink-2); }
+  .sc-dz-list{ display:flex; flex-wrap:wrap; gap:6px; }
+  .sc-dz{ display:inline-flex; align-items:center; height:28px; padding:0 10px; border-radius:var(--r-pill); background:#F3F6FD; color:var(--ink); font-size:var(--fs-option); font-weight:500; line-height:1; white-space:nowrap; }
+
+  /* 진단코드 → 진단코드별 진료 모아보기 화면 */
+  .cd-ln{ color:inherit; text-decoration:underline; text-decoration-color:var(--ink-4); text-decoration-thickness:1px; text-underline-offset:3px; transition:color .15s ease, text-decoration-color .15s ease; }
+  .cd-ln:hover{ color:var(--brand-deep); text-decoration-color:var(--brand-deep); }
+  .cd-ln:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; border-radius:3px; }
+</style>
+<style>.csm[hidden]{display:none}.csm{position:fixed;inset:0;z-index:1400;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}.csm-dim{position:absolute;inset:0;background:rgba(17,24,39,.45)}.csm-panel{position:relative;width:860px;max-width:100%;height:min(780px,calc(100vh - 32px));background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(17,24,39,.22);display:flex;flex-direction:column;overflow:hidden}.csm-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #E3E8EE}.csm-head b{font-size:17px;font-weight:700;color:#15202B}.csm-head span{font-size:13px;color:#8A96A3;margin-left:8px;font-weight:500}.csm-x{border:0;background:none;font-size:20px;line-height:1;color:#8A96A3;cursor:pointer;padding:4px 6px}.csm-x:hover{color:#15202B}.csm-frame{flex:1;width:100%;border:0;display:block}@media (max-width:768px){.csm{align-items:flex-end;padding:0}.csm-panel{height:92vh;border-radius:18px 18px 0 0}.csm-head span{display:none}}</style>
+<style>
+.qm-modal{ position:fixed; inset:0; background:rgba(15,23,42,0.5); z-index:2000; display:flex; align-items:center; justify-content:center; padding:24px; font-family:'Pretendard',system-ui,sans-serif; }
+.qm-modal[hidden]{ display:none; }
+.qm-card{ position:relative; background:#fff; border-radius:20px; padding:32px 32px 24px; max-width:460px; width:100%; box-shadow:0 24px 60px rgba(0,0,0,0.25); box-sizing:border-box; animation:qmPop .24s cubic-bezier(0.16,1,0.3,1) both; }
+@keyframes qmPop{ from{ opacity:0; transform:scale(0.94) translateY(8px); } to{ opacity:1; transform:scale(1) translateY(0); } }
+.qm-close{ position:absolute; top:14px; right:14px; background:none; border:none; padding:8px; cursor:pointer; color:var(--ink-3); display:inline-flex; border-radius:8px; }
+.qm-close:hover{ color:var(--ink); background:var(--bg-soft); }
+.qm-close svg{ fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.qm-ic{ width:56px; height:56px; border-radius:50%; background:#FFF0F1; color:#C92238; display:grid; place-items:center; margin-bottom:16px; }
+.qm-ic svg{ fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.qm-title{ font-size:var(--fs-h2); font-weight:700; color:var(--ink); letter-spacing:-0.02em; margin:0 0 8px; line-height:1.4; }
+.qm-desc{ font-size:var(--fs-body); color:var(--ink-2); line-height:1.6; margin:0 0 18px; }
+.qm-desc b{ color:var(--ink); font-weight:700; }
+.qm-status{ display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--bg-soft); border-radius:var(--r-md); padding:12px 16px; margin-bottom:18px; }
+.qm-status-l{ font-size:var(--fs-option); color:var(--ink-3); font-weight:700; }
+.qm-status-v{ font-size:var(--fs-body); font-weight:700; color:var(--ink); }
+.qm-status-v b{ color:#C92238; }
+.qm-actions{ display:flex; flex-direction:column; gap:8px; }
+.qm-btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; height:46px; padding:0 20px; border-radius:var(--r-pill); font-family:inherit; font-size:var(--fs-body); font-weight:700; cursor:pointer; letter-spacing:-0.01em; border:1px solid transparent; text-decoration:none; transition:filter .15s ease, background-color .15s ease, border-color .15s ease; }
+.qm-btn.primary{ background:var(--brand-grad); color:#fff; box-shadow:var(--sh-brand); }
+.qm-btn.primary:hover{ filter:brightness(1.05); }
+.qm-btn.ghost{ background:#fff; color:var(--ink-2); border-color:var(--line-strong); }
+.qm-btn.ghost:hover{ background:var(--bg-soft); color:var(--ink); }
+.qm-btn.extra{ background:#fff; color:var(--brand-deep); border-color:var(--brand-soft); }
+.qm-btn.extra:hover{ background:var(--brand-pale); }
+.qm-btn.extra b{ margin:0 4px; }
+.qm-btn[disabled]{ opacity:.6; cursor:default; }
+.qm-btn[hidden]{ display:none !important; }   /* hidden 속성이 display:inline-flex 보다 우선하도록 */
+</style>
+<style>
+  .cpm[hidden]{ display:none; }
+  .cpm{ position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; }
+  .cpm-dim{ position:absolute; inset:0; background:rgba(17,24,39,.45); }
+  .cpm-panel{ position:relative; width:600px; max-width:100%; max-height:calc(100vh - 32px); overflow:auto; padding:22px 24px 20px; background:#fff; border:1px solid var(--line); border-radius:var(--r-md, 14px); box-shadow:0 20px 50px rgba(17,24,39,.22); box-sizing:border-box; }
+  .cpm-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:14px; }
+  .cpm-head h3{ margin:0 0 6px; font-size:var(--fs-body); font-weight:700; color:var(--ink); letter-spacing:-0.02em; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .cpm-badge{ display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; background:#FFF0F1; color:#C92238; font-size:var(--fs-option); font-weight:700; letter-spacing:0; }
+  .cpm-desc{ font-size:var(--fs-option); color:var(--ink-3); margin:0; line-height:1.55; font-weight:400; }
+  .cpm-close{ display:inline-flex; align-items:center; gap:4px; background:none; border:none; padding:0; font-family:inherit; font-size:var(--fs-option); font-weight:600; color:var(--ink-3); cursor:pointer; white-space:nowrap; }
+  .cpm-close:hover{ color:var(--ink); }
+  .cpm-text{ width:100%; display:block; min-height:240px; max-height:52vh; padding:14px 16px; border:1px solid var(--line); border-radius:10px; font-family:inherit; font-size:var(--fs-option); line-height:1.7; color:var(--ink); background:var(--bg-soft); resize:none; color-scheme:light; white-space:pre-wrap; word-break:keep-all; box-sizing:border-box; }
+  .cpm-text:focus{ outline:none; border-color:var(--line-strong); }
+  .cpm-text::-webkit-scrollbar{ width:12px; }
+  .cpm-text::-webkit-scrollbar-track{ background:transparent; margin:6px 0; }
+  .cpm-text::-webkit-scrollbar-thumb{ background:var(--line-strong); border-radius:12px; border:4px solid transparent; background-clip:padding-box; }
+  .cpm-text::-webkit-scrollbar-thumb:hover{ background-color:#B5C0CB; }
+  .cpm-text::-webkit-scrollbar-button{ display:none; }
+  @supports not selector(::-webkit-scrollbar){ .cpm-text{ scrollbar-width:thin; scrollbar-color:var(--line-strong) transparent; } }
+  .cpm-seg{ display:inline-flex; gap:4px; padding:4px; margin:0 0 12px; background:var(--bg-soft); border-radius:var(--r-pill, 100px); }
+  .cpm-seg button{ height:36px; padding:0 20px; border:none; border-radius:var(--r-pill, 100px); background:transparent; font-family:inherit; font-size:var(--fs-option); font-weight:700; color:var(--ink-3); cursor:pointer; }
+  .cpm-seg button:hover{ color:var(--ink); }
+  .cpm-seg button.on{ background:#fff; color:var(--ink); box-shadow:var(--sh-1); }
+  .cpm-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:14px; }
+  .cpm-btn{ display:inline-flex; align-items:center; gap:6px; padding:10px 20px; border-radius:var(--r-pill, 999px); font-family:inherit; font-weight:700; font-size:var(--fs-option); cursor:pointer; border:1px solid var(--brand); background:var(--brand); color:#fff; }
+  .cpm-btn:hover{ background:var(--brand-hover, var(--brand)); border-color:var(--brand-hover, var(--brand)); }
+  .cpm-btn.success{ background:#16a34a; border-color:#16a34a; }
+  .cpm-btn.line{ background:#fff; border-color:var(--line); color:var(--ink); }
+  .cpm-btn.line:hover{ background:var(--bg-soft); border-color:var(--line); }
+  .cpm-actions .cpm-jjaept{ margin-right:auto; }   /* 째피티 입력은 왼쪽, 텍스트 복사는 오른쪽 */
+  .cpm-btn.line.success{ background:#16a34a; border-color:#16a34a; color:#fff; }
+  @media (max-width:768px){
+    .cpm{ align-items:flex-end; padding:0; }
+    .cpm-panel{ width:100%; max-height:88vh; border-radius:18px 18px 0 0; padding:20px 18px 18px; }
+    .cpm-text{ min-height:200px; max-height:50vh; }
+    .cpm-btn{ flex:1; justify-content:center; }
+  }
+</style>
+<!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
+<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/report-head.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/drug-modal.css?v=1211e" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="_patient-data.js"></script>
+</head>
+<body class="bobi-page">
+<div id="icons-host"></div>
+<div class="layout">
+<div class="cA cE bobi">
+  <div id="gnb-host"></div>
+  <main class="emain">
+    <div class="rh-host" data-tab="precheck" data-sub="healthcheck"></div>
+<script src="../../components/report-head.js?v=1211e"></script>
+<div class="sc-wrap">
+    <div class="sc-cta">
+      <button class="sc-cta-btn ic-lead" type="button" id="hc-copy"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-copy"></use></svg>요약 복사하기</button>
+    </div>
+    <div class="sc-meta sc-meta--src">자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원) · 기준일 2026.12.04</div>
+<script>
+// 자료 출처 줄(+알릴의무 텍스트 버튼)을 안내 박스 위로 옮긴다
+(function(){
+  // 자료 줄은 탭 아래 · 안내 각주 위로, 알릴의무 텍스트 버튼은 안내 각주 아래로
+  var c = document.querySelector('.sc-wrap > .sc-cta'), m = document.querySelector('.sc-wrap > .sc-meta--src'), n = document.querySelector('.rh-host .rp-tab-notice');
+  if (c && m && n) { n.parentNode.insertBefore(m, n); n.parentNode.insertBefore(c, n.nextSibling); }
+})();
+</script>
+        <div class="sc-q">
+        <div class="sc-q-head">
+            <span class="sc-q-no">1</span>
+            <div class="sc-q-tx">
+                <h3>최근 <b>3개월</b> 이내에 의사로부터 <b>진찰 또는 검사</b>를 받은 적이 있나요?</h3>
+            </div>
+            <span class="sc-cnt">21건</span>
+            <span class="sc-st yes">해당 가능</span>
+        </div>
+                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-pd"><col class="g-cd"><col class="g-ty"><col class="g-hp"><col></colgroup><thead><tr><th>진료일</th><th>진단코드</th><th>구분</th><th>의료기관</th><th>진단명 · 진료내용 · 검사명 · 약품명</th></tr></thead><tbody>
+                    <tr><td class="pdc"><span class="pd">2026.09.22</span></td><td class="cd">M81.99</td><td class="tyc"><span class="ty t-op">통원</span></td><td class="hpc"><b class="hp">한솔병원</b></td><td class="itc">(양방)상세불명의 골다공증, 상세불명 부분<span class="proc">주사 유드론주, 생리식염수</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.09.07</span></td><td class="cd">K04.01</td><td class="tyc"><span class="ty t-op">통원</span></td><td class="hpc"><b class="hp">예미담치과의원</b></td><td class="itc">(양방)비가역적 치수염<span class="proc">처치 가압근관충전</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.09.07</span></td><td class="cd">K04.01</td><td class="tyc"><span class="ty t-ex">검사</span></td><td class="hpc"><b class="hp">예미담치과의원</b></td><td class="itc">치근단 촬영 1매</td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.09.04</span></td><td class="cd">E11.20, N08.3*</td><td class="tyc"><span class="ty t-op">통원</span></td><td class="hpc"><b class="hp">윤당내과의원</b></td><td class="itc">(양방)초기 당뇨병성 신장병증을 동반한 2형 당뇨병</td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.09.04</span></td><td class="cd">E11.20, N08.3*</td><td class="tyc"><span class="ty t-ex">검사</span></td><td class="hpc"><b class="hp">윤당내과의원</b></td><td class="itc">당검사</td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.09.04</span></td><td class="cd">E11.20, N08.3*</td><td class="tyc"><span class="ty t-rx">투약</span></td><td class="hpc"><b class="hp">윤당내과의원</b></td><td class="itc">코발맥정, 테네필플러스서방정20/1000밀리그램, 대웅피오글리타존정15밀리그램, 제뉴원에제티브정10밀리그램, 트윈베타정40/5밀리그램<span class="proc">우리약국 조제</span><span class="note">33일분</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.09.04</span></td><td class="cd">K04.01</td><td class="tyc"><span class="ty t-op">통원</span></td><td class="hpc"><b class="hp">예미담치과의원</b></td><td class="itc">(양방)비가역적 치수염<span class="proc">처치 근관세척</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.10.15</span></td><td class="cd none">–</td><td class="tyc"><span class="ty t-rx">투약</span></td><td class="hpc"><b class="hp">한솔병원</b></td><td class="itc">에어페낙정, 에스타렌투엑스정, 에페라정, 모노틴정, 세크라캡슐250밀리그램, 코대원포르테시럽, 로이솔정, 코대원에스시럽, 플라스마솔루션에이주, 비코라민주, 메트몰주, 낙소졸정500/20밀리그램, 에스코텐정, 트라미펜세미정, 신바로정<span class="note">2026.10.15 ~ 2026.12.01 · 11번 처방</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.10.06</span></td><td class="cd none">–</td><td class="tyc"><span class="ty t-rx">투약</span></td><td class="hpc"><b class="hp">윤당내과의원</b></td><td class="itc">테네필플러스서방정20/1000밀리그램, 코발맥정, 트윈베타정40/5밀리그램, 대웅피오글리타존정15밀리그램, 제뉴원에제티브정10밀리그램<span class="note">2026.10.06 ~ 2026.11.13 · 2번 처방</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.10.02</span></td><td class="cd none">–</td><td class="tyc"><span class="ty t-rx">투약</span></td><td class="hpc"><b class="hp">경대연합속내과의원</b></td><td class="itc">데파스정0.5밀리그람, 가모시드정5밀리그램, 베라졸정, 인데놀정10mg<span class="note">7일분</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.09.29</span></td><td class="cd none">–</td><td class="tyc"><span class="ty t-rx">투약</span></td><td class="hpc"><b class="hp">튼튼약국</b></td><td class="itc">가모시드정5밀리그램, 인데놀정10mg, 베라졸정, 데파스정0.5밀리그람<span class="note">3일분</span></td></tr>
+                </tbody></table>
+            </div>
+        <div class="sc-q">
+        <div class="sc-q-head">
+            <span class="sc-q-no">2</span>
+            <div class="sc-q-tx">
+                <h3>최근 <b>3개월</b> 이내에 <b>혈압강하제·신경안정제·수면제·각성제·진통제</b> 등 약물을 <b>상시 복용</b>한 적이 있나요?</h3>
+            </div>
+            <span class="sc-cnt">3건</span>
+            <span class="sc-st check">확인 필요</span>
+        </div>
+                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-pd"><col class="g-cd"><col class="g-ty"><col class="g-hp"><col></colgroup><thead><tr><th>진료일</th><th>진단코드</th><th>구분</th><th>의료기관</th><th>약품명</th></tr></thead><tbody>
+                    <tr><td class="pdc"><span class="pd">2022.03.15</span></td><td class="cd">M25.54, M72.2</td><td class="tyc"><span class="ty t-rx">투약</span></td><td class="hpc"><b class="hp">메디약국, 뉴한솔약국</b></td><td class="itc">진통소염제 · 펜세타정(아세트아미노펜제피세립)_(0.325g/1정), 슈퍼셋세미정_(1정)<span class="note">2022.03.15 ~ 2026.11.05 · 총 180일 · 27번 처방</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2022.01.21</span></td><td class="cd">E11.20, M72.2</td><td class="tyc"><span class="ty t-rx">투약</span></td><td class="hpc"><b class="hp">우리약국, 성서까치약국</b></td><td class="itc">고혈압(혈압강하제) · 트윈베타정40/5밀리그램_(1정), 트윈액트정40/5밀리그램_(1정)<span class="note">2022.01.21 ~ 2026.12.12 · 총 1479일 · 44번 처방</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2023.08.21</span></td><td class="cd">M25.54, M54.22</td><td class="tyc"><span class="ty t-rx">투약</span></td><td class="hpc"><b class="hp">유민약국, 온누리안일약국</b></td><td class="itc">진통소염제 · 아클펜정(아세클로페낙)_(0.1g/1정), 페노클정(아세클로페낙)_(0.1g/1정)<span class="note">2023.08.21 ~ 2026.12.07 · 총 154일 · 27번 처방</span></td></tr>
+                </tbody></table>
+            </div>
+        <div class="sc-q">
+        <div class="sc-q-head">
+            <span class="sc-q-no">3</span>
+            <div class="sc-q-tx">
+                <h3>최근 <b>1년</b> 이내에 의사로부터 진찰 또는 검사를 받고 <b>추가검사(재검사)</b>를 받은 적이 있나요?</h3>
+            </div>
+            <span class="sc-cnt">1건</span>
+            <span class="sc-st check">확인 필요</span>
+        </div>
+                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-pd"><col class="g-cd"><col class="g-ty"><col class="g-hp"><col></colgroup><thead><tr><th>진료일</th><th>진단코드</th><th>구분</th><th>의료기관</th><th>검사명</th></tr></thead><tbody>
+                    <tr><td class="pdc"><span class="pd">2026.08.28</span></td><td class="cd none">–</td><td class="tyc"><span class="ty t-ex">정밀검사</span></td><td class="hpc"><b class="hp">한국건강관리협회+건강증진의원</b></td><td class="itc">복부-복부 초음파-간·담낭·담도·비장·췌장-일반</td></tr>
+                </tbody></table>
+            </div>
+        <div class="sc-q" data-cats="입원,수술,7일 치료,30일 투약">
+        <div class="sc-q-head">
+            <span class="sc-q-no">4</span>
+            <div class="sc-q-tx">
+                <h3>최근 <b>5년</b> 이내에 의사로부터 진찰 또는 검사를 받고 <b>입원·수술</b>(제왕절개 포함)·계속하여 <b>7일 이상 치료</b>·계속하여 <b>30일 이상 투약</b>을 받은 적이 있나요?</h3>
+            </div>
+            <span class="sc-cnt">79건</span>
+            <span class="sc-st yes">해당 가능</span>
+        </div>
+                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-pd"><col class="g-cd"><col class="g-ty"><col class="g-hp"><col></colgroup><thead><tr><th>진료일</th><th>진단코드</th><th>구분</th><th>의료기관</th><th>진단명 · 진료내용 · 검사명 · 약품명</th></tr></thead><tbody>
+                    <tr><td class="pdc"><span class="pd">2025.04.16</span></td><td class="cd">S92.50</td><td class="tyc"><span class="ty t-ip">입원</span></td><td class="hpc"><b class="hp">한솔병원</b></td><td class="itc">(양방)기타 발가락의 골절, 폐쇄성<span class="note">10일</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2022.02.08</span></td><td class="cd">K04.01, K02.1</td><td class="tyc"><span class="ty t-sg">수술</span></td><td class="hpc"><b class="hp">예미담치과의원</b></td><td class="itc">(양방)비가역적 치수염, (양방)상아질의 우식<span class="proc">근관성형[1근관1회당]</span><span class="note">2022.02.08 ~ 2026.07.23 · 8건</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2024.11.11</span></td><td class="cd">S92.50, S22.460, M79.54</td><td class="tyc"><span class="ty t-sg">수술</span></td><td class="hpc"><b class="hp">한솔병원</b></td><td class="itc">(양방)기타 발가락의 골절, 폐쇄성, (양방)제1늑골을 침범하지 않은 다발골절 외 2종<span class="proc">체내고정용금속제거술-골에삽입한금속핀이나 금속정등을근막절개없이 간단히제거한경우, 사지골절정복술[복잡골절포함]-closed pinning[중수골,중족골,지골] 외 2건</span><span class="note">2024.11.11 ~ 2025.05.23 · 4건</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2024.08.29</span></td><td class="cd">E78.5</td><td class="tyc"><span class="ty t-sg">수술</span></td><td class="hpc"><b class="hp">365상쾌한속연합내과의원</b></td><td class="itc">(양방)상세불명의 고지질혈증<span class="proc">결장경하 종양 수술-점막절제술 및 점막하종양절제술, 결장경하 종양 수술-폴립 절제술</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2025.03.05</span></td><td class="cd">M13.87, M75.0</td><td class="tyc"><span class="ty t-sg">7일 치료</span></td><td class="hpc"><b class="hp">서재강수한의원</b></td><td class="itc">(한방)기타 명시된 관절염, 발목 및 발, (한방)어깨의 유착성 관절낭염<span class="note">2025.03.05 ~ 2026.06.23 · 2건</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2024.02.19</span></td><td class="cd">M72.2</td><td class="tyc"><span class="ty t-sg">7일 치료</span></td><td class="hpc"><b class="hp">기찬마취통증의학과의원</b></td><td class="itc">(양방)발바닥근막성 섬유종증<span class="note">2024.02.19 ~ 2024.04.26 · 통원 8일</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2024.09.27</span></td><td class="cd">M54.22</td><td class="tyc"><span class="ty t-sg">7일 치료</span></td><td class="hpc"><b class="hp">행복한마취통증의학과의원</b></td><td class="itc">(양방)경추통, 경부<span class="note">2024.09.27 ~ 2024.10.21 · 통원 7일</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2025.04.12</span></td><td class="cd">S92.50</td><td class="tyc"><span class="ty t-sg">7일 치료</span></td><td class="hpc"><b class="hp">한솔병원</b></td><td class="itc">(양방)기타 발가락의 골절, 폐쇄성<span class="note">2025.04.12 ~ 2025.05.30 · 통원 9일 · 입원 10일</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.03.03</span></td><td class="cd">S33.50</td><td class="tyc"><span class="ty t-sg">7일 치료</span></td><td class="hpc"><b class="hp">의료법인명문의료재단+대구기독병원</b></td><td class="itc">(양방)요추의 염좌 및 긴장<span class="note">2026.03.03 ~ 2026.03.23 · 통원 7일</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.06.18</span></td><td class="cd">K04.01</td><td class="tyc"><span class="ty t-sg">7일 치료</span></td><td class="hpc"><b class="hp">예미담치과의원</b></td><td class="itc">(양방)비가역적 치수염<span class="note">2026.06.18 ~ 2026.09.07 · 통원 15일</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2022.01.21</span></td><td class="cd">E11.20, M19.91, M75.0 외 3</td><td class="tyc"><span class="ty t-rx">30일 투약</span></td><td class="hpc"><b class="hp">우리약국</b></td><td class="itc">대웅바이오알티옥트산정(알티옥트산트로메타민염), 트윈베타정40/5밀리그램_(1정), 대웅피오글리타존정15밀리그램 외 6종<span class="note">2022.01.21 ~ 2026.04.24 · 30건</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.02.26</span></td><td class="cd">E11.20</td><td class="tyc"><span class="ty t-rx">30일 투약</span></td><td class="hpc"><b class="hp">윤당내과의원</b></td><td class="itc">트윈베타정40/5밀리그램, 대웅피오글리타존정15밀리그램, 테네필플러스서방정20/1000밀리그램 외 2종<span class="note">2026.02.26 ~ 2026.12.12 · 6건</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.04.14</span></td><td class="cd">M79.27</td><td class="tyc"><span class="ty t-rx">30일 투약</span></td><td class="hpc"><b class="hp">한솔약국</b></td><td class="itc">두셀라캡슐30밀리그램(둘록세틴염산염), 베라스트정(베라프로스트나트륨), 에나폰정10밀리그램(아미트리프틸린염산염) 외 2종<span class="note">2026.04.14 ~ 2026.09.07 · 5건</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2022.05.02</span></td><td class="cd">K21.0, E11.20</td><td class="tyc"><span class="ty t-rx">30일 투약</span></td><td class="hpc"><b class="hp">튼튼약국</b></td><td class="itc">베라졸정(라베프라졸나트륨)_(10mg/1정), 가베스판연질캡슐_(1캡슐), 가모시드정5밀리그램 외 1종<span class="note">2022.05.02 ~ 2022.06.05 · 4건</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2025.12.26</span></td><td class="cd">E11.20, M79.27</td><td class="tyc"><span class="ty t-rx">30일 투약</span></td><td class="hpc"><b class="hp">우리약국, 윤당내과의원</b></td><td class="itc">트윈베타정40/5밀리그램_(1정), 대웅피오글리타존정15밀리그램, 테네필플러스서방정20/1000밀리그램 외 1종<span class="note">2025.12.26 ~ 2026.11.04 · 4건</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2024.06.27</span></td><td class="cd">E11.20, M54.22</td><td class="tyc"><span class="ty t-rx">30일 투약</span></td><td class="hpc"><b class="hp">우리약국, 성서까치약국</b></td><td class="itc">트윈베타정40/5밀리그램_(1정), 테네필플러스서방정20/1000밀리그램, 피타스틴정2밀리그램(피타바스타틴칼슘)<span class="note">2024.06.27 ~ 2025.02.24 · 3건</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2025.05.07</span></td><td class="cd">M81.99, M17.1, S92.50</td><td class="tyc"><span class="ty t-rx">30일 투약</span></td><td class="hpc"><b class="hp">뉴한솔약국</b></td><td class="itc">카비드츄어블정_(1정), 안토원캡슐(포도엽건조엑스)<span class="note">2025.05.07 ~ 2026.09.19 · 3건</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2022.04.29</span></td><td class="cd">K21.0, M17.0</td><td class="tyc"><span class="ty t-rx">30일 투약</span></td><td class="hpc"><b class="hp">뉴한솔약국, 튼튼약국</b></td><td class="itc">에스타렌정(애엽95%에탄올연조엑스(20→1)<span class="note">2022.04.29 ~ 2022.06.16 · 49일 · 5번 처방 · 처방일수 합 49일</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2023.08.12</span></td><td class="cd">M72.2, M17.1</td><td class="tyc"><span class="ty t-rx">30일 투약</span></td><td class="hpc"><b class="hp">뉴한솔약국, 온누리안일약국</b></td><td class="itc">에페라정(에페리손염산염)_(50mg/1정)<span class="note">2023.08.12 ~ 2023.09.26 · 46일 · 5번 처방 · 처방일수 합 33일</span></td></tr>
+                    <tr><td class="pdc"><span class="pd">2026.05.29</span></td><td class="cd">M79.27</td><td class="tyc"><span class="ty t-rx">30일 투약</span></td><td class="hpc"><b class="hp">더블유병원</b></td><td class="itc">뉴론틴캡슐100밀리그램<span class="note">2026.05.29 ~ 2026.09.07 · 102일 · 3번 처방 · 처방일수 합 104일</span></td></tr>
+                </tbody></table>
+            </div>
+        <div class="sc-q">
+        <div class="sc-q-head">
+            <span class="sc-q-no">5</span>
+            <div class="sc-q-tx">
+                <h3>최근 <b>5년</b> 이내에 <button class="sc-dz-tg" type="button" aria-expanded="false" aria-controls="sc-dz-11">11대 질병</button>으로 진단확정·치료·입원·수술·투약을 받은 적이 있나요?</h3>
+                <div class="sc-dz-pop" id="sc-dz-11" role="dialog" aria-label="11대 질병" hidden><p class="sc-dz-tt">11대 질병</p><div class="sc-dz-list"><span class="sc-dz">암</span><span class="sc-dz">백혈병</span><span class="sc-dz">고혈압</span><span class="sc-dz">협심증</span><span class="sc-dz">심근경색</span><span class="sc-dz">심장판막증</span><span class="sc-dz">간경화증</span><span class="sc-dz">뇌졸중증</span><span class="sc-dz">당뇨병</span><span class="sc-dz">에이즈 및 HIV 보균</span><span class="sc-dz">직장 또는 항문 질환</span></div></div>
+            </div>
+            <span class="sc-cnt">1건</span>
+            <span class="sc-st yes">해당 가능</span>
+        </div>
+                <table class="sc-tbl sc-gtbl"><colgroup><col class="g-pd"><col class="g-cd"><col class="g-ty"><col class="g-hp"><col></colgroup><thead><tr><th>진료일</th><th>진단코드</th><th>구분</th><th>의료기관</th><th>진단명</th></tr></thead><tbody>
+                    <tr><td class="pdc"><span class="pd">2022.01.21</span></td><td class="cd">E11.20, N08.3*</td><td class="tyc"><span class="ty">당뇨병</span></td><td class="hpc"><b class="hp">윤당내과의원</b></td><td class="itc">(양방)초기 당뇨병성 신장병증을 동반한 2형 당뇨병<span class="note">2022.01.21 ~ 2026.09.04 · 통원 45일</span></td></tr>
+                </tbody></table>
+            </div>
+    <p class="sc-note">
+        · 일반심사 청약서의 일반적인 알릴의무 질문 기준이며, 문구·기간·질병 범위는 보험사와 상품마다 다릅니다. 실제 청약서 질문을 꼭 확인해 주세요.<br>
+        · <b>‘계속하여 7일 이상 치료’</b>는 같은 질병(진단코드 앞 3자리) 진료가 30일 안에 다시 있으면 한 번의 치료로 이어 보고, 통원한 날과 입원 일수를 더해 7일 이상인 것을 보여 줍니다.<br>
+        · <b>‘계속하여 30일 이상 투약’</b>은 같은 성분 약의 처방 기간을 이어 붙여(앞 처방이 끝난 뒤 7일 안에 다시 처방되면 이어진 것으로 봄) 30일 이상이고, 처방일수 합도 30일 이상인 것을 보여 줍니다.<br>
+        · 심평원 진료기록에는 <b>의사 소견·비급여 진료·부진단·건강검진 결과</b>가 없습니다. 약국 조제 기록은 진료(1·4·5번)에서 빼고 투약으로만 셉니다.<br>
+        · 3번 추가검사는 CT·MRI·내시경·초음파·조직검사 같은 정밀검사 기록으로 찾습니다. 처음 받은 검사인지 재검사인지는 기록으로 알 수 없습니다.<br>
+        · 5번은 주진단코드로 찾습니다. 검사 목적의 의심 진단도 같은 코드로 남을 수 있어 확정 진단이었는지 확인이 필요합니다.<br>
+        · 이 화면은 참고용이며, 최종 가입 여부는 보험사 심사로 정해집니다.
+    </p>
+<script type="text/javascript">
+function cpm_bind(openerId){
+    var m = document.getElementById('cpm-' + openerId), b = document.getElementById(openerId);
+    if(!m || !b){ return; }
+    var t = m.querySelector('.cpm-text'), c = m.querySelector('.cpm-btn[data-cpm-copy]'), label = c.innerHTML, j = m.querySelector('[data-cpm-jjaept]');
+    if(j){ j.addEventListener('click', function(){ jjaept_send(t.value); }); }
+    var open = function(){ m.hidden = false; document.body.style.overflow = 'hidden'; setTimeout(function(){ t.setSelectionRange(0, 0); t.focus({ preventScroll: true }); t.scrollTop = 0; t.scrollLeft = 0; }, 30); };
+    var close = function(){ m.hidden = true; document.body.style.overflow = ''; c.classList.remove('success'); c.innerHTML = label; b.focus(); };
+    b.addEventListener('click', open);
+    m.querySelectorAll('[data-cpm-close]').forEach(function(x){ x.addEventListener('click', close); });
+    document.addEventListener('keydown', function(ev){ if(!m.hidden && ev.key === 'Escape'){ close(); } });
+    c.addEventListener('click', function(){
+        var done = function(){ c.classList.add('success'); c.textContent = '복사되었습니다'; setTimeout(function(){ c.classList.remove('success'); c.innerHTML = label; }, 1800); };
+        var fallback = function(){ t.focus(); t.select(); try{ document.execCommand('copy'); }catch(e){} t.setSelectionRange(0, 0); done(); };
+        if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t.value).then(done, fallback); }
+        else { fallback(); }
+    });
+}
+</script>
+<script>
+// 11대 질병 토스트 — 낱말 아래에 띄우고, 바깥을 누르거나 Esc·스크롤하면 닫힘
+(function(){
+  var cur = null;
+  function close(){ if (!cur) return; cur.b.setAttribute('aria-expanded', 'false'); cur.p.hidden = true; cur = null; }
+  function place(b, p){
+    // 낱말 왼쪽에 맞추고, 질문 문장 전체 아래에 띄워 문장을 가리지 않게
+    var r = b.getBoundingClientRect(), h = (b.closest('h3') || b).getBoundingClientRect(), w = p.offsetWidth, vw = document.documentElement.clientWidth;
+    p.style.left = Math.max(16, Math.min(r.left, vw - w - 16)) + 'px';
+    p.style.top = (h.bottom + 8) + 'px';
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.sc-dz-tg');
+    if (b) { var p = document.getElementById(b.getAttribute('aria-controls')); if (!p) return;
+      if (cur && cur.b === b) { close(); return; }
+      close(); document.body.appendChild(p); p.hidden = false; place(b, p); b.setAttribute('aria-expanded', 'true'); cur = { b: b, p: p }; return; }
+    if (cur && !cur.p.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { var b = cur && cur.b; close(); if (b) b.focus(); } });
+  window.addEventListener('scroll', close, true);
+  window.addEventListener('resize', close);
+})();
+</script>
+<script>
+// 진단코드에 밑줄 → 누르면 그 코드로 남은 진료를 모두 모은 화면(code.html)으로
+document.querySelectorAll('.sc-gtbl td.cd').forEach(function(td){
+  if (td.children.length || !/[A-Z]\d/.test(td.textContent)) return;
+  td.innerHTML = td.textContent.split(', ').map(function(c){
+    var k = c.replace(/\*/g, '').trim();
+    return /^[A-Z]\d{2}/.test(k) ? '<a class="cd-ln" href="code.html#' + k + '" title="' + k + ' 진료 모아보기">' + c + '</a>' : c;
+  }).join(', ');
+});
+</script>
+<script>
+// ===== 투약 행의 약 이름에 밑줄 → 누르면 의약품 정보 창 (창은 components/drug-modal.js) =====
+(function(){
+  // 투약 행의 약 이름을 하나씩 버튼으로 감싼다 (앞의 '진통소염제 · ' 같은 분류는 그대로 둠)
+  document.querySelectorAll('.sc-gtbl tr').forEach(function(tr){
+    if (!tr.querySelector('.ty.t-rx')) return;
+    var td = tr.querySelector('td.itc'), t = td && td.firstChild;
+    if (!t || t.nodeType !== 3) return;
+    var txt = t.nodeValue, pre = '', cat = '', m = txt.match(/^(.+?) · /);
+    if (m) { pre = m[0]; cat = m[1]; txt = txt.slice(pre.length); }
+    var frag = document.createDocumentFragment();
+    if (pre) frag.appendChild(document.createTextNode(pre));
+    txt.split(', ').forEach(function(n, i){
+      if (i) frag.appendChild(document.createTextNode(', '));
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'rx-nm'; b.textContent = n;
+      b.dataset.drug = n; if (cat) b.dataset.cat = cat; frag.appendChild(b);
+    });
+    td.replaceChild(frag, t);
+  });
+
+})();
+</script>
+<div class="cpm" id="cpm-hc-copy" hidden="" role="dialog" aria-modal="true" aria-labelledby="cpm-hc-copy-title">
+    <div class="cpm-dim" data-cpm-close=""></div>
+    <div class="cpm-panel">
+        <div class="cpm-head">
+            <div>
+                <h3 id="cpm-hc-copy-title">알릴의무 텍스트</h3>
+                <p class="cpm-desc">보험사 <b>알릴의무</b> 사항으로 전달할 수 있는 진단 이력입니다.<br>아래 내용을 확인하신 뒤 <b>[텍스트 복사]</b> 버튼을 눌러 사용해 주세요.</p>
+            </div>
+            <button class="cpm-close" type="button" data-cpm-close=""><svg class="ic-svg" width="14" height="14"><use href="#i-x"></use></svg> 닫기</button>
+        </div>
+        <a class="disc-rx3" href="treatment.html?tab=medication"><svg class="ic-svg" width="16" height="16"><use href="#i-pill"></use></svg><span><b>3개월 이내 투약 정보가 있습니다.</b> 별도로 확인하시기 바랍니다.</span><em>확인하기 →</em></a>
+        <div class="cpm-seg" role="tablist" aria-label="텍스트 종류"><button type="button" role="tab" class="on" aria-selected="true" data-cpm-mode="simple">간단</button><button type="button" role="tab" aria-selected="false" data-cpm-mode="detail">상세</button></div>        <textarea class="cpm-text" readonly="" style="">[일반심사 알릴의무 사전 확인] 홍길동 님
+자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원)
+1) 최근 3개월 이내에 의사로부터 진찰 또는 검사를 받고 질병 확정진단·의심소견·치료·입원·수술·투약을 받은 적이 있나요?
+   → 해당 가능 · 최근 3개월 안에 진료·투약 기록이 21건 있습니다. 일반심사는 단순 진찰·투약도 알려야 합니다.
+   - 2026.09.04 외래 윤당내과의원 / (양방)초기 당뇨병성 신장병증을 동반한 2형 당뇨병(N08.3*)(E11)
+   - 2026.09.04 외래 예미담치과의원 / (양방)비가역적 치수염(K04)
+   - 2026.09.04 투약 우리약국 / 테네필플러스서방정20/1000밀리그램, 제뉴원에제티브정10밀리그램(에제티미브 외 2종 · 33일분
+   - 2026.09.04 투약 윤당내과의원 / 코발맥정 · 33일분
+   - 2026.09.07 외래 예미담치과의원 / (양방)비가역적 치수염(K04)
+   - 2026.09.22 외래 한솔병원 / (양방)상세불명의 골다공증, 상세불명 부분(M81)
+   - 2026.09.29 투약 튼튼약국 / 가모시드정5밀리그램(모사프리드시트르산, 인데놀정10mg(프로프라놀롤염산염)_ 외 2종 · 3일분
+   - 2026.10.02 투약 경대연합속내과의원 / 데파스정0.5밀리그람, 가모시드정5밀리그램 외 2종 · 7일분
+   - 2026.10.06 투약 윤당내과의원 / 테네필플러스서방정20/1000밀리그램, 코발맥정 외 3종 · 30일분
+   - 2026.10.15 투약 한솔병원 / 트라미펜세미정, 에스코텐정 외 1종 · 7일분
+   - 2026.10.20 투약 한솔병원 / 트라미펜세미정, 신바로정 외 2종 · 7일분
+   - 2026.10.27 투약 한솔병원 / 낙소졸정500/20밀리그램, 에스코텐정 외 2종 · 10일분
+   - 2026.11.13 투약 윤당내과의원 / 테네필플러스서방정20/1000밀리그램, 코발맥정 외 3종 · 30일분
+   - 2026.11.14 투약 한솔병원 / 플라스마솔루션에이주, 에어페낙정 외 5종 · 5일분
+   - 2026.11.16 투약 한솔병원 / 에어페낙정, 에스타렌투엑스정 외 2종 · 5일분
+   - 2026.11.17 투약 한솔병원 / 코대원에스시럽 · 2일분
+   - 2026.11.18 투약 한솔병원 / 에어페낙정, 에스타렌투엑스정 외 2종 · 8일분
+   - 2026.11.20 투약 한솔병원 / 코대원포르테시럽, 로이솔정 · 5일분
+   - 2026.11.23 투약 한솔병원 / 코대원포르테시럽, 로이솔정 · 6일분
+   - 2026.11.24 투약 한솔병원 / 세크라캡슐250밀리그램 · 7일분
+   - 2026.12.01 투약 한솔병원 / 에어페낙정, 에스타렌투엑스정 외 2종 · 7일분
+2) 최근 3개월 이내에 혈압강하제·신경안정제·수면제·각성제·진통제 등 약물을 상시 복용한 적이 있나요?
+   → 확인 필요 · 최근 3개월에 걸쳐 처방된 혈압약·수면제·신경안정제·진통제 등이 3건 있습니다. 지금도 계속 먹고 있는지 고객에게 확인해 주세요.
+   - 2026.10.27 투약 메디약국, 뉴한솔약국 / 진통소염제 · 펜세타정(아세트아미노펜제피세립)_(0.325g/1정), 슈퍼셋세미정_(1정) · 2022.03.15 ~ 2026.11.05 · 총 180일 · 27번 처방
+   - 2026.11.13 투약 우리약국, 성서까치약국 / 고혈압(혈압강하제) · 트윈베타정40/5밀리그램_(1정), 트윈액트정40/5밀리그램_(1정) · 2022.01.21 ~ 2026.12.12 · 총 1479일 · 44번 처방
+   - 2026.12.01 투약 유민약국, 온누리안일약국 / 진통소염제 · 아클펜정(아세클로페낙)_(0.1g/1정), 페노클정(아세클로페낙)_(0.1g/1정) · 2023.08.21 ~ 2026.12.07 · 총 154일 · 27번 처방
+3) 최근 1년 이내에 의사로부터 진찰 또는 검사를 받고 추가검사(재검사)를 받은 적이 있나요?
+   → 확인 필요 · 최근 1년 안에 CT·MRI·내시경·초음파·조직검사 같은 정밀검사가 1건 있습니다. 앞선 검사 결과 때문에 다시 받은 검사였는지 확인해 주세요.
+   - 2026.08.28 정밀검사 한국건강관리협회+건강증진의원 / 복부-복부 초음파-간·담낭·담도·비장·췌장-일반
+4) 최근 5년 이내에 의사로부터 진찰 또는 검사를 받고 입원·수술(제왕절개 포함)·계속하여 7일 이상 치료·계속하여 30일 이상 투약을 받은 적이 있나요?
+   → 해당 가능 · 최근 5년 안에 입원 1건 · 수술 13건 · 7일 치료 7건 · 30일 투약 58건 기록이 있습니다.
+   - 2022.01.21 30일 투약 우리약국 / 가스티인씨알정(모사프리드시트르산염수화물)_( · 2022.01.21 ~ 2022.03.24 · 63일 · 2번 처방 · 처방일수 합 60일
+   - 2022.01.21 30일 투약 우리약국 / 트윈베타정40/5밀리그램_(1정) · 2022.01.21 ~ 2022.06.29 · 160일 · 5번 처방 · 처방일수 합 150일
+   - 2022.01.21 30일 투약 우리약국 / 대웅피오글리타존정15밀리그램(피오글리타존염산 · 2022.01.21 ~ 2022.06.29 · 160일 · 5번 처방 · 처방일수 합 150일
+   - 2022.01.21 30일 투약 우리약국 / 자누메트정50/850밀리그램_(1정) · 2022.01.21 ~ 2022.06.29 · 160일 · 5번 처방 · 처방일수 합 150일
+   - 2022.02.08 수술 예미담치과의원 / (양방)상아질의 우식(K02) · 근관성형[1근관1회당]
+   - 2022.02.16 수술 예미담치과의원 / (양방)상아질의 우식(K02) · 근관성형[1근관1회당]
+   - 2022.03.29 30일 투약 우리약국 / 에소메졸캡슐20밀리그램(에스오메프라졸스트론튬 · 2022.03.29 ~ 2022.05.31 · 64일 · 2번 처방 · 처방일수 합 60일
+   - 2022.04.29 30일 투약 뉴한솔약국, 튼튼약국 / 에스타렌정(애엽95%에탄올연조엑스(20→1) 외 1종 · 2022.04.29 ~ 2022.06.16 · 49일 · 5번 처방 · 처방일수 합 49일
+   - 2022.05.02 30일 투약 튼튼약국 / 베라졸정(라베프라졸나트륨)_(10mg/1정) · 2022.05.02 ~ 2022.06.05 · 35일 · 3번 처방 · 처방일수 합 35일
+   - 2022.05.02 30일 투약 튼튼약국 / 가베스판연질캡슐_(1캡슐) · 2022.05.02 ~ 2022.06.05 · 35일 · 3번 처방 · 처방일수 합 35일
+   - 2022.05.02 30일 투약 튼튼약국 / 가모시드정5밀리그램(모사프리드시트르산염이수화 · 2022.05.02 ~ 2022.06.05 · 35일 · 3번 처방 · 처방일수 합 35일
+   - 2022.05.02 30일 투약 튼튼약국 / 동광알긴산나트륨액_(1g/20mL) · 2022.05.02 ~ 2022.06.05 · 35일 · 3번 처방 · 처방일수 합 35일
+   - 2022.07.30 30일 투약 우리약국 / 트윈베타정40/5밀리그램_(1정) · 2022.07.30 ~ 2022.09.29 · 62일 · 2번 처방 · 처방일수 합 60일
+   - 2022.07.30 30일 투약 우리약국 / 대웅피오글리타존정15밀리그램(피오글리타존염산 · 2022.07.30 ~ 2022.09.29 · 62일 · 2번 처방 · 처방일수 합 60일
+   - 2022.07.30 30일 투약 우리약국 / 자누메트정50/850밀리그램_(1정) · 2022.07.30 ~ 2022.09.29 · 62일 · 2번 처방 · 처방일수 합 60일
+   - 2022.10.26 30일 투약 우리약국 / 트윈베타정40/5밀리그램_(1정) · 2022.10.26 ~ 2023.03.28 · 154일 · 5번 처방 · 처방일수 합 150일
+   - 2022.10.26 30일 투약 우리약국 / 대웅피오글리타존정15밀리그램(피오글리타존염산 · 2022.10.26 ~ 2023.10.06 · 346일 · 11번 처방 · 처방일수 합 333일
+   - 2022.10.26 30일 투약 우리약국 / 자누메트정50/850밀리그램_(1정) 외 1종 · 2022.10.26 ~ 2023.10.06 · 346일 · 11번 처방 · 처방일수 합 333일
+   - 2023.07.01 30일 투약 우리약국 / 트윈베타정40/5밀리그램_(1정) · 2023.07.01 ~ 2023.10.06 · 98일 · 3번 처방 · 처방일수 합 93일
+   - 2023.08.12 30일 투약 뉴한솔약국, 온누리안일약국 / 에페라정(에페리손염산염)_(50mg/1정) 외 2종 · 2023.08.12 ~ 2023.09.26 · 46일 · 5번 처방 · 처방일수 합 33일
+   - 2023.10.26 30일 투약 우리약국 / 트윈베타정40/5밀리그램_(1정) · 2023.10.26 ~ 2024.05.31 · 219일 · 7번 처방 · 처방일수 합 213일
+   - 2023.10.26 30일 투약 우리약국 / 대웅피오글리타존정15밀리그램(피오글리타존염산 · 2023.10.26 ~ 2024.05.31 · 219일 · 7번 처방 · 처방일수 합 213일
+   - 2023.10.26 30일 투약 우리약국 / 테네필플러스서방정20/1000밀리그램_(1정 · 2023.10.26 ~ 2024.05.31 · 219일 · 7번 처방 · 처방일수 합 213일
+   - 2024.02.19 7일 치료 기찬마취통증의학과의원 / (양방)발바닥근막성 섬유종증(M72) · 2024.02.19 ~ 2024.04.26 · 통원 8일
+   - 2024.06.27 30일 투약 우리약국, 성서까치약국 / 트윈베타정40/5밀리그램_(1정) 외 1종 · 2024.06.27 ~ 2025.02.24 · 243일 · 4번 처방 · 처방일수 합 240일
+   - 2024.06.27 30일 투약 우리약국 / 대웅피오글리타존정15밀리그램(피오글리타존염산 · 2024.06.27 ~ 2024.08.25 · 60일 · 1번 처방 · 처방일수 합 60일
+   - 2024.06.27 30일 투약 우리약국, 성서까치약국 / 테네필플러스서방정20/1000밀리그램_(1정 외 2종 · 2024.06.27 ~ 2025.02.24 · 243일 · 5번 처방 · 처방일수 합 300일
+   - 2024.06.27 30일 투약 우리약국, 성서까치약국 / 피타스틴정2밀리그램(피타바스타틴칼슘)_(2m 외 1종 · 2024.06.27 ~ 2025.02.24 · 243일 · 4번 처방 · 처방일수 합 240일
+   - 2024.08.23 수술 예미담치과의원 / (양방)비가역적 치수염(K04) · 근관성형[1근관1회당]
+   - 2024.08.29 수술 365상쾌한속연합내과의원 / (양방)상세불명의 고지질혈증(E78) · 결장경하 종양 수술-점막절제술 및 점막하종양절제술, 결장경하 종양 수술-폴립 절제술
+   - 2024.08.30 수술 예미담치과의원 / (양방)비가역적 치수염(K04) · 근관성형[1근관1회당]
+   - 2024.09.27 7일 치료 행복한마취통증의학과의원 / (양방)경추통, 경부(M54) · 2024.09.27 ~ 2024.10.21 · 통원 7일
+   - 2024.10.21 30일 투약 우리약국 / 대웅피오글리타존정15밀리그램(피오글리타존염산 · 2024.10.21 ~ 2025.02.24 · 127일 · 2번 처방 · 처방일수 합 120일
+   - 2024.11.11 수술 한솔병원 / (양방)연조직내의 잔류이물, 손(M79) · 피부 및 피하조직, 근육내 이물제거술[봉침, 파편 등]-기타
+   - 2025.01.17 수술 한솔병원 / (양방)제1늑골을 침범하지 않은 다발골절, 폐쇄성(S22) · 늑골골절 비관혈적정복술
+   - 2025.03.05 30일 투약 우리약국 / 트윈베타정40/5밀리그램_(1정) · 2025.03.05 ~ 2025.05.29 · 86일 · 2번 처방 · 처방일수 합 90일
+   - 2025.03.05 30일 투약 우리약국 / 대웅피오글리타존정15밀리그램(피오글리타존염산 · 2025.03.05 ~ 2025.05.29 · 86일 · 2번 처방 · 처방일수 합 90일
+   - 2025.03.05 30일 투약 우리약국 / 테네필플러스서방정20/1000밀리그램_(1정 · 2025.03.05 ~ 2025.05.29 · 86일 · 2번 처방 · 처방일수 합 90일
+   - 2025.03.05 30일 투약 우리약국 / 피타스틴정2밀리그램(피타바스타틴칼슘)_(2m 외 1종 · 2025.03.05 ~ 2025.05.29 · 86일 · 2번 처방 · 처방일수 합 90일
+   - 2025.03.05 7일 치료 서재강수한의원 / (한방)어깨의 유착성 관절낭염(M75) · 2025.03.05 ~ 2025.03.31 · 통원 8일
+   - 2025.04.12 7일 치료 한솔병원 / (양방)기타 발가락의 골절, 폐쇄성(S92) · 2025.04.12 ~ 2025.05.30 · 통원 9일 · 입원 10일
+   - 2025.04.16 수술 한솔병원 / (양방)기타 발가락의 골절, 폐쇄성(S92) · 사지골절정복술[복잡골절포함]-closed pinning[중수골,중족골,지골]
+   - 2025.04.16 입원 한솔병원 / (양방)기타 발가락의 골절, 폐쇄성(S92) · 10일
+   - 2025.05.07 30일 투약 뉴한솔약국 / 카비드츄어블정_(1정) · 2025.05.07 ~ 2025.06.05 · 30일 · 1번 처방 · 처방일수 합 30일
+   - 2025.05.23 수술 한솔병원 / (양방)기타 발가락의 골절, 폐쇄성(S92) · 체내고정용금속제거술-골에삽입한금속핀이나 금속정등을근막절개없이 간단히제거한경우
+   - 2025.06.09 30일 투약 우리약국 / 트윈베타정40/5밀리그램_(1정) · 2025.06.09 ~ 2025.07.08 · 30일 · 1번 처방 · 처방일수 합 30일
+   - 2025.06.09 30일 투약 우리약국 / 대웅피오글리타존정15밀리그램(피오글리타존염산 · 2025.06.09 ~ 2025.07.08 · 30일 · 1번 처방 · 처방일수 합 30일
+   - 2025.06.09 30일 투약 우리약국 / 테네필플러스서방정20/1000밀리그램_(1정 · 2025.06.09 ~ 2025.07.08 · 30일 · 1번 처방 · 처방일수 합 30일
+   - 2025.06.09 30일 투약 우리약국 / 피타스틴정1밀리그램(피타바스타틴칼슘)_(1m · 2025.06.09 ~ 2025.07.08 · 30일 · 1번 처방 · 처방일수 합 30일
+   - 2025.07.24 30일 투약 우리약국 / 트윈베타정40/5밀리그램_(1정) · 2025.07.24 ~ 2025.11.29 · 129일 · 4번 처방 · 처방일수 합 120일
+   - 2025.07.24 30일 투약 우리약국 / 대웅피오글리타존정15밀리그램(피오글리타존염산 · 2025.07.24 ~ 2025.11.29 · 129일 · 4번 처방 · 처방일수 합 120일
+   - 2025.07.24 30일 투약 우리약국 / 테네필플러스서방정20/1000밀리그램_(1정 · 2025.07.24 ~ 2025.11.29 · 129일 · 4번 처방 · 처방일수 합 120일
+   - 2025.07.24 30일 투약 우리약국 / 피타스틴정1밀리그램(피타바스타틴칼슘)_(1m · 2025.07.24 ~ 2025.11.29 · 129일 · 4번 처방 · 처방일수 합 120일
+   - 2025.11.19 30일 투약 뉴한솔약국 / 안토원캡슐(포도엽건조엑스)_(0.18g/1캡 · 2025.11.19 ~ 2026.01.03 · 46일 · 2번 처방 · 처방일수 합 44일
+   - 2025.12.26 30일 투약 우리약국, 윤당내과의원 / 트윈베타정40/5밀리그램_(1정) 외 1종 · 2025.12.26 ~ 2026.11.04 · 314일 · 10번 처방 · 처방일수 합 303일
+   - 2025.12.26 30일 투약 우리약국, 윤당내과의원 / 대웅피오글리타존정15밀리그램(피오글리타존염산 외 1종 · 2025.12.26 ~ 2026.11.04 · 314일 · 10번 처방 · 처방일수 합 303일
+   - 2025.12.26 30일 투약 우리약국, 윤당내과의원 / 테네필플러스서방정20/1000밀리그램_(1정 외 1종 · 2025.12.26 ~ 2026.11.04 · 314일 · 10번 처방 · 처방일수 합 303일
+   - 2025.12.26 30일 투약 우리약국, 윤당내과의원 / 제뉴원에제티브정10밀리그램(에제티미브)_(1 외 1종 · 2025.12.26 ~ 2026.11.04 · 314일 · 10번 처방 · 처방일수 합 303일
+   - 2026.02.26 30일 투약 우리약국 / 대웅바이오알티옥트산정(알티옥트산트로메타민염) · 2026.02.26 ~ 2026.04.24 · 58일 · 2번 처방 · 처방일수 합 60일
+   - 2026.02.26 30일 투약 윤당내과의원 / 코발맥정 · 2026.02.26 ~ 2026.11.04 · 252일 · 8번 처방 · 처방일수 합 243일
+   - 2026.03.03 7일 치료 의료법인명문의료재단+대구기독병원 / (양방)요추의 염좌 및 긴장(S33) · 2026.03.03 ~ 2026.03.23 · 통원 7일
+   - 2026.04.14 30일 투약 한솔약국 / 베라스트정(베라프로스트나트륨)_(20μg/1 · 2026.04.14 ~ 2026.09.07 · 147일 · 6번 처방 · 처방일수 합 146일
+   - 2026.04.14 30일 투약 한솔약국 / 에나폰정10밀리그램(아미트리프틸린염산염)_( · 2026.04.14 ~ 2026.09.07 · 147일 · 6번 처방 · 처방일수 합 146일
+   - 2026.04.14 30일 투약 한솔약국 / 케이캡정50밀리그램(테고프라잔)_(50mg/ · 2026.04.14 ~ 2026.09.07 · 147일 · 6번 처방 · 처방일수 합 146일
+   - 2026.04.14 30일 투약 한솔약국 / 치옥타시드에이취알정600밀리그램(티옥트산)_ · 2026.04.14 ~ 2026.09.07 · 147일 · 6번 처방 · 처방일수 합 146일
+   - 2026.05.15 30일 투약 한솔약국 / 두셀라캡슐30밀리그램(둘록세틴염산염)_(33 · 2026.05.15 ~ 2026.09.07 · 116일 · 4번 처방 · 처방일수 합 118일
+   - 2026.05.26 7일 치료 서재강수한의원 / (한방)기타 명시된 관절염, 발목 및 발(M13) · 2026.05.26 ~ 2026.06.23 · 통원 9일
+   - 2026.05.29 30일 투약 더블유병원 / 뉴론틴캡슐100밀리그램 · 2026.05.29 ~ 2026.09.07 · 102일 · 3번 처방 · 처방일수 합 104일
+   - 2026.06.18 7일 치료 예미담치과의원 / (양방)비가역적 치수염(K04) · 2026.06.18 ~ 2026.09.07 · 통원 15일
+   - 2026.06.18 수술 예미담치과의원 / (양방)비가역적 치수염(K04) · 근관성형[1근관1회당]
+   - 2026.06.22 30일 투약 뉴한솔약국 / 카비드츄어블정_(1정) · 2026.06.22 ~ 2026.09.19 · 90일 · 1번 처방 · 처방일수 합 90일
+   - 2026.06.25 수술 예미담치과의원 / (양방)비가역적 치수염(K04) · 근관성형[1근관1회당]
+   - 2026.07.20 수술 예미담치과의원 / (양방)비가역적 치수염(K04) · 근관성형[1근관1회당]
+   - 2026.07.23 수술 예미담치과의원 / (양방)비가역적 치수염(K04) · 근관성형[1근관1회당]
+   - 2026.11.13 30일 투약 윤당내과의원 / 트윈베타정40/5밀리그램 · 2026.11.13 ~ 2026.12.12 · 30일 · 1번 처방 · 처방일수 합 30일
+   - 2026.11.13 30일 투약 윤당내과의원 / 대웅피오글리타존정15밀리그램 · 2026.11.13 ~ 2026.12.12 · 30일 · 1번 처방 · 처방일수 합 30일
+   - 2026.11.13 30일 투약 윤당내과의원 / 테네필플러스서방정20/1000밀리그램 · 2026.11.13 ~ 2026.12.12 · 30일 · 1번 처방 · 처방일수 합 30일
+   - 2026.11.13 30일 투약 윤당내과의원 / 제뉴원에제티브정10밀리그램 · 2026.11.13 ~ 2026.12.12 · 30일 · 1번 처방 · 처방일수 합 30일
+   - 2026.11.13 30일 투약 윤당내과의원 / 코발맥정 · 2026.11.13 ~ 2026.12.12 · 30일 · 1번 처방 · 처방일수 합 30일
+5) 최근 5년 이내에 아래 11대 질병으로 진단확정·치료·입원·수술·투약을 받은 적이 있나요? (암, 백혈병, 고혈압, 협심증, 심근경색, 심장판막증, 간경화증, 뇌졸중증, 당뇨병, 에이즈 및 HIV 보균, 직장 또는 항문 질환)
+   → 해당 가능 · 11대 질병 관련 진단코드 진료가 1건 있습니다. 확정 진단인지, 의심(검사 목적)이었는지 확인해 주세요. 직장·항문 질환은 실손 가입 때만 묻는 상품이 많습니다.
+   - 2026.09.04 당뇨병 윤당내과의원 / (양방)초기 당뇨병성 신장병증을 동반한 2형 당뇨병(N08.3*)(E11) · 2022.01.21 ~ 2026.09.04 · 통원 45일
+※ 참고용입니다. 질문 문구는 보험사·상품마다 다르며 최종 가입 여부는 보험사 심사로 정해집니다.</textarea>
+        <div class="cpm-actions">
+            <button class="cpm-btn line cpm-jjaept" type="button" data-cpm-jjaept=""><svg class="ic-svg" width="16" height="16"><use href="#i-sparkles"></use></svg> 째피티에 입력하기</button>
+            <button class="cpm-btn" type="button" data-cpm-copy=""><svg class="ic-svg" width="16" height="16"><use href="#i-copy"></use></svg> 텍스트 복사</button>
+                    </div>
+    </div>
+</div>
+<script type="text/plain" id="hc-simple-text">2023.12.07 ~ 2023.12.07 (양방)상세불명의 망막장애(H35.9) 통원1일
+2023.12.27 ~ 2026.09.04 (양방)초기 당뇨병성 신장병증을 동반한 2형 당뇨병(E11.20 · N08.3*) 통원24일 투약O
+2024.01.31 ~ 2024.01.31 (양방)상세불명의 급성 상기도감염(J06.9) 통원1일
+2024.02.14 ~ 2024.10.21 (양방)경추통, 경부(M54.22) 통원13일 투약O
+2024.02.19 ~ 2024.06.03 (양방)발바닥근막성 섬유종증(M72.2) 통원10일
+2024.02.27 ~ 2025.09.12 (양방)상세불명의 급성 기관지염(J20.9) 통원2일
+2024.05.30 ~ 2024.09.27 (양방)상세불명의 녹내장(H40.9) 통원3일
+2024.07.19 ~ 2026.07.24 (양방)양쪽 원발성 무릎관절증(M17.0) 통원5일
+2024.08.14 ~ 2024.08.14 (양방)병감 및 피로(R53) 통원1일
+2024.08.16 ~ 2025.05.22 (양방)식도염을 동반한 위-식도역류병(K21.0) 통원3일
+2024.08.20 ~ 2024.08.20 (양방)기타 명시된 만성 치주염(K05.38) 통원1일 투약O
+2024.08.23 ~ 2026.09.07 (양방)비가역적 치수염(K04.01) 통원18일 / 치료내용 수술(절제)
+2024.08.27 ~ 2024.08.29 (양방)상세불명의 고지질혈증(E78.5) 통원2일 투약O / 치료내용 수술(절제)
+2024.09.09 ~ 2024.09.09 (양방)상세불명의 결장의 양성 신생물(D12.6) 통원1일
+2024.11.04 ~ 2025.03.05 (양방)어깨의 유착성 관절낭염(M75.0) 통원2일
+2024.11.11 ~ 2024.11.11 (양방)연조직내의 잔류이물, 손(M79.54) 통원1일 / 치료내용 수술(절제)
+2025.01.17 ~ 2025.01.17 (양방)제1늑골을 침범하지 않은 다발골절, 폐쇄성(S22.460) 통원1일 / 치료내용 수술(절제)
+2025.03.10 ~ 2025.03.10 (양방)말초신경계통의 기타 장애(G64) 통원1일 투약O
+2025.03.11 ~ 2025.03.31 (한방)어깨의 유착성 관절낭염(M75.0) 통원7일
+2025.04.08 ~ 2025.04.08 (양방)근근막통증후군, 어깨부분(M79.110) 통원1일
+2025.04.12 ~ 2025.05.30 (양방)기타 발가락의 골절, 폐쇄성(S92.50) 입원10일 통원9일 / 치료내용 수술(절제)
+2025.04.17 ~ 2025.04.17 (양방)어깨의 회전근개의 근육 및 힘줄의 손상, 열상(S46.00) 통원1일
+2025.06.03 ~ 2026.07.30 (한방)발바닥신경의 병변(G57.6) 통원6일
+2025.06.05 ~ 2025.06.05 (양방)기타 명시된 만성 치은염(K05.18) 통원1일
+2025.06.13 ~ 2025.06.24 (양방)척추협착, 요추부(M48.06) 통원2일
+2025.06.27 ~ 2025.07.05 (양방)신경뿌리병증을 동반한 요추 및 기타 추간판장애(M51.1 · G55.1*) 통원2일
+2025.07.18 ~ 2026.02.27 (양방)회전근개증후군(M75.1) 통원4일
+2025.09.12 ~ 2025.09.12 (양방)심혈관기능검사의 이상결과(R94.3) 통원1일
+2025.10.20 ~ 2025.10.20 (양방)상세불명의 빈혈(D64.9) 통원1일
+2025.10.30 ~ 2025.11.07 (한방)상세불명의 관절증, 어깨부분(M19.91) 통원3일
+2025.11.19 ~ 2025.11.19 (양방)기타 원발성 무릎관절증(M17.1) 통원1일
+2025.12.05 ~ 2026.09.22 (양방)상세불명의 골다공증, 상세불명 부분(M81.99) 통원4일
+2025.12.20 ~ 2026.05.04 (한방)요추의 염좌 및 긴장(S33.50) 통원4일
+2025.12.31 ~ 2025.12.31 (양방)기타 근통, 여러 부위(M79.108) 통원1일
+2026.02.19 ~ 2026.05.08 (양방)만성 단순치주염(K05.30) 통원2일
+2026.03.03 ~ 2026.03.23 (양방)요추의 염좌 및 긴장(S33.50) 통원7일
+2026.05.15 ~ 2026.07.10 (양방)상세불명의 신경통 및 신경염, 발목 및 발(M79.27) 통원4일 투약O
+2026.05.26 ~ 2026.06.23 (한방)기타 명시된 관절염, 발목 및 발(M13.87) 통원9일
+2026.07.31 ~ 2026.08.03 (양방)상세불명의 갑상선의 장애(E07.9) 통원2일
+2026.08.04 ~ 2026.08.10 (양방)동이 없는 근단주위농양(K04.7) 통원2일
+2026.08.28 ~ 2026.08.28 (양방)달리 분류되지 않은 지방(변화성)간(K76.0) 통원1일</script>
+<script type="text/javascript">
+cpm_bind("hc-copy");
+/* 알릴의무 텍스트 — 간단(진단명별 한 줄) / 상세(질문별 근거) 전환. 기본은 간단 */
+(function(){
+    var m = document.getElementById('cpm-hc-copy'); if(!m){ return; }
+    var t = m.querySelector('.cpm-text'), src = document.getElementById('hc-simple-text');
+    var tmp = document.createElement('textarea'); tmp.innerHTML = src.textContent;
+    var TXT = { simple: tmp.value, detail: t.value };
+    function set(mode){
+        t.value = TXT[mode]; t.setSelectionRange(0, 0); t.scrollTop = 0; t.scrollLeft = 0;
+        m.querySelectorAll('[data-cpm-mode]').forEach(function(b){ var on = b.dataset.cpmMode === mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    }
+    m.querySelectorAll('[data-cpm-mode]').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.cpmMode); }); });
+    set('simple');
+})();
+</script>
+    </div>
+  </main>
+</div>
+<div id="footer-host"></div>
+</div>
+<script>
+  // 째피티로 보내기 — 데모에서는 째피티 화면으로 이동
+  window.jjaept_send = function (text) { try { sessionStorage.setItem('jjaept-prefill', text || ''); } catch (e) {} location.href = '../jjaepity/index.html'; };
+</script>
+<script src="../../components/drug-modal.js?v=1211e"></script>
+<script src="../../components/q-filter.js?v=1211e"></script>
+<script>qFilter(document);</script>
+<script src="../../components/layout.js?v=1211e"></script>
+<script>injectShell('report');</script>
+</body>
+</html>

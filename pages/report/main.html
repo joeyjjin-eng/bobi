@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>BoBi · 진료기록 리포트</title>
-<link rel="stylesheet" href="../../styles/tokens.css" />
-<link rel="stylesheet" href="../../styles/themes.css" />
-<link rel="stylesheet" href="../../styles/concept-a.css" />
-<link rel="stylesheet" href="../../styles/concept-e.css" />
+<link rel="stylesheet" href="../../styles/tokens.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/themes.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-a.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-e.css?v=1211e" />
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -81,19 +81,6 @@
   /* 데스크톱에서는 토글 버튼 숨김 */
   .cE .rep-toggle { display: none; }
 
-  /* ===== 리포트 뷰 세그먼트 — 문서 최상위 탭 (일반/교통사고 전환) ===== */
-  .cE .report-viewseg { display: flex; align-items: stretch; gap: 4px; margin: 28px 0 12px; border-bottom: 1px solid var(--line); position: relative; }
-  .cE .report-viewseg-btn { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px 16px; border: none; background: transparent; font-family: inherit; font-size: var(--fs-h2); font-weight: 800; color: var(--ink-3); cursor: pointer; transition: color .2s ease; margin-bottom: -1px; -webkit-tap-highlight-color: transparent; }
-  .cE .report-viewseg-btn::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 3px; background: transparent; border-radius: 3px 3px 0 0; transition: background-color .2s ease; }
-  .cE .report-viewseg-btn:hover { color: var(--ink); }
-  .cE .report-viewseg-btn svg { color: currentColor; }
-  .cE .report-viewseg-btn.on[data-view-btn="general"] { color: var(--brand-deep); }
-  .cE .report-viewseg-btn.on[data-view-btn="general"]::after { background: var(--brand); }
-  .cE .report-viewseg-btn.on[data-view-btn="car"] { color: #B07816; }
-  .cE .report-viewseg-btn.on[data-view-btn="car"]::after { background: #E67E22; }
-  .cE .report-viewseg-btn .cnt { font-size: var(--fs-option); font-weight: 800; color: var(--ink-4); background: var(--bg-soft); padding: 3px 10px; border-radius: var(--r-pill); font-variant-numeric: tabular-nums; }
-  .cE .report-viewseg-btn.on[data-view-btn="general"] .cnt { background: var(--brand-pale); color: var(--brand-deep); }
-  .cE .report-viewseg-btn.on[data-view-btn="car"] .cnt { background: #FFF4E4; color: #B07816; }
 
   /* 뷰 토글 — data-view 로 카드 표시/숨김 */
   .cE .emain[data-view="general"] .view-car { display: none !important; }
@@ -103,7 +90,7 @@
   .cE .car-summary { position: relative; overflow: hidden; }
   .cE .car-summary-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
   .cE .car-summary-head-l { display: flex; align-items: center; gap: 12px; }
-  .cE .car-summary-head h2 { margin: 0; font-size: var(--fs-h2); font-weight: 800; }
+  .cE .car-summary-head h2 { margin: 0; font-size: var(--fs-h2); font-weight: 700; }
   .cE .car-summary-head .car-sub { font-size: var(--fs-option); color: var(--ink-3); margin-top: 2px; }
   .cE .car-summary-head .car-sub b { color: var(--ink); font-weight: 700; }
   .cE .car-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -118,7 +105,7 @@
   .cE .car-stat .car-stat-l .dot.in { background: var(--c-in); }
   .cE .car-stat .car-stat-l .dot.surg { background: var(--c-surg); }
   .cE .car-stat .car-stat-l .dot.total { background: #C77E22; }
-  .cE .car-stat .car-stat-v { font-size: var(--fs-h2); font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cE .car-stat .car-stat-v { font-size: var(--fs-h2); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
   .cE .car-stat .car-stat-v small { font-size: var(--fs-body); font-weight: 700; color: var(--ink-3); margin-left: 4px; }
   .cE .car-stat .car-stat-sub { font-size: var(--fs-option); color: var(--ink-3); font-weight: 500; }
   .cE .car-stat .car-stat-sub b { color: var(--ink-2); font-weight: 700; }
@@ -127,13 +114,8 @@
   .cE .car-card { position: relative; overflow: hidden; }
   .cE .car-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; gap: 16px; flex-wrap: wrap; }
   .cE .car-head-l { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .cE .car-badge { display: inline-flex; align-items: center; gap: 6px; background: #FFF4E4; color: #B07816; border: 1px solid #F6DDB0; padding: 5px 12px; border-radius: var(--r-pill); font-size: var(--fs-option); font-weight: 800; align-self: flex-start; }
+  .cE .car-badge { display: inline-flex; align-items: center; gap: 6px; background: #FFF4E4; color: #B07816; border: 1px solid #F6DDB0; padding: 5px 12px; border-radius: var(--r-pill); font-size: var(--fs-option); font-weight: 700; align-self: flex-start; }
   .cE .car-badge svg { color: currentColor; }
-  .cE .car-tabs { display: flex; gap: 0; }
-  .cE .car-tab { background: none; border: none; padding: 10px 18px; font-family: inherit; font-size: var(--fs-h2); font-weight: 700; color: var(--ink-3); cursor: pointer; transition: color .2s ease; -webkit-tap-highlight-color: transparent; }
-  .cE .car-tab:first-child { padding-left: 0; }
-  .cE .car-tab:hover { color: var(--ink); }
-  .cE .car-tab.on { color: #B07816; }
   .cE .car-tab:focus { outline: none; }
   .cE .car-tab:focus-visible { outline: 2px solid #E67E22; outline-offset: 2px; border-radius: 4px; }
   .cE .car-head .more { font-size: var(--fs-label); color: var(--ink-3); cursor: pointer; padding-bottom: 12px; text-decoration: none; }
@@ -252,11 +234,6 @@
     .cE .info-content { width: calc(100vw - 32px); left: auto; right: -8px; max-width: 380px; }
 
     /* 리포트 뷰 세그먼트 — 모바일 */
-    .cE .report-viewseg { width: 100%; box-sizing: border-box; gap: 2px; margin: 4px 0 18px; }
-    .cE .report-viewseg-btn { flex: 1; justify-content: center; padding: 12px 8px 14px; font-size: var(--fs-body); gap: 8px; }
-    .cE .report-viewseg-btn::after { left: 10px; right: 10px; }
-    .cE .report-viewseg-btn svg { width: 16px; height: 16px; }
-    .cE .report-viewseg-btn .cnt { padding: 2px 8px; }
 
     /* 교통사고 요약 카드 — 모바일 (2x2) */
     .cE .car-stats { grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -264,8 +241,6 @@
 
     /* 교통사고 진료기록 헤더 */
     .cE .car-head { flex-wrap: wrap; gap: 8px; }
-    .cE .car-tabs { overflow-x: auto; flex-wrap: nowrap; max-width: 100%; }
-    .cE .car-tab { font-size: var(--fs-body); padding: 8px 14px; white-space: nowrap; }
     .cE .car-head .more { padding-bottom: 0; font-size: var(--fs-option); }
 
     /* 전체보기 버튼 풀폭 */
@@ -361,13 +336,29 @@
     .cE .rec-pane[data-rec-pane="all"] tbody tr,
     .cE .car-pane[data-car-pane="all"] tbody tr { padding-right: 100px; }
 
-    /* ===== 전체진료기록 · 교통사고 전체 — (4)진단코드 (5)입원/외래 (6)내원일수 메타 라인 ===== */
+    /* ===== 전체진료기록 · 교통사고 전체 — 열 순서: 날짜 · 진단코드 · 병원 · 진단명 · 입원/외래 · 내원일수 · 의료비
+       카드에선 날짜 → 병원 → 진단명 → (진단코드 · 입원/외래 · 내원일수) 순으로 보이게 order 로 재배치 ===== */
+    .cE .rec-pane[data-rec-pane="all"] tbody tr,
+    .cE .car-pane[data-car-pane="all"] tbody tr { display: flex !important; flex-wrap: wrap; align-items: center; }
+    .cE .rec-pane[data-rec-pane="all"] tbody td:nth-child(1),
+    .cE .car-pane[data-car-pane="all"] tbody td:nth-child(1) { order: 1; flex: 0 0 100%; }
+    .cE .rec-pane[data-rec-pane="all"] tbody td:nth-child(3),
+    .cE .car-pane[data-car-pane="all"] tbody td:nth-child(3) {
+      order: 2; flex: 0 0 100%;
+      font-size: var(--fs-body) !important; font-weight: 700 !important; color: var(--ink) !important; margin: 0 0 4px !important;
+    }
     .cE .rec-pane[data-rec-pane="all"] tbody td:nth-child(4),
+    .cE .car-pane[data-car-pane="all"] tbody td:nth-child(4) {
+      order: 3; flex: 0 0 100%; display: block !important;
+      font-size: var(--fs-option) !important; color: var(--ink-2) !important; font-weight: 500 !important; margin: 0 0 4px !important;
+    }
+    .cE .rec-pane[data-rec-pane="all"] tbody td:nth-child(2),
     .cE .rec-pane[data-rec-pane="all"] tbody td:nth-child(5),
     .cE .rec-pane[data-rec-pane="all"] tbody td:nth-child(6),
-    .cE .car-pane[data-car-pane="all"] tbody td:nth-child(4),
+    .cE .car-pane[data-car-pane="all"] tbody td:nth-child(2),
     .cE .car-pane[data-car-pane="all"] tbody td:nth-child(5),
     .cE .car-pane[data-car-pane="all"] tbody td:nth-child(6) {
+      order: 4;
       display: inline-block !important;
       width: auto !important;
       font-size: var(--fs-option) !important;
@@ -458,7 +449,7 @@
       content: attr(data-print-label);
       display: block;
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 700;
       color: #0E1A24;
       margin: 0 0 10px;
       padding-top: 4px;
@@ -468,15 +459,101 @@
   }
 
   /* ===== 일반 진료기록 탭 안내 (조회 시차 · 비급여 미포함) ===== */
-  .cE .rp-tab-notice { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 4px; padding: 14px 18px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--r-sm); }
-  .cE .rp-tab-notice .n-ic { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--brand-pale); color: var(--brand-deep); display: grid; place-items: center; margin-top: 1px; }
+  .cE .rp-tab-notice { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 4px; padding: 14px 18px; background: var(--bg-soft); border-radius: var(--r-sm); }
   .cE .rp-tab-notice ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
   .cE .rp-tab-notice li { position: relative; padding-left: 10px; font-size: var(--fs-option); color: var(--ink-2); line-height: 1.4; }
   .cE .rp-tab-notice li::before { content: '·'; position: absolute; left: 0; color: var(--ink-4); font-weight: 700; }
   .cE .rp-tab-notice b { color: var(--ink); font-weight: 700; }
+
+  @media screen { .cE .rec-print-only{ display:none !important; } }
+
+  /* ===== 주요 진단코드 (10대 주요질환 자리) — 카드 모양은 styles/dx-card.css (진단코드 전체 화면과 공용) ===== */
+  .cE .dx-head{ align-items:center; margin-bottom:16px; }
+  .cE .dx-head h2{ margin-bottom:0; }
+  /* 전체보기 — 글자 링크가 작아 보여 테두리 알약 버튼으로 (진단코드 전체 화면으로 넘어감) */
+  .cE .dx-head .dx-all{ flex:none; display:inline-flex; align-items:center; gap:2px; height:38px; padding:0 12px 0 16px; box-sizing:border-box; border:1px solid var(--line-strong); border-radius:var(--r-pill); background:#fff; font-size:var(--fs-body); font-weight:600; color:var(--ink); text-decoration:none; transition:border-color .15s ease, color .15s ease; }
+  .cE .dx-head .dx-all:hover{ background:var(--bg-soft); }   /* 색을 섞지 않고 바탕만 살짝 */
+  .cE .dx-head .dx-all[hidden]{ display:none; }
+  @media (max-width:768px){ .cE .dx-head .dx-all{ height:34px; padding:0 10px 0 14px; font-size:var(--fs-option); } }
+
+  /* ===== 교통사고 다듬기 (2026-12-10) — 조회 조건 · 행간 · 표 겉싸개 없음 · 탭 ===== */
+  .cE .car-filter .tr-filter-row .search-field{ min-width:0; }
+  .cE .car-filter .search-clear[hidden]{ display:none; }
+  .cE .car-filter .searchinput{ padding-top:12px; padding-bottom:12px; }   /* 날짜칸(45px)과 높이 맞춤 */
+  .cA.cE .car-filter .search-btn{ background:var(--ink); color:#fff; box-shadow:none; font-size:var(--fs-body); }
+  .cA.cE .car-filter .search-btn:hover{ background:var(--ink-2); }
+  .cE .car-summary-head{ margin-bottom:var(--s5); }
+  .cE .car-summary-head h2{ line-height:1.35; }
+  .cE .car-summary-head .car-sub{ margin-top:var(--s2); line-height:1.5; }
+  .cE .car-stat{ gap:0; padding:var(--s4) var(--s5); }
+  .cE .car-stat .car-stat-l{ line-height:1.4; }
+  .cE .car-stat .car-stat-v{ margin-top:var(--s2); line-height:1.3; }
+  .cE .car-stat .car-stat-sub{ margin-top:var(--s1); line-height:1.5; }
+  .cE .car-card.card-pad{ padding:0; border:0; border-radius:0; margin-top:var(--s7); }
+  /* 전체/세부 — 하위(3단계) 칩 스타일: 알약 · 선택 시 무채색 채움 */
+  .cE .car-card .car-tabs{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2); margin:0 0 var(--s4); }
+  .cE .car-tabs .car-save{ margin-left:auto; }
+  .cE .car-tab{ display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 var(--s5); border:1px solid var(--line-strong); border-radius:var(--r-pill); background:#fff; color:var(--ink-2); font-family:inherit; font-size:var(--fs-body); font-weight:500; white-space:nowrap; cursor:pointer; transition:background-color .15s ease, border-color .15s ease, color .15s ease; }
+  .cE .car-tab:hover:not(.on){ border-color:var(--ink-4); color:var(--ink); }
+  .cE .car-tab.on{ background:var(--ink); border-color:var(--ink); color:#fff; font-weight:700; }
+  .cE .car-tab .car-tab-n{ font-weight:500; color:var(--ink-3); }
+  .cE .car-tab.on .car-tab-n{ color:rgba(255,255,255,.7); }
+  .cE .car-tab:focus{ outline:none; } .cE .car-tab:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
+  .cE .car-toolbar{ display:flex; align-items:center; justify-content:space-between; gap:var(--s4); margin:0 0 var(--s3); }
+  .cE .car-toolbar > h2{ margin:0; padding-left:var(--s1); font-size:var(--fs-h2); }
+  .cE .car-toolbar .hint{ font-size:var(--fs-option); font-weight:500; color:var(--ink-3); }
+  .rec-save{ flex:none; display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 var(--s2); margin-right:calc(-1 * var(--s2)); border:0; border-radius:var(--r-sm); background:none; color:var(--g-report-deep, var(--brand-deep)); font-family:inherit; font-size:var(--fs-body); font-weight:700; cursor:pointer; transition:background-color .15s ease; }   /* 텍스트 버튼 */
+  .rec-save:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
+  .car-empty td{ padding:var(--s8) 0 !important; text-align:center; color:var(--ink-3); font-size:var(--fs-option); }
+  @media (max-width: 960px){
+    .cE .car-card.card-pad{ padding:0 !important; border:0 !important; margin-top:var(--s5) !important; }
+    .cE .car-tab{ height:36px; padding:0 var(--s4); }
+    .cE .car-toolbar{ margin-top:var(--s2); }
+    .cE .car-toolbar > h2{ padding-left:0; font-size:var(--fs-body); }
+    .rec-save{ height:36px; }
+    .cE .car-filter .tr-filter-row{ grid-template-columns:1fr 1fr; gap:var(--s2) var(--s2); }
+    .cE .car-filter .tr-filter-row .dash{ display:none; }
+    .cE .car-filter .date-field{ min-width:0; }
+    .cE .car-filter .dateinput{ min-width:0; width:100%; box-sizing:border-box; padding:10px 12px; gap:8px; }
+    .cE .car-filter .dateinput input[type="date"]{ font-size:var(--fs-option); min-width:0; }
+    .cE .car-filter .tr-filter-row > .search-field, .cE .car-filter .tr-filter-row > .tr-filter-actions{ grid-column:1 / -1; }
+    .cE .car-filter .tr-filter-actions .search-btn{ flex:1; }
+  }
+
+  /* ===== 사전 확인 자료 카드 — 색 정리 (2026-12-10) =====
+     흰 카드 + 회색 칸, 진단 있음·자세히 보기는 붉은 톤(--st-bad), 없음은 정상(--st-ok) */
+  .cE .precheck{ background:#fff; border:1px solid color-mix(in srgb, var(--st-bad) 60%, #fff); }   /* 흰 바탕 + 빨간 테두리 */
+  .cE .precheck .pc-head{ align-items:center; margin-bottom:var(--s5); }
+  .cE .precheck .pc-head h2{ margin:0; line-height:1.35; }
+  .cE .precheck .pc-desc{ margin-top:var(--s1); }
+  .pc-more{ flex:none; display:inline-flex; align-items:center; gap:var(--s1); color:var(--st-bad); font-size:var(--fs-body); font-weight:700; text-decoration:none; }   /* 배경 없는 텍스트 버튼 */
+  .pc-more:hover{ text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
+  .pc-more svg{ transition:transform .15s ease; } .pc-more:hover svg{ transform:translateX(2px); }
+  @media (max-width:960px){ .cE .precheck .pc-head{ align-items:flex-start; gap:var(--s2); } }
+  .cE .pc-flag{ background:#FFF6F7; border:1px solid #FFD9DD; padding:var(--s4) var(--s5); gap:var(--s3); }
+  .cE .pc-flag .pc-flag-ic{ width:36px; height:36px; border-radius:var(--r-pill); background:#fff; color:var(--st-bad); }
+  .cE .pc-flag .pc-flag-l{ margin-bottom:2px; line-height:1.4; color:var(--ink-2); }
+  .cE .pc-flag .pc-flag-v{ line-height:1.4; }
+  .cE .pc-flag .pc-flag-v b{ color:var(--st-bad); }
+  .cE .pc-flag .pc-flag-tx{ min-width:0; }
+  .cE .pc-flag .pc-flag-v{ font-weight:500; color:var(--ink-2); }
+  .cE .pc-flag .pc-flag-s{ margin-top:var(--s1); font-size:var(--fs-option); color:var(--ink-3); line-height:1.5; }
+  .cE .pc-flag .pc-flag-s:empty{ display:none; }
+  .cE .pc-flag .pc-ln{ display:flex; min-width:0; white-space:nowrap; }
+  .cE .pc-flag .pc-nm{ overflow:hidden; text-overflow:ellipsis; min-width:0; margin-right:3px; }
+  .cE .pc-flag .pc-note{ margin-top:2px; color:var(--ink-4); }
+  .cE .pc-flag .pc-flag-tx{ flex:1; }
+  .cE .pc-flag .pc-flag-ic{ font-size:var(--fs-body); font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }   /* 기간 숫자 3 · 1 · 3 */
+  .cE .pc-flag.clear .pc-flag-ic{ background:var(--st-ok-bg); color:var(--st-ok); }
+  .cE .pc-flag.clear .pc-flag-v{ color:var(--ink-3); font-weight:500; }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
-<link rel="stylesheet" href="../../styles/mobile-rules.css" />
+<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/dx-card.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/report-head.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/drug-modal.css?v=1211e" />
+<style>.cd-ln{color:inherit;text-decoration:underline;text-decoration-color:var(--ink-4);text-decoration-thickness:1px;text-underline-offset:3px}.cd-ln:hover{color:var(--brand-deep);text-decoration-color:var(--brand-deep)}</style>
+<link rel="stylesheet" href="../../styles/filter-card.css?v=1211e" />
 </head>
 <body>
 
@@ -499,8 +576,8 @@
           </button>
           <div class="rep-meta" id="rep-detail">
             <span>성별 <b>여성</b></span>
-            <span>생년월일 <b>1991.07.20</b> (만 34세)</span>
-            <span>보험나이 <b>34세</b></span>
+            <span>생년월일 <b>1964.03.15</b> (만 62세)</span>
+            <span>보험나이 <b>62세</b></span>
             <span>연락처 <b>010-1252-3452</b></span>
             <span>지역 <b>대구</b></span>
           </div>
@@ -512,8 +589,8 @@
           오늘 기준 재조회
         </button>
         <div class="rep-asof">
-          조회일자<br /><b style="color:var(--ink);font-size:var(--fs-body)">2025.08.27</b>
-          <span class="rep-asof-ago">18일 전 기준</span>
+          조회일자<br /><b style="color:var(--ink);font-size:var(--fs-option)">2026.12.03</b>
+          <span class="rep-asof-ago">1일 전 기준</span>
         </div>
         <div class="menu-popover">
           <button class="menu-trigger" type="button" id="report-menu-btn" aria-expanded="false" aria-haspopup="true" aria-label="더보기">
@@ -537,36 +614,34 @@
       </div>
     </div>
 
-    <!-- ===== 리포트 뷰 세그먼트 — 일반 / 교통사고 ===== -->
-    <div class="report-viewseg" role="tablist" aria-label="리포트 유형">
-      <button class="report-viewseg-btn on" type="button" role="tab" aria-selected="true" data-view-btn="general">
-        <svg class="ic-svg" width="18" height="18"><use href="#i-file-text"/></svg>
-        일반 진료기록
-      </button>
-      <button class="report-viewseg-btn" type="button" role="tab" aria-selected="false" data-view-btn="car">
-        <svg class="ic-svg" width="18" height="18"><use href="#i-alert"/></svg>
-        교통사고 진료기록
-      </button>
-    </div>
+    <!-- ===== 리포트 최상단 탭 — 리포트 · 사전확인자료 · 전체진료기록 · 교통사고 ===== -->
+    <!-- 리포트·교통사고는 이 화면 안에서 보기 전환, 나머지 둘은 해당 화면으로 이동 -->
+    <nav class="rtabs" aria-label="진료기록 보기">
+      <div class="rtabs-top" role="tablist">
+        <a class="rtabs-t on" role="tab" aria-selected="true" href="main.html" data-view-btn="general"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-file-text"/></svg>리포트</a>
+        <a class="rtabs-t" role="tab" aria-selected="false" href="healthcheck.html"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-shield"/></svg><span class="t-l">사전확인자료</span><span class="t-s">사전확인</span></a>
+        <a class="rtabs-t" role="tab" aria-selected="false" href="records.html"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-layers"/></svg><span class="t-l">전체진료기록</span><span class="t-s">전체기록</span></a>
+        <a class="rtabs-t car" role="tab" aria-selected="false" href="main.html#car" data-view-btn="car"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-car"/></svg>교통사고</a>
+      </div>
+    </nav>
 
     <!-- 일반 진료기록 안내 (심사평가원 시차 · 비급여 미포함) -->
     <div class="rp-tab-notice view-general">
-      <span class="n-ic"><svg class="ic-svg" width="12" height="12"><use href="#i-alert"/></svg></span>
       <ul>
-        <li>최근 <b>3개월 이내</b> 진료내역은 심사평가원 청구·심사 절차로 인해 <b>1~3개월 시차</b>가 있을 수 있어요.</li>
+        <li>최근 <b>3개월 이내</b> 진료기록은 심사평가원 청구·심사 절차로 인해 <b>1~3개월 시차</b>가 있을 수 있어요.</li>
         <li><b>비급여 진료</b>(건강보험 미적용)는 조회 대상에 포함되지 않아요.</li>
         <li>최근 3개월 진료 중 일부 투약기록은 <b>투약이력</b>에서 확인할 수 있어요.</li>
       </ul>
     </div>
 
-    <div class="card-pad">
+    <div class="card-pad view-general">
       <h2>조회기간 <span class="hint">· 최대 5년간 진료기록을 볼 수 있습니다</span></h2>
       <div class="period">
         <div class="date-field">
           <label class="dlabel" for="rp-start">시작일</label>
           <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
             <svg class="ic-svg" width="18" height="18"><use href="#i-calendar"/></svg>
-            <input type="date" id="rp-start" value="2020-08-27" />
+            <input type="date" id="rp-start" value="2021-12-04" />
           </div>
         </div>
         <span class="dash">—</span>
@@ -574,21 +649,22 @@
           <label class="dlabel" for="rp-ref">기준일</label>
           <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
             <svg class="ic-svg" width="18" height="18"><use href="#i-calendar"/></svg>
-            <input type="date" id="rp-ref" value="2025-08-27" />
+            <input type="date" id="rp-ref" value="2026-12-04" />
           </div>
         </div>
         <button class="preset" data-preset data-months="3">3개월</button>
         <button class="preset" data-preset data-years="1">1년</button>
         <button class="preset" data-preset data-years="3">3년</button>
         <button class="preset on" data-preset data-years="5">5년</button>
-        <button class="reset-btn" id="rp-reset" title="초기화"><svg class="ic-svg" width="18" height="18"><use href="#i-rotate-ccw"/></svg></button>
+        <button class="reset-btn" id="rp-reset" type="button" title="초기화"><svg class="ic-svg" width="18" height="18"><use href="#i-rotate-ccw"/></svg></button>
+        <button class="search-btn" id="rp-search-btn" type="button">조회</button>
       </div>
     </div>
 
     <div class="card-pad print-host view-general">
       <div class="sum-head">
         <h2 data-print="summary">주요정보</h2>
-        <a class="med-cta" id="med-3m-cta" href="treatment.html?tab=medication">
+        <a class="med-cta" id="med-3m-cta" href="treatment.html?tab=medication&m3=1">
           <span class="med-cta-ic"><svg class="ic-svg" width="16" height="16"><use href="#i-pill"/></svg></span>
           3개월 이내 투약 정보 보기
           <svg class="ic-svg med-cta-arw" width="15" height="15"><use href="#i-arrow-right"/></svg>
@@ -617,13 +693,27 @@
         </a>
       </div>
       <div class="kw" data-print="reexam">
-        <span class="txt">재검사 소견으로 보이는 키워드가 <b>3가지</b> 발견되었습니다</span>
-        <span class="kwchips">
-          <a class="kwchip" href="reexam.html?keyword=ct">#CT</a>
-          <a class="kwchip" href="reexam.html?keyword=xray">#X-RAY</a>
-          <a class="kwchip" href="reexam.html?keyword=ultrasound">#초음파</a>
-        </span>
+        <span class="txt">재검사 소견으로 보이는 키워드가 <b id="kw-n">0가지</b> 발견되었습니다</span>
+        <span class="kwchips" id="kw-chips"></span>
       </div>
+      <script>
+      // 재검사 소견 키워드 — reexam.html과 같은 기준. 기록에 있는 것만 칩으로(사람마다 수가 다름)
+      document.addEventListener('DOMContentLoaded', function(){
+        var P = window.BOBI_PATIENT; if (!P || !P.detail) return;
+        var D = P.detail, img = function(r){ return /영상진단/.test(r[2]); };
+        var KW = [
+          ['ct', 'CT', function(r){ return /CT진단/.test(r[2]) || /전산화단층/.test(r[3]); }],
+          ['mri', 'MRI', function(r){ return /자기공명|MRI/.test(r[2] + r[3]); }],
+          ['ultrasound', '초음파', function(r){ return /초음파/.test(r[3]); }],
+          ['endo', '내시경', function(r){ return /내시경|결장경/.test(r[3]) && !/세척|소독|환자관리료/.test(r[3]); }],
+          ['bmd', '골밀도', function(r){ return /골밀도/.test(r[3]); }],
+          ['xray', 'X-RAY', function(r){ return img(r) && !/FILM/i.test(r[3]) && !/초음파|자기공명|MRI|골밀도|전산화단층/.test(r[3]); }]
+        ].filter(function(o){ return D.some(o[2]); });
+        document.getElementById('kw-n').textContent = KW.length + '가지';
+        document.getElementById('kw-chips').innerHTML = KW.map(function(o){ return '<a class="kwchip" href="reexam.html?keyword=' + o[0] + '">#' + o[1] + '</a>'; }).join('');
+        if (!KW.length) document.querySelector('.kw[data-print="reexam"]').hidden = true;
+      });
+      </script>
     </div>
 
     <div class="card-pad precheck view-general" data-print="precheck">
@@ -633,53 +723,32 @@
           <p class="pc-desc">보험 상담 시 참고할 수 있는 기간별 진단 이력 요약입니다.</p>
         </div>
         <div class="pc-actions">
-          <span class="disclosure-popover">
-            <button class="disclosure-btn" type="button" id="open-disclosure" aria-expanded="false">
-              <svg class="ic-svg" width="16" height="16"><use href="#i-copy"/></svg>
-              알릴의무 보기
-            </button>
-            <div class="disclosure-content" id="disclosure-modal" hidden>
-              <div class="disclosure-head">
-                <div>
-                  <h3 id="disclosure-title">고지사항 텍스트 <span class="modal-badge">미리보기</span> <span class="modal-count" id="disclosure-count"></span></h3>
-                  <p class="modal-desc">보험사 <b>알릴의무</b> 사항으로 전달할 수 있는 진단 이력 요약입니다.<br />아래 내용을 확인하신 뒤 <b>[텍스트 복사]</b> 버튼을 눌러 사용해 주세요.</p>
-                </div>
-                <button class="info-close" type="button" id="close-disclosure" aria-label="닫기">
-                  <svg class="ic-svg" width="14" height="14"><use href="#i-x"/></svg> 닫기
-                </button>
-              </div>
-              <textarea class="modal-text" id="disclosure-text" readonly></textarea>
-              <div class="modal-actions">
-                <button class="modal-btn primary" type="button" id="copy-disclosure">
-                  <svg class="ic-svg" width="16" height="16"><use href="#i-copy"/></svg>
-                  텍스트 복사
-                </button>
-              </div>
-            </div>
-          </span>
-          <a class="pc-cta" href="precheck.html">전체 보기<svg class="ic-svg" width="16" height="16"><use href="#i-arrow-right"/></svg></a>
+          <a class="pc-more" href="healthcheck.html">자세히 보기<svg class="ic-svg" width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
       </div>
       <div class="pc-flags">
-        <div class="pc-flag clear">
-          <div class="pc-flag-ic"><svg class="ic-svg" width="20" height="20"><use href="#i-check"/></svg></div>
-          <div>
-            <div class="pc-flag-l">3개월 내 진단</div>
-            <div class="pc-flag-v">없음</div>
+        <div class="pc-flag" data-pc="m3">
+          <div class="pc-flag-ic" aria-hidden="true">3</div>
+          <div class="pc-flag-tx">
+            <div class="pc-flag-l">최근 3개월 진료</div>
+            <div class="pc-flag-v"></div>
+            <div class="pc-flag-s"></div>
           </div>
         </div>
-        <div class="pc-flag">
-          <div class="pc-flag-ic"><svg class="ic-svg" width="20" height="20"><use href="#i-alert"/></svg></div>
-          <div>
-            <div class="pc-flag-l">1년 내 진단</div>
-            <div class="pc-flag-v"><b>난소의 자궁내막증</b></div>
+        <div class="pc-flag" data-pc="y1">
+          <div class="pc-flag-ic" aria-hidden="true">1</div>
+          <div class="pc-flag-tx">
+            <div class="pc-flag-l">1년 내 검사·재검</div>
+            <div class="pc-flag-v"></div>
+            <div class="pc-flag-s"></div>
           </div>
         </div>
-        <div class="pc-flag">
-          <div class="pc-flag-ic"><svg class="ic-svg" width="20" height="20"><use href="#i-alert"/></svg></div>
-          <div>
-            <div class="pc-flag-l">3년 내 진단</div>
-            <div class="pc-flag-v"><b>기타 알레르기비염</b></div>
+        <div class="pc-flag" data-pc="y5">
+          <div class="pc-flag-ic" aria-hidden="true">5</div>
+          <div class="pc-flag-tx">
+            <div class="pc-flag-l">5년 내 입원·수술</div>
+            <div class="pc-flag-v"></div>
+            <div class="pc-flag-s"></div>
           </div>
         </div>
       </div>
@@ -716,7 +785,7 @@
               <circle cx="38" cy="38" r="30" fill="none" stroke="#EAEFF4" stroke-width="7" />
               <circle class="rfill" cx="38" cy="38" r="30" fill="none" stroke="#42BAFF" stroke-width="7" stroke-linecap="round"
                 stroke-dasharray="188.5" stroke-dashoffset="81" transform="rotate(-90 38 38)" style="animation-delay:200ms" />
-              <text x="38" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#1C50A1">57%</text>
+              <text x="38" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#1C50A1">57%</text>
             </svg>
             <div class="info"><div class="rv">통원</div><div class="rl"><span>1,121,700원</span><span class="sep">·</span><span>39일</span></div></div>
           </div>
@@ -725,7 +794,7 @@
               <circle cx="38" cy="38" r="30" fill="none" stroke="#EAEFF4" stroke-width="7" />
               <circle class="rfill" cx="38" cy="38" r="30" fill="none" stroke="#42BAFF" stroke-width="7" stroke-linecap="round"
                 stroke-dasharray="188.5" stroke-dashoffset="107" transform="rotate(-90 38 38)" style="animation-delay:320ms" />
-              <text x="38" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#1C50A1">43%</text>
+              <text x="38" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#1C50A1">43%</text>
             </svg>
             <div class="info"><div class="rv">입원</div><div class="rl"><span>837,280원</span><span class="sep">·</span><span>3일</span></div></div>
           </div>
@@ -734,7 +803,7 @@
               <circle cx="38" cy="38" r="30" fill="none" stroke="#EAEFF4" stroke-width="7" />
               <circle class="rfill" cx="38" cy="38" r="30" fill="none" stroke="#42BAFF" stroke-width="7" stroke-linecap="round"
                 stroke-dasharray="188.5" stroke-dashoffset="98" transform="rotate(-90 38 38)" style="animation-delay:440ms" />
-              <text x="38" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#1C50A1">48%</text>
+              <text x="38" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#1C50A1">48%</text>
             </svg>
             <div class="info"><div class="rv">수술</div><div class="rl"><span>940,480원</span><span class="sep">·</span><span>4건</span></div></div>
           </div>
@@ -743,7 +812,7 @@
               <circle cx="38" cy="38" r="30" fill="none" stroke="#EAEFF4" stroke-width="7" />
               <circle class="rfill" cx="38" cy="38" r="30" fill="none" stroke="#42BAFF" stroke-width="7" stroke-linecap="round"
                 stroke-dasharray="188.5" stroke-dashoffset="175" transform="rotate(-90 38 38)" style="animation-delay:560ms" />
-              <text x="38" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#1C50A1">7%</text>
+              <text x="38" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#1C50A1">7%</text>
             </svg>
             <div class="info"><div class="rv">투약</div><div class="rl"><span>138,900원</span><span class="sep">·</span><span>25회</span></div></div>
           </div>
@@ -752,10 +821,11 @@
     </div>
 
     <div class="card-pad view-general" data-print="top10">
-      <h2>10대 주요질환<span class="info-popover">
+      <div class="rec-head dx-head">
+      <h2>주요 진단코드<span class="info-popover">
         <button class="info-trigger" type="button" aria-expanded="false">
           <svg class="ic-svg" width="15" height="15"><use href="#i-help-circle"/></svg>
-          전체 주요질환
+          10대 주요질환
         </button>
         <div class="info-content" hidden>
           <div class="info-head">
@@ -765,7 +835,7 @@
             </button>
           </div>
           <div class="info-body">
-            <p class="disease-desc">보험 가입·심사 시 참고하는 10가지 주요질환입니다.</p>
+            <p class="disease-desc">보험 가입·심사 시 참고하는 10가지 주요질환입니다. 해당하는 진단코드에는 배지를 달고 목록 맨 위에 보여줘요.</p>
             <table class="disease-list">
               <tr><td class="rk">1</td><td>암</td></tr>
               <tr><td class="rk">2</td><td>백혈병</td></tr>
@@ -781,35 +851,14 @@
           </div>
         </div>
       </span></h2>
-      <div class="dis">
-        <div class="drow">
-          <span class="rank">1</span>
-          <a class="dname dname-link" href="condition.html?tab=endometriosis">난소의 자궁내막증</a>
-          <span class="dstats">
-            <span class="dstat">외래 <b>1회</b></span>
-            <span class="dstat">입원 <b>3일</b></span>
-            <span class="dstat">의료비 <b>858,080원</b></span>
-          </span>
-        </div>
-        <div class="track"><div class="fill" style="width:92%"></div></div>
-        <div class="dfirst">최초진단 2024.09.05 · 진단코드 AN801</div>
+        <a class="dx-all" id="dx-viewall" href="codes.html">전체보기<svg class="ic-svg" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
       </div>
-      <div class="dis">
-        <div class="drow">
-          <span class="rank">2</span>
-          <a class="dname dname-link" href="condition.html?tab=cervical">기타 척추증, 경부</a>
-          <span class="dstats">
-            <span class="dstat">외래 <b>4회</b></span>
-            <span class="dstat">투약 <b>11건</b></span>
-            <span class="dstat">의료비 <b>72,900원</b></span>
-          </span>
-        </div>
-        <div class="track"><div class="fill" style="width:55%"></div></div>
-        <div class="dfirst">최초진단 2025.01.24 · 진단코드 AM4782</div>
-      </div>
+      <div class="dx-list" id="dx-rows"></div>
+      <div class="dx-empty" id="dx-empty" hidden>조회기간 안에 진단코드가 없어요.</div>
     </div>
 
-    <div class="card-pad print-host view-general">
+    <!-- 전체 진료기록 — 화면에서는 뺀다(리포트 머리의 '전체진료기록' 탭에서 본다). 인쇄 항목으로만 남김 -->
+    <div class="card-pad print-host view-general rec-print-only">
       <div class="rec-head">
         <div class="rec-tabs" role="tablist">
           <button class="rec-tab on" type="button" role="tab" aria-selected="true" data-rec="all">전체 진료기록</button>
@@ -823,7 +872,7 @@
       <div class="rec-pane" data-rec-pane="all" data-print="records-all" data-print-label="전체 진료기록">
         <table>
           <thead><tr>
-            <th>진료시작일</th><th>병·의원/약국</th><th>질병(진단과)</th><th class="ctr">진단코드</th><th class="ctr">입원/외래</th><th class="ctr">내원일수</th><th class="amt">의료비</th>
+            <th>진료시작일</th><th class="ctr">진단코드</th><th>병·의원/약국</th><th>진단명(진단과)</th><th class="ctr">입원/외래</th><th class="ctr">내원일수</th><th class="amt">의료비</th>
           </tr></thead>
           <tbody>
             <tr><td>2025.05.03</td><td class="num">르봄여성의원</td><td>급성 질염(산부인과)</td><td class="ctr">AN760</td><td class="ctr"><span class="typechip">외래</span></td><td class="ctr">1</td><td class="amt">12,600원</td></tr>
@@ -845,13 +894,13 @@
       <!-- 세부진료기록 (청구 명세서 로우 데이터) -->
       <div class="rec-pane" data-rec-pane="detail" data-print="records-detail" data-print-label="세부진료기록" hidden>
         <div class="raw-scroll">
-          <table class="raw-table">
+          <table class="raw-table" style="table-layout:fixed; width:100%; min-width:0"><colgroup><col style="width:120px"><col style="width:160px"><col><col><col style="width:90px"><col style="width:90px"><col style="width:90px"></colgroup>
             <thead>
               <tr>
                 <th>진료시작일</th>
                 <th>병·의원·약국</th>
-                <th>진료내역</th>
-                <th class="wrap">코드명</th>
+                <th>진료항목</th>
+                <th class="wrap">진료내용</th>
                 <th class="ctr">1회 투약량</th>
                 <th class="ctr">1일 투여횟수</th>
                 <th class="ctr">총 투약일수</th>
@@ -921,6 +970,41 @@
       </div>
     </div>
 
+    <!-- ===== 교통사고 조회 조건 (기간 · 검색) — 2026-12-10 ===== -->
+    <div class="card-pad view-car car-filter">
+      <h2 class="tr-filter-h">조회 조건</h2>
+      <div class="tr-filter-row">
+        <div class="date-field">
+          <label class="dlabel" for="car-start">시작일</label>
+          <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
+            <svg class="ic-svg" width="18" height="18"><use href="#i-calendar"/></svg>
+            <input type="date" id="car-start" value="2021-12-04" />
+          </div>
+        </div>
+        <span class="dash">—</span>
+        <div class="date-field">
+          <label class="dlabel" for="car-ref">기준일</label>
+          <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
+            <svg class="ic-svg" width="18" height="18"><use href="#i-calendar"/></svg>
+            <input type="date" id="car-ref" value="2026-12-04" />
+          </div>
+        </div>
+        <div class="search-field">
+          <label class="dlabel" for="car-search">검색</label>
+          <div class="searchinput">
+            <svg class="ic-svg" width="18" height="18"><use href="#i-search"/></svg>
+            <input type="text" id="car-search" placeholder="병원명 · 진단명 · 진단코드 · 진료내용" autocomplete="off" />
+            <button class="search-clear" id="car-search-clear" type="button" title="지우기" hidden><svg class="ic-svg" width="14" height="14"><use href="#i-x"/></svg></button>
+          </div>
+        </div>
+        <div class="tr-filter-actions">
+          <button class="reset-btn" id="car-reset" type="button" title="초기화"><svg class="ic-svg" width="18" height="18"><use href="#i-rotate-ccw"/></svg></button>
+          <button class="search-btn" id="car-search-btn" type="button">조회</button>
+        </div>
+      </div>
+      <div class="tr-filter-meta" id="car-filter-meta" hidden></div>
+    </div>
+
     <!-- ===== 교통사고 요약 카드 (view-car 진입 시 최상단) ===== -->
     <div class="card-pad view-car car-summary">
       <div class="car-summary-head">
@@ -957,47 +1041,40 @@
 
     <!-- ===== 교통사고 진료기록 카드 ===== -->
     <div class="card-pad print-host view-car car-card">
-      <div class="car-head">
-        <div class="car-head-l">
-          <div class="car-tabs" role="tablist">
-            <button class="car-tab on" type="button" role="tab" aria-selected="true" data-car="all">전체 진료기록</button>
-            <button class="car-tab" type="button" role="tab" aria-selected="false" data-car="detail">세부진료기록</button>
-          </div>
-        </div>
-        <a class="more" id="car-viewall-top" href="records.html?view=all&amp;kind=car">전체보기 ›</a>
+      <div class="car-tabs" role="tablist">
+        <button class="car-tab on" type="button" role="tab" aria-selected="true" data-car="all">전체 진료기록 <span class="car-tab-n" id="car-cnt-all"></span></button>
+        <button class="car-tab" type="button" role="tab" aria-selected="false" data-car="detail">세부진료기록 <span class="car-tab-n" id="car-cnt-detail"></span></button>
+        <button class="rec-save car-save" type="button" data-car-export="all"><svg class="ic-svg" width="16" height="16" aria-hidden="true"><use href="#i-download"/></svg>다운로드</button>
       </div>
 
       <!-- 전체 진료기록 (통원/입원/수술만, 투약 없음) -->
       <div class="car-pane" data-car-pane="all" data-print="records-car-all" data-print-label="교통사고 전체 진료기록">
         <table>
           <thead><tr>
-            <th>진료시작일</th><th>병·의원</th><th>질병(진단과)</th><th class="ctr">진단코드</th><th class="ctr">입원/외래</th><th class="ctr">내원일수</th><th class="amt">의료비</th>
+            <th>진료시작일</th><th class="ctr">진단코드</th><th>병·의원</th><th>진단명(진단과)</th><th class="ctr">입원/외래</th><th class="ctr">내원일수</th><th class="amt">의료비</th>
           </tr></thead>
           <tbody>
-            <tr><td>2025.06.14</td><td class="num">푸른신경외과의원</td><td>목의 편타손상(신경외과)</td><td class="ctr">S134</td><td class="ctr"><span class="typechip">외래</span></td><td class="ctr">1</td><td class="amt">18,300원</td></tr>
-            <tr><td>2025.06.10</td><td class="num">한사랑재활의학과의원</td><td>요추부 염좌 및 긴장(재활의학과)</td><td class="ctr">S335</td><td class="ctr"><span class="typechip">외래</span></td><td class="ctr">1</td><td class="amt">21,800원</td></tr>
-            <tr><td>2025.06.03</td><td class="num">한사랑재활의학과의원</td><td>요추부 염좌 및 긴장(재활의학과)</td><td class="ctr">S335</td><td class="ctr"><span class="typechip">외래</span></td><td class="ctr">1</td><td class="amt">15,600원</td></tr>
-            <tr><td>2025.05.28</td><td class="num">대구탑연합정형외과의원</td><td>슬관절 반월판의 파열(정형외과)</td><td class="ctr">S832</td><td class="ctr"><span class="typechip in">입원</span></td><td class="ctr">4</td><td class="amt">1,284,500원</td></tr>
-            <tr><td>2025.05.28</td><td class="num">대구탑연합정형외과의원</td><td>관절경적 반월판 절제술(정형외과)</td><td class="ctr">N0824</td><td class="ctr"><span class="typechip pres">수술</span></td><td class="ctr">1</td><td class="amt">946,200원</td></tr>
-            <tr><td>2025.05.24</td><td class="num">푸른신경외과의원</td><td>목의 편타손상(신경외과)</td><td class="ctr">S134</td><td class="ctr"><span class="typechip">외래</span></td><td class="ctr">1</td><td class="amt">13,700원</td></tr>
-            <tr><td>2025.05.20</td><td class="num">푸른신경외과의원</td><td>목의 편타손상(신경외과)</td><td class="ctr">S134</td><td class="ctr"><span class="typechip">외래</span></td><td class="ctr">1</td><td class="amt">42,100원</td></tr>
+            <tr><td>2025.06.14</td><td class="ctr"><a class="cd-ln" href="code.html#S13.4" title="S13.4 진료 모아보기">S13.4</a></td><td class="num">푸른신경외과의원</td><td>목의 편타손상(신경외과)</td><td class="ctr"><span class="typechip">외래</span></td><td class="ctr">1</td><td class="amt">18,300원</td></tr>
+            <tr><td>2025.06.10</td><td class="ctr"><a class="cd-ln" href="code.html#S33.5" title="S33.5 진료 모아보기">S33.5</a></td><td class="num">한사랑재활의학과의원</td><td>요추부 염좌 및 긴장(재활의학과)</td><td class="ctr"><span class="typechip">외래</span></td><td class="ctr">1</td><td class="amt">21,800원</td></tr>
+            <tr><td>2025.06.03</td><td class="ctr"><a class="cd-ln" href="code.html#S33.5" title="S33.5 진료 모아보기">S33.5</a></td><td class="num">한사랑재활의학과의원</td><td>요추부 염좌 및 긴장(재활의학과)</td><td class="ctr"><span class="typechip">외래</span></td><td class="ctr">1</td><td class="amt">15,600원</td></tr>
+            <tr><td>2025.05.28</td><td class="ctr"><a class="cd-ln" href="code.html#S83.2" title="S83.2 진료 모아보기">S83.2</a></td><td class="num">대구탑연합정형외과의원</td><td>슬관절 반월판의 파열(정형외과)</td><td class="ctr"><span class="typechip in">입원</span></td><td class="ctr">4</td><td class="amt">1,284,500원</td></tr>
+            <tr><td>2025.05.28</td><td class="ctr"><a class="cd-ln" href="code.html#N08.24" title="N08.24 진료 모아보기">N08.24</a></td><td class="num">대구탑연합정형외과의원</td><td>관절경적 반월판 절제술(정형외과)</td><td class="ctr"><span class="typechip pres">수술</span></td><td class="ctr">1</td><td class="amt">946,200원</td></tr>
+            <tr><td>2025.05.24</td><td class="ctr"><a class="cd-ln" href="code.html#S13.4" title="S13.4 진료 모아보기">S13.4</a></td><td class="num">푸른신경외과의원</td><td>목의 편타손상(신경외과)</td><td class="ctr"><span class="typechip">외래</span></td><td class="ctr">1</td><td class="amt">13,700원</td></tr>
+            <tr><td>2025.05.20</td><td class="ctr"><a class="cd-ln" href="code.html#S13.4" title="S13.4 진료 모아보기">S13.4</a></td><td class="num">푸른신경외과의원</td><td>목의 편타손상(신경외과)</td><td class="ctr"><span class="typechip">외래</span></td><td class="ctr">1</td><td class="amt">42,100원</td></tr>
           </tbody>
         </table>
-        <div class="rec-foot">
-          <a class="rec-viewall-btn" href="records.html?view=all&amp;kind=car">전체보기 ›</a>
-        </div>
       </div>
 
       <!-- 세부진료기록 (청구 명세서 로우 데이터) — 투약 관련 컬럼 제외 -->
       <div class="car-pane" data-car-pane="detail" data-print="records-car-detail" data-print-label="교통사고 세부진료기록" hidden>
         <div class="raw-scroll">
-          <table class="raw-table">
+          <table class="raw-table" style="table-layout:fixed; width:100%; min-width:0"><colgroup><col style="width:120px"><col style="width:160px"><col><col><col style="width:90px"><col style="width:90px"></colgroup>
             <thead>
               <tr>
                 <th>진료시작일</th>
                 <th>병·의원</th>
-                <th>진료내역</th>
-                <th class="wrap">코드명</th>
+                <th>진료항목</th>
+                <th class="wrap">진료내용</th>
                 <th class="ctr">입원/외래</th>
                 <th class="ctr">시행횟수</th>
               </tr>
@@ -1017,9 +1094,6 @@
               <tr><td>2025-05-20</td><td class="num">푸른신경외과의원</td><td>영상진단 및 방사선치료료/진단(양방)</td><td>경추2매</td><td class="ctr">외래</td><td class="ctr">1</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="rec-foot">
-          <a class="rec-viewall-btn" href="records.html?view=detail&amp;kind=car">전체보기 ›</a>
         </div>
       </div>
     </div>
@@ -1066,7 +1140,7 @@
         <tr><td><label class="tree-chk"><input type="checkbox" data-print-check value="reexam" /><span class="tree-box" aria-hidden="true"></span><span class="tree-text">재검사소견</span></label></td></tr>
         <tr><td><label class="tree-chk"><input type="checkbox" data-print-check value="precheck" /><span class="tree-box" aria-hidden="true"></span><span class="tree-text">사전확인자료</span></label></td></tr>
         <tr><td><label class="tree-chk"><input type="checkbox" data-print-check value="cost" /><span class="tree-box" aria-hidden="true"></span><span class="tree-text">의료비정보</span></label></td></tr>
-        <tr><td><label class="tree-chk"><input type="checkbox" data-print-check value="top10" /><span class="tree-box" aria-hidden="true"></span><span class="tree-text">10대주요질환</span></label></td></tr>
+        <tr><td><label class="tree-chk"><input type="checkbox" data-print-check value="top10" /><span class="tree-box" aria-hidden="true"></span><span class="tree-text">주요 진단코드</span></label></td></tr>
         <tr>
           <td rowspan="3" class="lv2-empty" aria-hidden="true"></td>
           <td><label class="tree-chk"><input type="checkbox" data-print-check value="records-all" /><span class="tree-box" aria-hidden="true"></span><span class="tree-text">전체진료기록</span></label></td>
@@ -1145,87 +1219,31 @@
 <div id="footer-host"></div>
 </div>
 
+<script src="_patient-data.js"></script>
+<script src="../../components/dx-codes.js?v=1211e"></script>
 <script>
   (function(){
     // ===== 실 데이터 (PDF 기준) =====
     // V(date, type, hospital, dept, code, name, days, cost, isPharmacy, isSurgery)
-    const V = (d,t,h,dp,c,n,dy,co,ph,sg) => ({d,t,h,dp,c,n,dy,co,ph,sg});
-    const VISITS = [
-      V('2025-05-03','외래','르봄여성의원','산부인과','AN760','급성 질염',1,9100,0,0),
-      V('2025-05-03','외래','죽전하나약국','일반의','AN72','자궁경부의 염증성 질환',1,3500,1,0),
-      V('2025-04-12','외래','스마트치과의원 죽전점','치주과','AK0530','만성 단순치주염',1,19200,0,0),
-      V('2025-03-15','외래','르봄여성의원','산부인과','AN760','급성 질염',1,36400,0,0),
-      V('2025-03-15','외래','죽전하나약국','일반의','AN72','자궁경부의 염증성 질환',1,4600,1,0),
-      V('2025-02-15','외래','대구탑연합정형외과의원','정형외과','AM4782','기타 척추증, 경부',1,6100,0,0),
-      V('2025-02-08','외래','대구탑연합정형외과의원','정형외과','AM4782','기타 척추증, 경부',1,6100,0,0),
-      V('2025-01-31','외래','대구탑연합정형외과의원','정형외과','AM4782','기타 척추증, 경부',1,5800,0,0),
-      V('2025-01-27','외래','메디필즈의원','비뇨의학과','AB07','바이러스사마귀',1,6900,0,0),
-      V('2025-01-25','외래','메디필즈의원','비뇨의학과','AB07','바이러스사마귀',1,28800,0,1),
-      V('2025-01-25','외래','본리사랑약국','일반의','AB07','바이러스사마귀',1,3900,1,0),
-      V('2025-01-24','외래','대구탑연합정형외과의원','정형외과','AM4782','기타 척추증, 경부',1,51500,0,0),
-      V('2025-01-24','외래','새봄약국','일반의','AM4782','기타 척추증, 경부',1,3400,1,0),
-      V('2024-12-09','외래','다나연합내과의원','내과','AJ4519','상세불명의 비알레르기천식',1,3700,0,0),
-      V('2024-12-09','외래','햇살약국','일반의','$','해당없음',1,6000,1,0),
-      V('2024-11-30','외래','다나연합내과의원','내과','AJ4519','상세불명의 비알레르기천식',1,12500,0,0),
-      V('2024-11-30','외래','햇살약국','일반의','$','해당없음',1,16400,1,0),
-      V('2024-11-12','외래','다나연합내과의원','가정의학과','AJ200','폐렴마이코플라스마에 의한 급성 기관지',1,3700,0,0),
-      V('2024-11-12','외래','햇살약국','일반의','AJ200','폐렴마이코플라스마에 의한 급성 기관지',1,5000,1,0),
-      V('2024-11-09','외래','다나연합내과의원','가정의학과','AJ200','폐렴마이코플라스마에 의한 급성 기관지',1,37600,0,0),
-      V('2024-11-09','외래','햇살약국','일반의','AJ200','폐렴마이코플라스마에 의한 급성 기관지',1,7200,1,0),
-      V('2024-10-19','외래','다나연합내과의원','가정의학과','AJ209','상세불명의 급성 기관지염',1,7900,0,0),
-      V('2024-10-19','외래','햇살약국','일반의','AJ209','상세불명의 급성 기관지염',1,9400,1,0),
-      V('2024-09-23','외래','계명대학교동산병원','산부인과','AN801','난소의 자궁내막증',1,20800,0,0),
-      V('2024-09-23','외래','계명지하철약국','일반의','AN801','난소의 자궁내막증',1,8500,1,0),
-      V('2024-09-21','외래','메디필즈의원','비뇨의학과','AB07','바이러스사마귀',1,17500,0,1),
-      V('2024-09-21','외래','본리사랑약국','일반의','AB07','바이러스사마귀',1,4100,1,0),
-      V('2024-09-05','입원','계명대학교동산병원','산부인과','AN801','난소의 자궁내막증',3,837280,0,1),
-      V('2024-08-24','외래','다나연합내과의원','가정의학과','AR05','기침',1,9900,0,0),
-      V('2024-08-24','외래','햇살약국','일반의','AR05','기침',1,9400,1,0),
-      V('2024-08-10','외래','효성이비인후과의원','이비인후과','AJ371','만성 후두기관염',1,7200,0,0),
-      V('2024-08-10','외래','삼정약국','일반의','$','해당없음',1,4600,1,0),
-      V('2024-08-09','외래','계명대학교동산병원','산부인과','AD279','난소의 양성 신생물, 상세불명 쪽',1,109900,0,0),
-      V('2024-07-22','외래','계명대학교동산병원','산부인과','AD279','난소의 양성 신생물, 상세불명 쪽',1,96600,0,0),
-      V('2024-06-22','외래','류앤닥터스내과의원','정형외과','AM79188','기타 근통, 기타 부분',1,6500,0,0),
-      V('2024-06-22','외래','정평유진약국','일반의','$','해당없음',1,13400,1,0),
-      V('2024-06-04','외래','파티마여성병원','산부인과','AD270','난소의 양성 신생물, 오른쪽',1,4900,0,0),
-      V('2024-05-16','외래','오영철내과의원','내과','AJ303','기타 알레르기비염',1,4600,0,0),
-      V('2024-05-16','외래','사랑약국','일반의','AJ303','기타 알레르기비염',1,3400,1,0),
-      V('2024-05-14','외래','오영철내과의원','내과','AJ303','기타 알레르기비염',1,4600,0,0),
-      V('2024-05-14','외래','사랑약국','일반의','AJ303','기타 알레르기비염',1,4100,1,0),
-      V('2024-05-13','외래','오영철내과의원','내과','AJ303','기타 알레르기비염',1,6200,0,0),
-      V('2024-05-13','외래','사랑약국','일반의','AJ303','기타 알레르기비염',1,3400,1,0),
-      V('2024-05-09','외래','천주성삼병원','응급의학과','AR1049','상세불명의 복통',1,199100,0,0),
-      V('2024-04-08','외래','대명이비인후과의원','이비인후과','AJ342','편위된 비중격',1,10400,0,0),
-      V('2024-04-08','외래','보성약국','일반의','$','해당없음',1,3000,1,0),
-      V('2024-02-02','외래','류앤닥터스내과의원','정형외과','AM79188','기타 근통, 기타 부분',1,5900,0,0),
-      V('2024-02-02','외래','정평유진약국','일반의','$','해당없음',1,5300,1,0),
-      V('2023-11-25','외래','정평탑치과의원','구강악안면외과','AK01173','하악제3대구치의 매복',1,4400,0,0),
-      V('2023-11-18','외래','정평탑치과의원','치과','AK01173','하악제3대구치의 매복',1,56900,0,1),
-      V('2023-11-18','외래','데레사약국','일반의','$','해당없음',1,5200,1,0),
-      V('2023-11-10','외래','서내과의원','내과','AJ209','상세불명의 급성 기관지염',1,5800,0,0),
-      V('2023-11-10','외래','메디팜 은화약국','일반의','$','해당없음',1,3700,1,0),
-      V('2023-11-04','외래','류앤닥터스내과의원','내과','AJ0390','재발성으로 명시되어 있지 않은 상세불명',1,5100,0,0),
-      V('2023-11-04','외래','정평유진약국','일반의','$','해당없음',1,6000,1,0),
-      V('2023-10-21','외래','류앤닥터스내과의원','내과','AJ209','상세불명의 급성 기관지염',1,7100,0,0),
-      V('2023-10-21','외래','정평유진약국','일반의','$','해당없음',1,5400,1,0),
-      V('2023-09-23','외래','정지영산부인과의원','산부인과','AD270','난소의 양성 신생물, 오른쪽',1,63200,0,0),
-      V('2023-08-18','외래','시티여성의원','산부인과','AN72','자궁경부의 염증성 질환',1,7200,0,0),
-      V('2023-07-31','외래','정평탑치과의원','치주과','AK0510','만성 단순 변연부 치은염',1,16700,0,0),
-      V('2021-07-29','외래','드림종합병원','응급의학과','AZ115','기타 바이러스질환에 대한 특수 선별검사',1,38500,0,0),
-      V('2021-07-29','외래','드림종합병원','응급의학과','AZ115','기타 바이러스질환에 대한 특수 선별검사',1,8900,0,0),
-      V('2021-07-21','외래','칠곡바른송치과의원','치주과','AK01173','하악제3대구치의 매복',1,19900,0,0),
-      V('2021-07-10','외래','삼족오한의원','한방내과','BJ304','(한방)상세불명의 알레르기비염',1,9700,0,0),
-    ];
+    // ===== 데모 고객 데이터 — _patient-data.js (기본진료정보 + 수술 + 처방조제) =====
+    // V: { d 날짜, t 입원/외래, h 병원, dp 진료과, c 진단코드, n 병명, dy 내원일수, co 의료비, ph 약국 여부, sg 수술 여부 }
+    const P = window.BOBI_PATIENT;
+    const isoD = s => s.replace(/\./g, '-');
+    const SURG_KEYS = new Set(P.surgery.map(r => isoD(r[0]) + '|' + r[1]));
+    const VISITS = P.basic.map(r => {
+      const m = r[2].match(/^(.*)\(([^()]*)\)$/);          // "병명(진료과)"
+      const name = (m ? m[1] : r[2]).replace(/^\((양방|한방)\)/, '');
+      const d = isoD(r[0]);
+      return {
+        d: d, t: r[4], h: r[1], dp: m ? m[2] : '', c: r[3], n: name,
+        dy: +r[5] || 1, co: +String(r[6]).replace(/[^0-9]/g, ''),
+        ph: /약국/.test(r[1]) ? 1 : 0, sg: SURG_KEYS.has(d + '|' + r[1]) ? 1 : 0
+      };
+    });
 
-    // 처방조제 발생 일자 (25일)
-    const RX_DATES = [
-      '2025-05-03','2025-03-15','2025-01-25','2025-01-24',
-      '2024-12-09','2024-11-30','2024-11-12','2024-11-09','2024-10-19',
-      '2024-09-23','2024-09-21','2024-09-05','2024-08-24','2024-08-10',
-      '2024-06-22','2024-05-16','2024-05-14','2024-05-13','2024-05-09',
-      '2024-04-08','2024-02-02',
-      '2023-11-18','2023-11-10','2023-11-04','2023-10-21'
-    ];
+    // 처방조제 발생 일자
+    const RX_DATES = Array.from(new Set(P.rx.map(r => isoD(r[0])))).sort().reverse();
+
 
     // ===== Utilities =====
     const pad = n => String(n).padStart(2, '0');
@@ -1247,24 +1265,23 @@
     function computeStats(s, e) {
       const inRange = VISITS.filter(v => v.d >= s && v.d <= e);
 
-      // 통원
-      const outpHospitalDates = new Set(inRange.filter(v => v.t === '외래' && !v.ph).map(v => v.d));
-      const outpatientDays = outpHospitalDates.size;
-      const outpatientCost = inRange.filter(v => v.t === '외래').reduce((a,v)=>a+v.co,0);
-      // 입원
-      const inpVisits = inRange.filter(v => v.t === '입원');
-      const inpatientDays = inpVisits.reduce((a,v)=>a+v.dy,0);
-      const inpatientCost = inpVisits.reduce((a,v)=>a+v.co,0);
-      // 수술
-      const surgeryVisits = inRange.filter(v => v.sg);
-      const surgeryCount = surgeryVisits.length;
-      const surgeryCost = surgeryVisits.reduce((a,v)=>a+v.co,0);
-      // 투약
-      const rxInRange = RX_DATES.filter(d => d >= s && d <= e);
-      const rxCount = rxInRange.length;
+      // 통원 · 입원 · 수술 · 투약 — 운영 사이트와 같이 각 이력 목록(_patient-data.js)을 그대로 합산
+      const inP = rows => rows.filter(r => { const d = isoD(r[0]); return d >= s && d <= e; });
+      const won = v => +String(v).replace(/[^0-9]/g, '') || 0;
+      const opRows = inP(P.outpatient), ipRows = inP(P.inpatient), sgRows = inP(P.surgery), mdRows = inP(P.medication);
+      const outpatientDays = opRows.reduce((a,r)=>a+won(r[4]),0);
+      const outpatientCost = opRows.reduce((a,r)=>a+won(r[5]),0);
+      const inpatientDays = ipRows.reduce((a,r)=>a+won(r[2]),0);
+      const inpatientCost = ipRows.reduce((a,r)=>a+won(r[5]),0);
+      const surgeryCount = sgRows.length;
+      const surgeryCost = 0;                                   // 수술 비용은 통원·입원 의료비에 포함
+      // 투약일수 — 같은 날 같은 병원 처방은 가장 긴 투약일수 하나로 센다
+      const rxDays = {};
+      mdRows.forEach(r => { const k = r[0] + '|' + r[1]; rxDays[k] = Math.max(rxDays[k] || 0, won(r[5])); });
+      const rxCount = Object.values(rxDays).reduce((a,n)=>a+n,0);
       const rxCost = inRange.filter(v => v.ph).reduce((a,v)=>a+v.co,0);
 
-      const totalCost = outpatientCost + inpatientCost;
+      const totalCost = inRange.reduce((a,v)=>a+v.co,0);
 
       // 연도별 차트 (표시 최대 5년)
       const yStart = parseInt(s.slice(0,4));
@@ -1329,14 +1346,29 @@
         });
         return Object.values(m).sort((a,b)=>b.score-a.score)[0];
       };
-      const precheck = { m3: sigIn(w3m, e), y1: sigIn(w1y, w3m), y3: sigIn(w3y, w1y) };
+      // 사전 확인 자료 입구 — 고지 질문 기간: 최근 3개월 진료 · 1년 검사·재검 · 5년 입원·수술
+      const w5y = offsetMonths(60);
+      const inW = (r, from) => { const d = isoD(r[0]); return d >= from && d <= e; };
+      const topName = list => { const m = {}; list.forEach(x => { if (x) m[x] = (m[x] || 0) + 1; }); return Object.keys(m).sort((a, b) => m[b] - m[a])[0] || ''; };
+      const v3 = VISITS.filter(v => v.d >= w3m && v.d <= e && !v.ph && v.c !== '$');
+      const m3Visits = new Set(v3.map(v => v.d + '|' + v.h)).size;
+      const lastRec = VISITS.reduce((a, v) => v.d <= e && v.d > a ? v.d : a, '');
+      const ex = P.detail.filter(r => inW(r, w1y) && /^(검사료|영상진단|특수장비)/.test(r[2]));
+      const exVisits = new Set(ex.map(r => r[0] + '|' + r[1])).size;
+      const ip5 = P.inpatient.filter(r => inW(r, w5y)), sg5 = P.surgery.filter(r => inW(r, w5y));
+      const sgVisits = new Set(sg5.map(r => r[0] + '|' + r[1])).size;
+      const precheck = {
+        m3: { n: m3Visits, name: topName(v3.map(v => v.n)), last: lastRec },
+        y1: { n: exVisits, name: topName(ex.filter(r => /영상|특수/.test(r[2])).map(r => r[3])) || topName(ex.map(r => r[3])) },
+        y5: { ip: ip5.length, sg: sgVisits, name: ip5.length ? ip5[0][3].replace(/^\((양방|한방)\)/, '').replace(/\([^()]*\)$/, '') : topName(sg5.map(r => r[3])) }
+      };
 
       // 진료 구성 비중
       const pct = (n,d) => d > 0 ? Math.round(n / d * 100) : 0;
       const composition = {
         out: pct(outpatientCost, totalCost),
         in: pct(inpatientCost, totalCost),
-        surg: pct(surgeryCost, totalCost),
+        surg: surgeryCount > 0 ? Math.max(1, pct(surgeryCost, totalCost)) : 0,
         rx: pct(rxCost, totalCost),
       };
 
@@ -1354,14 +1386,14 @@
       const setCard = (cls, val, unit, cost) => {
         const card = document.querySelector('.sumc.' + cls);
         if (!card) return;
-        card.querySelector('.days').textContent = val + unit;
-        card.querySelector('.cst').textContent = fmtKRW(cost);
+        card.querySelector('.days').textContent = val.toLocaleString('ko-KR') + unit;
+        card.querySelector('.cst').textContent = cost == null ? '-' : fmtKRW(cost);
         card.classList.toggle('zero', val === 0);
       };
       setCard('out', st.outpatientDays, '일', st.outpatientCost);
       setCard('in', st.inpatientDays, '일', st.inpatientCost);
-      setCard('surg', st.surgeryCount, '건', st.surgeryCost);
-      setCard('med', st.rxCount, '회', st.rxCost);
+      setCard('surg', st.surgeryCount, '건', st.surgeryCost || null);
+      setCard('med', st.rxCount, '일', st.rxCost);
 
       // 의료비 총액
       const costnums = document.querySelectorAll('.costnums .v');
@@ -1399,8 +1431,8 @@
       const radInfo = [
         { pct: st.composition.out,  amt: fmtKRW(st.outpatientCost), cnt: st.outpatientDays + '일' },
         { pct: st.composition.in,   amt: fmtKRW(st.inpatientCost),  cnt: st.inpatientDays + '일' },
-        { pct: st.composition.surg, amt: fmtKRW(st.surgeryCost),    cnt: st.surgeryCount + '건' },
-        { pct: st.composition.rx,   amt: fmtKRW(st.rxCost),         cnt: st.rxCount + '회' },
+        { pct: st.composition.surg, amt: '',                        cnt: st.surgeryCount + '건' },
+        { pct: st.composition.rx,   amt: fmtKRW(st.rxCost),         cnt: st.rxCount.toLocaleString('ko-KR') + '일' },
       ];
       radials.forEach((r, i) => {
         if (i >= radInfo.length) return;
@@ -1410,44 +1442,33 @@
         r.querySelector('.rfill').setAttribute('stroke-dashoffset', offset);
         r.querySelector('text').textContent = info.pct + '%';
         r.querySelector('.rl').innerHTML =
-          '<span>' + info.amt + '</span><span class="sep">·</span><span>' + info.cnt + '</span>';
+          (info.amt ? '<span>' + info.amt + '</span><span class="sep">·</span>' : '') + '<span>' + info.cnt + '</span>';
       });
 
-      // 사전 확인 자료
-      const flags = document.querySelectorAll('.pc-flag');
-      const pcItems = [st.precheck.m3, st.precheck.y1, st.precheck.y3];
-      flags.forEach((flag, i) => {
-        if (i >= pcItems.length) return;
-        const item = pcItems[i];
-        const clear = !item;
-        flag.classList.toggle('clear', clear);
-        const iconUse = flag.querySelector('.pc-flag-ic use');
-        if (iconUse) iconUse.setAttribute('href', clear ? '#i-check' : '#i-alert');
-        const v = flag.querySelector('.pc-flag-v');
-        if (clear) v.innerHTML = '없음';
-        else v.innerHTML = '<b>' + item.name + '</b>';
-      });
+      // 사전 확인 자료 입구 — 판정 없이 사실(건수)만
+      (function(){
+        const pc = st.precheck, esc = t => String(t).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+        const set = (k, has, v, sub) => {
+          const el = document.querySelector('.pc-flag[data-pc="' + k + '"]'); if (!el) return;
+          el.classList.toggle('clear', !has);
+          el.querySelector('.pc-flag-v').innerHTML = v;
+          el.querySelector('.pc-flag-s').innerHTML = sub;
+        };
+        set('m3', pc.m3.n > 0, pc.m3.n > 0 ? '<b>' + esc(pc.m3.name) + '</b>' : '없음', '');
+        set('y1', pc.y1.n > 0, pc.y1.n > 0 ? '<b>' + esc(pc.y1.name) + '</b>' : '없음', '');
+        set('y5', pc.y5.ip + pc.y5.sg > 0, pc.y5.ip + pc.y5.sg > 0 ? '<b>' + esc(pc.y5.name) + '</b>' : '없음', '');
+      })();
 
-      // 10대 주요질환
-      const allDis = document.querySelectorAll('.dis');
-      const maxCondScore = (st.conditions[0] && st.conditions[0].score) || 1;
-      allDis.forEach((dis, i) => {
-        if (i >= st.conditions.length) { dis.style.display = 'none'; return; }
-        dis.style.display = '';
-        const c = st.conditions[i];
-        dis.querySelector('.rank').textContent = String(i + 1);
-        const dn = dis.querySelector('.dname');
-        dn.textContent = c.name;
-        if (dn.tagName === 'A') dn.setAttribute('href', 'condition.html?code=' + c.code);
-        const stats = dis.querySelectorAll('.dstat');
-        stats[0].innerHTML = '외래 <b>' + c.outCount + '회</b>';
-        if (c.inpDays > 0) stats[1].innerHTML = '입원 <b>' + c.inpDays + '일</b>';
-        else stats[1].innerHTML = '투약 <b>' + (c.outCount * 3 + c.surg * 2) + '건</b>';
-        stats[2].innerHTML = '의료비 <b>' + fmtKRW(c.cost) + '</b>';
-        const fillPct = Math.max(20, Math.min(95, Math.round(c.score / maxCondScore * 95)));
-        dis.querySelector('.fill').style.width = fillPct + '%';
-        dis.querySelector('.dfirst').textContent = '최초진단 ' + fmtDate(c.firstDate) + ' · 진단코드 ' + c.code;
-      });
+      // 주요 진단코드 — 상위 5개만, 나머지는 전체보기(codes.html)에서
+      const dxBody = document.getElementById('dx-rows');
+      if (dxBody) {
+        const DX_N = 5, all = window.BobiDx.list(startEl.value, refEl.value);
+        dxBody.innerHTML = all.slice(0, DX_N).map(x => window.BobiDx.card(x)).join('');
+        document.getElementById('dx-empty').hidden = all.length > 0;
+        const va = document.getElementById('dx-viewall');
+        va.hidden = all.length === 0;
+        va.href = 'codes.html?from=' + startEl.value + '&to=' + refEl.value;
+      }
 
       // 전체 진료기록 테이블
       const tbody = document.querySelector('.rec-pane[data-rec-pane="all"] tbody');
@@ -1458,9 +1479,9 @@
           tbody.innerHTML = st.records.map(r =>
             '<tr>' +
               '<td>' + fmtDate(r.d) + '</td>' +
+              '<td class="ctr">' + (function(c){ var k = String(c || '').replace(/^[AB](?=[A-Z]\d)/, '').replace(/\*/g, ''); if (!/^[A-Z]\d{2}/.test(k)) return c; if (k.length > 3 && k[3] !== '.') k = k.slice(0, 3) + '.' + k.slice(3); return '<a class="cd-ln" href="code.html#' + k + '" title="' + k + ' 진료 모아보기">' + k + '</a>'; })(r.c) + '</td>' +
               '<td class="num">' + r.h + '</td>' +
               '<td>' + r.n + '(' + r.dp + ')</td>' +
-              '<td class="ctr">' + r.c + '</td>' +
               '<td class="ctr"><span class="typechip">' + r.t + '</span></td>' +
               '<td class="ctr">' + r.dy + '</td>' +
               '<td class="amt">' + fmtKRW(r.totalCost) + '</td>' +
@@ -1480,11 +1501,7 @@
       });
       // 투약 CTA — 기준일 기준 최근 3개월만
       const medCta = document.getElementById('med-3m-cta');
-      if (medCta && e) {
-        const from = parseISO(e);
-        from.setMonth(from.getMonth() - 3);
-        medCta.setAttribute('href', 'treatment.html?tab=medication&start=' + fmtISO(from) + '&end=' + e);
-      }
+      if (medCta && e) medCta.setAttribute('href', 'treatment.html?tab=medication&m3=1&start=' + s + '&end=' + e);
     }
 
     function recalc(){
@@ -1502,30 +1519,29 @@
       startEl.value = fmtISO(start);
     }
 
-    // 프리셋·날짜 변경 → 즉시 자동 재계산 (조회 버튼 제거)
+    // 프리셋·날짜는 값만 바꾸고, [조회] · [초기화] 때 반영 (조회 조건 카드와 같은 방식)
     document.querySelectorAll('[data-preset]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('on'));
         btn.classList.add('on');
         applyPreset(btn);
-        recalc();
       });
     });
 
     refEl.addEventListener('change', () => {
       const active = document.querySelector('[data-preset].on');
       if (active) applyPreset(active);
-      recalc();
     });
 
     startEl.addEventListener('change', () => {
       document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('on'));
-      recalc();
     });
+
+    document.getElementById('rp-search-btn').addEventListener('click', recalc);
 
     // [초기화]는 즉시 반영 (기본 상태로 복귀)
     document.getElementById('rp-reset').addEventListener('click', () => {
-      refEl.value = '2025-08-27';
+      refEl.value = '2026-12-04';
       document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('on'));
       const presetBtn = document.querySelector('[data-years="5"]');
       presetBtn.classList.add('on');
@@ -1585,51 +1601,6 @@
       return { text: header + body, count: lines.length };
     }
 
-    const dlgModal = document.getElementById('disclosure-modal');
-    const dlgText = document.getElementById('disclosure-text');
-    const dlgCopyBtn = document.getElementById('copy-disclosure');
-    const dlgCount = document.getElementById('disclosure-count');
-    const dlgTrigger = document.getElementById('open-disclosure');
-    const dlgPopover = dlgTrigger.closest('.disclosure-popover');
-    const openDlg = () => {
-      const r = buildDisclosure(startEl.value, refEl.value);
-      dlgText.value = r.text;
-      if (dlgCount) dlgCount.textContent = '총 ' + r.count + '건';
-      dlgModal.hidden = false;
-      dlgTrigger.setAttribute('aria-expanded', 'true');
-      setTimeout(() => { dlgText.focus(); dlgText.setSelectionRange(0, 0); dlgText.scrollTop = 0; }, 50);
-    };
-    const closeDlg = () => {
-      dlgModal.hidden = true;
-      dlgTrigger.setAttribute('aria-expanded', 'false');
-      dlgCopyBtn.classList.remove('success');
-      dlgCopyBtn.innerHTML = '<svg class="ic-svg" width="16" height="16"><use href="#i-copy"/></svg> 텍스트 복사';
-    };
-    dlgTrigger.addEventListener('click', () => { dlgModal.hidden ? openDlg() : closeDlg(); });
-    document.getElementById('close-disclosure').addEventListener('click', closeDlg);
-    document.addEventListener('click', e => {
-      if (!dlgModal.hidden && dlgPopover && !dlgPopover.contains(e.target)) closeDlg();
-    });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dlgModal.hidden) closeDlg(); });
-    dlgCopyBtn.addEventListener('click', async () => {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(dlgText.value);
-        } else {
-          dlgText.select();
-          document.execCommand('copy');
-          window.getSelection().removeAllRanges();
-        }
-        dlgCopyBtn.classList.add('success');
-        dlgCopyBtn.innerHTML = '<svg class="ic-svg" width="16" height="16"><use href="#i-check"/></svg> 복사됨';
-        setTimeout(() => {
-          dlgCopyBtn.classList.remove('success');
-          dlgCopyBtn.innerHTML = '<svg class="ic-svg" width="16" height="16"><use href="#i-copy"/></svg> 텍스트 복사';
-        }, 1800);
-      } catch (err) {
-        alert('복사에 실패했습니다. 텍스트 영역에서 직접 선택해 주세요.');
-      }
-    });
 
     recalc();
   })();
@@ -1651,22 +1622,78 @@
     }));
   })();
 
-  // 리포트 뷰 세그먼트 — 일반/교통사고 뷰 전환
+  // 최상단 탭 — 진료기록(일반) / 교통사고 보기 전환. 주소 끝 #car 로 교통사고 보기를 바로 연다
   (function(){
     const main = document.querySelector('.emain');
-    const btns = document.querySelectorAll('.report-viewseg-btn');
+    const btns = document.querySelectorAll('.rtabs-t[data-view-btn]');
     if (!main || !btns.length) return;
-    btns.forEach(btn => btn.addEventListener('click', () => {
-      const view = btn.dataset.viewBtn;
+    function show(view, scroll) {
       btns.forEach(b => {
-        const on = b === btn;
+        const on = b.dataset.viewBtn === view;
         b.classList.toggle('on', on);
         b.setAttribute('aria-selected', String(on));
       });
       main.dataset.view = view;
-      // 뷰 전환 시 페이지 상단으로 부드럽게 스크롤
-      main.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (scroll) main.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    btns.forEach(btn => btn.addEventListener('click', e => {
+      e.preventDefault();
+      const view = btn.dataset.viewBtn;
+      try { history.replaceState(null, '', view === 'car' ? '#car' : location.pathname + location.search); } catch (err) {}
+      show(view, true);
     }));
+    show(location.hash === '#car' ? 'car' : 'general', false);
+    window.addEventListener('hashchange', () => show(location.hash === '#car' ? 'car' : 'general', false));
+  })();
+
+  // 교통사고 조회 조건 — 기간 · 검색. 조회 · Enter · 초기화 때만 반영 (전체진료기록 화면과 같은 방식)
+  (function(){
+    const startEl = document.getElementById('car-start'), refEl = document.getElementById('car-ref'), qEl = document.getElementById('car-search');
+    const clr = document.getElementById('car-search-clear'), meta = document.getElementById('car-filter-meta');
+    if (!startEl) return;
+    const defS = startEl.value, defE = refEl.value;
+    const panes = document.querySelectorAll('.car-pane');
+    const on0 = () => !!(qEl.value || '').trim() || startEl.value !== defS || refEl.value !== defE;
+    const iso = t => { const m = t && t.match(/(\d{4})[.\-](\d{2})[.\-](\d{2})/); return m ? m[1] + '-' + m[2] + '-' + m[3] : ''; };
+    function apply(){
+      const s = startEl.value, e = refEl.value, words = (qEl.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const counts = {};
+      panes.forEach(p => {
+        const name = p.dataset.carPane; let n = 0;
+        p.querySelectorAll('tbody tr:not(.car-empty)').forEach(tr => {
+          const d = iso(tr.cells[0] && tr.cells[0].textContent), line = tr.textContent.toLowerCase();
+          const ok = (!s || !d || d >= s) && (!e || !d || d <= e) && words.every(w => line.includes(w));
+          tr.hidden = !ok; if (ok) n++;
+        });
+        let empty = p.querySelector('tbody tr.car-empty');
+        if (!n && !empty) { empty = document.createElement('tr'); empty.className = 'car-empty'; empty.innerHTML = '<td colspan="7"></td>'; p.querySelector('tbody').appendChild(empty); }
+        if (empty) { empty.hidden = n > 0; empty.cells[0].textContent = words.length ? '‘' + qEl.value.trim() + '’에 맞는 기록이 없어요.' : '이 기간에 교통사고 진료기록이 없어요.'; }
+        counts[name] = n;
+        const c = document.getElementById('car-cnt-' + name); if (c) c.textContent = n + '건';
+        const h = document.getElementById('car-hint-' + name); if (h) h.textContent = '· ' + (on0() ? '조회 ' : '총 ') + n + '건';
+      });
+      const on = !!words.length || s !== defS || e !== defE;
+      meta.hidden = !on;
+      if (on) meta.textContent = '필터 적용: 전체 진료기록 ' + counts.all + '건 · 세부진료기록 ' + counts.detail + '건';
+    }
+    document.getElementById('car-search-btn').addEventListener('click', apply);
+    // 다운로드 — 지금 표에 보이는 줄(조회 조건 반영)을 CSV로
+    document.querySelectorAll('[data-car-export]').forEach(btn => btn.addEventListener('click', () => {
+      const pane = document.querySelector('.car-pane[data-car-pane="' + btn.dataset.carExport + '"]');
+      const cell = v => { const t = v.trim().replace(/\s+/g, ' '); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+      const lines = [[...pane.querySelectorAll('thead th')].map(th => cell(th.textContent)).join(',')];
+      pane.querySelectorAll('tbody tr:not(.car-empty)').forEach(tr => { if (!tr.hidden) lines.push([...tr.cells].map(td => cell(td.textContent)).join(',')); });
+      const d = new Date(), z = n => String(n).padStart(2, '0');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+      a.download = (btn.dataset.carExport === 'all' ? '교통사고_전체진료기록_' : '교통사고_세부진료기록_') + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + '.csv';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }));
+    qEl.addEventListener('keydown', ev => { if (ev.key === 'Enter') apply(); });
+    qEl.addEventListener('input', () => { clr.hidden = !qEl.value; });
+    clr.addEventListener('click', () => { qEl.value = ''; clr.hidden = true; qEl.focus(); });
+    document.getElementById('car-reset').addEventListener('click', () => { startEl.value = defS; refEl.value = defE; qEl.value = ''; clr.hidden = true; apply(); });
+    apply();
   })();
 
   // 교통사고 진료기록 카드 탭 — 전체/세부 전환 + 상단 전체보기 링크 동기화
@@ -1682,6 +1709,7 @@
         b.setAttribute('aria-selected', String(on));
       });
       panes.forEach(p => { p.hidden = p.dataset.carPane !== name; });
+      const sv = document.querySelector('.car-save'); if (sv) sv.dataset.carExport = name;
       if (topMore) topMore.href = 'records.html?view=' + name + '&kind=car';
     }));
   })();
@@ -1902,7 +1930,26 @@
   })();
 </script>
 
-<script src="../../components/layout.js"></script>
+<script>
+// 처방조제정보 미리보기 — 약 이름 → 의약품 정보 창(components/drug-modal.js)
+document.querySelectorAll('.rec-pane[data-rec-pane="prescription"] tbody td:nth-child(3)').forEach(function(td){
+  var n = td.textContent.trim(); if (!n) return;
+  var b = document.createElement('button'); b.className = 'rx-nm'; b.type = 'button'; b.dataset.drug = n; b.textContent = n;
+  td.textContent = ''; td.appendChild(b);
+});
+</script>
+<script>
+// 탭(1차·2차) 이동은 방문 기록에 쌓지 않음 — 브라우저 뒤로가기는 탭이 아니라 이전 화면으로
+document.addEventListener('click', function (e) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var a = e.target.closest && e.target.closest('.rtabs-top a[href], .rtabs-sub a[href]');
+  if (!a || a.target === '_blank') return;
+  e.preventDefault();
+  location.replace(a.href);
+});
+</script>
+<script src="../../components/drug-modal.js?v=1211e"></script>
+<script src="../../components/layout.js?v=1211e"></script>
 <script>injectShell('report');</script>
 </body>
 </html>

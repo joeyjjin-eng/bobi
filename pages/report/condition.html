@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>BoBi · 난소의 자궁내막증 상세</title>
-<link rel="stylesheet" href="../../styles/tokens.css" />
-<link rel="stylesheet" href="../../styles/themes.css" />
-<link rel="stylesheet" href="../../styles/concept-a.css" />
-<link rel="stylesheet" href="../../styles/concept-e.css" />
-<link rel="stylesheet" href="../../styles/detail-mobile.css" />
+<link rel="stylesheet" href="../../styles/tokens.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/themes.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-a.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-e.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211e" />
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -34,7 +34,7 @@
     .cE .etop > div:first-child { display: contents !important; }
     .cE .etop > div:first-child > .back-btn { display: none !important; }
     .cE .etop > div:first-child > .sub { display: none !important; }
-    .cE .etop > .smart-cta { display: none !important; }
+    .cE .etop > .smart-cta, .cE .etop > .save-cta { display: none !important; }
     /* h1 텍스트는 감추되 안의 info-popover는 살아있어야 → font-size: 0 트릭 */
     .cE .etop > div:first-child > h1 {
       font-size: 0 !important;
@@ -73,7 +73,8 @@
 </style>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
-<link rel="stylesheet" href="../../styles/mobile-rules.css" />
+<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211e" />
+<style>.cd-ln{color:inherit;text-decoration:underline;text-decoration-color:var(--ink-4);text-decoration-thickness:1px;text-underline-offset:3px}.cd-ln:hover{color:var(--brand-deep);text-decoration-color:var(--brand-deep)}</style>
 </head>
 <body>
 
@@ -118,7 +119,7 @@
         </span></h1>
         <div class="sub">보험 상담 시 참고할 수 있는 주요질환별 진료 이력입니다</div>
       </div>
-      <button class="smart-cta" type="button" id="save-condition"><svg class="ic-svg" width="16" height="16"><use href="#i-download"/></svg> 저장</button>
+      <button class="save-cta" type="button" id="save-condition"><svg class="ic-svg" width="16" height="16"><use href="#i-download"/></svg> 저장</button>
     </div>
 
     <div class="cd-tabs" role="tablist">
@@ -133,7 +134,7 @@
           <tr>
             <th>진료시작일</th>
             <th>병·의원/약국</th>
-            <th>질병(진단과)</th>
+            <th>진단명(진단과)</th>
             <th>진단코드</th>
             <th>입원/외래</th>
             <th>내원일수</th>
@@ -160,7 +161,7 @@
           <tr>
             <th>진료시작일</th>
             <th>병·의원/약국</th>
-            <th>질병(진단과)</th>
+            <th>진단명(진단과)</th>
             <th>진단코드</th>
             <th>입원/외래</th>
             <th>내원일수</th>
@@ -200,6 +201,40 @@
   </div>
 </div>
 
+<script src="_patient-data.js"></script>
+<script>
+  /* 데모 고객 데이터(_patient-data.js)로 표를 채운다 — 정렬·필터 스크립트보다 먼저 실행 */
+  (function(){
+    const P = window.BOBI_PATIENT;
+    const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const won = n => n.toLocaleString('ko-KR') + '원';
+    const num = s => +String(s).replace(/[^0-9]/g,'') || 0;
+    const td = (v, cls) => '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</td>';
+    const empty = cols => '<tr><td colspan="' + cols + '" style="text-align:center;color:var(--ink-4);padding:28px 0;">조회기간 내 기록이 없어요.</td></tr>';
+    function fill(pane, rows, cols, rowFn, hint, tabCode){
+      const el = document.querySelector('.cd-pane[data-pane="' + pane + '"]');
+      if (!el) return;
+      el.querySelector('tbody').innerHTML = rows.length ? rows.map(rowFn).join('') : empty(cols);
+      const h = el.querySelector('h2 .hint'); if (h) h.textContent = hint;
+      const t = document.querySelector('.cd-tab[data-tab="' + pane + '"] .cd-tab-code'); if (t && tabCode != null) t.textContent = tabCode;
+    }
+    window.__fillReport = { P: P, esc: esc, won: won, num: num, td: td, fill: fill };
+  })();
+
+  (function(){
+    const { P, esc, won, num, td, fill } = window.__fillReport;
+    const GROUPS = { hypertension: /^A?I1[0-35]/, diabetes: /^A?E1[0-4]/ };
+    let first = null;
+    Object.keys(GROUPS).forEach(k => {
+      const rows = P.basic.filter(r => GROUPS[k].test(r[3]));
+      const firstDate = rows.length ? rows[rows.length - 1][0] : '-';
+      fill(k, rows, 7, r => '<tr>' + td(r[0]) + td(esc(r[1]), 'num') + td(esc(r[2].replace(/^\((양방|한방)\)/, ''))) + td((function(c){ var k = String(c || '').replace(/^[AB](?=[A-Z]\d)/, '').replace(/\*/g, ''); if (!/^[A-Z]\d{2}/.test(k)) return c; if (k.length > 3 && k[3] !== '.') k = k.slice(0, 3) + '.' + k.slice(3); return '<a class="cd-ln" href="code.html#' + k + '" title="' + k + ' 진료 모아보기">' + k + '</a>'; })(r[3])) + td('<span class="typechip">' + r[4] + '</span>') + td(r[5]) + td(r[6], 'amt') + '</tr>',
+        '· 총 ' + rows.length + '건 · 의료비 ' + won(rows.reduce((a, r) => a + num(r[6]), 0)) + ' · 최초진단 ' + firstDate);
+      if (rows.length && !first) first = k;
+    });
+    window.__firstConditionTab = first;
+  })();
+</script>
 <script>
   (function(){
     const tabs = document.querySelectorAll('.cd-tab');
@@ -220,6 +255,7 @@
     const params = new URLSearchParams(location.search);
     const initial = params.get('tab');
     if (initial && document.querySelector(`.cd-tab[data-tab="${initial}"]`)) setActive(initial);
+    else if (window.__firstConditionTab) setActive(window.__firstConditionTab);   // 기록이 있는 첫 질환 탭
   })();
 
   // 10대 주요질환 안내 팝오버
@@ -381,7 +417,7 @@
   })();
 </script>
 
-<script src="../../components/layout.js"></script>
+<script src="../../components/layout.js?v=1211e"></script>
 <script>injectShell('report');</script>
 <script>
   // 모바일 GNB topbar 재구성 — 뒤로가기 · 화면 제목 · 저장 액션 메뉴

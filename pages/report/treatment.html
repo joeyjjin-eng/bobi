@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>BoBi · 주요정보 상세</title>
-<link rel="stylesheet" href="../../styles/tokens.css" />
-<link rel="stylesheet" href="../../styles/themes.css" />
-<link rel="stylesheet" href="../../styles/concept-a.css" />
-<link rel="stylesheet" href="../../styles/concept-e.css" />
-<link rel="stylesheet" href="../../styles/detail-mobile.css" />
+<link rel="stylesheet" href="../../styles/tokens.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/themes.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-a.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-e.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211e" />
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -32,70 +32,106 @@
     .cE .cd-pane[data-pane="outpatient"] tbody tr,
     .cE .cd-pane[data-pane="inpatient"] tbody tr { padding-right: 130px; }
 
-    /* ===== 통원 (outpatient) — cols: date · hospital · 주상병 · 코드(ctr) · 일수(ctr) · 의료비(amt) ===== */
-    .cE .cd-pane[data-pane="outpatient"] tbody td:nth-child(3) {
-      font-size: var(--fs-option) !important;
-      color: var(--ink-2) !important;
-      font-weight: 500 !important;
-      display: -webkit-box !important;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    /* 통원·입원·수술 — 열 순서: 날짜 · 진단코드 · 병원 · … (모바일 카드는 클래스로 잡음) */
+    .cE .cd-pane[data-pane="outpatient"] tbody td.num,
+    .cE .cd-pane[data-pane="inpatient"] tbody td.num,
+    .cE .cd-pane[data-pane="surgery"] tbody td.num {
+      font-size: var(--fs-body) !important; font-weight: 700 !important; color: var(--ink) !important; margin-bottom: 4px; padding-right: 4px;
     }
-    .cE .cd-pane[data-pane="outpatient"] tbody td:nth-child(4),
-    .cE .cd-pane[data-pane="outpatient"] tbody td:nth-child(5) { display: none !important; }
-
-    /* ===== 입원 (inpatient) — cols: date · hospital · 입원일수(ctr) · 주상병 · 코드(ctr) · 의료비(amt) ===== */
-    .cE .cd-pane[data-pane="inpatient"] tbody td:nth-child(4) {
-      font-size: var(--fs-option) !important;
-      color: var(--ink-2) !important;
-      font-weight: 500 !important;
-      display: -webkit-box !important;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .cE .cd-pane[data-pane="outpatient"] tbody td.cd,
+    .cE .cd-pane[data-pane="inpatient"] tbody td.cd,
+    .cE .cd-pane[data-pane="surgery"] tbody td.cd,
+    .cE .cd-pane[data-pane="outpatient"] tbody td.days,
+    .cE .cd-pane[data-pane="inpatient"] tbody td.days { display: none !important; }
+    .cE .cd-pane[data-pane="outpatient"] tbody td.dx,
+    .cE .cd-pane[data-pane="inpatient"] tbody td.dx,
+    .cE .cd-pane[data-pane="surgery"] tbody td.dx {
+      font-size: var(--fs-option) !important; color: var(--ink-2) !important; font-weight: 500 !important;
+      display: -webkit-box !important; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .cE .cd-pane[data-pane="inpatient"] tbody td:nth-child(3),
-    .cE .cd-pane[data-pane="inpatient"] tbody td:nth-child(5) { display: none !important; }
-
-    /* ===== 수술 (surgery) — cols: date · hospital · 진료형태(ctr chip) · 진료코드명 ===== */
+    .cE .cd-pane[data-pane="surgery"] tbody td.dx { -webkit-line-clamp: 2; }
     .cE .cd-pane[data-pane="surgery"] tbody tr { padding-right: 82px; }
-    .cE .cd-pane[data-pane="surgery"] tbody td:nth-child(3) {
-      position: absolute !important;
-      top: 14px !important;
-      right: 24px !important;
-      width: auto !important;
-      display: block !important;
-      text-align: right !important;
-    }
-    .cE .cd-pane[data-pane="surgery"] tbody td:nth-child(4) {
-      font-size: var(--fs-option) !important;
-      color: var(--ink-2) !important;
-      font-weight: 500 !important;
-      display: -webkit-box !important;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .cE .cd-pane[data-pane="surgery"] tbody td.ty {
+      position: absolute !important; top: 14px !important; right: 24px !important; width: auto !important; display: block !important; text-align: right !important;
     }
 
-    /* ===== 투약 (medication) — cols: date · hospital · 약품명 · 투약량(ctr) · 횟수(ctr) · 일수(ctr) ===== */
-    .cE .cd-pane[data-pane="medication"] tbody td:nth-child(3) {
-      font-size: var(--fs-option) !important;
-      color: var(--ink-2) !important;
-      font-weight: 500 !important;
-      display: -webkit-box !important;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    /* ===== 투약 (medication) — cols: date · 진단코드 · hospital · 약품명 · 투약량 · 횟수 · 일수 ===== */
+    .cE .cd-pane[data-pane="medication"] tbody td.num { font-size: var(--fs-body) !important; font-weight: 700 !important; color: var(--ink) !important; margin-bottom: 4px; padding-right: 4px; }
+    .cE .cd-pane[data-pane="medication"] tbody td.drug {
+      font-size: var(--fs-option) !important; color: var(--ink-2) !important; font-weight: 500 !important;
+      display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .cE .cd-pane[data-pane="medication"] tbody td:nth-child(4),
-    .cE .cd-pane[data-pane="medication"] tbody td:nth-child(5),
-    .cE .cd-pane[data-pane="medication"] tbody td:nth-child(6) { display: none !important; }
+    .cE .cd-pane[data-pane="medication"] tbody td.cd,
+    .cE .cd-pane[data-pane="medication"] tbody td.q { display: none !important; }
   }
 </style>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
-<link rel="stylesheet" href="../../styles/mobile-rules.css" />
+<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211e" />
+<style>
+  /* ===== 2026-12-10 정리 — 탭(2단계 세그먼트, 아이콘 없음) · 표 겉 박스 제거 · 다운로드 텍스트 버튼 · 열 너비 고정 ===== */
+  .cE #save-treatment{ display:none !important; }   /* 표 위 다운로드로 옮김(모바일 메뉴는 이 버튼을 그대로 씀) */
+  .cE .cd-tabs{ margin-top:var(--s7); }
+  .cE .cd-tab-ic{ display:none !important; }
+  .cE .cd-pane.card-pad{ padding:0; border:0; border-radius:0; box-shadow:none; margin-top:var(--s7); }
+  .cE .cd-pane .rec-toolbar{ display:flex; align-items:center; justify-content:space-between; gap:var(--s3); margin-bottom:var(--s4); }
+  .cE .cd-pane .rec-toolbar > h2{ margin:0; padding-left:var(--s1); }
+  /* 탭이 이미 '통원 234일'이라 제목은 빼고 합계만 (화면읽기용 제목은 남김) */
+  /* 투약 — 최근 3개월 */
+  /* 투약: 1줄 합계 | 장기투약 보기  /  2줄 정렬 칩 | 최근 3개월만 · 다운로드 */
+  /* 오른쪽 액션 2개(장기투약 보기 · 다운로드)는 같은 글자 버튼 */
+  .cE .cd-pane .rec-toolbar > .ms-go{ order:6; flex:none; display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 var(--s2); border-radius:var(--r-sm); color:var(--g-report-deep, var(--brand-deep)); font-size:var(--fs-body); font-weight:700; text-decoration:none; }
+  .cE .ms-go svg{ width:16px; height:16px; }
+  .cE .cd-pane[data-pane="medication"] .rec-toolbar > .sort-chips{ order:4; }
+  .cE .rec-toolbar > .m3-chk{ order:5; margin-left:var(--s2); margin-right:auto; }
+  .cE .cd-pane[data-pane="medication"] .rec-toolbar > .rec-save{ order:7; margin-left:0; }
+  .cE .m3-chk{ display:inline-flex; align-items:center; gap:var(--s2); height:32px; font-size:var(--fs-option); font-weight:600; color:var(--ink-2); cursor:pointer; user-select:none; }
+  .cE .m3-chk:has(input:checked){ color:var(--ink); }
+  .cE .cd-pane.m3-on tbody tr.m3-out{ display:none !important; }
+  .cE .m3-tag{ display:block; margin-top:var(--s1); font-size:var(--fs-option); line-height:16px; color:var(--ink-3); }
+  .cE .m3-note{ margin:0 0 var(--s3); font-size:var(--fs-option); line-height:20px; color:var(--ink-3); }
+  /* 1줄: 합계 / 2줄: 정렬 칩(왼쪽) · 다운로드(오른쪽) */
+  .cE .cd-pane .rec-toolbar{ flex-wrap:wrap; row-gap:var(--s3); }
+  .cE .cd-pane .rec-toolbar > h2{ font-size:0; padding:0; flex:1 0 100%; }
+  .cE .cd-pane .rec-toolbar > .rec-save{ margin-left:auto; }
+  .cE .cd-pane .rec-toolbar > h2 .hint{ font-size:var(--fs-body) !important; font-weight:600 !important; color:var(--ink) !important; }
+  .cE .cd-pane .rec-toolbar > .sort-chips{ margin:0 !important; }
+  @media (max-width:960px){
+    .cE .cd-pane .rec-toolbar{ flex-wrap:wrap; }
+    .cE .cd-pane .rec-toolbar > .sort-chips{ order:3; flex:1 0 100%; }
+    .cE .cd-pane[data-pane="medication"] .rec-toolbar > .sort-chips{ flex:0 1 auto; }
+    .cE .cd-pane[data-pane="medication"] .rec-toolbar > h2{ flex:1 1 auto; }
+    .cE .cd-pane .rec-toolbar > .ms-go{ order:1; height:20px; padding:0; margin:0; background:none; font-size:var(--fs-option) !important; font-weight:600 !important; color:var(--ink-2) !important; }
+    .cE .ms-go svg{ width:12px; height:12px; }
+    .cE .cd-pane .rec-toolbar > h2{ margin-right:auto !important; }
+  }
+  .rec-save{ flex:none; display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 var(--s2); margin-right:calc(-1 * var(--s2)); border:0; border-radius:var(--r-sm); background:none; color:var(--g-report-deep, var(--brand-deep)); font-family:inherit; font-size:var(--fs-body); font-weight:700; cursor:pointer; }
+  .rec-save:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
+  .cE .cd-pane .sort-chips{ margin-bottom:var(--s4); }
+  .cE .cd-pane table{ table-layout:fixed; width:100%; }
+  .cE .cd-pane td{ word-break:keep-all; overflow-wrap:anywhere; }
+  .cE .cd-pane td.cd{ white-space:nowrap; }
+  .cE .cd-pane .md-n, .cE .cd-pane .md-s{ display:block; }
+  .cE .cd-pane .md-s{ margin-top:2px; color:var(--ink-3); }
+  .cE .cd-pane .md-s .sep{ display:none; }
+  .cd-ln{ color:inherit; text-decoration:underline; text-decoration-color:var(--ink-4); text-decoration-thickness:1px; text-underline-offset:3px; transition:color .15s ease, text-decoration-color .15s ease; }
+  .cd-ln:hover{ color:var(--brand-deep); text-decoration-color:var(--brand-deep); }
+  .cd-ln:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; border-radius:3px; }
+  @media (max-width: 960px){
+    .cE .cd-tabs{ display:flex !important; gap:6px !important; margin:var(--s4) 0 0 !important; padding:6px !important; overflow:hidden !important; }
+    .cE .cd-tabs .cd-tab{ flex:1 1 0 !important; min-width:0 !important; height:40px !important; padding:0 var(--s1) !important; font-size:var(--fs-option) !important; }
+    .cE .cd-tabs .cd-tab .cd-tab-code{ display:none !important; }
+    .cE .cd-pane.card-pad{ margin-top:var(--s5) !important; padding:0 !important; border:0 !important; }
+    .cE .cd-pane .rec-toolbar{ margin-bottom:var(--s4); }
+    .cE .cd-pane .rec-toolbar > h2{ font-size:0 !important; padding:0; }
+    .cE .cd-pane .rec-toolbar > h2 .hint{ display:inline !important; margin:0 !important; font-size:var(--fs-option) !important; font-weight:500 !important; color:var(--ink-3) !important; }
+    .cE .cd-pane .rec-toolbar > h2 .hint::before{ content:none; }
+    .rec-save{ display:none; }   /* 모바일은 위 메뉴의 저장하기 */
+    .cE .cd-pane .md-s{ display:none; }
+  }
+</style>
+<link rel="stylesheet" href="../../styles/drug-modal.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/filter-card.css?v=1211e" />
 </head>
 <body>
 
@@ -108,17 +144,16 @@
   <main class="emain">
     <div class="etop">
       <div>
-        <a class="back-btn" href="main.html"><svg class="ic-svg" width="14" height="14"><use href="#i-chevron-left"/></svg> 진료기록 리포트로 돌아가기</a>
         <h1>주요정보 상세</h1>
         <div class="sub">보험 상담 시 참고할 수 있는 통원·입원·수술·투약 이력입니다</div>
       </div>
-      <button class="smart-cta" type="button" id="save-treatment"><svg class="ic-svg" width="16" height="16"><use href="#i-download"/></svg> 저장</button>
+      <button class="save-cta" type="button" id="save-treatment"><svg class="ic-svg" width="16" height="16"><use href="#i-download"/></svg> 저장</button>
     </div>
 
     <div class="tr-filter-compact">
       <button class="tr-fc-chip" type="button" id="tr-fc-date-btn" aria-controls="tr-filter-sheet" aria-expanded="false">
         <svg class="ic-svg" width="14" height="14"><use href="#i-calendar"/></svg>
-        <span id="tr-fc-date-label">2020.08.27 ~ 2025.08.27</span>
+        <span id="tr-fc-date-label">2021.12.03 ~ 2026.12.04</span>
         <svg class="ic-svg tr-fc-chev" width="12" height="12"><use href="#i-chevron-down"/></svg>
       </button>
       <button class="tr-fc-chip" type="button" id="tr-fc-search-btn" aria-controls="tr-filter-sheet" aria-expanded="false">
@@ -136,7 +171,7 @@
           <label class="dlabel" for="tr-start">시작일</label>
           <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
             <svg class="ic-svg" width="18" height="18"><use href="#i-calendar"/></svg>
-            <input type="date" id="tr-start" value="2021-06-08" />
+            <input type="date" id="tr-start" value="2021-12-03" />
           </div>
         </div>
         <span class="dash">—</span>
@@ -144,14 +179,14 @@
           <label class="dlabel" for="tr-ref">기준일</label>
           <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
             <svg class="ic-svg" width="18" height="18"><use href="#i-calendar"/></svg>
-            <input type="date" id="tr-ref" value="2026-06-08" />
+            <input type="date" id="tr-ref" value="2026-12-04" />
           </div>
         </div>
         <div class="search-field">
           <label class="dlabel" for="tr-search">검색</label>
           <div class="searchinput">
             <svg class="ic-svg" width="18" height="18"><use href="#i-search"/></svg>
-            <input type="text" id="tr-search" placeholder="병원명 · 병명 · 주상병코드" autocomplete="off" />
+            <input type="text" id="tr-search" placeholder="병원명 · 진단명 · 진단코드" autocomplete="off" />
             <button class="search-clear" id="tr-search-clear" title="지우기" hidden><svg class="ic-svg" width="14" height="14"><use href="#i-x"/></svg></button>
           </div>
         </div>
@@ -165,20 +200,16 @@
 
     <div class="cd-tabs" role="tablist">
       <button class="cd-tab on" type="button" data-tab="outpatient" role="tab" aria-selected="true">
-        <img class="cd-tab-ic" src="../../assets/icons/icn_medi_01_48.svg" alt="" />
-        통원 <span class="cd-tab-code">21일</span>
+        통원
       </button>
       <button class="cd-tab" type="button" data-tab="inpatient" role="tab" aria-selected="false">
-        <img class="cd-tab-ic" src="../../assets/icons/icn_medi_02_48.svg" alt="" />
-        입원 <span class="cd-tab-code">3일</span>
+        입원
       </button>
       <button class="cd-tab" type="button" data-tab="surgery" role="tab" aria-selected="false">
-        <img class="cd-tab-ic" src="../../assets/icons/icn_medi_03_48.svg" alt="" />
-        수술 <span class="cd-tab-code">1건</span>
+        수술
       </button>
       <button class="cd-tab" type="button" data-tab="medication" role="tab" aria-selected="false">
-        <img class="cd-tab-ic" src="../../assets/icons/icn_medi_04_48.svg" alt="" />
-        투약 <span class="cd-tab-code">52회</span>
+        투약
       </button>
     </div>
 
@@ -187,16 +218,15 @@
       <h2>통원 이력 <span class="hint">· 총 21일 · 의료비 262,500원</span></h2>
       <div class="sort-chips" role="radiogroup" aria-label="정렬">
         <button class="sort-chip on" type="button" role="radio" aria-checked="true" data-sort-col="0" data-sort-dir="desc">최신순</button>
-        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="1" data-sort-dir="asc">병원명 가나다순</button>
-        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="3" data-sort-dir="asc" data-sort-type="alpha">주상병코드별</button>
+        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="1" data-sort-dir="asc">진단코드별</button>
       </div>
       <table>
         <thead>
           <tr>
             <th>진료시작일</th>
+            <th class="ctr">진단코드</th>
             <th>병·의원/약국</th>
-            <th>주상병명(진단과)</th>
-            <th class="ctr">주상병코드</th>
+            <th>진단명(진단과)</th>
             <th class="ctr">내원일수</th>
             <th class="amt">의료비</th>
           </tr>
@@ -226,17 +256,16 @@
       <h2>입원 이력 <span class="hint">· 총 3일 · 의료비 645,000원</span></h2>
       <div class="sort-chips" role="radiogroup" aria-label="정렬">
         <button class="sort-chip on" type="button" role="radio" aria-checked="true" data-sort-col="0" data-sort-dir="desc">최신순</button>
-        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="1" data-sort-dir="asc">병원명 가나다순</button>
-        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="4" data-sort-dir="asc" data-sort-type="alpha">주상병코드별</button>
+        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="1" data-sort-dir="asc">진단코드별</button>
       </div>
       <table>
         <thead>
           <tr>
             <th>진료시작일</th>
+            <th class="ctr">진단코드</th>
             <th>병·의원/약국</th>
             <th class="ctr">입원일수</th>
-            <th>주상병명(진단과)</th>
-            <th class="ctr">주상병코드</th>
+            <th>진단명(진단과)</th>
             <th class="amt">의료비</th>
           </tr>
         </thead>
@@ -251,16 +280,16 @@
       <h2>수술 이력 <span class="hint">· 총 1건 · 의료비 850,000원</span></h2>
       <div class="sort-chips" role="radiogroup" aria-label="정렬">
         <button class="sort-chip on" type="button" role="radio" aria-checked="true" data-sort-col="0" data-sort-dir="desc">최신순</button>
-        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="1" data-sort-dir="asc">병원명 가나다순</button>
-        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="2" data-sort-dir="asc">진료형태별</button>
+        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="1" data-sort-dir="asc">진단코드별</button>
       </div>
       <table>
         <thead>
           <tr>
             <th>진료시작일</th>
-            <th>병·의원/약국</th>
+            <th class="ctr">진단코드</th>
             <th class="ctr">진료형태</th>
-            <th>진료코드명</th>
+            <th>병·의원/약국</th>
+            <th>진료내용</th>
           </tr>
         </thead>
         <tbody>
@@ -276,18 +305,19 @@
       <h2>투약 이력 <span class="hint">· 총 52회 · 의료비 651,230원</span></h2>
       <div class="sort-chips" role="radiogroup" aria-label="정렬">
         <button class="sort-chip on" type="button" role="radio" aria-checked="true" data-sort-col="0" data-sort-dir="desc">최신순</button>
-        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="1" data-sort-dir="asc">병원명 가나다순</button>
-        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="2" data-sort-dir="asc">약품명 가나다순</button>
+        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="1" data-sort-dir="asc">진단코드별</button>
+        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="3" data-sort-dir="asc">약품명 가나다순</button>
       </div>
       <table>
         <thead>
           <tr>
             <th>진료시작일</th>
+            <th class="ctr">진단코드</th>
             <th>병·의원/약국</th>
-            <th>약품명 / 성분명</th>
-            <th class="ctr">1회투약량</th>
-            <th class="ctr">1회투여횟수</th>
-            <th class="ctr">총투약일수</th>
+            <th>약품명 · 성분명</th>
+            <th class="ctr">1회 투약량</th>
+            <th class="ctr">1일 투여횟수</th>
+            <th class="ctr">총 투약일수</th>
           </tr>
         </thead>
         <tbody>
@@ -332,6 +362,61 @@
   </div>
 </div>
 
+<script src="_patient-data.js"></script>
+<script>
+  /* 데모 고객 데이터(_patient-data.js)로 표를 채운다 — 정렬·필터 스크립트보다 먼저 실행 */
+  (function(){
+    const P = window.BOBI_PATIENT;
+    const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const won = n => n.toLocaleString('ko-KR') + '원';
+    const num = s => +String(s).replace(/[^0-9]/g,'') || 0;
+    const td = (v, cls) => '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</td>';
+    const empty = cols => '<tr><td colspan="' + cols + '" style="text-align:center;color:var(--ink-4);padding:28px 0;">조회기간 내 기록이 없어요.</td></tr>';
+    function fill(pane, rows, cols, rowFn, hint, tabCode){
+      const el = document.querySelector('.cd-pane[data-pane="' + pane + '"]');
+      if (!el) return;
+      el.querySelector('tbody').innerHTML = rows.length ? rows.map(rowFn).join('') : empty(cols);
+      const h = el.querySelector('h2 .hint'); if (h) h.textContent = hint;
+      const t = document.querySelector('.cd-tab[data-tab="' + pane + '"] .cd-tab-code'); if (t && tabCode != null) t.textContent = tabCode;
+    }
+    window.__fillReport = { P: P, esc: esc, won: won, num: num, td: td, fill: fill };
+  })();
+
+  (function(){
+    const { P, esc, won, num, td, fill } = window.__fillReport;
+    const sum = (rows, i) => rows.reduce((a, r) => a + num(r[i]), 0);
+    const op = P.outpatient, ip = P.inpatient, sg = P.surgery, md = P.medication;
+    // 진단코드: 'AM8199' → 'M81.99' 로 보이고, 누르면 진단코드별 진료 모아보기(code.html)
+    const norm = raw => { let c = String(raw || '').toUpperCase().replace(/\*/g, '').trim(); if (/^[AB][A-Z]\d/.test(c)) c = c.slice(1); c = c.replace(/\./g, ''); if (!/^[A-Z]\d{2}/.test(c)) return ''; return c.length > 3 ? c.slice(0, 3) + '.' + c.slice(3) : c; };
+    const cd = raw => String(raw || '').split(/,\s*/).map(c => { const k = norm(c); return k ? '<a class="cd-ln" href="code.html#' + k + '" title="' + k + ' 진료 모아보기">' + k + '</a>' : esc(c); }).join(', ');
+    const dx = t => esc(String(t).replace(/^\((양방|한방)\)/, ''));
+    fill('outpatient', op, 6, r => '<tr>' + td(r[0]) + td(cd(r[3]), 'ctr cd') + td(esc(r[1]), 'num') + td(dx(r[2]), 'dx') + td(r[4], 'ctr days') + td(r[5], 'amt') + '</tr>',
+      '총 ' + sum(op, 4) + '일 · 의료비 ' + won(sum(op, 5)), sum(op, 4) + '일');
+    fill('inpatient', ip, 6, r => '<tr>' + td(r[0]) + td(cd(r[4]), 'ctr cd') + td(esc(r[1]), 'num') + td(r[2], 'ctr days') + td(dx(r[3]), 'dx') + td(r[5], 'amt') + '</tr>',
+      '총 ' + sum(ip, 2) + '일 · 의료비 ' + won(sum(ip, 5)), sum(ip, 2) + '일');
+    const ipDates = new Set(ip.map(r => r[0] + '|' + r[1]));
+    fill('surgery', sg, 5, r => '<tr>' + td(r[0]) + td(cd(r[4]), 'ctr cd') + td('<span class="typechip">' + (ipDates.has(r[0] + '|' + r[1]) ? '입원' : '외래') + '</span>', 'ctr ty') + td(esc(r[1]), 'num') + td(esc(r[3]), 'dx') + '</tr>',
+      '총 ' + sg.length + '건', sg.length + '건');
+    // 약품명 / 성분명 — 두 줄로(엑셀 저장 땐 ' / '로 이어짐)
+    const drug = t => { const i = String(t).lastIndexOf(' / '); const b = n => '<button class="rx-nm" type="button" data-drug="' + esc(n) + '">' + esc(n) + '</button>'; return i < 0 ? b(t) : '<span class="md-n">' + b(t.slice(0, i)) + '</span><span class="md-s"><span class="sep"> / </span>' + esc(t.slice(i + 3)) + '</span>'; };
+    // 투약 진단코드 — 처방 데이터에 함께 온 코드(r[6]). 여러 개면 줄바꿈, 없으면 '-'
+    const mdCd = r => r[6] && r[6] !== '-' ? String(r[6]).split(/,\s*/).map(c => cd(c)).join('<br>') : '<span class="none">-</span>';
+    fill('medication', md, 7, r => '<tr>' + td(r[0]) + td(mdCd(r), 'ctr cd') + td(esc(r[1]), 'num') + td(drug(r[2]), 'drug') + td(r[3], 'ctr q') + td(r[4], 'ctr q') + td(r[5], 'ctr q') + '</tr>',
+      '총 ' + md.length + '회 · 투약 ' + sum(md, 5).toLocaleString('ko-KR') + '일', md.length + '회');
+    // 표 위 줄: 제목 + 다운로드(텍스트 버튼) / 열 너비 고정
+    const COLS = { outpatient: [112, 88, 160, 0, 88, 120], inpatient: [112, 88, 160, 88, 0, 120], surgery: [112, 88, 96, 160, 0], medication: [112, 88, 160, 0, 90, 90, 90] };
+    document.querySelectorAll('.cd-pane').forEach(pane => {
+      const h2 = pane.querySelector(':scope > h2');
+      const bar = document.createElement('div'); bar.className = 'rec-toolbar';
+      h2.parentNode.insertBefore(bar, h2); bar.appendChild(h2);
+      bar.insertAdjacentHTML('beforeend', '<button class="rec-save" type="button"><svg class="ic-svg" width="16" height="16" aria-hidden="true"><use href="#i-download"/></svg>다운로드</button>');
+      bar.lastChild.addEventListener('click', () => document.getElementById('save-treatment').click());
+      const chips = pane.querySelector(':scope > .sort-chips'); if (chips) bar.insertBefore(chips, bar.lastChild);   // 합계(왼쪽) · 정렬 칩 + 다운로드(오른쪽)
+      const w = COLS[pane.dataset.pane], t = pane.querySelector('table');
+      if (w && t) t.insertAdjacentHTML('afterbegin', '<colgroup>' + w.map(x => '<col' + (x ? ' style="width:' + x + 'px"' : '') + '>').join('') + '</colgroup>');
+    });
+  })();
+</script>
 <script>
   (function(){
     const tabs = document.querySelectorAll('.cd-tab');
@@ -486,41 +571,74 @@
     });
   })();
 
-  // 정렬 칩
+  // 정렬 칩 — 누른 기준으로 정렬, 같은 값끼리는 최신순. 조회로 표가 다시 그려져도 고른 정렬 유지
   (function(){
-    document.querySelectorAll('.sort-chips').forEach(bar => {
-      const chips = bar.querySelectorAll('.sort-chip');
-      const tbody = bar.parentElement.querySelector('tbody');
-      if (!tbody) return;
-      const originalRows = Array.from(tbody.children);
-
-      chips.forEach(chip => {
-        chip.addEventListener('click', () => {
-          chips.forEach(c => {
-            const on = c === chip;
-            c.classList.toggle('on', on);
-            c.setAttribute('aria-checked', String(on));
-          });
-          const col = parseInt(chip.dataset.sortCol, 10);
-          const dir = chip.dataset.sortDir || 'asc';
-          const type = chip.dataset.sortType || 'natural';
-          const sorted = [...originalRows].sort((a, b) => {
-            const av = (a.children[col]?.textContent || '').trim();
-            const bv = (b.children[col]?.textContent || '').trim();
-            let cmp;
-            if (type === 'alpha') {
-              cmp = av < bv ? -1 : av > bv ? 1 : 0;
-            } else {
-              cmp = av.localeCompare(bv, 'ko', { numeric: true });
-            }
-            return dir === 'desc' ? -cmp : cmp;
-          });
-          const frag = document.createDocumentFragment();
-          sorted.forEach(r => frag.appendChild(r));
-          tbody.appendChild(frag);
+    const txt = (r, i) => (r.children[i] ? r.children[i].textContent : '').trim();
+    document.querySelectorAll('.cd-pane').forEach(pane => {
+      const chips = pane.querySelectorAll('.sort-chip');
+      const tbody = pane.querySelector('tbody');
+      if (!chips.length || !tbody) return;
+      let busy = false;
+      function apply(){
+        const chip = pane.querySelector('.sort-chip.on:not(.m3-chip)') || chips[0];
+        const col = +chip.dataset.sortCol, dir = chip.dataset.sortDir === 'desc' ? -1 : 1;
+        const rows = [...tbody.children].filter(r => r.children.length > 1);
+        if (rows.length < 2) return;
+        rows.sort((x, y) => {
+          const k = r => { const v = txt(r, col); return v && v !== '-' ? v : '\uffff'; };   // 코드 없는 행은 맨 뒤
+          const c = k(x).localeCompare(k(y), 'ko', { numeric: true }) * dir;
+          return c || txt(y, 0).localeCompare(txt(x, 0));
         });
-      });
+        busy = true; const f = document.createDocumentFragment(); rows.forEach(r => f.appendChild(r)); tbody.appendChild(f);
+        Promise.resolve().then(() => { busy = false; });
+      }
+      chips.forEach(chip => chip.addEventListener('click', () => {
+        chips.forEach(c => { const on = c === chip; c.classList.toggle('on', on); c.setAttribute('aria-checked', String(on)); });
+        apply();
+      }));
+      new MutationObserver(() => { if (!busy) apply(); }).observe(tbody, { childList: true });
     });
+  })();
+
+  // 투약 — 최근 3개월(기준일 기준) 표기 + 필터 칩. ?tab=medication&m3=1 이면 켜진 채로 열림
+  (function(){
+    const pane = document.querySelector('.cd-pane[data-pane="medication"]');
+    const refEl = document.getElementById('tr-ref');
+    if (!pane || !refEl) return;
+    const tbody = pane.querySelector('tbody'), bar = pane.querySelector('.rec-toolbar');
+    // 필터는 정렬 칩과 다른 모양(체크박스)으로, 장기투약은 이동 링크로
+    const lab = document.createElement('label'); lab.className = 'm3-chk';
+    lab.innerHTML = '<input type="checkbox"> 최근 3개월만';
+    const chip = lab.querySelector('input');
+    const go = document.createElement('a'); go.className = 'ms-go'; go.href = 'medsummary.html';
+    go.innerHTML = '<svg class="ic-svg" width="16" height="16" aria-hidden="true"><use href="#i-pill"/></svg>장기투약 보기';
+    bar.append(lab, go);
+    const note = document.createElement('p'); note.className = 'm3-note'; note.hidden = true;
+    bar.after(note);
+    const fmt = d => d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+    function mark(){
+      const ref = new Date(refEl.value + 'T00:00:00'), from = new Date(ref); from.setMonth(from.getMonth() - 3);
+      let n = 0;
+      tbody.querySelectorAll('tr').forEach(tr => {
+        const c = tr.children[0]; if (!c || tr.children.length < 2) return;
+        let tag = c.querySelector('.m3-tag');
+        const m = c.firstChild && String(c.firstChild.textContent).match(/(\d{4})\.(\d{2})\.(\d{2})/);
+        const d = m ? new Date(m[1] + '-' + m[2] + '-' + m[3] + 'T00:00:00') : null;
+        const inn = d && d >= from && d <= ref;
+        tr.classList.toggle('m3-out', !inn);
+        if (tag) tag.remove();   // '3개월 이내' 표기는 쓰지 않음 — 필터만
+        if (inn && tr.style.display !== 'none') n++;
+      });
+      note.textContent = fmt(from) + ' ~ ' + fmt(ref) + ' 투약 ' + n + '건 · 최근 1~3개월 투약은 청구 시차로 일부 빠질 수 있어요';
+    }
+    function set(on){
+      chip.checked = on;
+      pane.classList.toggle('m3-on', on); note.hidden = !on; mark();
+    }
+    chip.addEventListener('change', () => set(chip.checked));
+    ['tr-search-btn', 'tr-reset'].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener('click', () => setTimeout(mark)); });
+    document.getElementById('tr-search') && document.getElementById('tr-search').addEventListener('keydown', e => { if (e.key === 'Enter') setTimeout(mark); });
+    set(new URLSearchParams(location.search).get('m3') === '1');
   })();
 
   // ===== 모바일: 날짜 · 검색 2개 칩 ↔ .tr-filter 바텀시트 (focus 모드) =====
@@ -660,7 +778,8 @@
   })();
 </script>
 
-<script src="../../components/layout.js"></script>
+<script src="../../components/drug-modal.js?v=1211e"></script>
+<script src="../../components/layout.js?v=1211e"></script>
 <script>injectShell('report');</script>
 <script>
   // 모바일 GNB topbar 재구성 — 뒤로가기 · 화면 제목 · 저장 액션 메뉴

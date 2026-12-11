@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>BoBi · 사전 확인 자료</title>
-<link rel="stylesheet" href="../../styles/tokens.css" />
-<link rel="stylesheet" href="../../styles/themes.css" />
-<link rel="stylesheet" href="../../styles/concept-a.css" />
-<link rel="stylesheet" href="../../styles/concept-e.css" />
-<link rel="stylesheet" href="../../styles/detail-mobile.css" />
+<title>BoBi · 사전확인자료 · 고지 텍스트</title>
+<link rel="stylesheet" href="../../styles/tokens.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/themes.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-a.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-e.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211e" />
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -70,7 +70,7 @@
     /* period 카드 h2 (조회기간) — 시트 안에서 h2 스타일 */
     .cE .card-pad.period-host > h2 {
       display: block !important;
-      font-size: var(--fs-body) !important; font-weight: 800 !important;
+      font-size: var(--fs-body) !important; font-weight: 700 !important;
       margin: 8px 0 16px !important; color: var(--ink);
     }
     .cE .card-pad.period-host > h2 .hint { display: none; }
@@ -79,7 +79,7 @@
     .cE .card-pad.pc-host { margin-top: 8px !important; padding: 16px !important; }
     .cE .card-pad.pc-host > h2 {
       font-size: var(--fs-h2);
-      font-weight: 800;
+      font-weight: 700;
       margin: 0;
       line-height: 1.3;
       color: var(--ink);
@@ -165,7 +165,7 @@
     .cE .pc-table tbody td .pc-yn {
       width: 24px !important; height: 24px !important;
       font-size: var(--fs-option) !important;
-      font-weight: 800 !important;
+      font-weight: 700 !important;
     }
 
     /* pager 컴팩트 */
@@ -175,7 +175,9 @@
   }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
-<link rel="stylesheet" href="../../styles/mobile-rules.css" />
+<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/report-head.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/filter-card.css?v=1211e" />
 </head>
 <body>
 
@@ -186,13 +188,10 @@
   <div id="gnb-host"></div>
 
   <main class="emain">
-    <div class="etop">
-      <div>
-        <a class="back-btn" href="main.html"><svg class="ic-svg" width="14" height="14"><use href="#i-chevron-left"/></svg> 진료기록 리포트로 돌아가기</a>
-        <h1>사전 확인 자료</h1>
-        <div class="sub">보험 상담 시 참고할 수 있는 사고이력 정보입니다</div>
-      </div>
-      <div class="etop-actions">
+    <script src="_patient-data.js"></script>
+    <div class="rh-host" data-tab="precheck" data-sub="precheck"></div>
+<script src="../../components/report-head.js?v=1211e"></script>
+    <div class="etop-actions" data-rh-action>
         <span class="disclosure-popover">
           <button class="disclosure-btn" type="button" id="open-disclosure" aria-expanded="false">
             <svg class="ic-svg" width="16" height="16"><use href="#i-copy"/></svg>
@@ -218,12 +217,11 @@
           </div>
         </span>
       </div>
-    </div>
 
     <div class="tr-filter-compact">
       <button class="tr-fc-chip" type="button" id="tr-fc-date-btn" aria-controls="pc-period-sheet" aria-expanded="false">
         <svg class="ic-svg" width="14" height="14"><use href="#i-calendar"/></svg>
-        <span id="tr-fc-date-label">2024.08.27 ~ 2025.08.27</span>
+        <span id="tr-fc-date-label">2025.12.04 ~ 2026.12.04</span>
         <svg class="ic-svg tr-fc-chev" width="12" height="12"><use href="#i-chevron-down"/></svg>
       </button>
     </div>
@@ -236,7 +234,7 @@
           <label class="dlabel" for="pc-start">시작일</label>
           <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
             <svg class="ic-svg" width="18" height="18"><use href="#i-calendar"/></svg>
-            <input type="date" id="pc-start" value="2024-08-27" />
+            <input type="date" id="pc-start" value="2025-12-04" />
           </div>
         </div>
         <span class="dash">—</span>
@@ -244,7 +242,7 @@
           <label class="dlabel" for="pc-ref">기준일</label>
           <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
             <svg class="ic-svg" width="18" height="18"><use href="#i-calendar"/></svg>
-            <input type="date" id="pc-ref" value="2025-08-27" />
+            <input type="date" id="pc-ref" value="2026-12-04" />
           </div>
         </div>
         <button class="preset" data-preset data-months="3">3개월</button>
@@ -327,7 +325,7 @@
     refEl.addEventListener('change', recalc);
 
     document.getElementById('pc-reset').addEventListener('click', () => {
-      refEl.value = '2025-08-27';
+      refEl.value = '2026-12-04';
       document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('on'));
       document.querySelector('[data-years="1"]').classList.add('on');
       recalc();
@@ -338,72 +336,22 @@
 
   /* ===== 고지사항 텍스트 요약 (조회기간 기준) ===== */
   (function(){
-    const V = (d,t,h,dp,c,n,dy,co,ph,sg) => ({d,t,h,dp,c,n,dy,co,ph,sg});
-    const VISITS = [
-      V('2025-05-03','외래','르봄여성의원','산부인과','AN760','급성 질염',1,9100,0,0),
-      V('2025-05-03','외래','죽전하나약국','일반의','AN72','자궁경부의 염증성 질환',1,3500,1,0),
-      V('2025-04-12','외래','스마트치과의원 죽전점','치주과','AK0530','만성 단순치주염',1,19200,0,0),
-      V('2025-03-15','외래','르봄여성의원','산부인과','AN760','급성 질염',1,36400,0,0),
-      V('2025-03-15','외래','죽전하나약국','일반의','AN72','자궁경부의 염증성 질환',1,4600,1,0),
-      V('2025-02-15','외래','대구탑연합정형외과의원','정형외과','AM4782','기타 척추증, 경부',1,6100,0,0),
-      V('2025-02-08','외래','대구탑연합정형외과의원','정형외과','AM4782','기타 척추증, 경부',1,6100,0,0),
-      V('2025-01-31','외래','대구탑연합정형외과의원','정형외과','AM4782','기타 척추증, 경부',1,5800,0,0),
-      V('2025-01-27','외래','메디필즈의원','비뇨의학과','AB07','바이러스사마귀',1,6900,0,0),
-      V('2025-01-25','외래','메디필즈의원','비뇨의학과','AB07','바이러스사마귀',1,28800,0,1),
-      V('2025-01-25','외래','본리사랑약국','일반의','AB07','바이러스사마귀',1,3900,1,0),
-      V('2025-01-24','외래','대구탑연합정형외과의원','정형외과','AM4782','기타 척추증, 경부',1,51500,0,0),
-      V('2025-01-24','외래','새봄약국','일반의','AM4782','기타 척추증, 경부',1,3400,1,0),
-      V('2024-12-09','외래','다나연합내과의원','내과','AJ4519','상세불명의 비알레르기천식',1,3700,0,0),
-      V('2024-12-09','외래','햇살약국','일반의','$','해당없음',1,6000,1,0),
-      V('2024-11-30','외래','다나연합내과의원','내과','AJ4519','상세불명의 비알레르기천식',1,12500,0,0),
-      V('2024-11-30','외래','햇살약국','일반의','$','해당없음',1,16400,1,0),
-      V('2024-11-12','외래','다나연합내과의원','가정의학과','AJ200','폐렴마이코플라스마에 의한 급성 기관지',1,3700,0,0),
-      V('2024-11-12','외래','햇살약국','일반의','AJ200','폐렴마이코플라스마에 의한 급성 기관지',1,5000,1,0),
-      V('2024-11-09','외래','다나연합내과의원','가정의학과','AJ200','폐렴마이코플라스마에 의한 급성 기관지',1,37600,0,0),
-      V('2024-11-09','외래','햇살약국','일반의','AJ200','폐렴마이코플라스마에 의한 급성 기관지',1,7200,1,0),
-      V('2024-10-19','외래','다나연합내과의원','가정의학과','AJ209','상세불명의 급성 기관지염',1,7900,0,0),
-      V('2024-10-19','외래','햇살약국','일반의','AJ209','상세불명의 급성 기관지염',1,9400,1,0),
-      V('2024-09-23','외래','계명대학교동산병원','산부인과','AN801','난소의 자궁내막증',1,20800,0,0),
-      V('2024-09-23','외래','계명지하철약국','일반의','AN801','난소의 자궁내막증',1,8500,1,0),
-      V('2024-09-21','외래','메디필즈의원','비뇨의학과','AB07','바이러스사마귀',1,17500,0,1),
-      V('2024-09-21','외래','본리사랑약국','일반의','AB07','바이러스사마귀',1,4100,1,0),
-      V('2024-09-05','입원','계명대학교동산병원','산부인과','AN801','난소의 자궁내막증',3,837280,0,1),
-      V('2024-08-24','외래','다나연합내과의원','가정의학과','AR05','기침',1,9900,0,0),
-      V('2024-08-24','외래','햇살약국','일반의','AR05','기침',1,9400,1,0),
-      V('2024-08-10','외래','효성이비인후과의원','이비인후과','AJ371','만성 후두기관염',1,7200,0,0),
-      V('2024-08-10','외래','삼정약국','일반의','$','해당없음',1,4600,1,0),
-      V('2024-08-09','외래','계명대학교동산병원','산부인과','AD279','난소의 양성 신생물, 상세불명 쪽',1,109900,0,0),
-      V('2024-07-22','외래','계명대학교동산병원','산부인과','AD279','난소의 양성 신생물, 상세불명 쪽',1,96600,0,0),
-      V('2024-06-22','외래','류앤닥터스내과의원','정형외과','AM79188','기타 근통, 기타 부분',1,6500,0,0),
-      V('2024-06-22','외래','정평유진약국','일반의','$','해당없음',1,13400,1,0),
-      V('2024-06-04','외래','파티마여성병원','산부인과','AD270','난소의 양성 신생물, 오른쪽',1,4900,0,0),
-      V('2024-05-16','외래','오영철내과의원','내과','AJ303','기타 알레르기비염',1,4600,0,0),
-      V('2024-05-16','외래','사랑약국','일반의','AJ303','기타 알레르기비염',1,3400,1,0),
-      V('2024-05-14','외래','오영철내과의원','내과','AJ303','기타 알레르기비염',1,4600,0,0),
-      V('2024-05-14','외래','사랑약국','일반의','AJ303','기타 알레르기비염',1,4100,1,0),
-      V('2024-05-13','외래','오영철내과의원','내과','AJ303','기타 알레르기비염',1,6200,0,0),
-      V('2024-05-13','외래','사랑약국','일반의','AJ303','기타 알레르기비염',1,3400,1,0),
-      V('2024-05-09','외래','천주성삼병원','응급의학과','AR1049','상세불명의 복통',1,199100,0,0),
-      V('2024-04-08','외래','대명이비인후과의원','이비인후과','AJ342','편위된 비중격',1,10400,0,0),
-      V('2024-04-08','외래','보성약국','일반의','$','해당없음',1,3000,1,0),
-      V('2024-02-02','외래','류앤닥터스내과의원','정형외과','AM79188','기타 근통, 기타 부분',1,5900,0,0),
-      V('2024-02-02','외래','정평유진약국','일반의','$','해당없음',1,5300,1,0),
-      V('2023-11-25','외래','정평탑치과의원','구강악안면외과','AK01173','하악제3대구치의 매복',1,4400,0,0),
-      V('2023-11-18','외래','정평탑치과의원','치과','AK01173','하악제3대구치의 매복',1,56900,0,1),
-      V('2023-11-18','외래','데레사약국','일반의','$','해당없음',1,5200,1,0),
-      V('2023-11-10','외래','서내과의원','내과','AJ209','상세불명의 급성 기관지염',1,5800,0,0),
-      V('2023-11-10','외래','메디팜 은화약국','일반의','$','해당없음',1,3700,1,0),
-      V('2023-11-04','외래','류앤닥터스내과의원','내과','AJ0390','재발성으로 명시되어 있지 않은 상세불명',1,5100,0,0),
-      V('2023-11-04','외래','정평유진약국','일반의','$','해당없음',1,6000,1,0),
-      V('2023-10-21','외래','류앤닥터스내과의원','내과','AJ209','상세불명의 급성 기관지염',1,7100,0,0),
-      V('2023-10-21','외래','정평유진약국','일반의','$','해당없음',1,5400,1,0),
-      V('2023-09-23','외래','정지영산부인과의원','산부인과','AD270','난소의 양성 신생물, 오른쪽',1,63200,0,0),
-      V('2023-08-18','외래','시티여성의원','산부인과','AN72','자궁경부의 염증성 질환',1,7200,0,0),
-      V('2023-07-31','외래','정평탑치과의원','치주과','AK0510','만성 단순 변연부 치은염',1,16700,0,0),
-      V('2021-07-29','외래','드림종합병원','응급의학과','AZ115','기타 바이러스질환에 대한 특수 선별검사',1,38500,0,0),
-      V('2021-07-21','외래','칠곡바른송치과의원','치주과','AK01173','하악제3대구치의 매복',1,19900,0,0),
-      V('2021-07-10','외래','삼족오한의원','한방내과','BJ304','(한방)상세불명의 알레르기비염',1,9700,0,0),
-    ];
+    // ===== 데모 고객 데이터 — _patient-data.js (기본진료정보 + 수술 + 처방조제) =====
+    // V: { d 날짜, t 입원/외래, h 병원, dp 진료과, c 진단코드, n 병명, dy 내원일수, co 의료비, ph 약국 여부, sg 수술 여부 }
+    const P = window.BOBI_PATIENT;
+    const isoD = s => s.replace(/\./g, '-');
+    const SURG_KEYS = new Set(P.surgery.map(r => isoD(r[0]) + '|' + r[1]));
+    const VISITS = P.basic.map(r => {
+      const m = r[2].match(/^(.*)\(([^()]*)\)$/);          // "병명(진료과)"
+      const name = (m ? m[1] : r[2]).replace(/^\((양방|한방)\)/, '');
+      const d = isoD(r[0]);
+      return {
+        d: d, t: r[4], h: r[1], dp: m ? m[2] : '', c: r[3], n: name,
+        dy: +r[5] || 1, co: +String(r[6]).replace(/[^0-9]/g, ''),
+        ph: /약국/.test(r[1]) ? 1 : 0, sg: SURG_KEYS.has(d + '|' + r[1]) ? 1 : 0
+      };
+    });
+
 
     function getPatientName(){
       const av = document.querySelector('.patient-avatar[data-name]');
@@ -554,7 +502,43 @@
 
 </script>
 
-<script src="../../components/layout.js"></script>
+<script>
+/* 고지 텍스트 — 진료이력 표를 _patient-data.js 로 그린다 (조회기간 안 · 20건씩) */
+(function () {
+  var P = window.BOBI_PATIENT, PAGE = 20, page = 1;
+  var host = document.querySelector('.pc-host'); if (!host) return;
+  var tbody = host.querySelector('tbody'), count = host.querySelector('.pc-count'), pager = host.querySelector('.pager');
+  var st = document.getElementById('pc-start'), rf = document.getElementById('pc-ref');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function yn(v) { return '<td><span class="pc-yn ' + (v === 'O' ? 'y' : 'n') + '">' + v + '</span></td>'; }
+  function rows() { var s = st ? st.value : '', e = rf ? rf.value : ''; return P.precheck.filter(function (r) { var d = r[0].replace(/\./g, '-'); return (!s || d >= s) && (!e || d <= e); }); }
+  function draw() {
+    var list = rows(), pages = Math.max(1, Math.ceil(list.length / PAGE)); if (page > pages) page = pages;
+    var c = function (i) { return list.filter(function (r) { return r[i] === 'O'; }).length; };
+    count.innerHTML = '총 <b>' + list.length + '건</b> · 통원 <b>' + c(3) + '</b> · 입원 <b>' + c(4) + '</b> · 수술 <b>' + c(5) + '</b> · 투약 <b>' + c(6) + '</b>';
+    tbody.innerHTML = list.slice((page - 1) * PAGE, page * PAGE).map(function (r) {
+      return '<tr><td class="dt">' + r[0] + '</td><td class="nm"><span class="dis-link">' + esc(r[1]) + '</span><span class="pc-code">' + esc(r[2]) + '</span></td>' + yn(r[3]) + yn(r[4]) + yn(r[5]) + yn(r[6]) + '</tr>';
+    }).join('') || '<tr><td colspan="6" class="pc-empty">조회기간 안에 진료이력이 없어요.</td></tr>';
+    if (pager) {
+      var b = pager.querySelectorAll('button'), go = [1, Math.max(1, page - 1), Math.min(pages, page + 1), pages];
+      b.forEach(function (x, i) { x.dataset.go = go[i]; x.disabled = (i < 2 && page === 1) || (i > 1 && page === pages); });
+      pager.querySelector('.pp').textContent = page + ' / ' + pages;
+    }
+  }
+  if (pager) pager.addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x || x.disabled) return; page = +x.dataset.go; draw(); host.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  // 조회기간 바꾸면 다시 그림 (프리셋·초기화·조회 버튼은 기존 스크립트가 날짜를 바꾼 뒤)
+  document.querySelectorAll('[data-preset], #pc-reset, .search-btn').forEach(function (x) { x.addEventListener('click', function () { setTimeout(function () { page = 1; draw(); }, 0); }); });
+  [st, rf].forEach(function (x) { if (x) x.addEventListener('change', function () { page = 1; draw(); }); });
+  draw();
+})();
+</script>
+<style>
+  .cE .pc-table .nm .pc-code { display: block; margin-top: 2px; font-size: var(--fs-option); color: var(--ink-4); font-weight: 600; }
+  .cE .pc-table .dis-link { border-bottom: none; }
+  .cE .pc-table .pc-empty { text-align: center; color: var(--ink-3); padding: 40px 0; }
+  .cE .pc-host .pager button:disabled { opacity: .35; cursor: default; }
+</style>
+<script src="../../components/layout.js?v=1211e"></script>
 <script>injectShell('report');</script>
 <script>
   // 모바일 GNB topbar 재구성 — 뒤로가기 · 화면 제목 · 알릴의무 액션 메뉴

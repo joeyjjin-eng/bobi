@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko" data-menu="report">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BoBi · 사전확인자료 · 주의사항</title>
+<link rel="stylesheet" href="../../styles/tokens.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/themes.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-a.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-e.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211e" />
+<style>@supports (-webkit-touch-callout: none){ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select, textarea { font-size: max(16px, 1em) !important; } }</style>
+<style>
+  .m-appbar .m-title { flex: 1; text-align: center; font-size: var(--fs-sub); font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+  .cu-top { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: var(--r-md, 12px); margin: 0 0 16px; border: 1px solid; }
+  .cu-top.on { background: #FFF5F5; border-color: #F5C2C7; }
+  .cu-top.off { background: #F0FBF8; border-color: #BDEBDF; }
+  .cu-top .ic { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+  .cu-top.on .ic { background: #FDECEC; color: #C53030; }
+  .cu-top.off .ic { background: #D7F5EC; color: #15967F; }
+  .cu-top b { display: block; font-size: var(--fs-body); font-weight: 700; }
+  .cu-top span { font-size: var(--fs-option); color: var(--ink-2); line-height: 1.55; }
+  .cu-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md, 16px); margin: 0 0 14px; padding: 16px 18px; }
+  .cu-card .hd { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .cu-card h3 { margin: 0; font-size: var(--fs-body); font-weight: 700; color: var(--ink); }
+  .cu-tr { display: inline-block; padding: 1px 8px; line-height: 20px; border-radius: var(--r-pill); font-size: var(--fs-option); font-weight: 700; white-space: nowrap; background: #FFF4E4; color: #B07816; }
+  .cu-meta { margin: 8px 0 0; font-size: var(--fs-option); color: var(--ink-2); line-height: 1.6; word-break: keep-all; }
+  .cu-meta .mut { color: var(--ink-3); }
+  .cu-case { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--bg-soft); list-style: none; }
+  .cu-case li { position: relative; padding-left: 12px; font-size: var(--fs-option); color: var(--ink-2); line-height: 1.6; word-break: keep-all; }
+  .cu-case li::before { content: "·"; position: absolute; left: 2px; font-weight: 700; color: var(--ink-3); }
+  .cu-common { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md, 16px); margin: 0 0 14px; }
+  .cu-common summary { padding: 14px 18px; font-size: var(--fs-body); font-weight: 700; color: var(--ink); cursor: pointer; list-style: none; }
+  .cu-common summary::-webkit-details-marker { display: none; }
+  .cu-common ol { margin: 0; padding: 0 18px 16px 36px; }
+  .cu-common li { font-size: var(--fs-option); color: var(--ink-2); line-height: 1.7; word-break: keep-all; }
+  .cu-note { font-size: var(--fs-option); color: var(--ink-3); line-height: 1.7; margin-top: 6px; word-break: keep-all; }
+  @media (max-width: 960px) {
+    .cu-top, .cu-card, .cu-common, .cu-note { margin-left: 16px; margin-right: 16px; }
+    .cu-top { flex-wrap: wrap; padding: 14px 16px; }
+  }
+</style>
+<style>.csm[hidden]{display:none}.csm{position:fixed;inset:0;z-index:1400;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}.csm-dim{position:absolute;inset:0;background:rgba(17,24,39,.45)}.csm-panel{position:relative;width:860px;max-width:100%;height:min(780px,calc(100vh - 32px));background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(17,24,39,.22);display:flex;flex-direction:column;overflow:hidden}.csm-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #E3E8EE}.csm-head b{font-size:17px;font-weight:700;color:#15202B}.csm-head span{font-size:13px;color:#8A96A3;margin-left:8px;font-weight:500}.csm-x{border:0;background:none;font-size:20px;line-height:1;color:#8A96A3;cursor:pointer;padding:4px 6px}.csm-x:hover{color:#15202B}.csm-frame{flex:1;width:100%;border:0;display:block}@media (max-width:768px){.csm{align-items:flex-end;padding:0}.csm-panel{height:92vh;border-radius:18px 18px 0 0}.csm-head span{display:none}}</style>
+<style>
+.qm-modal{ position:fixed; inset:0; background:rgba(15,23,42,0.5); z-index:2000; display:flex; align-items:center; justify-content:center; padding:24px; font-family:'Pretendard',system-ui,sans-serif; }
+.qm-modal[hidden]{ display:none; }
+.qm-card{ position:relative; background:#fff; border-radius:20px; padding:32px 32px 24px; max-width:460px; width:100%; box-shadow:0 24px 60px rgba(0,0,0,0.25); box-sizing:border-box; animation:qmPop .24s cubic-bezier(0.16,1,0.3,1) both; }
+@keyframes qmPop{ from{ opacity:0; transform:scale(0.94) translateY(8px); } to{ opacity:1; transform:scale(1) translateY(0); } }
+.qm-close{ position:absolute; top:14px; right:14px; background:none; border:none; padding:8px; cursor:pointer; color:var(--ink-3); display:inline-flex; border-radius:8px; }
+.qm-close:hover{ color:var(--ink); background:var(--bg-soft); }
+.qm-close svg{ fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.qm-ic{ width:56px; height:56px; border-radius:50%; background:#FFF0F1; color:#C92238; display:grid; place-items:center; margin-bottom:16px; }
+.qm-ic svg{ fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.qm-title{ font-size:var(--fs-h2); font-weight:700; color:var(--ink); letter-spacing:-0.02em; margin:0 0 8px; line-height:1.4; }
+.qm-desc{ font-size:var(--fs-body); color:var(--ink-2); line-height:1.6; margin:0 0 18px; }
+.qm-desc b{ color:var(--ink); font-weight:700; }
+.qm-status{ display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--bg-soft); border-radius:var(--r-md); padding:12px 16px; margin-bottom:18px; }
+.qm-status-l{ font-size:var(--fs-option); color:var(--ink-3); font-weight:700; }
+.qm-status-v{ font-size:var(--fs-body); font-weight:700; color:var(--ink); }
+.qm-status-v b{ color:#C92238; }
+.qm-actions{ display:flex; flex-direction:column; gap:8px; }
+.qm-btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; height:46px; padding:0 20px; border-radius:var(--r-pill); font-family:inherit; font-size:var(--fs-body); font-weight:700; cursor:pointer; letter-spacing:-0.01em; border:1px solid transparent; text-decoration:none; transition:filter .15s ease, background-color .15s ease, border-color .15s ease; }
+.qm-btn.primary{ background:var(--brand-grad); color:#fff; box-shadow:var(--sh-brand); }
+.qm-btn.primary:hover{ filter:brightness(1.05); }
+.qm-btn.ghost{ background:#fff; color:var(--ink-2); border-color:var(--line-strong); }
+.qm-btn.ghost:hover{ background:var(--bg-soft); color:var(--ink); }
+.qm-btn.extra{ background:#fff; color:var(--brand-deep); border-color:var(--brand-soft); }
+.qm-btn.extra:hover{ background:var(--brand-pale); }
+.qm-btn.extra b{ margin:0 4px; }
+.qm-btn[disabled]{ opacity:.6; cursor:default; }
+.qm-btn[hidden]{ display:none !important; }   /* hidden 속성이 display:inline-flex 보다 우선하도록 */
+</style>
+<!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
+<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/report-head.css?v=1211e" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="_patient-data.js"></script>
+</head>
+<body class="bobi-page">
+<div id="icons-host"></div>
+<div class="layout">
+<div class="cA cE bobi">
+  <div id="gnb-host"></div>
+  <main class="emain">
+    <div class="rh-host" data-tab="precheck" data-sub="caution"></div>
+<script src="../../components/report-head.js?v=1211e"></script>
+<a class="smart-cta" href="#" data-cs-modal="" data-rh-action><svg class="ic-svg" width="16" height="16"><use href="#i-search"></use></svg> 진단코드 검색</a>
+    <div class="cu-top on">
+        <span class="ic"><svg class="ic-svg" width="20" height="20"><use href="#i-alert"></use></svg></span>
+        <div>
+            <b>조사대상 질환과 관련된 진료가 1가지 있어요</b><span>이 진단으로 아래 치료를 받고 실손을 청구하면 보험사가 치료 근거를 더 요구하거나 조사할 수 있어요. 고객에게 미리 알려 주세요.</span>
+                    </div>
+    </div>
+        <section class="cu-card">
+        <div class="hd"><h3>근골격계 질환</h3><span class="cu-tr">도수치료 · 체외충격파</span></div>
+        <p class="cu-meta">
+            2022.01.24 ~ 2026.09.22 · 진료 96번
+            · <span class="mut">M81 (양방)상세불명의 골다공증, 상세불명 부분, M17 (양방)기타 원발성 무릎관절증, M17 (양방)양쪽 원발성 무릎관절증 외 18개</span>
+            <br><span class="mut">병·의원: 한솔병원, 서재강수한의원, 다나제통의원 외 7곳</span>
+        </p>
+        <ul class="cu-case"><li>재활의학과·정형외과·신경외과 전문의가 하지 않았을 때</li><li>주 3회 이상 또는 한 치료 기간에 15회 이상 받았을 때</li></ul>
+    </section>
+    <details class="cu-common">
+        <summary>모든 실손 청구에 공통인 조사 사유 ▾</summary>
+        <ol><li>치료 근거(영상·검사 결과 등)를 정당한 이유 없이 내지 않거나 알아보기 어려운 자료를 낼 때</li><li>제출한 진단·검사 결과가 과거 기록이나 상황과 맞지 않을 때</li><li>치료가 꼭 필요했는지 확인되지 않을 때(불필요한 입원·통원 유도 의심 등)</li><li>진료비가 같은 병원·비슷한 병원의 공개 가격보다 지나치게 높을 때</li><li>과장 광고·브로커·교통비 환급 등 과잉진료가 의심되는 병원에서 치료받았을 때</li><li>비급여 진료인데 표준 코드나 세부 내역이 없을 때 — 비급여 주사(영양제 등)·보신용 한약(첩약)도 자주 조사받아요</li></ol>
+    </details>
+    <p class="cu-note">
+        · 근거: 금융감독원 「보험사기 예방 모범규준」에 따라 보험사가 홈페이지에 공시하는 '보험금 지급사유 조사대상 선정기준'(예: KB손해보험 실손보험 조사대상 선정기준)의 요지를 정리했어요. 보험사마다 목록과 기준이 조금씩 달라요.<br>
+        · 진료기록(심평원)에는 건강보험 급여 진료만 있어 하이푸·맘모톰·도수치료 같은 비급여 치료 자체는 보이지 않아요. 관련 진단코드가 있는 경우를 찾아 알려 드리는 거예요.<br>
+        · 조사대상이 된다고 보험금을 못 받는 것은 아니에요. 치료가 필요했다는 근거(검사 결과·소견서 등)를 갖추면 돼요.<br>
+        · 자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03    </p>
+  </main>
+</div>
+<div id="footer-host"></div>
+</div>
+<script>
+  // 째피티로 보내기 — 데모에서는 째피티 화면으로 이동
+  window.jjaept_send = function (text) { try { sessionStorage.setItem('jjaept-prefill', text || ''); } catch (e) {} location.href = '../jjaepity/index.html'; };
+</script>
+<script src="../../components/layout.js?v=1211e"></script>
+<script>injectShell('report');</script>
+</body>
+</html>

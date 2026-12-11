@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>BoBi · 재검사 소견 상세</title>
-<link rel="stylesheet" href="../../styles/tokens.css" />
-<link rel="stylesheet" href="../../styles/themes.css" />
-<link rel="stylesheet" href="../../styles/concept-a.css" />
-<link rel="stylesheet" href="../../styles/concept-e.css" />
-<link rel="stylesheet" href="../../styles/detail-mobile.css" />
+<link rel="stylesheet" href="../../styles/tokens.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/themes.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-a.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-e.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211e" />
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -29,15 +29,19 @@
   @media (max-width: 960px) {
     .layout { min-width: 0; }
 
-    /* (3) 진료내역 — 서브 본문 */
-    .cE .cd-pane tbody td:nth-child(3) {
+    /* 열 순서: 날짜 · 진단코드 · 병원 · 진료항목 · 진료내용 */
+    .cE .cd-pane tbody tr { display: flex !important; flex-direction: column; }
+    .cE .cd-pane tbody td.cd { order: 9; margin-top: 4px; font-size: var(--fs-option) !important; font-weight: 500 !important; color: var(--ink-3) !important; }
+    .cE .cd-pane tbody td.num { font-size: var(--fs-body) !important; font-weight: 700 !important; color: var(--ink) !important; margin-bottom: 4px; }
+    /* (4) 진료항목 — 서브 본문 */
+    .cE .cd-pane tbody td:nth-child(4) {
       font-size: var(--fs-option) !important;
       color: var(--ink-2) !important;
       font-weight: 500 !important;
       margin-bottom: 4px;
     }
     /* (4) 코드명 — 회색 서브텍스트, 2줄 말줄임 */
-    .cE .cd-pane tbody td:nth-child(4) {
+    .cE .cd-pane tbody td:nth-child(5) {
       font-size: var(--fs-option) !important;
       color: var(--ink-3) !important;
       font-weight: 500 !important;
@@ -52,8 +56,29 @@
     .cE .cd-pane tbody tr::after { display: none !important; }
   }
 </style>
+<style>
+  /* 키워드 탭 — 2단계 탭(회색 바 + 흰 선택 칸) 모양, 칸은 고정 폭. 개수가 사람마다 달라 바는 내용만큼만, 넘치면 가로 스크롤 */
+  .cE .kw-tabs{ margin:var(--s7) 0 0; }
+  .cE .kw-bar{ display:flex; width:100%; gap:6px; padding:6px; background:var(--bg-soft); border-radius:var(--r-md); overflow-x:auto; scrollbar-width:none; box-sizing:border-box; }
+  .cE .kw-bar::-webkit-scrollbar{ display:none; }
+  .cE .kw-tab{ flex:none; width:128px; display:inline-flex; align-items:center; justify-content:center; gap:6px; height:44px; padding:0; border:0; border-radius:var(--r-sm); background:none; color:var(--ink-3); font-family:inherit; font-size:var(--fs-body); font-weight:600; white-space:nowrap; cursor:pointer; }
+  .cE .kw-tab:hover{ color:var(--ink); }
+  .cE .kw-tab .n{ font-size:var(--fs-option); font-weight:500; color:var(--ink-4); }
+  .cE .kw-tab.on{ background:#fff; color:var(--ink); font-weight:700; box-shadow:var(--sh-1); }
+  .cE .kw-tab.on .n{ color:var(--ink-3); }
+  .cE .kw-tab:focus{ outline:none; } .cE .kw-tab:focus-visible{ outline:2px solid var(--brand); outline-offset:-2px; }
+  .cE #kw-panes .cd-pane table{ table-layout:fixed; width:100%; }
+  .cE .kw-none{ margin:var(--s7) 0; color:var(--ink-3); font-size:var(--fs-body); }
+  .cE .cd-pane td.cd{ white-space:nowrap; }
+  .cE .cd-pane td.cd .none{ color:var(--ink-4); }
+  .cd-ln{ color:inherit; text-decoration:underline; text-decoration-color:var(--ink-4); text-decoration-thickness:1px; text-underline-offset:3px; transition:color .15s ease, text-decoration-color .15s ease; }
+  .cd-ln:hover{ color:var(--brand-deep); text-decoration-color:var(--brand-deep); }
+  .cd-ln:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; border-radius:3px; }
+  @media (max-width:960px){ .cE .kw-tab{ width:104px; height:40px; font-size:var(--fs-option); } .cE .kw-tab .n{ font-size:var(--fs-option); } .cE .kw-tabs{ margin-top:var(--s5); } .cE #kw-panes .cd-pane.card-pad{ padding:0 !important; margin-top:var(--s4) !important; border:0 !important; box-shadow:none !important; } .cE #kw-panes .sort-chips{ margin-bottom:var(--s4); padding-bottom:0; } }
+</style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
-<link rel="stylesheet" href="../../styles/mobile-rules.css" />
+<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/filter-card.css?v=1211e" />
 </head>
 <body>
 
@@ -66,7 +91,6 @@
   <main class="emain">
     <div class="etop">
       <div>
-        <a class="back-btn" href="main.html"><svg class="ic-svg" width="14" height="14"><use href="#i-chevron-left"/></svg> 진료기록 리포트로 돌아가기</a>
         <h1>재검사 소견 상세</h1>
         <div class="sub">재검사가 의심되는 검사·영상 진료 이력입니다</div>
       </div>
@@ -75,7 +99,7 @@
     <div class="tr-filter-compact">
       <button class="tr-fc-chip" type="button" id="tr-fc-date-btn" aria-controls="tr-filter-sheet" aria-expanded="false">
         <svg class="ic-svg" width="14" height="14"><use href="#i-calendar"/></svg>
-        <span id="tr-fc-date-label">2021.06.08 ~ 2026.06.08</span>
+        <span id="tr-fc-date-label">2021.12.03 ~ 2026.12.04</span>
         <svg class="ic-svg tr-fc-chev" width="12" height="12"><use href="#i-chevron-down"/></svg>
       </button>
       <button class="tr-fc-chip" type="button" id="tr-fc-search-btn" aria-controls="tr-filter-sheet" aria-expanded="false">
@@ -93,7 +117,7 @@
           <label class="dlabel" for="tr-start">시작일</label>
           <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
             <svg class="ic-svg" width="18" height="18"><use href="#i-calendar"/></svg>
-            <input type="date" id="tr-start" value="2021-06-08" />
+            <input type="date" id="tr-start" value="2021-12-03" />
           </div>
         </div>
         <span class="dash">—</span>
@@ -101,14 +125,14 @@
           <label class="dlabel" for="tr-ref">기준일</label>
           <div class="dateinput" onclick="this.querySelector('input').showPicker&&this.querySelector('input').showPicker()">
             <svg class="ic-svg" width="18" height="18"><use href="#i-calendar"/></svg>
-            <input type="date" id="tr-ref" value="2026-06-08" />
+            <input type="date" id="tr-ref" value="2026-12-04" />
           </div>
         </div>
         <div class="search-field">
           <label class="dlabel" for="tr-search">검색</label>
           <div class="searchinput">
             <svg class="ic-svg" width="18" height="18"><use href="#i-search"/></svg>
-            <input type="text" id="tr-search" placeholder="병원명 · 진료내역 · 코드명" autocomplete="off" />
+            <input type="text" id="tr-search" placeholder="병원명 · 진료항목 · 진료내용" autocomplete="off" />
             <button class="search-clear" id="tr-search-clear" title="지우기" hidden><svg class="ic-svg" width="14" height="14"><use href="#i-x"/></svg></button>
           </div>
         </div>
@@ -120,104 +144,79 @@
       <div class="tr-filter-meta" id="tr-filter-meta" hidden></div>
     </div>
 
-    <div class="cd-tabs" role="tablist">
-      <button class="cd-tab on" type="button" data-tab="ct" role="tab" aria-selected="true">
-        #CT <span class="cd-tab-code">5건</span>
-      </button>
-      <button class="cd-tab" type="button" data-tab="xray" role="tab" aria-selected="false">
-        #X-RAY <span class="cd-tab-code">4건</span>
-      </button>
-      <button class="cd-tab" type="button" data-tab="image" role="tab" aria-selected="false">
-        #영상 <span class="cd-tab-code">3건</span>
-      </button>
-    </div>
-
-    <!-- CT -->
-    <div class="card-pad cd-pane" data-pane="ct">
-      <h2>CT 진료 이력 <span class="hint">· 총 5건</span></h2>
-      <div class="sort-chips" role="radiogroup" aria-label="정렬">
-        <button class="sort-chip on" type="button" role="radio" aria-checked="true" data-sort-col="0" data-sort-dir="desc">최신순</button>
-        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="1" data-sort-dir="asc">병원명 가나다순</button>
-        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="3" data-sort-dir="asc">코드명 가나다순</button>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>진료시작일</th>
-            <th>병·의원/약국</th>
-            <th>진료내역</th>
-            <th>코드명</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>2024.09.10</td><td class="num">서울대학교병원</td><td>방사선영상진단료/CT</td><td>복부 전산화단층영상진단(조영제 사용)-종합병원</td></tr>
-          <tr><td>2024.06.18</td><td class="num">다나아내과의원</td><td>방사선영상진단료/CT</td><td>복부 전산화단층영상진단(조영제 미사용)-의원</td></tr>
-          <tr><td>2024.02.25</td><td class="num">강남세브란스병원</td><td>방사선영상진단료/CT</td><td>흉부 전산화단층영상진단(조영제 미사용)-종합병원</td></tr>
-          <tr><td>2023.10.12</td><td class="num">서울대학교병원</td><td>방사선영상진단료/CT</td><td>두부 전산화단층영상진단(조영제 사용)-종합병원</td></tr>
-          <tr><td>2023.05.30</td><td class="num">다나아내과의원</td><td>방사선영상진단료/CT</td><td>부비동 전산화단층영상진단(조영제 미사용)-의원</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- X-RAY -->
-    <div class="card-pad cd-pane" data-pane="xray" hidden>
-      <h2>X-RAY 진료 이력 <span class="hint">· 총 4건</span></h2>
-      <div class="sort-chips" role="radiogroup" aria-label="정렬">
-        <button class="sort-chip on" type="button" role="radio" aria-checked="true" data-sort-col="0" data-sort-dir="desc">최신순</button>
-        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="1" data-sort-dir="asc">병원명 가나다순</button>
-        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="3" data-sort-dir="asc">코드명 가나다순</button>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>진료시작일</th>
-            <th>병·의원/약국</th>
-            <th>진료내역</th>
-            <th>코드명</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>2025.03.18</td><td class="num">스마트치과의원</td><td>방사선 단순영상진단료</td><td>치근단 단순촬영(1매)-치과의원</td></tr>
-          <tr><td>2024.11.05</td><td class="num">다나아내과의원</td><td>방사선 단순영상진단료</td><td>흉부 단순촬영(정면)-의원</td></tr>
-          <tr><td>2024.06.20</td><td class="num">연세이비인후과의원</td><td>방사선 단순영상진단료</td><td>부비동 단순촬영(2매)-의원</td></tr>
-          <tr><td>2023.11.08</td><td class="num">스마트치과의원</td><td>방사선 단순영상진단료</td><td>파노라마 단순촬영-치과의원</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- 영상 -->
-    <div class="card-pad cd-pane" data-pane="image" hidden>
-      <h2>영상 진료 이력 <span class="hint">· 총 3건</span></h2>
-      <div class="sort-chips" role="radiogroup" aria-label="정렬">
-        <button class="sort-chip on" type="button" role="radio" aria-checked="true" data-sort-col="0" data-sort-dir="desc">최신순</button>
-        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="1" data-sort-dir="asc">병원명 가나다순</button>
-        <button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="3" data-sort-dir="asc">코드명 가나다순</button>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>진료시작일</th>
-            <th>병·의원/약국</th>
-            <th>진료내역</th>
-            <th>코드명</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>2024.08.15</td><td class="num">계명대학교동산병원</td><td>초음파검사료</td><td>복부 초음파(일반)-종합병원</td></tr>
-          <tr><td>2024.03.22</td><td class="num">하늘피부과의원</td><td>초음파검사료</td><td>체표(피부) 초음파-의원</td></tr>
-          <tr><td>2023.07.20</td><td class="num">서울대학교병원</td><td>초음파검사료</td><td>갑상선 초음파-종합병원</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <div class="kw-tabs" id="kw-tabs" role="tablist"></div>
+    <div id="kw-panes"></div>
+    <p class="kw-none" id="kw-none" hidden>재검사 소견으로 볼 만한 검사·영상 기록이 없어요.</p>
 
   </main>
 </div>
 <div id="footer-host"></div>
 </div>
 
+<script src="_patient-data.js"></script>
+<script>
+  /* 데모 고객 데이터(_patient-data.js)로 표를 채운다 — 정렬·필터 스크립트보다 먼저 실행 */
+  (function(){
+    const P = window.BOBI_PATIENT;
+    const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const won = n => n.toLocaleString('ko-KR') + '원';
+    const num = s => +String(s).replace(/[^0-9]/g,'') || 0;
+    const td = (v, cls) => '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</td>';
+    const empty = cols => '<tr><td colspan="' + cols + '" style="text-align:center;color:var(--ink-4);padding:28px 0;">조회기간 내 기록이 없어요.</td></tr>';
+    function fill(pane, rows, cols, rowFn, hint, tabCode){
+      const el = document.querySelector('.cd-pane[data-pane="' + pane + '"]');
+      if (!el) return;
+      el.querySelector('tbody').innerHTML = rows.length ? rows.map(rowFn).join('') : empty(cols);
+      const h = el.querySelector('h2 .hint'); if (h) h.textContent = hint;
+      const t = document.querySelector('.cd-tab[data-tab="' + pane + '"] .cd-tab-code'); if (t && tabCode != null) t.textContent = tabCode;
+    }
+    window.__fillReport = { P: P, esc: esc, won: won, num: num, td: td, fill: fill };
+  })();
+
+  (function(){
+    const { P, esc, td } = window.__fillReport;
+    // 진단코드: 같은 날 · 같은 병원 진료(기본 진료기록)의 진단코드를 붙인다
+    const norm = raw => {   // 'AM8199' → 'M81.99' — code.html과 같은 규칙
+      let c = String(raw || '').toUpperCase().replace(/\*/g, '').trim();
+      if (/^[AB][A-Z]\d/.test(c)) c = c.slice(1);
+      c = c.replace(/\./g, '');
+      if (!/^[A-Z]\d{2}/.test(c)) return '';
+      return c.length > 3 ? c.slice(0, 3) + '.' + c.slice(3) : c;
+    };
+    const CD = {};
+    P.basic.forEach(r => { const k = norm(r[3]); if (!k) return; const key = r[0] + '|' + r[1]; (CD[key] = CD[key] || []); if (CD[key].indexOf(k) < 0) CD[key].push(k); });
+    const cdCell = r => { const L = CD[r[0] + '|' + r[1]] || []; return L.length ? L.map(k => '<a class="cd-ln" href="code.html#' + k + '" title="' + k + ' 진료 모아보기">' + k + '</a>').join(', ') : '<span class="none">-</span>'; };
+
+    // 키워드 — 기록에 있는 것만 탭으로 만든다(사람마다 항목 수가 다름)
+    const img = r => /영상진단/.test(r[2]);
+    const film = r => /FILM/i.test(r[3]);
+    const KW = [
+      { k: 'ct',         l: 'CT',      f: r => /CT진단/.test(r[2]) || /전산화단층/.test(r[3]) },
+      { k: 'mri',        l: 'MRI',     f: r => /자기공명|MRI/.test(r[2] + r[3]) },
+      { k: 'ultrasound', l: '초음파',  f: r => /초음파/.test(r[3]) },
+      { k: 'endo',       l: '내시경',  f: r => /내시경|결장경/.test(r[3]) && !/세척|소독|환자관리료/.test(r[3]) },
+      { k: 'bmd',        l: '골밀도',  f: r => /골밀도/.test(r[3]) },
+      { k: 'xray',       l: 'X-RAY',   f: r => img(r) && !film(r) && !/초음파|자기공명|MRI|골밀도|전산화단층/.test(r[3]) }
+    ].map(o => Object.assign(o, { rows: P.detail.filter(o.f) })).filter(o => o.rows.length);
+    // 전체 — 키워드에 걸린 기록 합집합(중복 없이)
+    if (KW.length > 1) KW.unshift({ k: 'all', l: '전체', all: true, rows: P.detail.filter(r => KW.some(o => o.f(r))) });
+
+    const tabs = document.getElementById('kw-tabs'), panes = document.getElementById('kw-panes');
+    if (!KW.length) { tabs.hidden = true; document.getElementById('kw-none').hidden = false; return; }
+    tabs.innerHTML = '<div class="kw-bar">' + KW.map((o, i) => '<button class="kw-tab' + (i ? '' : ' on') + '" type="button" data-tab="' + o.k + '" role="tab" aria-selected="' + (i ? 'false' : 'true') + '">' + o.l + '<span class="n">' + o.rows.length + '건</span></button>').join('') + '</div>';
+    panes.innerHTML = KW.map((o, i) => '<div class="card-pad cd-pane" data-pane="' + o.k + '"' + (i ? ' hidden' : '') + '>'
+      + '<div class="sort-chips" role="radiogroup" aria-label="정렬">'
+      + '<button class="sort-chip on" type="button" role="radio" aria-checked="true" data-sort-col="0" data-sort-dir="desc">최신순</button>'
+      + '<button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="2" data-sort-dir="asc">병원명 가나다순</button>'
+      + '<button class="sort-chip" type="button" role="radio" aria-checked="false" data-sort-col="4" data-sort-dir="asc">진료내용 가나다순</button></div>'
+      + '<table><colgroup><col style="width:112px"><col style="width:88px"><col style="width:160px"><col><col></colgroup><thead><tr><th>진료시작일</th><th>진단코드</th><th>병·의원/약국</th><th>진료항목</th><th>진료내용</th></tr></thead><tbody>'
+      + o.rows.map(r => '<tr>' + td(r[0]) + td(cdCell(r), 'cd') + td(esc(r[1]), 'num') + td(esc(r[2].replace(/\((양방|한방)\)$/, ''))) + td(esc(r[3])) + '</tr>').join('')
+      + '</tbody></table></div>').join('');
+  })();
+</script>
 <script>
   (function(){
-    const tabs = document.querySelectorAll('.cd-tab');
+    const tabs = document.querySelectorAll('.kw-tab');
     const panes = document.querySelectorAll('.cd-pane');
 
     function setActive(name){
@@ -233,8 +232,9 @@
 
     // URL 파라미터 ?keyword=ct|xray|image 로 초기 탭 지정
     const params = new URLSearchParams(location.search);
-    const initial = params.get('keyword') || params.get('tab');
-    if (initial && document.querySelector(`.cd-tab[data-tab="${initial}"]`)) setActive(initial);
+    let initial = params.get('keyword') || params.get('tab');
+    if (initial === 'image') initial = 'ultrasound';
+    if (initial && document.querySelector(`.kw-tab[data-tab="${initial}"]`)) setActive(initial);
   })();
 
   // 기간·검색 필터
@@ -423,7 +423,7 @@
 
 </script>
 
-<script src="../../components/layout.js"></script>
+<script src="../../components/layout.js?v=1211e"></script>
 <script>injectShell('report');</script>
 <script>
   // 모바일 GNB topbar 재구성 — 뒤로가기 · 화면 제목 · 우측 스페이서 (액션 없음)

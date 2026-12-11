@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko" data-menu="report">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BoBi · 사전확인자료 · 장기 복용 약</title>
+<link rel="stylesheet" href="../../styles/tokens.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/themes.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-a.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/concept-e.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211e" />
+<style>@supports (-webkit-touch-callout: none){ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select, textarea { font-size: max(16px, 1em) !important; } }</style>
+<style>
+  html, body { margin: 0; background: #fff; }
+  .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ms-wrap{ max-width:1180px; }
+  .ms-meta{ font-size:var(--fs-option); color:var(--ink-3); margin:0 0 14px; line-height:1.6; }
+  .ms-sum{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; margin-bottom:12px; }
+  .ms-kpi{ background:#fff; border:1px solid var(--line); border-radius:var(--r-md, 12px); padding:14px 16px; display:flex; flex-direction:column; gap:4px; }
+  .ms-kpi .k{ font-size:var(--fs-option); color:var(--ink-3); font-weight:600; }
+  .ms-kpi .v{ font-size:var(--fs-body); color:var(--ink); }
+  .ms-kpi .v b{ font-size:22px; font-weight:700; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+  .ms-kpi .s{ font-size:13px; color:var(--ink-3); word-break:keep-all; }
+  .ms-kpi.warn{ background:#FFF8EC; border-color:#F6D9A8; } .ms-kpi.warn .v b{ color:#B07816; font-size:var(--fs-body); }
+  .ms-cat{ font-size:var(--fs-option); font-weight:400; line-height:1.4; color:var(--ink); white-space:nowrap; }   /* 분류는 배지 없이 글자만 */
+  .ms-cat b{ font-weight:400; }
+  .ms-cat.etc{ color:var(--ink-3); }
+  /* 분류 필터(2026-12-09): 표 제목 아래. 전체 + 약이 많은 분류부터, 기타는 맨 끝. 누르면 표를 그 분류만 */
+  .ms-filter{ display:flex; flex-wrap:wrap; gap:var(--s2); margin:0 0 var(--s4); }
+  .ms-fc{ display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 var(--s4); border:1px solid var(--line-strong); border-radius:var(--r-pill); background:#fff; color:var(--ink-2); font-family:inherit; font-size:var(--fs-option); font-weight:500; white-space:nowrap; cursor:pointer; transition:background-color .15s ease, border-color .15s ease, color .15s ease; }
+  .ms-fc b{ font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .ms-fc:hover:not(.on){ border-color:var(--ink-4); color:var(--ink); }
+  .ms-fc.on{ background:var(--ink); border-color:var(--ink); color:#fff; font-weight:700; }
+  .ms-fc.on b{ color:#fff; }
+  .ms-fc:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
+  @media (max-width:768px){ .ms-filter{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:-16px; padding-right:16px; } .ms-filter::-webkit-scrollbar{ display:none; } .ms-fc{ height:34px; padding:0 var(--s3); } }
+  .ms-q2{ display:inline-block; padding:1px 8px; line-height:20px; border-radius:var(--r-pill); font-size:var(--fs-option); font-weight:700; white-space:nowrap; color:var(--st-warn); background:var(--st-warn-bg); }   /* 구분 배지(.ty)와 같은 규격 — 13/700 · 행간 20 · 위아래 1 = 22 */
+  .ms-now{ display:inline-block; padding:2px 9px; border-radius:var(--r-pill); font-size:13px; font-weight:700; color:#15967F; background:#E7FAF6; white-space:nowrap; }
+  .ms-mut{ color:var(--ink-3); }
+  .ms-sub{ display:block; font-size:var(--fs-option); line-height:20px; color:var(--ink-3); margin-top:var(--s1); word-break:break-all; }
+  .ms-sec{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:6px 0 8px; }
+  .ms-sec h2{ margin:0; padding-left:var(--s1); font-size:var(--fs-h2, 18px); font-weight:700; color:var(--ink); }   /* 표·버튼 위 제목은 한 칸(--s1) 들여쓰기 (2026-12-10) */
+  /* 표 4칸 정리(2026-12-09): 처방 기간·횟수는 총 투약 아래, 최근 3개월·최장 처방은 약 이름 옆 배지 */
+  .ms-badges{ display:inline-flex; gap:var(--s1); margin-left:var(--s2); vertical-align:top; }   /* middle은 소수점 위치(0.08) → 23px로 번져 보임. 행간 22 줄 상자에 딱 맞춤 */
+  .ms-tbl td.num .ms-days{ font-weight:700; }
+  .ms-tbl td.ms-per{ white-space:nowrap; color:var(--ink-2); font-variant-numeric:tabular-nums; }
+  .ms-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+  .ms-btn{ display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 14px; border-radius:var(--r-pill); border:1px solid var(--line-strong); background:#fff; color:var(--ink-2); font-family:inherit; font-size:var(--fs-option); font-weight:700; cursor:pointer; text-decoration:none; }
+  .ms-btn:hover{ background:var(--bg-soft); }
+  .ms-box{ border:1px solid var(--line); border-radius:var(--r-md, 12px); background:#fff; overflow:hidden; margin-bottom:14px; }
+  .ms-tbl{ width:100%; border-collapse:collapse; }
+  .ms-tbl th{ font-size:var(--fs-option); font-weight:700; color:var(--ink-3); text-align:left; padding:10px 12px; background:var(--bg-soft); white-space:nowrap; }
+  .ms-tbl td{ font-size:var(--fs-option); color:var(--ink); padding:10px 12px; border-top:1px solid var(--line); vertical-align:top; }
+  .cE .ms-box .ms-tbl tbody tr:last-child td{ border-bottom:0; }   /* 박스 테두리와 마지막 줄 선이 겹치지 않게 */
+  .ms-tbl .num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .ms-empty{ padding:34px 0; text-align:center; color:var(--ink-3); font-size:var(--fs-option); }
+  .ms-more summary{ padding:12px 14px; font-size:var(--fs-option); font-weight:700; color:var(--brand-deep); cursor:pointer; list-style:none; }
+  .ms-more summary::-webkit-details-marker{ display:none; }
+  .ms-more[open] summary{ border-bottom:1px solid var(--line); }
+  .cE .rh-host .rp-tab-notice.ms-crit{ margin-top:var(--s4); }
+  .ms-crit .t{ margin:0 0 var(--s1); font-size:var(--fs-option); font-weight:600; line-height:20px; color:var(--ink-3); }
+  .ms-note{ list-style:none; margin:var(--s6) 0 0; padding:0; font-size:var(--fs-option); line-height:20px; color:var(--ink-3); word-break:keep-all; }
+  .ms-note li{ position:relative; padding-left:var(--s3); }
+  .ms-note li::before{ content:"·"; position:absolute; left:0; }
+  .ms-note li.sub{ padding-left:var(--s6); }
+  .ms-note li.sub::before{ content:none; }
+  @media (max-width:768px){
+    .ms-tbl thead{ display:none; }
+    .ms-tbl, .ms-tbl tbody, .ms-tbl tr, .ms-tbl td{ display:block; width:100%; box-sizing:border-box; }
+    .ms-tbl tr{ border-top:1px solid var(--line); padding:10px 14px; }
+    .ms-tbl td{ border:0; padding:2px 0; text-align:left !important; display:flex; justify-content:space-between; gap:10px; }
+    .ms-tbl td::before{ content:attr(data-label); color:var(--ink-3); flex:none; }
+    .ms-tbl td:first-child::before, .ms-tbl td:nth-child(2)::before{ content:none; }
+    .ms-tbl td:nth-child(2){ display:block; margin:4px 0; }
+  }
+</style>
+<style>.csm[hidden]{display:none}.csm{position:fixed;inset:0;z-index:1400;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}.csm-dim{position:absolute;inset:0;background:rgba(17,24,39,.45)}.csm-panel{position:relative;width:860px;max-width:100%;height:min(780px,calc(100vh - 32px));background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(17,24,39,.22);display:flex;flex-direction:column;overflow:hidden}.csm-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #E3E8EE}.csm-head b{font-size:17px;font-weight:700;color:#15202B}.csm-head span{font-size:13px;color:#8A96A3;margin-left:8px;font-weight:500}.csm-x{border:0;background:none;font-size:20px;line-height:1;color:#8A96A3;cursor:pointer;padding:4px 6px}.csm-x:hover{color:#15202B}.csm-frame{flex:1;width:100%;border:0;display:block}@media (max-width:768px){.csm{align-items:flex-end;padding:0}.csm-panel{height:92vh;border-radius:18px 18px 0 0}.csm-head span{display:none}}</style>
+<style>
+.qm-modal{ position:fixed; inset:0; background:rgba(15,23,42,0.5); z-index:2000; display:flex; align-items:center; justify-content:center; padding:24px; font-family:'Pretendard',system-ui,sans-serif; }
+.qm-modal[hidden]{ display:none; }
+.qm-card{ position:relative; background:#fff; border-radius:20px; padding:32px 32px 24px; max-width:460px; width:100%; box-shadow:0 24px 60px rgba(0,0,0,0.25); box-sizing:border-box; animation:qmPop .24s cubic-bezier(0.16,1,0.3,1) both; }
+@keyframes qmPop{ from{ opacity:0; transform:scale(0.94) translateY(8px); } to{ opacity:1; transform:scale(1) translateY(0); } }
+.qm-close{ position:absolute; top:14px; right:14px; background:none; border:none; padding:8px; cursor:pointer; color:var(--ink-3); display:inline-flex; border-radius:8px; }
+.qm-close:hover{ color:var(--ink); background:var(--bg-soft); }
+.qm-close svg{ fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.qm-ic{ width:56px; height:56px; border-radius:50%; background:#FFF0F1; color:#C92238; display:grid; place-items:center; margin-bottom:16px; }
+.qm-ic svg{ fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.qm-title{ font-size:var(--fs-h2); font-weight:700; color:var(--ink); letter-spacing:-0.02em; margin:0 0 8px; line-height:1.4; }
+.qm-desc{ font-size:var(--fs-body); color:var(--ink-2); line-height:1.6; margin:0 0 18px; }
+.qm-desc b{ color:var(--ink); font-weight:700; }
+.qm-status{ display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--bg-soft); border-radius:var(--r-md); padding:12px 16px; margin-bottom:18px; }
+.qm-status-l{ font-size:var(--fs-option); color:var(--ink-3); font-weight:700; }
+.qm-status-v{ font-size:var(--fs-body); font-weight:700; color:var(--ink); }
+.qm-status-v b{ color:#C92238; }
+.qm-actions{ display:flex; flex-direction:column; gap:8px; }
+.qm-btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; height:46px; padding:0 20px; border-radius:var(--r-pill); font-family:inherit; font-size:var(--fs-body); font-weight:700; cursor:pointer; letter-spacing:-0.01em; border:1px solid transparent; text-decoration:none; transition:filter .15s ease, background-color .15s ease, border-color .15s ease; }
+.qm-btn.primary{ background:var(--brand-grad); color:#fff; box-shadow:var(--sh-brand); }
+.qm-btn.primary:hover{ filter:brightness(1.05); }
+.qm-btn.ghost{ background:#fff; color:var(--ink-2); border-color:var(--line-strong); }
+.qm-btn.ghost:hover{ background:var(--bg-soft); color:var(--ink); }
+.qm-btn.extra{ background:#fff; color:var(--brand-deep); border-color:var(--brand-soft); }
+.qm-btn.extra:hover{ background:var(--brand-pale); }
+.qm-btn.extra b{ margin:0 4px; }
+.qm-btn[disabled]{ opacity:.6; cursor:default; }
+.qm-btn[hidden]{ display:none !important; }   /* hidden 속성이 display:inline-flex 보다 우선하도록 */
+</style>
+<style>
+  .cpm[hidden]{ display:none; }
+  .cpm{ position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; }
+  .cpm-dim{ position:absolute; inset:0; background:rgba(17,24,39,.45); }
+  .cpm-panel{ position:relative; width:600px; max-width:100%; max-height:calc(100vh - 32px); overflow:auto; padding:22px 24px 20px; background:#fff; border:1px solid var(--line); border-radius:var(--r-md, 14px); box-shadow:0 20px 50px rgba(17,24,39,.22); box-sizing:border-box; }
+  .cpm-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:14px; }
+  .cpm-head h3{ margin:0 0 6px; font-size:var(--fs-body); font-weight:700; color:var(--ink); letter-spacing:-0.02em; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .cpm-badge{ display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; background:#FFF0F1; color:#C92238; font-size:var(--fs-option); font-weight:700; letter-spacing:0; }
+  .cpm-desc{ font-size:var(--fs-option); color:var(--ink-3); margin:0; line-height:1.55; font-weight:400; }
+  .cpm-close{ display:inline-flex; align-items:center; gap:4px; background:none; border:none; padding:0; font-family:inherit; font-size:var(--fs-option); font-weight:600; color:var(--ink-3); cursor:pointer; white-space:nowrap; }
+  .cpm-close:hover{ color:var(--ink); }
+  .cpm-text{ width:100%; display:block; min-height:240px; max-height:52vh; padding:14px 16px; border:1px solid var(--line); border-radius:10px; font-family:inherit; font-size:var(--fs-option); line-height:1.7; color:var(--ink); background:var(--bg-soft); resize:vertical; white-space:pre; box-sizing:border-box; }
+  .cpm-text:focus{ outline:2px solid var(--brand); outline-offset:-1px; }
+  .cpm-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:14px; }
+  .cpm-btn{ display:inline-flex; align-items:center; gap:6px; padding:10px 20px; border-radius:var(--r-pill, 999px); font-family:inherit; font-weight:700; font-size:var(--fs-option); cursor:pointer; border:1px solid var(--brand); background:var(--brand); color:#fff; }
+  .cpm-btn:hover{ background:var(--brand-hover, var(--brand)); border-color:var(--brand-hover, var(--brand)); }
+  .cpm-btn.success{ background:#16a34a; border-color:#16a34a; }
+  .cpm-btn.line{ background:#fff; border-color:var(--line); color:var(--ink); }
+  .cpm-btn.line:hover{ background:var(--bg-soft); border-color:var(--line); }
+  .cpm-btn.line.success{ background:#16a34a; border-color:#16a34a; color:#fff; }
+  @media (max-width:768px){
+    .cpm{ align-items:flex-end; padding:0; }
+    .cpm-panel{ width:100%; max-height:88vh; border-radius:18px 18px 0 0; padding:20px 18px 18px; }
+    .cpm-text{ min-height:200px; max-height:50vh; }
+    .cpm-btn{ flex:1; justify-content:center; }
+  }
+</style>
+<!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
+<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/report-head.css?v=1211e" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="_patient-data.js"></script>
+<link rel="stylesheet" href="../../styles/drug-modal.css?v=1211e" />
+</head>
+<body class="bobi-page">
+<div id="icons-host"></div>
+<div class="layout">
+<div class="cA cE bobi">
+  <div id="gnb-host"></div>
+  <main class="emain">
+    <div class="rh-host" data-tab="precheck" data-sub="medsummary"></div>
+<script src="../../components/report-head.js?v=1211e"></script>
+<div class="ms-wrap">
+    <div class="ms-meta sc-meta--src">자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원 처방조제·투약) · 기준일 2026.12.04</div>
+    <div class="sc-cta">
+      <button class="sc-cta-btn ic-lead" type="button" id="ms-copy"><svg class="ic-svg" width="18" height="18" aria-hidden="true"><use href="#i-copy"></use></svg>요약 복사하기</button>
+    </div>
+<script>
+// 자료 줄은 탭 아래·안내 각주 위로, 알릴의무 텍스트 버튼은 안내 각주 아래로 (표준체·유병자 화면과 같은 순서)
+(function(){ var m = document.querySelector('.ms-wrap > .ms-meta'), c = document.querySelector('.ms-wrap > .sc-cta'), n = document.querySelector('.rh-host .rp-tab-notice');
+  if (m && n) { n.parentNode.insertBefore(m, n); }
+  // 장기 복용 약 기준 — 상단 안내 아래 별도 묶음(제목 + 두 줄)
+  if (n) n.insertAdjacentHTML('afterend', '<div class="rp-tab-notice ms-crit"><p class="t">장기 복용 약 기준</p><ul><li>최근 5년 이내 같은 성분의 처방일수 합계가 <b>30일 이상</b>인 약이 포함되어 있습니다.</li><li>최근 3개월 이내 혈압강하제, 신경안정제, 수면제, 각성제, 진통제 등 <b>상시 복용</b> 대상 약의 처방 이력이 포함되어 있습니다.</li></ul></div>');
+  if (c && n) { var k = n.nextElementSibling && n.nextElementSibling.classList.contains("ms-crit") ? n.nextElementSibling : n; k.parentNode.insertBefore(c, k.nextSibling); } })();
+</script>
+    <div class="ms-sec">
+        <h2>장기 복용 약</h2>
+    </div>
+    <div class="ms-filter" id="ms-filter" role="group" aria-label="분류로 걸러 보기"></div>
+    <div class="ms-box">
+                <table class="ms-tbl">
+            <thead><tr><th>분류</th><th>성분 · 약 이름</th><th class="num">총 투약</th><th>처방 기간</th><th>병·의원</th></tr></thead>
+            <tbody>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">당뇨(혈당강하제)</span></td>
+                    <td data-label="성분"><b>metformin</b><span class="ms-sub">자누메트정50/850밀리그램_(1정), 테네필플러스서방정20/1000밀리그램_(1정) 외 3개</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">1,569일</b></td><td data-label="처방 기간" class="ms-per">2022.01 ~ 2026.11 · 47번</td>
+                    <td data-label="병·의원" class="ms-mut">우리약국, 성서까치약국 외 1곳</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">당뇨(혈당강하제)</span></td>
+                    <td data-label="성분"><b>pioglitazone</b><span class="ms-sub">대웅피오글리타존정15밀리그램(피오글리타존염산염)_(16, 대웅피오글리타존정15밀리그램</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">1,509일</b></td><td data-label="처방 기간" class="ms-per">2022.01 ~ 2026.11 · 46번</td>
+                    <td data-label="병·의원" class="ms-mut">우리약국, 윤당내과의원</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">고혈압(혈압강하제)</span></td>
+                    <td data-label="성분"><b>amlodipine</b><span class="ms-badges"><span class="ms-q2" title="최근 3개월 이내 처방 — 혈압강하제·신경안정제·수면제·각성제·진통제 등 상시 복용 질문">최근 3개월 상시 복용</span></span><span class="ms-sub">트윈베타정40/5밀리그램_(1정), 트윈액트정40/5밀리그램_(1정) 외 1개</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">1,479일</b></td><td data-label="처방 기간" class="ms-per">2022.01 ~ 2026.11 · 44번</td>
+                    <td data-label="병·의원" class="ms-mut">우리약국, 성서까치약국 외 1곳</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">고지혈증</span></td>
+                    <td data-label="성분"><b>pitavastatin</b><span class="ms-sub">피타스틴정2밀리그램(피타바스타틴칼슘)_(2mg/1정), 이바틴정2밀리그램(피타바스타틴칼슘수화물)_(2mg/1정 외 1개</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">480일</b></td><td data-label="처방 기간" class="ms-per">2024.06 ~ 2025.10 · 11번</td>
+                    <td data-label="병·의원" class="ms-mut">우리약국, 성서까치약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">고지혈증</span></td>
+                    <td data-label="성분"><b>ezetimibe</b><span class="ms-sub">제뉴원에제티브정10밀리그램(에제티미브)_(10mg/1정, 제뉴원에제티브정10밀리그램</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">333일</b></td><td data-label="처방 기간" class="ms-per">2025.12 ~ 2026.11 · 11번</td>
+                    <td data-label="병·의원" class="ms-mut">우리약국, 윤당내과의원</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>cyanocobalamin</b><span class="ms-sub">코발맥정</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">273일</b></td><td data-label="처방 기간" class="ms-per">2026.02 ~ 2026.11 · 9번</td>
+                    <td data-label="병·의원" class="ms-mut">윤당내과의원</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>eperisone+hydrochloride</b><span class="ms-sub">에페라정(에페리손염산염)_(50mg/1정), 에페신정(에페리손염산염)(수출명:에페잔정(Epezant 외 3개</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">199일</b></td><td data-label="처방 기간" class="ms-per">2022.02 ~ 2026.12 · 28번</td>
+                    <td data-label="병·의원" class="ms-mut">뉴한솔약국, 온누리안일약국 외 3곳</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">진통소염제</span></td>
+                    <td data-label="성분"><b>acetaminophen</b><span class="ms-badges"><span class="ms-q2" title="최근 3개월 이내 처방 — 혈압강하제·신경안정제·수면제·각성제·진통제 등 상시 복용 질문">최근 3개월 상시 복용</span></span><span class="ms-sub">펜세타정(아세트아미노펜제피세립)_(0.325g/1정), 슈퍼셋세미정_(1정) 외 9개</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">180일</b></td><td data-label="처방 기간" class="ms-per">2022.03 ~ 2026.10 · 27번</td>
+                    <td data-label="병·의원" class="ms-mut">메디약국, 뉴한솔약국 외 6곳</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">진통소염제</span></td>
+                    <td data-label="성분"><b>aceclofenac</b><span class="ms-badges"><span class="ms-q2" title="최근 3개월 이내 처방 — 혈압강하제·신경안정제·수면제·각성제·진통제 등 상시 복용 질문">최근 3개월 상시 복용</span></span><span class="ms-sub">아클펜정(아세클로페낙)_(0.1g/1정), 페노클정(아세클로페낙)_(0.1g/1정) 외 6개</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">154일</b></td><td data-label="처방 기간" class="ms-per">2023.08 ~ 2026.12 · 27번</td>
+                    <td data-label="병·의원" class="ms-mut">유민약국, 온누리안일약국 외 6곳</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">위산억제제</span></td>
+                    <td data-label="성분"><b>esomeprazole</b><span class="ms-sub">에소메졸캡슐20밀리그램(에스오메프라졸스트론튬사수화물)_, 낙소졸정500/20밀리그램_(1정) 외 6개</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">152일</b></td><td data-label="처방 기간" class="ms-per">2022.03 ~ 2026.10 · 18번</td>
+                    <td data-label="병·의원" class="ms-mut">우리약국, 뉴한솔약국 외 4곳</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">항혈전·심장</span></td>
+                    <td data-label="성분"><b>beraprost</b><span class="ms-sub">베라스트정(베라프로스트나트륨)_(20μg/1정)</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">146일</b></td><td data-label="처방 기간" class="ms-per">2026.04 ~ 2026.07 · 6번</td>
+                    <td data-label="병·의원" class="ms-mut">한솔약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">항우울제</span></td>
+                    <td data-label="성분"><b>amitriptyline</b><span class="ms-sub">에나폰정10밀리그램(아미트리프틸린염산염)_(10mg/1</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">146일</b></td><td data-label="처방 기간" class="ms-per">2026.04 ~ 2026.07 · 6번</td>
+                    <td data-label="병·의원" class="ms-mut">한솔약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">위산억제제</span></td>
+                    <td data-label="성분"><b>tegoprazan</b><span class="ms-sub">케이캡정50밀리그램(테고프라잔)_(50mg/1정)</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">146일</b></td><td data-label="처방 기간" class="ms-per">2026.04 ~ 2026.07 · 6번</td>
+                    <td data-label="병·의원" class="ms-mut">한솔약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>thioctic+acid(α-lipoic+acid)</b><span class="ms-sub">치옥타시드에이취알정600밀리그램(티옥트산)_(0.6g/</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">146일</b></td><td data-label="처방 기간" class="ms-per">2026.04 ~ 2026.07 · 6번</td>
+                    <td data-label="병·의원" class="ms-mut">한솔약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>calcium+carbonate+(as+calcium)</b><span class="ms-sub">카비드츄어블정_(1정)</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">120일</b></td><td data-label="처방 기간" class="ms-per">2025.05 ~ 2026.06 · 2번</td>
+                    <td data-label="병·의원" class="ms-mut">뉴한솔약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">항우울제</span></td>
+                    <td data-label="성분"><b>duloxetine</b><span class="ms-sub">두셀라캡슐30밀리그램(둘록세틴염산염)_(33.7mg/1</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">118일</b></td><td data-label="처방 기간" class="ms-per">2026.05 ~ 2026.07 · 4번</td>
+                    <td data-label="병·의원" class="ms-mut">한솔약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">뇌전증·신경통</span></td>
+                    <td data-label="성분"><b>gabapentin</b><span class="ms-sub">뉴론틴캡슐100밀리그램</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">118일</b></td><td data-label="처방 기간" class="ms-per">2026.04 ~ 2026.07 · 4번</td>
+                    <td data-label="병·의원" class="ms-mut">더블유병원</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>rebamipide</b><span class="ms-sub">레미스트정(레바미피드)_(0.1g/1정), 바미피드정(레바미피드)_(0.1g/1정) 외 3개</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">103일</b></td><td data-label="처방 기간" class="ms-per">2022.11 ~ 2025.12 · 19번</td>
+                    <td data-label="병·의원" class="ms-mut">뉴한솔약국, 행운약국 외 3곳</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">위산억제제</span></td>
+                    <td data-label="성분"><b>rabeprazole</b><span class="ms-sub">베라졸정(라베프라졸나트륨)_(10mg/1정), 라베엠정10mg(라베프라졸나트륨)_(10mg/1정) 외 4개</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">95일</b></td><td data-label="처방 기간" class="ms-per">2022.05 ~ 2026.10 · 11번</td>
+                    <td data-label="병·의원" class="ms-mut">튼튼약국, 행운약국 외 4곳</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>artemisiae+argyi+folium+95%+ethanol+ext.(20→1)</b><span class="ms-sub">에스타렌정(애엽95%에탄올연조엑스(20→1))_(60m, 유파론에프정(애엽95%에탄올연조엑스(20→1))_(90 외 1개</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">95일</b></td><td data-label="처방 기간" class="ms-per">2022.02 ~ 2026.12 · 12번</td>
+                    <td data-label="병·의원" class="ms-mut">뉴한솔약국, 튼튼약국 외 1곳</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>자오가·우슬·방풍·두충·구척·흑두+dried+ext.(20→1)</b><span class="ms-sub">신바로정_(자오가·우슬·방풍·두충·구척·흑두건조엑스(2, 신바로정</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">91일</b></td><td data-label="처방 기간" class="ms-per">2023.04 ~ 2026.10 · 11번</td>
+                    <td data-label="병·의원" class="ms-mut">뉴한솔약국, 한솔약국 외 1곳</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>mosapride+citrate+hydrate+(as+mosapride)</b><span class="ms-sub">가모시드정5밀리그램(모사프리드시트르산염이수화물)_(5., 씨엠지모사프리드정(모사프리드시트르산염수화물)_(5.29 외 3개</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">85일</b></td><td data-label="처방 기간" class="ms-per">2022.05 ~ 2026.12 · 12번</td>
+                    <td data-label="병·의원" class="ms-mut">튼튼약국, 성서종합약국 외 3곳</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">진통소염제</span></td>
+                    <td data-label="성분"><b>pelubiprofen</b><span class="ms-sub">펠루비서방정(펠루비프로펜)_(45mg/1정)</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">63일</b></td><td data-label="처방 기간" class="ms-per">2023.06 ~ 2026.04 · 7번</td>
+                    <td data-label="병·의원" class="ms-mut">뉴한솔약국, 한솔약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">위산억제제</span></td>
+                    <td data-label="성분"><b>omeprazole</b><span class="ms-sub">오메드정10밀리그램(오메프라졸)_(10mg/1정)</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">61일</b></td><td data-label="처방 기간" class="ms-per">2023.04 ~ 2026.02 · 9번</td>
+                    <td data-label="병·의원" class="ms-mut">뉴한솔약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>mosapride+citrate</b><span class="ms-sub">가스티인씨알정(모사프리드시트르산염수화물)_(15.87m</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">60일</b></td><td data-label="처방 기간" class="ms-per">2022.01 ~ 2022.02 · 2번</td>
+                    <td data-label="병·의원" class="ms-mut">우리약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>r-thioctic+acid+tromethamine</b><span class="ms-sub">대웅바이오알티옥트산정(알티옥트산트로메타민염)_(0.48</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">60일</b></td><td data-label="처방 기간" class="ms-per">2026.02 ~ 2026.03 · 2번</td>
+                    <td data-label="병·의원" class="ms-mut">우리약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">진통소염제</span></td>
+                    <td data-label="성분"><b>celecoxib</b><span class="ms-sub">쎄레브렉스캡슐100밀리그램(세레콕시브)_(0.1g/1캡, 쎄레민캡슐200밀리그램(세레콕시브)_(0.2g/1캡슐)</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">49일</b></td><td data-label="처방 기간" class="ms-per">2022.02 ~ 2026.03 · 7번</td>
+                    <td data-label="병·의원" class="ms-mut">뉴한솔약국, 세신약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">뇌전증·신경통</span></td>
+                    <td data-label="성분"><b>pregabalin</b><span class="ms-sub">프리렙톨캡슐25밀리그램(프레가발린)_(25mg/1캡슐), 프레리카캡슐25밀리그램(프레가발린)_(25mg/1캡슐) 외 2개</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">44일</b></td><td data-label="처방 기간" class="ms-per">2024.02 ~ 2026.04 · 9번</td>
+                    <td data-label="병·의원" class="ms-mut">유민약국, 오메가약국 외 3곳</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>vitis+vinifera+leaf+ext.</b><span class="ms-sub">안토원캡슐(포도엽건조엑스)_(0.18g/1캡슐)</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">44일</b></td><td data-label="처방 기간" class="ms-per">2025.11 ~ 2025.12 · 2번</td>
+                    <td data-label="병·의원" class="ms-mut">뉴한솔약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>sodium+alginate</b><span class="ms-sub">동광알긴산나트륨액_(1g/20mL), 동광알긴산나트륨액_(1.25g/25mL)</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">40일</b></td><td data-label="처방 기간" class="ms-per">2022.05 ~ 2025.05 · 4번</td>
+                    <td data-label="병·의원" class="ms-mut">튼튼약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">위산억제제</span></td>
+                    <td data-label="성분"><b>famotidine</b><span class="ms-sub">파모텐정20밀리그램(파모티딘)_(20mg/1정), 위더스파모티딘정20mg_(20mg/1정)</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">38일</b></td><td data-label="처방 기간" class="ms-per">2022.03 ~ 2024.05 · 7번</td>
+                    <td data-label="병·의원" class="ms-mut">메디약국, 함께하는약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>alverine+citrate</b><span class="ms-sub">가베스판연질캡슐_(1캡슐)</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">35일</b></td><td data-label="처방 기간" class="ms-per">2022.05 · 3번</td>
+                    <td data-label="병·의원" class="ms-mut">튼튼약국</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>methocarbamol</b><span class="ms-sub">명문메토카르바몰정(수출명:디베파닐정(Dibefanilt, 메트몰주</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">34일</b></td><td data-label="처방 기간" class="ms-per">2022.06 ~ 2026.11 · 6번</td>
+                    <td data-label="병·의원" class="ms-mut">뉴한솔약국, 한솔병원</td>
+                </tr>
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat etc">기타</span></td>
+                    <td data-label="성분"><b>cefaclor+hydrate</b><span class="ms-sub">이트클러캡슐250mg(세파클러수화물)_(0.25g/1캡, 세크라캡슐250밀리그램(세파클러수화물)_(0.25g/1 외 2개</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">31일</b></td><td data-label="처방 기간" class="ms-per">2024.08 ~ 2026.11 · 6번</td>
+                    <td data-label="병·의원" class="ms-mut">오메가약국, 뉴한솔약국 외 2곳</td>
+                </tr>
+                        
+                            <tr>
+                    <td data-label="분류"><span class="ms-cat">신경안정제(항불안)</span></td>
+                    <td data-label="성분"><b>etizolam</b><span class="ms-badges"><span class="ms-q2" title="최근 3개월 이내 처방 — 혈압강하제·신경안정제·수면제·각성제·진통제 등 상시 복용 질문">최근 3개월 상시 복용</span></span><span class="ms-sub">데파스정0.5밀리그람(에티졸람)_(0.5mg/1정), 데파스정0.5밀리그람</span></td>
+                    <td data-label="총 투약" class="num"><b class="ms-days">10일</b></td><td data-label="처방 기간" class="ms-per">2026.09 ~ 2026.10 · 2번</td>
+                    <td data-label="병·의원" class="ms-mut">튼튼약국, 경대연합속내과의원</td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+        <div class="rec-foot"><a class="rec-viewall-btn" href="treatment.html?tab=medication">투약 내역 전체보기 ›</a></div>
+    <ul class="ms-note">
+        <li>고지 질문은 같은 질병 기준이나, 진료기록에는 약별 진단코드가 없어 같은 성분끼리 묶여 있습니다. 같은 질병으로 약을 변경한 경우는 별도 확인이 필요합니다.</li>
+        <li>같은 날 같은 기관에서 처방된 같은 성분은 1회로 표시되며, 비급여 처방과 직접 구매한 약은 포함되어 있지 않습니다.</li>
+        <li>처방일수 기준으로, 실제 복용 여부와 기간은 고객 확인이 필요합니다.</li>
+    </ul>
+<script type="text/javascript">
+function cpm_bind(openerId){
+    var m = document.getElementById('cpm-' + openerId), b = document.getElementById(openerId);
+    if(!m || !b){ return; }
+    var t = m.querySelector('.cpm-text'), c = m.querySelector('.cpm-btn[data-cpm-copy]'), label = c.innerHTML, j = m.querySelector('[data-cpm-jjaept]');
+    if(j){ j.addEventListener('click', function(){ jjaept_send(t.value); }); }
+    var open = function(){ m.hidden = false; document.body.style.overflow = 'hidden'; setTimeout(function(){ t.scrollTop = 0; t.focus(); t.setSelectionRange(0, 0); }, 30); };
+    var close = function(){ m.hidden = true; document.body.style.overflow = ''; c.classList.remove('success'); c.innerHTML = label; b.focus(); };
+    b.addEventListener('click', open);
+    m.querySelectorAll('[data-cpm-close]').forEach(function(x){ x.addEventListener('click', close); });
+    document.addEventListener('keydown', function(ev){ if(!m.hidden && ev.key === 'Escape'){ close(); } });
+    c.addEventListener('click', function(){
+        var done = function(){ c.classList.add('success'); c.textContent = '복사되었습니다'; setTimeout(function(){ c.classList.remove('success'); c.innerHTML = label; }, 1800); };
+        var fallback = function(){ t.focus(); t.select(); try{ document.execCommand('copy'); }catch(e){} t.setSelectionRange(0, 0); done(); };
+        if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t.value).then(done, fallback); }
+        else { fallback(); }
+    });
+}
+</script>
+<div class="cpm" id="cpm-ms-copy" hidden="" role="dialog" aria-modal="true" aria-labelledby="cpm-ms-copy-title">
+    <div class="cpm-dim" data-cpm-close=""></div>
+    <div class="cpm-panel">
+        <div class="cpm-head">
+            <div>
+                <h3 id="cpm-ms-copy-title">장기 복용 약 요약 텍스트 <span class="cpm-badge">미리보기</span></h3>
+                <p class="cpm-desc">처방 내역을 성분별로 묶은 장기 복용 약 요약입니다.<br>아래 내용을 확인하신 뒤 <b>[텍스트 복사]</b> 버튼을 눌러 사용해 주세요.</p>
+            </div>
+            <button class="cpm-close" type="button" data-cpm-close=""><svg class="ic-svg" width="14" height="14"><use href="#i-x"></use></svg> 닫기</button>
+        </div>
+                <textarea class="cpm-text" readonly="" style="">[장기 복용 약 요약] 홍길동 님
+자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원 처방조제·투약)
+기준: 최근 5년 같은 성분 합계 30일 이상, 또는 최근 3개월 안에 혈압강하제·신경안정제·수면제·각성제·진통제 등 처방
+- [당뇨(혈당강하제)] metformin (자누메트정50/850밀리그램_(1정), 테네필플러스서방정20/1000밀리그램_(1정) 외 3개) 2022.01 ~ 2026.11 · 47번 · 총 1,569일
+- [당뇨(혈당강하제)] pioglitazone (대웅피오글리타존정15밀리그램(피오글리타존염산염)_(16, 대웅피오글리타존정15밀리그램) 2022.01 ~ 2026.11 · 46번 · 총 1,509일
+- [고혈압(혈압강하제)] amlodipine (트윈베타정40/5밀리그램_(1정), 트윈액트정40/5밀리그램_(1정) 외 1개) 2022.01 ~ 2026.11 · 44번 · 총 1,479일 · 최근 3개월 상시 복용
+- [고지혈증] pitavastatin (피타스틴정2밀리그램(피타바스타틴칼슘)_(2mg/1정), 이바틴정2밀리그램(피타바스타틴칼슘수화물)_(2mg/1정 외 1개) 2024.06 ~ 2025.10 · 11번 · 총 480일
+- [고지혈증] ezetimibe (제뉴원에제티브정10밀리그램(에제티미브)_(10mg/1정, 제뉴원에제티브정10밀리그램) 2025.12 ~ 2026.11 · 11번 · 총 333일
+- [기타] cyanocobalamin (코발맥정) 2026.02 ~ 2026.11 · 9번 · 총 273일
+- [기타] eperisone+hydrochloride (에페라정(에페리손염산염)_(50mg/1정), 에페신정(에페리손염산염)(수출명:에페잔정(Epezant 외 3개) 2022.02 ~ 2026.12 · 28번 · 총 199일
+- [진통소염제] acetaminophen (펜세타정(아세트아미노펜제피세립)_(0.325g/1정), 슈퍼셋세미정_(1정) 외 9개) 2022.03 ~ 2026.10 · 27번 · 총 180일 · 최근 3개월 상시 복용
+- [진통소염제] aceclofenac (아클펜정(아세클로페낙)_(0.1g/1정), 페노클정(아세클로페낙)_(0.1g/1정) 외 6개) 2023.08 ~ 2026.12 · 27번 · 총 154일 · 최근 3개월 상시 복용
+- [위산억제제] esomeprazole (에소메졸캡슐20밀리그램(에스오메프라졸스트론튬사수화물)_, 낙소졸정500/20밀리그램_(1정) 외 6개) 2022.03 ~ 2026.10 · 18번 · 총 152일
+- [항혈전·심장] beraprost (베라스트정(베라프로스트나트륨)_(20μg/1정)) 2026.04 ~ 2026.07 · 6번 · 총 146일
+- [항우울제] amitriptyline (에나폰정10밀리그램(아미트리프틸린염산염)_(10mg/1) 2026.04 ~ 2026.07 · 6번 · 총 146일
+- [위산억제제] tegoprazan (케이캡정50밀리그램(테고프라잔)_(50mg/1정)) 2026.04 ~ 2026.07 · 6번 · 총 146일
+- [기타] thioctic+acid(α-lipoic+acid) (치옥타시드에이취알정600밀리그램(티옥트산)_(0.6g/) 2026.04 ~ 2026.07 · 6번 · 총 146일
+- [기타] calcium+carbonate+(as+calcium) (카비드츄어블정_(1정)) 2025.05 ~ 2026.06 · 2번 · 총 120일
+- [항우울제] duloxetine (두셀라캡슐30밀리그램(둘록세틴염산염)_(33.7mg/1) 2026.05 ~ 2026.07 · 4번 · 총 118일
+- [뇌전증·신경통] gabapentin (뉴론틴캡슐100밀리그램) 2026.04 ~ 2026.07 · 4번 · 총 118일
+- [기타] rebamipide (레미스트정(레바미피드)_(0.1g/1정), 바미피드정(레바미피드)_(0.1g/1정) 외 3개) 2022.11 ~ 2025.12 · 19번 · 총 103일
+- [위산억제제] rabeprazole (베라졸정(라베프라졸나트륨)_(10mg/1정), 라베엠정10mg(라베프라졸나트륨)_(10mg/1정) 외 4개) 2022.05 ~ 2026.10 · 11번 · 총 95일
+- [기타] artemisiae+argyi+folium+95%+ethanol+ext.(20→1) (에스타렌정(애엽95%에탄올연조엑스(20→1))_(60m, 유파론에프정(애엽95%에탄올연조엑스(20→1))_(90 외 1개) 2022.02 ~ 2026.12 · 12번 · 총 95일
+- [기타] 자오가·우슬·방풍·두충·구척·흑두+dried+ext.(20→1) (신바로정_(자오가·우슬·방풍·두충·구척·흑두건조엑스(2, 신바로정) 2023.04 ~ 2026.10 · 11번 · 총 91일
+- [기타] mosapride+citrate+hydrate+(as+mosapride) (가모시드정5밀리그램(모사프리드시트르산염이수화물)_(5., 씨엠지모사프리드정(모사프리드시트르산염수화물)_(5.29 외 3개) 2022.05 ~ 2026.12 · 12번 · 총 85일
+- [진통소염제] pelubiprofen (펠루비서방정(펠루비프로펜)_(45mg/1정)) 2023.06 ~ 2026.04 · 7번 · 총 63일
+- [위산억제제] omeprazole (오메드정10밀리그램(오메프라졸)_(10mg/1정)) 2023.04 ~ 2026.02 · 9번 · 총 61일
+- [기타] mosapride+citrate (가스티인씨알정(모사프리드시트르산염수화물)_(15.87m) 2022.01 ~ 2022.02 · 2번 · 총 60일
+- [기타] r-thioctic+acid+tromethamine (대웅바이오알티옥트산정(알티옥트산트로메타민염)_(0.48) 2026.02 ~ 2026.03 · 2번 · 총 60일
+- [진통소염제] celecoxib (쎄레브렉스캡슐100밀리그램(세레콕시브)_(0.1g/1캡, 쎄레민캡슐200밀리그램(세레콕시브)_(0.2g/1캡슐)) 2022.02 ~ 2026.03 · 7번 · 총 49일
+- [뇌전증·신경통] pregabalin (프리렙톨캡슐25밀리그램(프레가발린)_(25mg/1캡슐), 프레리카캡슐25밀리그램(프레가발린)_(25mg/1캡슐) 외 2개) 2024.02 ~ 2026.04 · 9번 · 총 44일
+- [기타] vitis+vinifera+leaf+ext. (안토원캡슐(포도엽건조엑스)_(0.18g/1캡슐)) 2025.11 ~ 2025.12 · 2번 · 총 44일
+- [기타] sodium+alginate (동광알긴산나트륨액_(1g/20mL), 동광알긴산나트륨액_(1.25g/25mL)) 2022.05 ~ 2025.05 · 4번 · 총 40일
+- [위산억제제] famotidine (파모텐정20밀리그램(파모티딘)_(20mg/1정), 위더스파모티딘정20mg_(20mg/1정)) 2022.03 ~ 2024.05 · 7번 · 총 38일
+- [기타] alverine+citrate (가베스판연질캡슐_(1캡슐)) 2022.05 · 3번 · 총 35일
+- [기타] methocarbamol (명문메토카르바몰정(수출명:디베파닐정(Dibefanilt, 메트몰주) 2022.06 ~ 2026.11 · 6번 · 총 34일
+- [기타] cefaclor+hydrate (이트클러캡슐250mg(세파클러수화물)_(0.25g/1캡, 세크라캡슐250밀리그램(세파클러수화물)_(0.25g/1 외 2개) 2024.08 ~ 2026.11 · 6번 · 총 31일
+- [신경안정제(항불안)] etizolam (데파스정0.5밀리그람(에티졸람)_(0.5mg/1정), 데파스정0.5밀리그람) 2026.09 ~ 2026.10 · 2번 · 총 10일 · 최근 3개월 상시 복용
+※ 최근 3개월 상시 복용 확인 필요: 고혈압(혈압강하제), 진통소염제, 신경안정제(항불안)
+※ 참고용입니다. 실제 복용 여부와 기간은 고객에게 확인해 주세요.</textarea>
+        <div class="cpm-actions">
+            <button class="cpm-btn" type="button" data-cpm-copy=""><svg class="ic-svg" width="16" height="16"><use href="#i-copy"></use></svg> 텍스트 복사</button>
+                    </div>
+    </div>
+</div>
+<script type="text/javascript">cpm_bind("ms-copy");</script>
+<script>
+// 분류 필터 — 장기·반복 복용 약 표의 분류 칸에서 개수를 세어 칩을 만든다 (2026-12-09)
+(function(){
+  var box = document.getElementById('ms-filter'), tbody = document.querySelector('.ms-box .ms-tbl tbody');
+  if (!box || !tbody) return;
+  var rows = [].slice.call(tbody.rows), cnt = {}, order = [];
+  rows.forEach(function(tr){ var c = tr.querySelector('td .ms-cat'); var k = c ? c.textContent.trim() : '기타'; tr.dataset.cat = k; if (!cnt[k]) { cnt[k] = 0; order.push(k); } cnt[k]++; });
+  order.sort(function(a, b){ return (a === '기타') - (b === '기타') || cnt[b] - cnt[a]; });   // 많은 순, 기타는 맨 끝
+  function chip(k, label, n){ return '<button type="button" class="ms-fc" data-cat="' + k + '" aria-pressed="false">' + label + ' <b>' + n + '</b></button>'; }
+  box.innerHTML = chip('', '전체', rows.length) + order.map(function(k){ return chip(k, k, cnt[k]); }).join('');
+  function pick(k){
+    box.querySelectorAll('.ms-fc').forEach(function(b){ var on = b.dataset.cat === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    rows.forEach(function(tr){ tr.hidden = !!k && tr.dataset.cat !== k; });
+  }
+  box.addEventListener('click', function(e){ var b = e.target.closest('.ms-fc'); if (b) pick(b.dataset.cat); });
+  pick('');
+})();
+</script>
+    </div>
+  </main>
+</div>
+<div id="footer-host"></div>
+</div>
+<script>
+  // 째피티로 보내기 — 데모에서는 째피티 화면으로 이동
+  window.jjaept_send = function (text) { try { sessionStorage.setItem('jjaept-prefill', text || ''); } catch (e) {} location.href = '../jjaepity/index.html'; };
+</script>
+<script>
+// 약 이름 → 의약품 정보 창 링크(components/drug-modal.js)
+document.querySelectorAll('.ms-sub').forEach(function(el){
+  var t = el.textContent.trim(), m = t.match(/\s+외\s+\d+개$/), more = m ? m[0] : '';
+  if (more) t = t.slice(0, -more.length);
+  var esc = function(x){ return x.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  el.innerHTML = t.split(/,\s+(?=[가-힣A-Za-z])/).map(function(n){ return '<button class="rx-nm" type="button" data-drug="' + esc(n) + '">' + esc(n) + '</button>'; }).join(', ') + esc(more);
+});
+</script>
+<script src="../../components/drug-modal.js?v=1211e"></script>
+<script src="../../components/layout.js?v=1211e"></script>
+<script>injectShell('report');</script>
+</body>
+</html>
