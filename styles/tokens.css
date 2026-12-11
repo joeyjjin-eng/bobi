@@ -1,3 +1,7 @@
+/* 새 토큰 체계 (docs/design-system.md) — 이름만 더한다. 기존 변수는 아래에 그대로 */
+@import url('tokens/primitives.css');
+@import url('tokens/semantic.css');
+
 /* ============================================================
    BoBi v2 — 공통 디자인 토큰
    Meta(Dolly/FDS) 기반 + 기존 BoBi 브랜드 컬러 #42BAFF 확장

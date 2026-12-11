@@ -1,0 +1,87 @@
+/* ============================================================
+   BoBi 토큰 1층 — 원시값 (primitive)
+   기준: docs/design-system.md
+
+   · 이름이 '값'을 말한다. 화면 CSS 에서 직접 쓰지 않는다.
+     화면은 2층(semantic.css)의 이름만 쓴다.
+   · (신규) 표시가 붙은 값은 대비를 맞추려고 새로 더한 후보값이다.
+   · 기존 tokens.css / themes.css 의 변수는 그대로 두었다.
+     이 파일은 새 이름을 '더하기만' 해서 지금 화면은 바뀌지 않는다.
+   ============================================================ */
+
+:root {
+  /* ===== 블루 (브랜드) ===== */
+  --blue-50:  #EEF9FF;  /* = --brand-pale */
+  --blue-100: #C2F3FF;  /* = --brand-soft */
+  --blue-200: #66E1FF;  /* = --brand-bright */
+  --blue-400: #42BAFF;  /* = --brand  브랜드 기준색. 흰 글자 2.17:1 → 글자 바탕 금지 */
+  --blue-500: #2BA4EE;  /* = --brand-hover */
+  --blue-600: #0F74B8;  /* (신규) 흰 글자 4.99:1 — 채운 버튼 */
+  --blue-800: #1C50A1;  /* = --brand-deep  흰 글자 7.74:1 */
+  --blue-950: #092535;  /* = --brand-ink */
+
+  /* ===== 회색 ===== */
+  --gray-0:   #FFFFFF;
+  --gray-50:  #F8FAFC;  /* = --bg-warm */
+  --gray-100: #F4F7FA;  /* = --bg-soft */
+  --gray-150: #F1F3F7;  /* = --st-idle-bg */
+  --gray-200: #E6EBF0;  /* = --line */
+  --gray-300: #D4DBE2;  /* = --line-strong */
+  --gray-400: #AEB9C2;  /* = --ink-4  비활성 전용 (2.0:1) */
+  --gray-500: #7C8B97;  /* = --ink-3  아이콘·큰 글자만 (3.5:1) */
+  --gray-600: #647380;  /* (신규) 흰 바탕 4.88:1 — 캡션·메타 글자 */
+  --gray-650: #5A6875;  /* (신규) 회색 배지 글자 — #F1F3F7 위 5.15:1 */
+  --gray-700: #44545F;  /* = --ink-2 */
+  --gray-900: #0E1A24;  /* = --ink */
+
+  /* ===== 상태 ===== */
+  --red-50:    #FCEBEB;
+  --red-600:   #C92238;  /* 흰 바탕 5.57:1 · #FCEBEB 위 4.83:1 — 빨강 6종을 이것 하나로 */
+  --green-50:  #DDF4EB;
+  --green-600: #167A55;  /* (신규) 흰 바탕 5.32:1 · #DDF4EB 위 4.61:1 */
+  --amber-50:  #FFF1D6;
+  --amber-700: #8A5A0C;  /* (신규) #FFF1D6 위 5.3:1 */
+
+  /* ===== 진료 카테고리 ===== */
+  --cat-out-400: #FF7A85;  --cat-out-50: #FFF0F1;  --cat-out-700: #B83A47;  /* 통원 · 글자 5.08:1 */
+  --cat-in-400:  #2ABBA7;  --cat-in-50:  #E7FAF6;  --cat-in-700:  #12786A;  /* 입원 · 글자 4.95:1 */
+  --cat-surg-400:#9360F7;  --cat-surg-50:#F3EDFF;  --cat-surg-700:#6A3FD0;  /* 수술 · 글자 5.68:1 */
+  --cat-med-400: #42BAFF;  --cat-med-50: #EAF7FF;  --cat-med-700: #0F74B8;  /* 투약 · 글자 4.57:1 */
+
+  /* ===== 글자 크기 · 줄 높이 (px) ===== */
+  --font-12: 12px;  --leading-12: 16px;
+  --font-13: 13px;  --leading-13: 20px;
+  --font-14: 14px;
+  --font-15: 15px;  --leading-15: 22px;
+  --font-17: 17px;  --leading-17: 24px;
+  --font-19: 19px;  --leading-19: 28px;
+  --font-20: 20px;  --leading-20: 28px;
+  --font-24: 24px;  --leading-24: 32px;
+
+  /* ===== 간격 — 4의 배수 (숫자 × 4px) ===== */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ===== 둥글기 (결정 D4) ===== */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* ===== 높이 사다리 ===== */
+  --size-xs: 22px;
+  --size-sm: 32px;
+  --size-md: 40px;
+  --size-lg: 48px;
+}

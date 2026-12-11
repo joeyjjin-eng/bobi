@@ -1,0 +1,137 @@
+/* ============================================================
+   BoBi 토큰 2층 — 시맨틱 (semantic) + 3층 크기 연동 토큰
+   기준: docs/design-system.md · 포스터 「BoBi 디자인 규칙 포스터」
+
+   · 이름이 '쓰임'을 말한다. 화면 CSS 는 이 이름만 쓴다.
+   · 모바일(≤960px)은 같은 이름의 값만 바꾼다 (결정 D3).
+   · 메뉴 테마는 --color-accent* 네 개만 바꾼다 (결정 D1).
+   · 1단계: 새 이름을 더하기만 했다. 아직 어떤 화면도 이 이름을 쓰지 않으므로
+     화면은 바뀌지 않는다. 화면 이전은 2단계부터.
+   ============================================================ */
+
+:root {
+  /* ===== 색 — 바탕 · 선 ===== */
+  --color-bg-canvas:   var(--gray-100);
+  --color-bg-surface:  var(--gray-0);
+  --color-bg-subtle:   var(--gray-50);
+  --color-bg-disabled: var(--gray-100);
+  --color-border-default: var(--gray-200);
+  --color-border-strong:  var(--gray-300);
+
+  /* ===== 색 — 글자 (네 개뿐) ===== */
+  --color-text-primary:   var(--gray-900);
+  --color-text-secondary: var(--gray-700);
+  --color-text-tertiary:  var(--gray-600);   /* 결정 D7 */
+  --color-text-disabled:  var(--gray-400);
+  --color-text-on-action: var(--gray-0);
+
+  /* ===== 색 — 누르는 것 (테마를 타지 않는다, 결정 D2) ===== */
+  --color-action-primary:         var(--blue-600);
+  --color-action-primary-hover:   var(--blue-800);
+  --color-action-primary-pressed: var(--blue-950);
+
+  /* ===== 색 — 꾸미는 것 (메뉴 테마가 바꾸는 유일한 자리) ===== */
+  --color-accent:          var(--blue-400);  /* 차트·아이콘·선택 테두리·진행 막대 */
+  --color-accent-strong:   var(--blue-800);  /* 선택 탭 글자 등 글자로 쓰는 진한 값 */
+  --color-accent-subtle:   var(--blue-50);   /* 선택 행·칩 배경, 안내 상자 */
+  --color-accent-gradient: linear-gradient(135deg, var(--blue-200) 0%, var(--blue-400) 45%, var(--blue-800) 100%);
+  --color-focus-ring:      rgba(66, 186, 255, .45);
+
+  /* ===== 색 — 뜻이 정해진 색 (테마를 타지 않는다) ===== */
+  --color-status-danger:   var(--red-600);   --color-status-danger-bg:  var(--red-50);
+  --color-status-success:  var(--green-600); --color-status-success-bg: var(--green-50);
+  --color-status-warning:  var(--amber-700); --color-status-warning-bg: var(--amber-50);
+  --color-status-neutral:  var(--gray-650);  --color-status-neutral-bg: var(--gray-150);
+  --color-category-out:  var(--cat-out-700);  --color-category-out-bg:  var(--cat-out-50);  --color-category-out-mark:  var(--cat-out-400);
+  --color-category-in:   var(--cat-in-700);   --color-category-in-bg:   var(--cat-in-50);   --color-category-in-mark:   var(--cat-in-400);
+  --color-category-surg: var(--cat-surg-700); --color-category-surg-bg: var(--cat-surg-50); --color-category-surg-mark: var(--cat-surg-400);
+  --color-category-med:  var(--cat-med-700);  --color-category-med-bg:  var(--cat-med-50);  --color-category-med-mark:  var(--cat-med-400);
+
+  /* ===== 글자 단계 (크기 / 줄 높이 / 굵기) ===== */
+  --text-title-page-size:    var(--font-24); --text-title-page-leading:    var(--leading-24);
+  --text-title-section-size: var(--font-19); --text-title-section-leading: var(--leading-19);
+  --text-body-size:          var(--font-15); --text-body-leading:          var(--leading-15);
+  --text-label-size:         var(--font-13); --text-label-leading:         var(--leading-13);
+  --text-caption-size:       var(--font-13); --text-caption-leading:       var(--leading-13);
+  --text-button-sm-size:     var(--font-13); --text-button-sm-leading:     var(--leading-13);
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
+
+  /* ===== 간격 — 글자 단계에 묶인 값 (표 2) ===== */
+  --space-after-title-page:    var(--space-6);   /* 페이지 제목 → 내용 */
+  --space-before-title-page:   var(--space-8);
+  --space-after-title-section: var(--space-4);   /* 섹션 제목 → 내용 */
+  --space-section:             var(--space-12);  /* 섹션 사이 = 섹션 제목 위 */
+  --space-after-title-card:    var(--space-3);
+  --space-label:               var(--space-2);   /* 라벨 → 입력·값 */
+  --space-line:                var(--space-1);   /* 정보 줄 사이 */
+
+  /* ===== 간격 — 맥락 (표 3, 기본 '보통') ===== */
+  --space-inline:     var(--space-2);   /* 한 줄 안 요소 사이 */
+  --space-stack:      var(--space-3);   /* 묶음 안 요소 사이 */
+  --space-card-gap:   var(--space-4);   /* 카드 사이 */
+  --space-card-pad:   var(--space-6);   /* 카드 안 */
+  --space-gutter:     var(--space-10);  /* 화면 좌우 */
+  --space-cell-y:     var(--space-3);   /* 표 셀 · 목록 행 */
+  --space-cell-x:     var(--space-4);
+
+  /* ===== 컨트롤 — 높이 칸에 묶인 값 (표 1) ===== */
+  --control-xs-height: var(--size-xs); --control-xs-pad-x: var(--space-2); --control-xs-icon: 12px; --control-xs-gap: var(--space-1);
+  --control-sm-height: var(--size-sm); --control-sm-pad-x: var(--space-3); --control-sm-icon: 16px; --control-sm-gap: var(--space-1);
+  --control-md-height: var(--size-md); --control-md-pad-x: var(--space-4); --control-md-icon: 18px; --control-md-gap: var(--space-2);
+  --control-lg-height: var(--size-lg); --control-lg-pad-x: var(--space-5); --control-lg-icon: 20px; --control-lg-gap: var(--space-2);
+  --control-tap-min: 0px;   /* PC 는 따로 두지 않는다 */
+
+  /* ===== 그림자 ===== */
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px rgba(14,26,36,.04), 0 2px 8px rgba(14,26,36,.05);
+  --shadow-2: 0 8px 24px rgba(14,26,36,.08), 0 2px 6px rgba(14,26,36,.05);
+  --shadow-3: 0 16px 48px rgba(14,26,36,.16);
+  --shadow-focus: 0 0 0 3px var(--color-focus-ring);
+  --shadow-brand: 0 10px 30px rgba(66,186,255,.32);  /* 화면당 주요 CTA·FAB 하나에만 */
+
+  /* ===== 움직임 ===== */
+  --motion-fast: 150ms ease;
+  --motion-base: 250ms ease;
+}
+
+/* ===== 모바일 — 같은 이름, 값만 바꾼다 (결정 D3 · D8) ===== */
+@media (max-width: 960px) {
+  :root {
+    --text-title-page-size:    var(--font-20); --text-title-page-leading:    var(--leading-20);
+    --text-title-section-size: var(--font-17); --text-title-section-leading: var(--leading-17);
+    --text-caption-size:       var(--font-12); --text-caption-leading:       var(--leading-12);
+    --text-button-sm-size:     var(--font-14); --text-button-sm-leading:     var(--leading-13);
+
+    --space-after-title-page:    var(--space-3);
+    --space-before-title-page:   var(--space-4);
+    --space-after-title-section: var(--space-3);
+    --space-section:             var(--space-6);   /* D8: 40 이 아니라 24 */
+    --space-after-title-card:    var(--space-2);
+
+    --space-card-pad:  var(--space-4);
+    --space-gutter:    var(--space-4);
+
+    --control-md-height: 44px; --control-md-icon: 20px;
+    --control-tap-min:   44px;
+  }
+}
+
+/* ===== 메뉴 테마 — accent 네 개만 바꾼다 (결정 D1) =====
+   버튼(--color-action-*)·상태·카테고리·GNB 는 그대로다. */
+html[data-menu="coverage"]  { --color-accent:#FFA87A; --color-accent-strong:#A8552E; --color-accent-subtle:#FFF5EE; --color-accent-gradient:linear-gradient(135deg,#FFD0B3 0%,#FFA87A 45%,#C2673F 100%); }
+html[data-menu="customer"]  { --color-accent:#4263EB; --color-accent-strong:#22399E; --color-accent-subtle:#EDF0FE; --color-accent-gradient:linear-gradient(135deg,#8CA0F5 0%,#4263EB 45%,#22399E 100%); }
+html[data-menu="unclaimed"] { --color-accent:#12D5CF; --color-accent-strong:#0A7571; --color-accent-subtle:#E6FAF9; --color-accent-gradient:linear-gradient(135deg,#6FE8E4 0%,#12D5CF 45%,#0A7571 100%); }
+html[data-menu="claim"]     { --color-accent:#9360F7; --color-accent-strong:#5A32AE; --color-accent-subtle:#F3EDFF; --color-accent-gradient:linear-gradient(135deg,#B491FF 0%,#9360F7 45%,#5A32AE 100%); }
+html[data-menu="jjaepity"]  { --color-accent:#E4677F; --color-accent-strong:#96263D; --color-accent-subtle:#FCEBEB; --color-accent-gradient:linear-gradient(135deg,#F7A3B3 0%,#E4677F 45%,#96263D 100%); }
+html[data-menu="consult"]   { --color-accent:#3FB984; --color-accent-strong:#1A6A4A; --color-accent-subtle:#EDFAF4; --color-accent-gradient:linear-gradient(135deg,#84DCB6 0%,#3FB984 45%,#1A6A4A 100%); }
+html[data-menu="library"],
+html[data-menu="news"]      { --color-accent:#7C6BE0; --color-accent-strong:#45359C; --color-accent-subtle:#EDE9FE; --color-accent-gradient:linear-gradient(135deg,#B4A8F2 0%,#7C6BE0 45%,#45359C 100%); }
+html[data-menu="planner"]   { --color-accent:#5E7694; --color-accent-strong:#2E405B; --color-accent-subtle:#F1F4F9; --color-accent-gradient:linear-gradient(135deg,#9BAFC8 0%,#5E7694 45%,#2E405B 100%); }
+
+/* GNB 는 어느 메뉴에서나 브랜드 그대로 */
+html[data-menu] .eside,
+html[data-menu] .m-topbar,
+html[data-menu] .m-drawer {
+  --color-accent: var(--blue-400); --color-accent-strong: var(--blue-800); --color-accent-subtle: var(--blue-50);
+  --color-accent-gradient: linear-gradient(135deg, var(--blue-200) 0%, var(--blue-400) 45%, var(--blue-800) 100%);
+}
