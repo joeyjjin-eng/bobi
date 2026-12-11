@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>BoBi · 진단코드별 진료 모아보기</title>
-<link rel="stylesheet" href="../../styles/tokens.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/themes.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/concept-a.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/concept-e.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/tokens.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/themes.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/concept-a.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/concept-e.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211g" />
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -46,7 +46,7 @@
   .cv-sf{ margin-left:12px; width:360px; }
   .cv-si{ display:flex; align-items:center; gap:10px; height:48px; box-sizing:border-box; padding:0 8px 0 14px; border:1px solid var(--line-strong); border-radius:var(--r-md); background:#fff; transition:border-color .2s ease; }
   .cv-si:hover{ border-color:var(--ink-3); }
-  .cv-si:focus-within{ border-color:var(--bobi-brand-deep, #1C50A1); }
+  .cv-si:focus-within{ border-color:var(--ink); }
   .cv-si > svg{ flex:none; color:var(--ink); }
   .cv-si input{ flex:1; min-width:0; height:100%; padding:0; border:0; outline:none; background:transparent; font:inherit; font-size:var(--fs-body); color:var(--ink); }
   .cv-si input::placeholder{ color:var(--ink-4); }
@@ -59,7 +59,7 @@
   .cv-df label{ padding-left:2px; font-size:var(--fs-option); font-weight:700; color:var(--ink-3); }
   .cv-di{ position:relative; display:flex; align-items:center; gap:10px; width:200px; height:48px; box-sizing:border-box; padding:0 14px; border:1px solid var(--line-strong); border-radius:var(--r-md); background:#fff; cursor:pointer; transition:border-color .2s ease; }
   .cv-di:hover{ border-color:var(--ink-3); }
-  .cv-di:focus-within{ border-color:var(--bobi-brand-deep, #1C50A1); }
+  .cv-di:focus-within{ border-color:var(--ink); }
   .cv-di svg{ flex:none; color:var(--ink); }
   .cv-di .v{ font-size:var(--fs-body); color:var(--ink); line-height:1.5; font-variant-numeric:tabular-nums; letter-spacing:.02em; }
   .cv-di .v.ph{ color:var(--ink-4); }
@@ -131,8 +131,8 @@
     .cE .cv-pane tbody td:nth-child(4):has(.nil){ display:none !important; }
   }
 </style>
-<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/drug-modal.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/drug-modal.css?v=1211g" />
 <script src="_patient-data.js"></script>
 </head>
 <body class="bobi-page">
@@ -339,8 +339,8 @@
   rebuild();
 })();
 </script>
-<script src="../../components/drug-modal.js?v=1211e"></script>
-<script src="../../components/layout.js?v=1211e"></script>
+<script src="../../components/drug-modal.js?v=1211g"></script>
+<script src="../../components/layout.js?v=1211g"></script>
 <script>injectShell('report');</script>
 </body>
 </html>

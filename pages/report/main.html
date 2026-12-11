@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>BoBi · 진료기록 리포트</title>
-<link rel="stylesheet" href="../../styles/tokens.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/themes.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/concept-a.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/concept-e.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/tokens.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/themes.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/concept-a.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/concept-e.css?v=1211g" />
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -459,11 +459,12 @@
   }
 
   /* ===== 일반 진료기록 탭 안내 (조회 시차 · 비급여 미포함) ===== */
-  .cE .rp-tab-notice { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 4px; padding: 14px 18px; background: var(--bg-soft); border-radius: var(--r-sm); }
-  .cE .rp-tab-notice ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
-  .cE .rp-tab-notice li { position: relative; padding-left: 10px; font-size: var(--fs-option); color: var(--ink-2); line-height: 1.4; }
-  .cE .rp-tab-notice li::before { content: '·'; position: absolute; left: 0; color: var(--ink-4); font-weight: 700; }
-  .cE .rp-tab-notice b { color: var(--ink); font-weight: 700; }
+  /* 박스 없이 각주 글자로 — 사전확인자료 안내와 같은 모양 */
+  .cE .rp-tab-notice { display: block; margin: 14px 0 4px; padding: 0; background: none; border-radius: 0; }
+  .cE .rp-tab-notice ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .cE .rp-tab-notice li { position: relative; padding-left: 10px; font-size: var(--fs-option); color: var(--ink-3); line-height: 20px; }
+  .cE .rp-tab-notice li::before { content: '·'; position: absolute; left: 0; color: var(--ink-3); font-weight: 700; }
+  .cE .rp-tab-notice b { color: var(--ink-3); font-weight: 600; }
 
   @media screen { .cE .rec-print-only{ display:none !important; } }
 
@@ -548,12 +549,12 @@
   .cE .pc-flag.clear .pc-flag-v{ color:var(--ink-3); font-weight:500; }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
-<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/dx-card.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/report-head.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/drug-modal.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/dx-card.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/report-head.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/drug-modal.css?v=1211g" />
 <style>.cd-ln{color:inherit;text-decoration:underline;text-decoration-color:var(--ink-4);text-decoration-thickness:1px;text-underline-offset:3px}.cd-ln:hover{color:var(--brand-deep);text-decoration-color:var(--brand-deep)}</style>
-<link rel="stylesheet" href="../../styles/filter-card.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/filter-card.css?v=1211g" />
 </head>
 <body>
 
@@ -1220,7 +1221,7 @@
 </div>
 
 <script src="_patient-data.js"></script>
-<script src="../../components/dx-codes.js?v=1211e"></script>
+<script src="../../components/dx-codes.js?v=1211g"></script>
 <script>
   (function(){
     // ===== 실 데이터 (PDF 기준) =====
@@ -1948,8 +1949,8 @@ document.addEventListener('click', function (e) {
   location.replace(a.href);
 });
 </script>
-<script src="../../components/drug-modal.js?v=1211e"></script>
-<script src="../../components/layout.js?v=1211e"></script>
+<script src="../../components/drug-modal.js?v=1211g"></script>
+<script src="../../components/layout.js?v=1211g"></script>
 <script>injectShell('report');</script>
 </body>
 </html>

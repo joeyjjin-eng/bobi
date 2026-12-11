@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>BoBi · 사전확인자료 · 장기 복용 약</title>
-<link rel="stylesheet" href="../../styles/tokens.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/themes.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/concept-a.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/concept-e.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/tokens.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/themes.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/concept-a.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/concept-e.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211g" />
 <style>@supports (-webkit-touch-callout: none){ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select, textarea { font-size: max(16px, 1em) !important; } }</style>
 <style>
   html, body { margin: 0; background: #fff; }
@@ -132,11 +132,11 @@
   }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
-<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/report-head.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/report-head.css?v=1211g" />
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="_patient-data.js"></script>
-<link rel="stylesheet" href="../../styles/drug-modal.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/drug-modal.css?v=1211g" />
 </head>
 <body class="bobi-page">
 <div id="icons-host"></div>
@@ -145,7 +145,7 @@
   <div id="gnb-host"></div>
   <main class="emain">
     <div class="rh-host" data-tab="precheck" data-sub="medsummary"></div>
-<script src="../../components/report-head.js?v=1211e"></script>
+<script src="../../components/report-head.js?v=1211g"></script>
 <div class="ms-wrap">
     <div class="ms-meta sc-meta--src">자료: 진료기록 리포트 2021.12.03 ~ 2026.12.03 (심평원 처방조제·투약) · 기준일 2026.12.04</div>
     <div class="sc-cta">
@@ -498,8 +498,8 @@ document.querySelectorAll('.ms-sub').forEach(function(el){
   el.innerHTML = t.split(/,\s+(?=[가-힣A-Za-z])/).map(function(n){ return '<button class="rx-nm" type="button" data-drug="' + esc(n) + '">' + esc(n) + '</button>'; }).join(', ') + esc(more);
 });
 </script>
-<script src="../../components/drug-modal.js?v=1211e"></script>
-<script src="../../components/layout.js?v=1211e"></script>
+<script src="../../components/drug-modal.js?v=1211g"></script>
+<script src="../../components/layout.js?v=1211g"></script>
 <script>injectShell('report');</script>
 </body>
 </html>

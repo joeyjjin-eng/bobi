@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>BoBi · 새 리포트 시작하기</title>
-<link rel="stylesheet" href="../../styles/tokens.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/themes.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/concept-a.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/concept-e.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/tokens.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/themes.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/concept-a.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/concept-e.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211g" />
 <style>
   html, body { margin: 0; background: #fff; }
   .ic-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -44,7 +44,7 @@
 
   /* ===== Step 1: 고객 선택 ===== */
   .cE .nr-search { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 18px; display: flex; align-items: center; gap: 12px; transition: border-color .15s ease; margin-bottom: 16px; }
-  .cE .nr-search:focus-within { border-color: var(--brand); }
+  .cE .nr-search:focus-within { border-color: var(--ink); }
   .cE .nr-search svg { color: var(--ink-4); flex: none; }
   .cE .nr-search input { flex: 1; border: none; outline: none; font-size: var(--fs-body); color: var(--ink); background: transparent; font-family: inherit; }
   .cE .nr-search input::placeholder { color: var(--ink-4); }
@@ -94,7 +94,7 @@
   .cE .field-hint { font-size: var(--fs-option); color: var(--ink-3); margin-top: 2px; padding-left: 2px; }
   .cE .input-box { width: 100%; height: 46px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 0 14px; font-size: var(--fs-body); color: var(--ink); font-family: inherit; outline: none; background: #fff; transition: border-color .15s ease; box-sizing: border-box; }
   .cE .input-box:hover { border-color: var(--ink-3); }
-  .cE .input-box:focus { border-color: var(--brand); }
+  .cE .input-box:focus { border-color: var(--ink); }
   .cE .input-box[readonly] { background: var(--bg-soft); color: var(--ink-3); cursor: default; }
   .cE .input-box[readonly]:hover { border-color: var(--line-strong); }
 
@@ -113,7 +113,7 @@
 
   /* 인증코드 입력 — 단일 텍스트 필드 */
   .cE .code-input { width: 100%; height: 58px; text-align: center; font-size: 22px; font-weight: 700; color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--r-md); outline: none; font-family: inherit; background: #fff; transition: background-color .15s ease, border-color .15s ease; padding: 0 14px 0 calc(14px + 0.32em); box-sizing: border-box; font-variant-numeric: tabular-nums; }
-  .cE .code-input:focus { border-color: var(--brand); }
+  .cE .code-input:focus { border-color: var(--ink); }
   .cE .code-input.filled { background: var(--brand-pale); border-color: var(--brand); color: var(--brand-deep); }
   .cE .code-input::placeholder { color: var(--ink-4); font-size: var(--fs-body); font-weight: 400; }
 
@@ -305,7 +305,7 @@
   }
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
-<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211g" />
 </head>
 <body>
 
@@ -799,7 +799,7 @@
 })();
 </script>
 
-<script src="../../components/layout.js?v=1211e"></script>
+<script src="../../components/layout.js?v=1211g"></script>
 <script>injectShell('report');</script>
 <script>
   // 모바일 GNB topbar 재구성 — 뒤로가기 · 화면 제목 (액션 없음)

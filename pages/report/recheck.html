@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>BoBi · 사전확인자료 · 재검사 소견</title>
-<link rel="stylesheet" href="../../styles/tokens.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/themes.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/concept-a.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/concept-e.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/tokens.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/themes.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/concept-a.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/concept-e.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/detail-mobile.css?v=1211g" />
 <style>@supports (-webkit-touch-callout: none){ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select, textarea { font-size: max(16px, 1em) !important; } }</style>
 <style>
   /* 데스크톱: 조회기간/검색 칩·백드롭 숨김 (모바일에서만 노출) */
@@ -82,8 +82,8 @@
 .qm-btn[hidden]{ display:none !important; }   /* hidden 속성이 display:inline-flex 보다 우선하도록 */
 </style>
 <!-- 모바일 공통 규격 — 페이지 스타일보다 뒤에 둔다 -->
-<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211e" />
-<link rel="stylesheet" href="../../styles/report-head.css?v=1211e" />
+<link rel="stylesheet" href="../../styles/mobile-rules.css?v=1211g" />
+<link rel="stylesheet" href="../../styles/report-head.css?v=1211g" />
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="_patient-data.js"></script>
 </head>
@@ -94,7 +94,7 @@
   <div id="gnb-host"></div>
   <main class="emain">
     <div class="rh-host" data-tab="precheck" data-sub="recheck"></div>
-<script src="../../components/report-head.js?v=1211e"></script>
+<script src="../../components/report-head.js?v=1211g"></script>
 <!-- 조회기간 + 검색 칩 (모바일) -->
     <div class="tr-filter-compact">
         <button class="tr-fc-chip" type="button" id="tr-fc-date-btn" aria-controls="tr-filter-sheet" aria-expanded="false">
@@ -304,7 +304,7 @@
   // 째피티로 보내기 — 데모에서는 째피티 화면으로 이동
   window.jjaept_send = function (text) { try { sessionStorage.setItem('jjaept-prefill', text || ''); } catch (e) {} location.href = '../jjaepity/index.html'; };
 </script>
-<script src="../../components/layout.js?v=1211e"></script>
+<script src="../../components/layout.js?v=1211g"></script>
 <script>injectShell('report');</script>
 </body>
 </html>

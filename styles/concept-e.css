@@ -179,7 +179,7 @@
 .cE .search-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .cE .searchinput { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 11px 16px; background: #fff; transition: border-color .2s ease; }
 .cE .searchinput:hover { border-color: var(--ink-3); }
-.cE .searchinput:focus-within { border-color: var(--brand); }
+.cE .searchinput:focus-within { border-color: var(--ink); }
 .cE .searchinput input { border: none; outline: none; background: transparent; font-family: inherit; font-size: var(--fs-body); color: var(--ink); padding: 0; flex: 1; min-width: 0; }
 .cE .searchinput input::placeholder { color: var(--ink-4); }
 .cE .search-clear { background: none; border: none; padding: 4px; margin: -4px; display: grid; place-items: center; cursor: pointer; color: var(--ink-4); border-radius: 50%; }
@@ -703,3 +703,8 @@
   .cA.cE :is(.period,.tr-filter,.car-filter) .search-btn{ display: inline-flex; align-items: center; justify-content: center; height: 40px; padding-top: 0; padding-bottom: 0; line-height: normal; }
 }
 .cA .preset, .cA .preset.on{ font-weight: 400 !important; }
+/* 폼 요소 글꼴 — 버튼·입력칸은 브라우저 기본 글꼴(Arial)을 쓰므로 본문 글꼴을 물려받게.
+   (Windows에서 버튼 한글이 맑은 고딕으로 대체돼 글자가 아래로 2px 처지던 문제) */
+.cA button, .cA input, .cA select, .cA textarea{ font-family: inherit; }
+/* 입력칸 포커스 테두리 — 검정 */
+.cA .dateinput:focus-within{ border-color: var(--ink); }

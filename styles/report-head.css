@@ -86,12 +86,12 @@ html, body { margin: 0; }
 @media (max-width: 768px) { .rtabs-sub { margin-top: 16px; } .rtabs-sub a.rtabs-c { height: 40px; padding: 0 12px; font-size: var(--fs-option, 13px); } }
 
 /* ===== 안내 박스 (요약 화면 rp-tab-notice 와 같은 모양) ===== */
-.cE .rp-tab-notice { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 4px; padding: 14px 18px; background: var(--bg-soft); border-radius: var(--r-sm); }
+.cE .rp-tab-notice { display: block; margin: 14px 0 4px; padding: 0; background: none; border-radius: 0; }
 .cE .rp-tab-notice .n-ic { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--brand-pale); color: var(--brand-deep); display: grid; place-items: center; margin-top: 1px; }
-.cE .rp-tab-notice ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
-.cE .rp-tab-notice li { position: relative; padding-left: 10px; font-size: var(--fs-option); color: var(--ink-2); line-height: 20px; }
-.cE .rp-tab-notice li::before { content: '·'; position: absolute; left: 0; color: var(--ink-4); font-weight: 700; }
-.cE .rp-tab-notice b { color: var(--ink); font-weight: 700; }
+.cE .rp-tab-notice ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.cE .rp-tab-notice li { position: relative; padding-left: 10px; font-size: var(--fs-option); color: var(--ink-3); line-height: 20px; }
+.cE .rp-tab-notice li::before { content: '·'; position: absolute; left: 0; color: var(--ink-3); font-weight: 700; }
+.cE .rp-tab-notice b { color: var(--ink-3); font-weight: 600; }
 .rh-host + * { margin-top: 20px; }
 
 /* ===== 고객 머리줄 (요약 화면과 같은 규칙) ===== */
