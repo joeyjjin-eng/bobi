@@ -4,7 +4,7 @@
 
 - 값이 왜 그렇게 정해졌는지 → [`mobile-design-standard.md`](mobile-design-standard.md)
 - 지금 어디가 어긋나 있는지 → [`mobile-ui-audit-20261127.md`](mobile-ui-audit-20261127.md)
-- 토큰 → [`../styles/tokens.mobile.css`](../styles/tokens.mobile.css) *(적용 전)*
+- 토큰 → [`../styles/tokens/semantic.css`](../styles/tokens/semantic.css) 모바일 구간 · 전체 기준 [`design-system.md`](design-system.md)
 
 다루는 것은 다섯 가지뿐이다 — 글자 / 간격 / 버튼·터치 / 절제 / 데이터.
 색·둥글기·그림자·아이콘은 이 문서가 정하지 않는다.
@@ -14,7 +14,7 @@
 ## 0. 한눈에
 
 ```
-글자   20 페이지제목 · 17 섹션 · 16 목록핵심/주요버튼/입력 · 15 본문
+글자   20 페이지제목 · 17 섹션 · 15 본문/목록핵심/주요버튼/입력
        14 보조버튼 · 13 메타 · 12 배지(최소)          ※ 19px 은 안 쓴다
 간격   화면 16 · 섹션 24 · 그룹 12 · 밀접 8 · 줄 4     ※ 전부 4 배수
 높이   CTA 48 · 버튼/입력 44 · 칩 32(터치 44) · 터치 최소 44×44

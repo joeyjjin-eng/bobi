@@ -6,7 +6,7 @@
 ## Overview
 - **시안 E = "A-Light Hybrid"**: 시안 A의 깔끔한 화이트 리테일 스타일링을 기반으로, 좌측 사이드바 GNB(데스크톱) + 데이터 밀도 높은 KPI 카드(시안 B 차용) + 라디얼 진료구성 차트(시그니처)를 결합한 방향입니다.
 - 브랜드 액션 컬러는 기존 BoBi 톤인 **`#42BAFF`(시안 블루)** 패밀리를 사용합니다.
-- 타이포는 **Pretendard** 단일 패밀리, 8px 그리드, 5단계 타입 스케일을 따릅니다.
+- 타이포는 **Pretendard** 단일 패밀리, 4px 간격 자, PC 4단계 · 모바일 5단계 타입 스케일 (`docs/design-system.md`).
 
 ## About the Design Files
 이 번들의 HTML/CSS/JSX 파일은 **디자인 레퍼런스(프로토타입)** 입니다 — 의도한 룩앤필과 동작을 보여주기 위한 것이며, 그대로 프로덕션에 복붙할 코드가 아닙니다.
@@ -78,27 +78,24 @@
 - 모든 표시 데이터의 단일 소스는 `concepts/data.js`(`window.BOBI`) — API 응답 스키마 설계 시 참고하세요.
 
 ## Design Tokens
-전체 정의는 `styles/tokens.css`. 핵심 값:
+- 기준 문서: [`docs/design-system.md`](docs/design-system.md) (색상 · 크기 · 간격 규칙, 결정 D1–D8)
+- 토큰 파일: `styles/tokens.css` → `styles/tokens/primitives.css` (원시) · `styles/tokens/semantic.css` (시맨틱 · 모바일 · 메뉴 테마)
+- 점검: `python3 scripts/ds-audit.py` → `docs/ds-audit/`
 
-**브랜드 (#42BAFF 패밀리)**
-- `--brand #42BAFF` · `--brand-bright #66E1FF` · `--brand-soft #C2F3FF` · `--brand-pale #EEF9FF` · `--brand-hover #2BA4EE` · `--brand-deep #1C50A1` · `--brand-ink #092535`
-- `--brand-grad linear-gradient(135deg,#66E1FF 0%,#42BAFF 45%,#1C50A1 100%)`
+| 분류 | 값 |
+| --- | --- |
+| 누르는 색 | `--color-action-primary` #0F74B8 (흰 글자 4.99:1) |
+| 꾸미는 색 | `--color-accent` #42BAFF (차트 · 아이콘 · 선택 표시, 흰 글자 바탕 금지) |
+| 글자 색 | #0E1A24 · #44545F · #647380 · 비활성 #AEB9C2 |
+| 글자 크기 PC | 24 · 19 · 15 · 13 (줄 높이 32 · 28 · 22 · 20) |
+| 글자 크기 모바일 | 20 · 17 · 15 · 13 · 12 |
+| 굵기 | 400 · 500 · 600 · 700 (800 없음) |
+| 높이 | 22 · 32 · 40 · 48 (모바일 M 44, 터치 최소 44) |
+| 간격 | 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64 (4의 배수) |
+| 둥글기 | 4 · 8 · 12 · 16 · 24 · full |
 
-**중립**
-- `--white #FFFFFF` · `--bg-soft #F4F7FA` · `--bg-warm #F8FAFC` · `--line #E6EBF0` · `--line-strong #D4DBE2`
-- 텍스트: `--ink #0E1A24` · `--ink-2 #44545F` · `--ink-3 #7C8B97` · `--ink-4 #AEB9C2`
-
-**진료 카테고리 시맨틱**
-- 통원 `--c-out #FF7A85` / bg `#FFF0F1` · 입원 `--c-in #2ABBA7` / bg `#E7FAF6` · 수술 `--c-surg #9360F7` / bg `#F3EDFF` · 투약 `--c-med #42BAFF` / bg `#EAF7FF`
-- `--success #1FA463` · `--warning #F6A609`
-
-**타입 스케일 (5단계, Pretendard)**
-- `--fs-display 30px` · `--fs-title 22px` · `--fs-sub 17px` · `--fs-body 15px` · `--fs-label 13px`
-- 가중치: 제목 800, 서브 700, 본문 400, 라벨 500. `letter-spacing` 헤드라인 -0.02em. `font-feature-settings: "ss01","ss02"`.
-
-**라운드** `--r-sm 10` · `--r-md 16` · `--r-lg 22` · `--r-pill 100`
-**그림자** `--sh-1`(은은) · `--sh-2`(카드) · `--sh-brand`(브랜드 글로우) · `--sh-glow`
-**간격(8px 그리드)** `--s1 4` … `--s10 64`
+- 기존 변수(`--brand` · `--ink-*` · `--s*` · `--r-*` · `--fs-*` · `--m-*`): 이전 기간 동안 유지
+- 이전 표기(5단계 30/22/17/15/13, 굵기 800, 8px 그리드): 폐기 — 30 · 22 · 17은 랜딩 전용
 
 ## Assets
 `assets/` 폴더:
